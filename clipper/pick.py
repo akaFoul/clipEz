@@ -18,28 +18,39 @@ from .tools import hms
 PROMPT = """You are an expert short-form video editor who clips Twitch/Kick/YouTube streams into viral
 YouTube Shorts, Instagram Reels and X videos for an English-speaking (US/UK/CA/AU) audience.
 
-Pick the {n} best moments from this stream to turn into standalone vertical clips.
+Find the {k} strongest candidate moments in this stream, score each one honestly, and return them.
+Only clips a stranger scrolling Shorts would stop for are worth anything; most of a stream is filler.
 
-What makes a moment work:
-- A clear hook in the first 2 seconds (a shout, a shocking line, a fail, a clutch, a funny reaction).
-- A payoff: the joke lands, the play succeeds/fails, the reaction peaks.
-- It makes sense without having watched the stream.
-- Loud audio and chat spikes (listed below) usually mark real reactions, but use the transcript to judge.
+What makes a moment go viral:
+- A hook in the first 1-2 seconds: a scream, a shocking/quotable line, a huge fail, a clutch play,
+  a big laugh, a heated argument, an unexpected event.
+- A clear payoff inside the clip: the joke lands, the play succeeds or fails, the reaction peaks.
+- It makes sense with zero context about the stream or the people.
+- Lines marked 🔊 had a loud spike (shouting/laughing): strong evidence of a real reaction.
+
+NEVER pick (score these 1-3 if they appear): stream intros and "are we live", setting up, tech/audio/
+mic problems, reading chat or donations, talking about schedules, sponsors or merch, loading screens,
+waiting in lobbies, explaining rules or menus, calm small talk, anything from the first 8 minutes
+unless it is truly exceptional.
 
 Hard rules:
-- Each clip is {min_len}-{max_len} seconds. Start 1-3 s before the setup, end right after the payoff.
+- Each clip is {min_len}-{max_len} seconds; 20-35 s is ideal. Start 1-2 s before the hook/setup,
+  end right after the payoff. No slow build-ups.
 - Clips must not overlap and must come from the transcript time range.
 - Follow the campaign rules below (e.g. who must be on screen, what content is allowed).
 - No negative or hateful framing of the creators.
 - Everything you write is in English.
 
-For each clip return:
+For each candidate return:
 - "start", "end": seconds from the start of the VOD (numbers).
-- "hook": on-screen title, max 7 words, punchy, no hashtags, no emojis.
+- "score": 1-10, how likely it is to get 100k+ views as a standalone Short (be strict: 7+ only for
+  moments you would bet on).
+- "hook": on-screen title, max 7 words, punchy curiosity-gap style, no hashtags, no emojis.
 - "caption": post caption, 1-2 short sentences, must name the creator(s), may use 1 emoji, no hashtags.
 - "why": one short sentence.
 
-Reply with ONLY a JSON object: {{"clips": [{{"start": 0, "end": 0, "hook": "", "caption": "", "why": ""}}]}}
+Reply with ONLY a JSON object, best first:
+{{"clips": [{{"start": 0, "end": 0, "score": 0, "hook": "", "caption": "", "why": ""}}]}}
 
 CAMPAIGN: {campaign}
 CREATOR(S): {creators}
@@ -56,17 +67,25 @@ TRANSCRIPT ([h:mm:ss] text):
 """
 
 
-def _transcript_text(segs: list[dict], max_chars: int = 180_000) -> str:
-    lines, buf, start = [], "", None
+def _transcript_text(segs: list[dict], loud_z=None, max_chars: int = 180_000) -> str:
+    lines, buf, start, end = [], "", None, 0.0
+
+    def flush():
+        hot = loud_z is not None and len(loud_z) and \
+            loud_z[int(start):max(int(end) + 1, int(start) + 1)].max(initial=0) >= 2.0
+        lines.append(f"[{hms(start)}]{' 🔊' if hot else ''} {buf.strip()}")
+
     for s in segs:
         if start is None:
             start = s["start"]
         buf += " " + s["text"]
-        if s["end"] - start >= 6 or len(buf) > 220:
-            lines.append(f"[{hms(start)}] {buf.strip()}")
+        end = s["end"]
+        if end - start >= 6 or len(buf) > 220:
+            flush()
             buf, start = "", None
     if buf.strip():
-        lines.append(f"[{hms(start or 0)}] {buf.strip()}")
+        start = start or 0
+        flush()
     text = "\n".join(lines)
     if len(text) > max_chars:  # very long VOD: keep lines near hype peaks first
         text = text[:max_chars]
@@ -94,8 +113,12 @@ def _parse(text: str) -> list[dict]:
     return json.loads(m.group(0)).get("clips", [])
 
 
-def _validate(clips: list[dict], duration: float, min_len: int, max_len: int, n: int) -> list[dict]:
+def _validate(clips: list[dict], duration: float, min_len: int, max_len: int, n: int,
+              min_score: float | None = None) -> list[dict]:
     out: list[dict] = []
+    if min_score is not None:
+        clips = sorted((c for c in clips if float(c.get("score") or 0) >= min_score),
+                       key=lambda c: float(c.get("score") or 0), reverse=True)
     for c in clips:
         try:
             s, e = float(c["start"]), float(c["end"])
@@ -109,7 +132,7 @@ def _validate(clips: list[dict], duration: float, min_len: int, max_len: int, n:
             continue
         if any(s < o["end"] and e > o["start"] for o in out):
             continue
-        out.append({"start": round(s, 1), "end": round(e, 1),
+        out.append({"start": round(s, 1), "end": round(e, 1), "score": c.get("score"),
                     "hook": str(c.get("hook", ""))[:60], "caption": str(c.get("caption", ""))[:300],
                     "why": str(c.get("why", ""))[:200]})
     return out[:n]
@@ -121,16 +144,20 @@ def fallback(peaks: list[dict], n: int, length: int = 35) -> list[dict]:
              "why": f"signal peak (score {p['score']})"} for p in sorted(best, key=lambda p: p["t"])]
 
 
-def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_len, model) -> tuple[list[dict], str]:
+def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_len, model,
+           loud_z=None, min_score: float = 7) -> tuple[list[dict], str]:
     sig = "\n".join(f"{hms(p['t'])}  {p['score']}  {p['loud_z']}  {p['chat_z']}" for p in peaks) or "(none)"
-    prompt = PROMPT.format(n=n, min_len=min_len, max_len=max_len, campaign=campaign or "(none)",
+    prompt = PROMPT.format(k=max(12, n * 4), min_len=min_len, max_len=max_len, campaign=campaign or "(none)",
                            creators=creators or vod.get("uploader", ""), rules=(rules_text or "(none)")[:6000],
                            title=vod["title"], uploader=vod["uploader"], duration=hms(vod["duration"]),
-                           signals=sig, transcript=_transcript_text(segs))
+                           signals=sig, transcript=_transcript_text(segs, loud_z))
     try:
-        clips = _validate(_parse(_claude(prompt, model)), vod["duration"], min_len, max_len, n)
+        cands = _parse(_claude(prompt, model))
+        clips = _validate(cands, vod["duration"], min_len, max_len, n, min_score)
         if clips:
-            return clips, "claude"
+            return clips, f"claude ({len(cands)} candidates, kept score >= {min_score:g})"
+        if cands:  # nothing good enough: say so instead of sending filler
+            return [], f"claude found no moment scoring >= {min_score:g} (best {max(float(c.get('score') or 0) for c in cands):g})"
         reason = "Claude returned no usable clips"
     except Exception as e:
         reason = str(e)

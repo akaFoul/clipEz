@@ -111,7 +111,8 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     clips, how = pick.choose(segs=segs, peaks=[p for p in peaks if not any(d["start"] <= p["t"] <= d["end"] for d in done)],
                              vod=vod, campaign=(camp or {}).get("title"), rules_text=(camp or {}).get("rules_text"),
                              creators=creator, n=n, min_len=cfg["min_len"], max_len=cfg["max_len"],
-                             model=cfg["claude_model"])
+                             model=cfg["claude_model"], loud_z=signals._z(loud, 3),
+                             min_score=cfg["min_score"])
     clips = [c for c in clips if not any(c["start"] < d["end"] and c["end"] > d["start"] for d in done)]
     log(f"picked {len(clips)} moments ({how})")
 
@@ -119,6 +120,10 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     day.mkdir(parents=True, exist_ok=True)
     env = load_env()
     results = []
+    if not clips and send and env.get("TELEGRAM_BOT_TOKEN") and env.get("TELEGRAM_CHAT_ID"):
+        telegram.send(env["TELEGRAM_BOT_TOKEN"], env["TELEGRAM_CHAT_ID"],
+                      f"🤷 No clip-worthy moment in <b>{telegram.esc(vod['title'][:80])}</b>: "
+                      f"{telegram.esc(how)}. Nothing to post from this VOD; the next run takes another one.")
     for i, c in enumerate(clips, 1):
         tag = f"{vod['id']}_{int(c['start'])}"
         log(f"clip {i}/{len(clips)}: {hms(c['start'])}-{hms(c['end'])} {c['hook']!r}")
@@ -152,8 +157,10 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
         log("Telegram not configured; clip saved locally only.")
         return
     esc = telegram.esc
+    score = f" · virality {rec['score']}/10" if rec.get("score") is not None else " · picked by loudness only"
     lines = [f"<b>🎬 Clip {i}/{n}</b>" + (f" · <a href=\"{camp['url']}\">{esc(camp['title'][:50])}</a>" if camp else ""),
-             f"From {hms(rec['start'])}–{hms(rec['end'])} of the VOD · layout: {rec['layout']}",
+             f"From {hms(rec['start'])}–{hms(rec['end'])} of the VOD{score}",
+             f"Why: {esc(rec.get('why', ''))}" if rec.get("why") else "",
              "", "<b>Caption to post:</b>", f"<code>{esc(rec['caption_full'])}</code>"]
     if camp:
         lines += ["", f"⏱ Post, then submit the link on Content Rewards within "
@@ -165,8 +172,9 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
         telegram.send_video(token, chat, ROOT / rec["file"], "\n".join(lines))
 
 
-CFG = {"scan_model": "tiny.en", "subtitle_model": "small.en", "claude_model": "sonnet",
-       "min_len": 18, "max_len": 59, "default_hashtags": ["#twitch", "#streamer", "#gaming", "#clips"]}
+CFG = {"scan_model": "base.en", "subtitle_model": "small.en", "claude_model": "sonnet",
+       "min_len": 15, "max_len": 45, "min_score": 7,
+       "default_hashtags": ["#twitch", "#streamer", "#gaming", "#clips"]}
 
 
 def main() -> int:
