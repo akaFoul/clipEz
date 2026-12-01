@@ -1,0 +1,23 @@
+{
+  "fetched_at": 1796117812.8455324,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 2.0,
+      "min_payout": 2.0,
+      "max_payout": 350.0
+    },
+    "instagram": {
+      "rate_per_1k": 2.0,
+      "min_payout": 2.0,
+      "max_payout": 350.0
+    },
+    "x": {
+      "rate_per_1k": 2.0,
+      "min_payout": 4.0,
+      "max_payout": 350.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "text": "Rejoins la campagne de clipping française officielle de Call of Duty MW4🔥\nPoste des clips sur MW4, et gagne de l'argent 💸"
+}

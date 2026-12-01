@@ -1,0 +1,23 @@
+{
+  "fetched_at": 1796117806.7924466,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 0.0,
+      "min_payout": 2.0,
+      "max_payout": 600.0
+    },
+    "instagram": {
+      "rate_per_1k": 0.0,
+      "min_payout": 2.0,
+      "max_payout": 600.0
+    },
+    "youtube": {
+      "rate_per_1k": 0.0,
+      "min_payout": 2.0,
+      "max_payout": 600.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "text": "Turn L3VEL3 videos into short, catchy clips.\nUse only videos from the L3VEL3 content folder.\nShow the technique, the transformation, the product, or the process.\nPost to TikTok, Instagram Reels, and YouTube Shorts.\n"
+}

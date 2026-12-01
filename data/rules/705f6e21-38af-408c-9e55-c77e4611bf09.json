@@ -1,0 +1,23 @@
+{
+  "fetched_at": 1796133811.645817,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 5.0,
+      "max_payout": 300.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 5.0,
+      "max_payout": 300.0
+    },
+    "youtube": {
+      "rate_per_1k": 0.5,
+      "min_payout": 5.0,
+      "max_payout": 300.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "text": "Clip for Let Him Mansplain, the weekly podcast asking where all the good men went! Host Lily Kate gets men to open up about dating and marriage from a Christian point of view. The goal is to help women find good men! Clip content that grows awareness and turns viewers into long-term fans!"
+}

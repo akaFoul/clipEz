@@ -1,0 +1,28 @@
+{
+  "fetched_at": 1796117805.2301588,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 2.5,
+      "min_payout": 5.0,
+      "max_payout": 250.0
+    },
+    "youtube": {
+      "rate_per_1k": 2.5,
+      "min_payout": 5.0,
+      "max_payout": 250.0
+    },
+    "instagram": {
+      "rate_per_1k": 2.5,
+      "min_payout": 5.0,
+      "max_payout": 250.0
+    },
+    "facebook": {
+      "rate_per_1k": 2.5,
+      "min_payout": 5.0,
+      "max_payout": 250.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "text": "Tungle is a new Boggled inspired daily word game that can be played solo, or solved with friends in real time."
+}

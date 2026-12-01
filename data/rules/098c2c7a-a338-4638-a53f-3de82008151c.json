@@ -1,0 +1,23 @@
+{
+  "fetched_at": 1796117825.4941509,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 2.0,
+      "min_payout": 2.0,
+      "max_payout": 300.0
+    },
+    "instagram": {
+      "rate_per_1k": 2.0,
+      "min_payout": 2.0,
+      "max_payout": 300.0
+    },
+    "youtube": {
+      "rate_per_1k": 2.0,
+      "min_payout": 2.0,
+      "max_payout": 300.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "text": "RoAutomation is an all-in-one AI studio for making Roblox games. Its agents help you go from an idea to a playable game: plan it, build the world and game systems, make the UI and assets, playtest, prep the launch, and read your game’s numbers after it goes live."
+}

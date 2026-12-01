@@ -1,0 +1,23 @@
+{
+  "fetched_at": 1796117814.3485599,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 100.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 100.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 100.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "text": "Clip Hoodrich’s streams into engaging short-form content about credit, funding, business, and entertaining stream moments. Earn $1.00 per 1,000 verified views."
+}

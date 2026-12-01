@@ -1,0 +1,26 @@
+{
+  "tracks": {
+    "us": {
+      "label": "US / English account (Content Rewards, paid in USD)",
+      "sources": ["contentrewards"],
+      "our_platforms": ["instagram", "youtube", "x"],
+      "core_categories": ["Streamer", "Gaming", "GTA", "Roblox"],
+      "other_categories_if_keyword": ["Entertainment", "Content Creator", "Podcasts", "Personal Brand", "Sports"],
+      "category_boost": { "Streamer": 1.6, "Gaming": 1.3, "GTA": 1.3, "Roblox": 1.1 },
+      "streamer_keywords": ["stream", "streamer", "twitch", "kick.com", "vod", "gta", "fortnite", "minecraft", "valorant", "call of duty", "warzone", "ishowspeed", "kai cenat", "podcast"],
+      "exclude_keywords": ["ugc", "slideshow", "sound campaign", "audio campaign", "music campaign", "song", "official sound", "poker", "casino", "betting", "1win",
+                           "français", "french", "(fr)", "fr $", "español", "spanish", "deutsch", "german", "português", "portuguese", "italiano", "hablando"],
+      "min_budget_left_usd": 300,
+      "min_rate_per_1k_usd": 0.5,
+      "skip_requires_application": false
+    },
+    "india": {
+      "label": "Indian audience account (Musubi, paid in INR to UPI)",
+      "sources": ["musubi"],
+      "our_platforms": ["instagram", "youtube"],
+      "min_rate_per_1k_inr": 20
+    }
+  },
+  "report": { "top_n": 12 },
+  "telegram": { "enabled": true }
+}

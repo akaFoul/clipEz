@@ -1,0 +1,1325 @@
+{
+  "date": "2026-12-01",
+  "us": [
+    {
+      "source": "contentrewards",
+      "id": "ae573d30-b451-4d3b-ac9b-2cd3f72edd11",
+      "url": "https://contentrewards.com/c/campaigns/ae573d30-b451-4d3b-ac9b-2cd3f72edd11",
+      "title": "Nogla $5,000 Clipping Campaign",
+      "brand": "Reach",
+      "category": "Streamer",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 5000,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1795629530000,
+      "description": "Get paid to clip content from either the Nogla + Pastaroniravioli VODs from their November 11/14 stream, or the Emerome + MoomooClover VODs from their November 11/18 stream ⬇️\n\nRead the rules & requirements here: https://reachclipping.com/Nogla",
+      "max_payout": 500.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 20.0,
+          "max_payout": 500.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 20.0,
+          "max_payout": 500.0
+        },
+        "x": {
+          "rate_per_1k": 2.0,
+          "min_payout": 20.0,
+          "max_payout": 500.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": "https://reachclipping.com/Nogla",
+        "source_links": [],
+        "min_views": 10000,
+        "audience_rule": "50% native English",
+        "no_ai_generated": true,
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#fortnitecreative",
+          "#uefn"
+        ],
+        "english_only": true
+      },
+      "score": 2.909
+    },
+    {
+      "source": "contentrewards",
+      "id": "2886f500-f062-48dd-a9b4-9de5725f8186",
+      "url": "https://contentrewards.com/c/campaigns/2886f500-f062-48dd-a9b4-9de5725f8186",
+      "title": "$25,000 CORE Pool Campaign",
+      "brand": "Reach",
+      "category": "Streamer",
+      "type": "pool",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 0,
+      "rate_label": "",
+      "pool": 25000.0,
+      "budget_total": 25000,
+      "budget_left": 25000,
+      "creators": 1830,
+      "submissions": 12135,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1794341417000,
+      "description": "Get paid to clip the best/funniest moments from CORE content! ⬇️\n\nhttps://x.com/thecoreboys\nhttps://www.instagram.com/createownruneverything\nhttps://www.tiktok.com/@core\nhttps://www.youtube.com/@createownruneverything",
+      "max_payout": 0.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        },
+        "x": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        }
+      },
+      "best_rate": 0.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [
+          "https://x.com/thecoreboys",
+          "https://www.instagram.com/createownruneverything",
+          "https://www.tiktok.com/@core",
+          "https://www.youtube.com/@createownruneverything"
+        ]
+      },
+      "score": 2.162
+    },
+    {
+      "source": "contentrewards",
+      "id": "88d8a25a-aa32-4bf1-a7c5-9ff413dc4500",
+      "url": "https://contentrewards.com/c/campaigns/88d8a25a-aa32-4bf1-a7c5-9ff413dc4500",
+      "title": "Tungle Launch Campaign",
+      "brand": "Tungle",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "facebook",
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2.5,
+      "rate_label": "$2.50",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 1000,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795439660000,
+      "description": "Tungle is a new Boggled inspired daily word game that can be played solo, or solved with friends in real time.",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 2.5,
+          "min_payout": 5.0,
+          "max_payout": 250.0
+        },
+        "instagram": {
+          "rate_per_1k": 2.5,
+          "min_payout": 5.0,
+          "max_payout": 250.0
+        }
+      },
+      "best_rate": 2.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 1.876
+    },
+    {
+      "source": "contentrewards",
+      "id": "749b47da-47bb-4122-8bb3-1b4a60d8f0d5",
+      "url": "https://contentrewards.com/c/campaigns/749b47da-47bb-4122-8bb3-1b4a60d8f0d5",
+      "title": "GTA VI Lucia vs Fanvue AI Lucia",
+      "brand": "Bounty",
+      "category": "GTA",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 12600,
+      "budget_left": 12453.37,
+      "creators": 27,
+      "submissions": 51,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795384259000,
+      "description": "Ride the GTA 6 Lucia hype. Make short videos about Lucia and show people they can create their own AI girl like her on creatorinseconds.com. 5 proven formats, AI Lucia clips and end card provided. TikTok + IG Reels, $1.50 per 1K views, up to $200 per post. Read the Notion before posting.",
+      "max_payout": 200.0,
+      "usable_platforms": [
+        "instagram",
+        "x"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 200.0
+        },
+        "x": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 200.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 1.789
+    },
+    {
+      "source": "contentrewards",
+      "id": "60e19a6d-066c-4090-8728-02eb6bd789ef",
+      "url": "https://contentrewards.com/c/campaigns/60e19a6d-066c-4090-8728-02eb6bd789ef",
+      "title": "Hoodrich Clipping | $1.00 CPM",
+      "brand": "Hype Media",
+      "category": "Streamer",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 4390.65,
+      "creators": 15,
+      "submissions": 218,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1790894296000,
+      "description": "Clip Hoodrich’s streams into engaging short-form content about credit, funding, business, and entertaining stream moments. Earn $1.00 per 1,000 verified views.",
+      "max_payout": 100.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 100.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 100.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 1.524
+    },
+    {
+      "source": "contentrewards",
+      "id": "afeca1a0-f44c-46ad-8194-09d62b56589e",
+      "url": "https://contentrewards.com/c/campaigns/afeca1a0-f44c-46ad-8194-09d62b56589e",
+      "title": "$8,000 Expedia x IShowSpeed Campaign",
+      "brand": "Reach",
+      "category": "Streamer",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 8000,
+      "budget_left": 7224,
+      "creators": 27,
+      "submissions": 34,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1794001660000,
+      "description": "Content must be from IShowSpeed's Stream 11.6.26.\nContent sourced from other Streams, Videos, and posts WILL BE REJECTED.\n\nFOOTAGE is listed below, under \"Reference Materials.\" Any footage from 2:46:29 until the end of stream is acceptable.\n\nhttps://www.youtube.com/@IShowSpeed",
+      "max_payout": 500.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 500.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 500.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [
+          "https://www.youtube.com/@IShowSpeed"
+        ]
+      },
+      "score": 1.468
+    },
+    {
+      "source": "contentrewards",
+      "id": "ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
+      "url": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
+      "title": "GTA 6 x Foltyn",
+      "brand": "Clipping Hall of Fame",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 2123.1,
+      "creators": 56,
+      "submissions": 60,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795655848000,
+      "description": "Clip Foltyn Playing GTA 6 ",
+      "max_payout": 400.0,
+      "usable_platforms": [
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 20.0,
+          "max_payout": 350.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 1.382
+    },
+    {
+      "source": "contentrewards",
+      "id": "dd617572-f0f7-4754-8df5-4c0deb81763a",
+      "url": "https://contentrewards.com/c/campaigns/dd617572-f0f7-4754-8df5-4c0deb81763a",
+      "title": "$5,000 Lauren Hamden GTA 6 Clipping Campaign",
+      "brand": "Reach",
+      "category": "Content Creator",
+      "type": "cpm",
+      "platforms": [
+        "instagram"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 4379.1,
+      "creators": 7,
+      "submissions": 9,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1791219115000,
+      "description": "Clip/Create content of Lauren Hamden to post on a dedicated account. \nContent to clip: https://www.twitch.tv/laurenhamdenn\n\nRULES AND REQUIREMENTS: https://reachclipping.com/Sisters",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 15.0,
+          "max_payout": 250.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": "https://reachclipping.com/Sisters",
+        "source_links": [
+          "https://www.twitch.tv/laurenhamdenn"
+        ],
+        "min_views": 10000,
+        "audience_rule": "50% of your audience must be from native English",
+        "no_ai_generated": true,
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#LaurenHamden"
+        ]
+      },
+      "score": 1.333
+    },
+    {
+      "source": "contentrewards",
+      "id": "9dedcdfc-7e4d-4e56-8036-846bfdbdc676",
+      "url": "https://contentrewards.com/c/campaigns/9dedcdfc-7e4d-4e56-8036-846bfdbdc676",
+      "title": "Ishowspeed spotted with Rayhaan",
+      "brand": "Rayhaan Perfumes",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 2000,
+      "budget_left": 2000,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": true,
+      "verified": false,
+      "launched_ms": 1795538604000,
+      "description": "Ishowspeed was spotted using our product during a stream. We would like to promote that with multiple style of communication like:\n- Speed tried to hide which Rayhaan he uses while playing GTA 6\n- ⁠Ishowspped revealed he uses Rayhaan perfume\n- Ishowspeed spotted using Rayhaan Wolf perfume ",
+      "max_payout": 150.0,
+      "usable_platforms": [
+        "instagram"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 50.0,
+          "max_payout": 150.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 1.225
+    },
+    {
+      "source": "contentrewards",
+      "id": "098c2c7a-a338-4638-a53f-3de82008151c",
+      "url": "https://contentrewards.com/c/campaigns/098c2c7a-a338-4638-a53f-3de82008151c",
+      "title": "RoAutomation (Roblox)",
+      "brand": "ClipMatrix",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 3000,
+      "budget_left": 1288.27,
+      "creators": 127,
+      "submissions": 366,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795502792000,
+      "description": "RoAutomation is an all-in-one AI studio for making Roblox games. Its agents help you go from an idea to a playable game: plan it, build the world and game systems, make the UI and assets, playtest, prep the launch, and read your game’s numbers after it goes live.",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 1.013
+    },
+    {
+      "source": "contentrewards",
+      "id": "6c7baa32-18e4-4901-b14a-cc8eb471f4a7",
+      "url": "https://contentrewards.com/c/campaigns/6c7baa32-18e4-4901-b14a-cc8eb471f4a7",
+      "title": "GTA 6 & Movie Edits | Daniel Donato",
+      "brand": "The Clip Ship",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 1463,
+      "budget_left": 1463,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1795457043000,
+      "description": "Cut road trip and runaway scenes to Daniel Donato’s new version of “East Bound and Down”. Most clips come from Smokey and the Bandit, the film the song was written for, with a mix of other famous chase and road scenes.",
+      "max_payout": 200.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 2.0,
+          "max_payout": 200.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 2.0,
+          "max_payout": 200.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.908
+    },
+    {
+      "source": "contentrewards",
+      "id": "73b97c7d-37aa-4ba3-9e2a-be2b93458a2a",
+      "url": "https://contentrewards.com/c/campaigns/73b97c7d-37aa-4ba3-9e2a-be2b93458a2a",
+      "title": "$1,700 Marlon Clipping Campaign",
+      "brand": "Reach",
+      "category": "Streamer",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 0.75,
+      "rate_label": "$0.75",
+      "pool": 0,
+      "budget_total": 1700,
+      "budget_left": 1700,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1795982936000,
+      "description": "Get paid to clip content from the Marlon x Whop originals video ⬇️\n\nhttps://www.youtube.com/watch?v=MgXKzk8u6ng\n\nRules & Requirements: https://reachclipping.com/MarlonWHOP",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.75,
+          "min_payout": 7.5,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.75,
+          "min_payout": 7.5,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 0.75,
+      "rules": {
+        "rules_url": "https://reachclipping.com/MarlonWHOP",
+        "source_links": [
+          "https://www.youtube.com/watch?v=MgXKzk8u6ng"
+        ],
+        "min_views": 10000,
+        "audience_rule": "50% native English",
+        "no_ai_generated": true,
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#Marlon"
+        ]
+      },
+      "score": 0.821
+    },
+    {
+      "source": "contentrewards",
+      "id": "5f6b6ac5-9878-4ad6-b90f-c2f2a3392e91",
+      "url": "https://contentrewards.com/c/campaigns/5f6b6ac5-9878-4ad6-b90f-c2f2a3392e91",
+      "title": "Stream House LA Clipping| $4k Budget",
+      "brand": "Motion Clipping",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2.5,
+      "rate_label": "⁦$0.50–$2.50⁩",
+      "pool": 0,
+      "budget_total": 4000,
+      "budget_left": 1386.21,
+      "creators": 335,
+      "submissions": 2855,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1791245014000,
+      "description": "Clip for Stream House LA and post viral moments across Tiktok, Instagram and YT shorts and get paid ",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.5,
+          "min_payout": 3.5,
+          "max_payout": 250.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.5,
+          "min_payout": 1.2,
+          "max_payout": 175.0
+        }
+      },
+      "best_rate": 2.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.803
+    },
+    {
+      "source": "contentrewards",
+      "id": "bd74e532-4a7c-4da7-9d25-76a99142b79b",
+      "url": "https://contentrewards.com/c/campaigns/bd74e532-4a7c-4da7-9d25-76a99142b79b",
+      "title": "Roblox App Clipping | Rig Directors",
+      "brand": "ClipScales",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "⁦$0.80–$2⁩",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 655.46,
+      "creators": 49,
+      "submissions": 213,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795572410000,
+      "description": "Create short-form content clipping for Rig Directors, an AI animation tool for Roblox developers. Easy Virality. Earn Big.\n\n",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 2.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.8,
+          "min_payout": 1.2,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.784
+    },
+    {
+      "source": "contentrewards",
+      "id": "d8f10d9f-5207-4268-8069-b6da45a23b67",
+      "url": "https://contentrewards.com/c/campaigns/d8f10d9f-5207-4268-8069-b6da45a23b67",
+      "title": "Irubyana Twitch Clips",
+      "brand": "Irubyanaclips",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 2000,
+      "budget_left": 1914.58,
+      "creators": 17,
+      "submissions": 71,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1788310205000,
+      "description": "Clip my twitch streams and post on tiktok and instagram reels make short and high energy clips 15-60 second clips make sure to tag @Irubyana and have hastags like irubyana,  twitch, Twitch livestream,  all the vods are availble on twitch @Irubyana",
+      "max_payout": 60.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 60.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 60.0
+        },
+        "x": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 60.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.756
+    },
+    {
+      "source": "contentrewards",
+      "id": "0afd04db-e183-4411-9957-0b890ef272b5",
+      "url": "https://contentrewards.com/c/campaigns/0afd04db-e183-4411-9957-0b890ef272b5",
+      "title": "Call of Duty MW4 عربي V2",
+      "brand": "Arabic Clipping",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 26300,
+      "budget_left": 10831.32,
+      "creators": 111,
+      "submissions": 934,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1790060852000,
+      "description": "🔥 Call of Duty MW4 انضم إلى حملة كليبينغ   \nانشر مقاطع قصيرة عن اللعبة على حساباتك، واحصل على أرباح حسب عدد المشاهدات \nالمحتوى  جاهز عليك ان تقص و تنزل فقط ",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "x"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 2.0,
+          "max_payout": 150.0
+        },
+        "x": {
+          "rate_per_1k": 1.0,
+          "min_payout": 2.0,
+          "max_payout": 225.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.73
+    },
+    {
+      "source": "contentrewards",
+      "id": "45508e74-e67d-4922-b89d-53dafe4cf70d",
+      "url": "https://contentrewards.com/c/campaigns/45508e74-e67d-4922-b89d-53dafe4cf70d",
+      "title": "Austin Millz Clips",
+      "brand": "Austin Millz",
+      "category": "Streamer",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 1500,
+      "budget_left": 611.44,
+      "creators": 34,
+      "submissions": 52,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1794420211000,
+      "description": "Get paid to create viral clips from Austin Millz livestreams!\n\nEarn $1 per 1,000 views clipping Austin Millz streams\n\n🚨 TOP PRIORITY: AUSTIN MILLZ × DJ SODA STREAM 🚨\nThe Austin Millz and DJ Soda livestream is the #1 priority for this campaign. \n\nLook at reference document for clipping content.\n\n\n",
+      "max_payout": 100.0,
+      "usable_platforms": [
+        "instagram"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 5.0,
+          "max_payout": 100.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.649
+    },
+    {
+      "source": "contentrewards",
+      "id": "19859ab5-057c-4cff-847c-93155c896827",
+      "url": "https://contentrewards.com/c/campaigns/19859ab5-057c-4cff-847c-93155c896827",
+      "title": "The Chris Heyn Show Clipping",
+      "brand": "Chris Heyn Jr. Clipping",
+      "category": "Podcasts",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 2500,
+      "budget_left": 1052.86,
+      "creators": 124,
+      "submissions": 1243,
+      "requires_application": true,
+      "verified": false,
+      "launched_ms": 1791320972000,
+      "description": "Clip the newest Chris Heyn Show episode. Find the best moments, make them engaging, and post on TikTok, Reels and Shorts. Get paid per view.",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.629
+    },
+    {
+      "source": "contentrewards",
+      "id": "705f6e21-38af-408c-9e55-c77e4611bf09",
+      "url": "https://contentrewards.com/c/campaigns/705f6e21-38af-408c-9e55-c77e4611bf09",
+      "title": "Let Him Mansplain Podcast Clipping",
+      "brand": "ClipLaunch",
+      "category": "Podcasts",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "⁦$0.50–$1⁩",
+      "pool": 0,
+      "budget_total": 10500,
+      "budget_left": 3335.12,
+      "creators": 180,
+      "submissions": 437,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1793541733000,
+      "description": "Clip for Let Him Mansplain, the weekly podcast asking where all the good men went! Host Lily Kate gets men to open up about dating and marriage from a Christian point of view. The goal is to help women find good men! Clip content that grows awareness and turns viewers into long-term fans!",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 5.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.5,
+          "min_payout": 5.0,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.625
+    },
+    {
+      "source": "contentrewards",
+      "id": "71e3d612-5b75-4b30-941b-afb7e0cac36d",
+      "url": "https://contentrewards.com/c/campaigns/71e3d612-5b75-4b30-941b-afb7e0cac36d",
+      "title": "First Press Podcast",
+      "brand": "Clip Farm",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 12000,
+      "budget_left": 7600.48,
+      "creators": 422,
+      "submissions": 1650,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1794579972000,
+      "description": "First Press is a business podcast by Press On Ventures. It shows how brands get built. Clip the provided episodes and make people want to watch the full episodes. You earn money for every view.",
+      "max_payout": 350.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 350.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 350.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.623
+    },
+    {
+      "source": "contentrewards",
+      "id": "fe4d1c34-4ed5-4895-9995-0d63bb5cb5a8",
+      "url": "https://contentrewards.com/c/campaigns/fe4d1c34-4ed5-4895-9995-0d63bb5cb5a8",
+      "title": "Ikee Motola Clipping | $2,300 budget | $2 CPM",
+      "brand": "The Launch Company",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "⁦$1–$2⁩",
+      "pool": 0,
+      "budget_total": 2300,
+      "budget_left": 948.0899999999999,
+      "creators": 28,
+      "submissions": 160,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1794514052000,
+      "description": "Ikee Motola (@notikee) is a streamer and digital creator with 365K+ followers across platforms, known for entertaining content, lifestyle, and fragrance brand. With his own fragrance brand and a growing online presence, he's launching a clipping campaign to expand his reach and connect with a wide",
+      "max_payout": 50.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 2.0,
+          "max_payout": 50.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 3.0,
+          "max_payout": 50.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.514
+    },
+    {
+      "source": "contentrewards",
+      "id": "f79c592a-f908-4c5e-bf52-802b895fd189",
+      "url": "https://contentrewards.com/c/campaigns/f79c592a-f908-4c5e-bf52-802b895fd189",
+      "title": "Superhero Multiverse",
+      "brand": "BloxClips",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.3,
+      "rate_label": "$1.30",
+      "pool": 0,
+      "budget_total": 3000,
+      "budget_left": 1566.84,
+      "creators": 16,
+      "submissions": 37,
+      "requires_application": true,
+      "verified": true,
+      "launched_ms": 1795553478000,
+      "description": "Build hype for Superhero Multiverse, the Roblox superhero RPG coming out on December 5, and get viewers to join its Discord before launch.\n",
+      "max_payout": 200.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.5,
+          "min_payout": 1.0,
+          "max_payout": 200.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.5,
+          "min_payout": 1.0,
+          "max_payout": 200.0
+        }
+      },
+      "best_rate": 0.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.377
+    },
+    {
+      "source": "contentrewards",
+      "id": "dc7183a8-7779-4b54-99a8-b7ac8c8452ec",
+      "url": "https://contentrewards.com/c/campaigns/dc7183a8-7779-4b54-99a8-b7ac8c8452ec",
+      "title": "$30,000 LACY CLIPPING CAMPAIGN",
+      "brand": "Reach",
+      "category": "Streamer",
+      "type": "pool",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 0,
+      "rate_label": "",
+      "pool": 30000.0,
+      "budget_total": 30000,
+      "budget_left": 30000,
+      "creators": 1438,
+      "submissions": 6385,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1795296564000,
+      "description": "Clip content from Lacy's social media accounts\n\n(TikTok, IG, YT)\n\nREAD THE RULES AND REQUIREMENTS HERE: \nhttps://reachclipping.com/Lacy\n\nCampaign ending 21st of December.",
+      "max_payout": 0.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        }
+      },
+      "best_rate": 0.0,
+      "rules": {
+        "rules_url": "https://reachclipping.com/Lacy",
+        "source_links": [],
+        "min_views": 1000000,
+        "audience_rule": "50% native English",
+        "no_ai_generated": true,
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#Lacy"
+        ]
+      },
+      "score": 0.299
+    },
+    {
+      "source": "contentrewards",
+      "id": "954cf1f2-1a69-4f0f-b46c-18a9dfddb219",
+      "url": "https://contentrewards.com/c/campaigns/954cf1f2-1a69-4f0f-b46c-18a9dfddb219",
+      "title": "BrettLiftsXP GTA VI Clipping Campaign- $2 CPM",
+      "brand": "Funnel Clips Community",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "⁦$0.50–$2⁩",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 758.39,
+      "creators": 59,
+      "submissions": 105,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1792618486000,
+      "description": "Clip Bretts Content from recent streams only! Old clips from old streams will not be accepted. Check Requirement Doc for more details",
+      "max_payout": 100.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.5,
+          "min_payout": 1.0,
+          "max_payout": 100.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.5,
+          "min_payout": 1.0,
+          "max_payout": 100.0
+        }
+      },
+      "best_rate": 0.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.21
+    }
+  ],
+  "india": [
+    {
+      "source": "musubi",
+      "id": "cmww0a70j013301sc533cie2o",
+      "url": "https://musubiclip.com/content/campaign/discover/?id=cmww0a70j013301sc533cie2o",
+      "title": "MG Indian Super League",
+      "brand": "Indian Super League",
+      "category": "",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "currency": "INR",
+      "rate_per_1k": 40.0,
+      "rate_label": "₹40",
+      "pool": 0,
+      "budget_total": 0,
+      "budget_left": 0,
+      "budget_used_pct": null,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": null,
+      "description": "",
+      "max_payout": 0
+    },
+    {
+      "source": "musubi",
+      "id": "cmvf7lb74000001tj3ebanfit",
+      "url": "https://musubiclip.com/content/campaign/discover/?id=cmvf7lb74000001tj3ebanfit",
+      "title": "Ashneer & Madhuri Grover: Vlog Reels",
+      "brand": "Musubi",
+      "category": "",
+      "type": "cpm",
+      "platforms": [
+        "instagram"
+      ],
+      "currency": "INR",
+      "rate_per_1k": 40.0,
+      "rate_label": "₹40",
+      "pool": 0,
+      "budget_total": 0,
+      "budget_left": 0,
+      "budget_used_pct": null,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": null,
+      "description": "",
+      "max_payout": 0
+    },
+    {
+      "source": "musubi",
+      "id": "cmuy1g0pn000301qqm0cgicgk",
+      "url": "https://musubiclip.com/content/campaign/discover/?id=cmuy1g0pn000301qqm0cgicgk",
+      "title": "Cleevo: home cleaning made simple",
+      "brand": "Cleevo",
+      "category": "",
+      "type": "cpm",
+      "platforms": [
+        "instagram"
+      ],
+      "currency": "INR",
+      "rate_per_1k": 40.0,
+      "rate_label": "₹40",
+      "pool": 0,
+      "budget_total": 0,
+      "budget_left": 0,
+      "budget_used_pct": null,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": null,
+      "description": "",
+      "max_payout": 0
+    },
+    {
+      "source": "musubi",
+      "id": "cmwaaj9s3000f01sa7tlgbqw3",
+      "url": "https://musubiclip.com/content/campaign/discover/?id=cmwaaj9s3000f01sa7tlgbqw3",
+      "title": "Seekho reels: learn something every day",
+      "brand": "Seekho",
+      "category": "",
+      "type": "cpm",
+      "platforms": [
+        "instagram"
+      ],
+      "currency": "INR",
+      "rate_per_1k": 30.0,
+      "rate_label": "₹30",
+      "pool": 0,
+      "budget_total": 0,
+      "budget_left": 0,
+      "budget_used_pct": null,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": null,
+      "description": "",
+      "max_payout": 0
+    }
+  ],
+  "errors": []
+}

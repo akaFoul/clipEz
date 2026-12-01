@@ -1,0 +1,23 @@
+{
+  "fetched_at": 1796117824.0199435,
+  "platform_rates": {
+    "instagram": {
+      "rate_per_1k": 1.5,
+      "min_payout": 15.0,
+      "max_payout": 150.0
+    },
+    "tiktok": {
+      "rate_per_1k": 0.5,
+      "min_payout": 10.0,
+      "max_payout": 50.0
+    },
+    "youtube": {
+      "rate_per_1k": 0.5,
+      "min_payout": 15.0,
+      "max_payout": 50.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "text": "¡Bienvenido a la campaña oficial de ARZ Urus! 🚀 Buscamos clippers que saquen los mejores momentos de su contenido y los conviertan en clips virales para TikTok, Instagram y YouTube Shorts. Cuantas más visualizaciones consigas, más ganas."
+}

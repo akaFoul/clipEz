@@ -1,0 +1,33 @@
+{
+  "fetched_at": 1796117802.1853795,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 0.0,
+      "min_payout": 0.0,
+      "max_payout": 0.0
+    },
+    "instagram": {
+      "rate_per_1k": 0.0,
+      "min_payout": 0.0,
+      "max_payout": 0.0
+    },
+    "youtube": {
+      "rate_per_1k": 0.0,
+      "min_payout": 0.0,
+      "max_payout": 0.0
+    },
+    "x": {
+      "rate_per_1k": 0.0,
+      "min_payout": 0.0,
+      "max_payout": 0.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [
+    "https://www.twitch.tv/yourragegaming",
+    "https://www.youtube.com/@YourRAGEGaming",
+    "https://www.instagram.com/yourrage",
+    "https://x.com/YourRAGEz"
+  ],
+  "text": "Get paid to clip content from YourRAGE's social media platforms! ⬇️\n\nhttps://www.twitch.tv/yourragegaming\nhttps://www.youtube.com/@YourRAGEGaming\nhttps://www.instagram.com/yourrage\nhttps://x.com/YourRAGEz"
+}

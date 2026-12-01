@@ -1,0 +1,23 @@
+{
+  "fetched_at": 1796117883.772485,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.5,
+      "min_payout": 1.5,
+      "max_payout": 350.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.5,
+      "min_payout": 1.5,
+      "max_payout": 350.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.5,
+      "min_payout": 1.5,
+      "max_payout": 350.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "text": "First Press is a business podcast by Press On Ventures. It shows how brands get built. Clip the provided episodes and make people want to watch the full episodes. You earn money for every view."
+}

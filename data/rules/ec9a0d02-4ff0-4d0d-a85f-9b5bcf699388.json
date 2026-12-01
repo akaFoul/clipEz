@@ -1,0 +1,18 @@
+{
+  "fetched_at": 1796117819.3868911,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.5,
+      "min_payout": 6.0,
+      "max_payout": 400.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.5,
+      "min_payout": 20.0,
+      "max_payout": 350.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "text": "Clip Foltyn Playing GTA 6 "
+}

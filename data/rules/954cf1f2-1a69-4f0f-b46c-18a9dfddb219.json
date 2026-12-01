@@ -1,0 +1,23 @@
+{
+  "fetched_at": 1796117874.8873954,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 2.0,
+      "min_payout": 2.0,
+      "max_payout": 100.0
+    },
+    "instagram": {
+      "rate_per_1k": 0.5,
+      "min_payout": 1.0,
+      "max_payout": 100.0
+    },
+    "youtube": {
+      "rate_per_1k": 0.5,
+      "min_payout": 1.0,
+      "max_payout": 100.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "text": "Clip Bretts Content from recent streams only! Old clips from old streams will not be accepted. Check Requirement Doc for more details"
+}

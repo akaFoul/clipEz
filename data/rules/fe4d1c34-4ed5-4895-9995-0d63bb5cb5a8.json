@@ -1,0 +1,23 @@
+{
+  "fetched_at": 1796117828.5828586,
+  "platform_rates": {
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 2.0,
+      "max_payout": 50.0
+    },
+    "tiktok": {
+      "rate_per_1k": 2.0,
+      "min_payout": 3.0,
+      "max_payout": 50.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 3.0,
+      "max_payout": 50.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "text": "Ikee Motola (@notikee) is a streamer and digital creator with 365K+ followers across platforms, known for entertaining content, lifestyle, and fragrance brand. With his own fragrance brand and a growing online presence, he's launching a clipping campaign to expand his reach and connect with a wide"
+}

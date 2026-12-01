@@ -1,0 +1,23 @@
+{
+  "fetched_at": 1796117876.376433,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 2.5,
+      "min_payout": 3.5,
+      "max_payout": 250.0
+    },
+    "instagram": {
+      "rate_per_1k": 2.5,
+      "min_payout": 3.5,
+      "max_payout": 250.0
+    },
+    "youtube": {
+      "rate_per_1k": 0.5,
+      "min_payout": 1.2,
+      "max_payout": 175.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "text": "Clip for Stream House LA and post viral moments across Tiktok, Instagram and YT shorts and get paid "
+}

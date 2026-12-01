@@ -1,0 +1,33 @@
+{
+  "fetched_at": 1796117811.3407104,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 10.0,
+      "max_payout": 100.0
+    },
+    "x": {
+      "rate_per_1k": 1.0,
+      "min_payout": 10.0,
+      "max_payout": 100.0
+    },
+    "instagram": {
+      "rate_per_1k": 2.0,
+      "min_payout": 19.0,
+      "max_payout": 200.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.5,
+      "min_payout": 15.0,
+      "max_payout": 100.0
+    },
+    "facebook": {
+      "rate_per_1k": 2.0,
+      "min_payout": 19.0,
+      "max_payout": 200.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "text": "Please check the link for GUIDELINES to submit, all of the details are included there, including a link to our clipping chat. "
+}
