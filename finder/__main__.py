@@ -34,7 +34,7 @@ RULES_TTL_DAYS = 3
 def load_env() -> dict:
     """Settings from real environment variables (GitHub Actions secrets),
     overridden by a local .env file when one exists."""
-    env = {k: v for k, v in os.environ.items() if k.startswith("TELEGRAM_") and v}
+    env = {k: v.strip() for k, v in os.environ.items() if k.startswith("TELEGRAM_") and v.strip()}
     f = ROOT / ".env"
     if f.exists():
         for line in f.read_text(encoding="utf8").splitlines():
@@ -272,8 +272,10 @@ def cmd_run(send: bool) -> int:
                 # Chat ids are never printed, because CI logs of a public repo are public.
                 chats = telegram.find_chats(token, private_only=True)
                 if len(chats) != 1:
-                    print(f"Telegram: found {len(chats)} private chats with the bot; "
-                          "send your bot a message (exactly one person), or set TELEGRAM_CHAT_ID.",
+                    print(f"TELEGRAM PROBLEM: the bot has {len(chats)} recent private chats. "
+                          + ("Send your bot a message in Telegram (Telegram forgets it after ~24h), "
+                             "then run the workflow again." if not chats else
+                             "More than one person messaged it; set the TELEGRAM_CHAT_ID secret."),
                           file=sys.stderr)
                     return 1
                 chat = str(next(iter(chats)))
@@ -285,8 +287,8 @@ def cmd_run(send: bool) -> int:
                               "this secret the daily digest will stop finding you.)")
             telegram.send(token, chat, tg)
             print("Telegram digest sent.")
-        except Exception as e:
-            print(f"Telegram send failed: {type(e).__name__}", file=sys.stderr)
+        except telegram.TelegramError as e:
+            print(f"TELEGRAM PROBLEM: {e}", file=sys.stderr)
             return 1
     return 1 if errors and not (us or india) else 0
 
@@ -298,16 +300,10 @@ def cmd_telegram_setup() -> int:
         return 2
     try:
         chats = telegram.find_chats(token)
-    except requests.ConnectionError:
-        print("Can't reach api.telegram.org from this network (connection reset).\n"
-              "Your network is blocking Telegram. Try a phone hotspot or home Wi-Fi, "
-              "or run the finder from GitHub Actions instead.")
+    except telegram.TelegramError as e:
+        print(f"{e}\nIf it can't reach Telegram, this network is blocking it; "
+              "the GitHub Actions run doesn't have that problem.")
         return 1
-    except requests.HTTPError as e:
-        if e.response is not None and e.response.status_code in (401, 404):
-            print("Telegram rejected the token. Copy it again from @BotFather into .env.")
-            return 1
-        raise
     if not chats:
         print("No messages found. Send any message to your bot in Telegram, then run this again.")
         return 1

@@ -1,4 +1,7 @@
-"""Minimal Telegram Bot API client (sendMessage + getUpdates)."""
+"""Minimal Telegram Bot API client (sendMessage + getUpdates).
+
+Errors never include the token: the URL that contains it is not echoed.
+"""
 from __future__ import annotations
 
 import html
@@ -9,8 +12,30 @@ API = "https://api.telegram.org/bot{token}/{method}"
 LIMIT = 4000  # Telegram caps messages at 4096 chars
 
 
+class TelegramError(RuntimeError):
+    pass
+
+
 def esc(s: str) -> str:
     return html.escape(s or "", quote=False)
+
+
+def _call(token: str, method: str, **kwargs) -> dict:
+    try:
+        r = requests.request("POST" if "json" in kwargs else "GET",
+                             API.format(token=token.strip(), method=method), timeout=30, **kwargs)
+    except requests.RequestException as e:
+        raise TelegramError(f"{method}: can't reach Telegram ({type(e).__name__})") from None
+    try:
+        body = r.json()
+    except ValueError:
+        body = {}
+    if r.status_code == 401 or r.status_code == 404:
+        raise TelegramError(f"{method}: Telegram rejected the bot token (HTTP {r.status_code}). "
+                            "Copy it again from @BotFather into the TELEGRAM_BOT_TOKEN secret.")
+    if not r.ok or not body.get("ok"):
+        raise TelegramError(f"{method}: HTTP {r.status_code}: {body.get('description', '')[:200]}")
+    return body
 
 
 def _chunks(text: str):
@@ -26,21 +51,14 @@ def _chunks(text: str):
 
 def send(token: str, chat_id: str, text: str) -> None:
     for part in _chunks(text):
-        r = requests.post(
-            API.format(token=token, method="sendMessage"),
-            json={"chat_id": chat_id, "text": part, "parse_mode": "HTML", "disable_web_page_preview": True},
-            timeout=30,
-        )
-        if not r.ok:
-            raise RuntimeError(f"Telegram {r.status_code}: {r.text[:200]}")
+        _call(token, "sendMessage", json={"chat_id": chat_id.strip(), "text": part,
+                                          "parse_mode": "HTML", "disable_web_page_preview": True})
 
 
 def find_chats(token: str, private_only: bool = False) -> dict:
     """Chats that messaged the bot recently (Telegram keeps updates ~24h)."""
-    r = requests.get(API.format(token=token, method="getUpdates"), timeout=30)
-    r.raise_for_status()
     chats = {}
-    for u in r.json().get("result", []):
+    for u in _call(token, "getUpdates").get("result", []):
         chat = (u.get("message") or u.get("channel_post") or {}).get("chat")
         if chat and (not private_only or chat.get("type") == "private"):
             chats[chat["id"]] = chat.get("username") or chat.get("title") or chat.get("first_name", "")
