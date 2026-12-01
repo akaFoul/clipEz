@@ -56,7 +56,10 @@ def auto_campaign() -> str:
     latest = load_json(DATA / "latest.json", {})
     done = load_json(CLIPPED, {})
     for c in latest.get("us", []):
-        links = load_json(DATA / "rules" / f"{c['id']}.json", {}).get("video_links") or []
+        cache = load_json(DATA / "rules" / f"{c['id']}.json", {})
+        if "video_links" not in cache:  # cached before VOD links were collected
+            cache = rules_mod.fetch_rules(c.get("description", ""))
+        links = cache.get("video_links") or []
         if any(source.clean_url(u) not in done for u in links):
             return c["id"]
     raise SystemExit("No campaign in today's report has unclipped VODs.")
