@@ -3,6 +3,65 @@
   "us": [
     {
       "source": "contentrewards",
+      "id": "2cf93185-6bb3-4507-ae54-40c46aac0a33",
+      "url": "https://contentrewards.com/c/campaigns/2cf93185-6bb3-4507-ae54-40c46aac0a33",
+      "title": "$9,000 Jason Pool Campaign",
+      "brand": "Reach",
+      "category": "Entertainment",
+      "type": "pool",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 0,
+      "rate_label": "",
+      "pool": 9000.0,
+      "budget_total": 9000,
+      "budget_left": 9000,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796137115000,
+      "description": "Get paid to clip JasonTheWeen's content!\n\nhttps://www.youtube.com/@JasonTheWeenie\ntwitch.tv/jasontheween\ntiktok.com/@jasontheween\ninstagram.com/jasontheween",
+      "max_payout": 0.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        },
+        "x": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        }
+      },
+      "best_rate": 0.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [
+          "https://www.youtube.com/@JasonTheWeenie"
+        ],
+        "video_links": []
+      },
+      "score": 3.0
+    },
+    {
+      "source": "contentrewards",
       "id": "ae573d30-b451-4d3b-ac9b-2cd3f72edd11",
       "url": "https://contentrewards.com/c/campaigns/ae573d30-b451-4d3b-ac9b-2cd3f72edd11",
       "title": "Nogla $5,000 Clipping Campaign",
@@ -195,9 +254,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12438.67,
-      "creators": 29,
-      "submissions": 53,
+      "budget_left": 12418.39,
+      "creators": 32,
+      "submissions": 62,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795384259000,
@@ -224,7 +283,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.778
+      "score": 1.762
     },
     {
       "source": "contentrewards",
@@ -294,7 +353,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 8000,
-      "budget_left": 7223.9,
+      "budget_left": 7221.37,
       "creators": 27,
       "submissions": 34,
       "requires_application": false,
@@ -344,7 +403,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 2118.53,
+      "budget_left": 2112.02,
       "creators": 56,
       "submissions": 60,
       "requires_application": false,
@@ -367,7 +426,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.381
+      "score": 1.379
     },
     {
       "source": "contentrewards",
@@ -385,9 +444,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4379.1,
-      "creators": 7,
-      "submissions": 9,
+      "budget_left": 4353.65,
+      "creators": 8,
+      "submissions": 10,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1791219115000,
@@ -417,7 +476,7 @@
           "#LaurenHamden"
         ]
       },
-      "score": 1.333
+      "score": 1.328
     },
     {
       "source": "contentrewards",
@@ -479,9 +538,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1278.72,
-      "creators": 127,
-      "submissions": 368,
+      "budget_left": 1249.77,
+      "creators": 128,
+      "submissions": 373,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795502792000,
@@ -508,7 +567,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.009
+      "score": 0.995
     },
     {
       "source": "contentrewards",
@@ -635,7 +694,7 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1384.25,
+      "budget_left": 1383.94,
       "creators": 335,
       "submissions": 2855,
       "requires_application": false,
@@ -684,7 +743,7 @@
       "rate_label": "⁦$0.80–$2⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 626.5799999999999,
+      "budget_left": 625.6,
       "creators": 51,
       "submissions": 218,
       "requires_application": false,
@@ -713,7 +772,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.762
+      "score": 0.761
     },
     {
       "source": "contentrewards",
@@ -789,7 +848,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 10829.85,
+      "budget_left": 10826.79,
       "creators": 111,
       "submissions": 934,
       "requires_application": false,
@@ -837,7 +896,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 1500,
-      "budget_left": 611.44,
+      "budget_left": 611.31,
       "creators": 34,
       "submissions": 52,
       "requires_application": false,
@@ -880,7 +939,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 2500,
-      "budget_left": 1052.82,
+      "budget_left": 1052.78,
       "creators": 124,
       "submissions": 1243,
       "requires_application": true,
@@ -929,7 +988,7 @@
       "rate_label": "⁦$0.50–$1⁩",
       "pool": 0,
       "budget_total": 10500,
-      "budget_left": 3331.83,
+      "budget_left": 3327.6000000000004,
       "creators": 180,
       "submissions": 437,
       "requires_application": false,
@@ -962,55 +1021,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "71e3d612-5b75-4b30-941b-afb7e0cac36d",
-      "url": "https://contentrewards.com/c/campaigns/71e3d612-5b75-4b30-941b-afb7e0cac36d",
-      "title": "First Press Podcast",
-      "brand": "Clip Farm",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 12000,
-      "budget_left": 7565.01,
-      "creators": 423,
-      "submissions": 1665,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1794579972000,
-      "description": "First Press is a business podcast by Press On Ventures. It shows how brands get built. Clip the provided episodes and make people want to watch the full episodes. You earn money for every view.",
-      "max_payout": 350.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.5,
-          "min_payout": 1.5,
-          "max_payout": 350.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 1.5,
-          "max_payout": 350.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": []
-      },
-      "score": 0.622
-    },
-    {
-      "source": "contentrewards",
       "id": "fe4d1c34-4ed5-4895-9995-0d63bb5cb5a8",
       "url": "https://contentrewards.com/c/campaigns/fe4d1c34-4ed5-4895-9995-0d63bb5cb5a8",
       "title": "Ikee Motola Clipping | $2,300 budget | $2 CPM",
@@ -1027,7 +1037,7 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 932.8499999999999,
+      "budget_left": 931.95,
       "creators": 28,
       "submissions": 165,
       "requires_application": false,
@@ -1076,7 +1086,7 @@
       "rate_label": "$1.30",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1139.05,
+      "budget_left": 1116.6,
       "creators": 30,
       "submissions": 67,
       "requires_application": true,
@@ -1105,7 +1115,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.308
+      "score": 0.305
     },
     {
       "source": "contentrewards",
@@ -1127,8 +1137,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 1462,
-      "submissions": 6683,
+      "creators": 1483,
+      "submissions": 6979,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1163,7 +1173,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.294
+      "score": 0.29
     },
     {
       "source": "contentrewards",
@@ -1183,7 +1193,7 @@
       "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 758.39,
+      "budget_left": 758.38,
       "creators": 59,
       "submissions": 105,
       "requires_application": false,
