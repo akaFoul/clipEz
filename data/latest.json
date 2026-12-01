@@ -87,7 +87,7 @@
       "budget_total": 25000,
       "budget_left": 25000,
       "creators": 1830,
-      "submissions": 12135,
+      "submissions": 12137,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794341417000,
@@ -195,9 +195,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12453.21,
-      "creators": 27,
-      "submissions": 51,
+      "budget_left": 12438.8,
+      "creators": 29,
+      "submissions": 53,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795384259000,
@@ -224,7 +224,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.789
+      "score": 1.778
     },
     {
       "source": "contentrewards",
@@ -235,6 +235,7 @@
       "category": "Streamer",
       "type": "cpm",
       "platforms": [
+        "facebook",
         "instagram",
         "tiktok",
         "youtube"
@@ -343,7 +344,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 2122.52,
+      "budget_left": 2118.8,
       "creators": 56,
       "submissions": 60,
       "requires_application": false,
@@ -366,7 +367,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.382
+      "score": 1.381
     },
     {
       "source": "contentrewards",
@@ -478,7 +479,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1286.71,
+      "budget_left": 1285.16,
       "creators": 127,
       "submissions": 366,
       "requires_application": false,
@@ -634,7 +635,7 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1386.1599999999999,
+      "budget_left": 1384.33,
       "creators": 335,
       "submissions": 2855,
       "requires_application": false,
@@ -663,7 +664,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.803
+      "score": 0.802
     },
     {
       "source": "contentrewards",
@@ -683,9 +684,9 @@
       "rate_label": "⁦$0.80–$2⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 652.45,
-      "creators": 50,
-      "submissions": 216,
+      "budget_left": 626.74,
+      "creators": 51,
+      "submissions": 218,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795572410000,
@@ -712,7 +713,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.779
+      "score": 0.762
     },
     {
       "source": "contentrewards",
@@ -788,7 +789,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 10831.11,
+      "budget_left": 10830.21,
       "creators": 111,
       "submissions": 934,
       "requires_application": false,
@@ -879,7 +880,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 2500,
-      "budget_left": 1052.83,
+      "budget_left": 1052.82,
       "creators": 124,
       "submissions": 1243,
       "requires_application": true,
@@ -928,7 +929,7 @@
       "rate_label": "⁦$0.50–$1⁩",
       "pool": 0,
       "budget_total": 10500,
-      "budget_left": 3333.8999999999996,
+      "budget_left": 3332.59,
       "creators": 180,
       "submissions": 437,
       "requires_application": false,
@@ -977,9 +978,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12000,
-      "budget_left": 7592.93,
-      "creators": 422,
-      "submissions": 1653,
+      "budget_left": 7575.79,
+      "creators": 423,
+      "submissions": 1660,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794579972000,
@@ -1006,7 +1007,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.623
+      "score": 0.622
     },
     {
       "source": "contentrewards",
@@ -1026,7 +1027,7 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 947.73,
+      "budget_left": 947.02,
       "creators": 28,
       "submissions": 160,
       "requires_application": false,
@@ -1075,9 +1076,9 @@
       "rate_label": "$1.30",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1565.02,
-      "creators": 16,
-      "submissions": 37,
+      "budget_left": 1153.73,
+      "creators": 29,
+      "submissions": 66,
       "requires_application": true,
       "verified": true,
       "launched_ms": 1795553478000,
@@ -1104,7 +1105,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.377
+      "score": 0.311
     },
     {
       "source": "contentrewards",
@@ -1126,8 +1127,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 1446,
-      "submissions": 6458,
+      "creators": 1451,
+      "submissions": 6600,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1162,7 +1163,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.298
+      "score": 0.297
     },
     {
       "source": "contentrewards",
