@@ -928,7 +928,7 @@
       "rate_label": "⁦$0.50–$1⁩",
       "pool": 0,
       "budget_total": 10500,
-      "budget_left": 3334.7799999999997,
+      "budget_left": 3334.76,
       "creators": 180,
       "submissions": 437,
       "requires_application": false,
@@ -977,7 +977,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12000,
-      "budget_left": 7597.61,
+      "budget_left": 7597.29,
       "creators": 422,
       "submissions": 1651,
       "requires_application": false,
@@ -1026,7 +1026,7 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 947.8599999999999,
+      "budget_left": 947.81,
       "creators": 28,
       "submissions": 160,
       "requires_application": false,
@@ -1075,7 +1075,7 @@
       "rate_label": "$1.30",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1565.64,
+      "budget_left": 1565.45,
       "creators": 16,
       "submissions": 37,
       "requires_application": true,
@@ -1215,7 +1215,5 @@
     }
   ],
   "india": [],
-  "errors": [
-    "Musubi: Musubi page did not show any campaign cards (Cloudflare check or layout change)"
-  ]
+  "errors": []
 }
