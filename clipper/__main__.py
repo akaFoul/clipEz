@@ -76,7 +76,7 @@ def next_vod(links: list[str]) -> str:
 # ---------- pipeline ----------
 
 def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: int | None,
-            send: bool, cfg: dict) -> list[dict]:
+            send: bool, cfg: dict) -> tuple[list[dict], str]:
     t0 = time.time()
     vod = source.info(vod_url)
     log(f"VOD: {vod['title']!r} by {vod['uploader']} ({hms(vod['duration'])})")
@@ -120,10 +120,6 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     day.mkdir(parents=True, exist_ok=True)
     env = load_env()
     results = []
-    if not clips and send and env.get("TELEGRAM_BOT_TOKEN") and env.get("TELEGRAM_CHAT_ID"):
-        telegram.send(env["TELEGRAM_BOT_TOKEN"], env["TELEGRAM_CHAT_ID"],
-                      f"🤷 No clip-worthy moment in <b>{telegram.esc(vod['title'][:80])}</b>: "
-                      f"{telegram.esc(how)}. Nothing to post from this VOD; the next run takes another one.")
     for i, c in enumerate(clips, 1):
         tag = f"{vod['id']}_{int(c['start'])}"
         log(f"clip {i}/{len(clips)}: {hms(c['start'])}-{hms(c['end'])} {c['hook']!r}")
@@ -148,7 +144,7 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     save_json(CLIPPED, state)
     save_json(day / f"{vod['id']}.json", results)
     log(f"done in {int(time.time() - t0)} s")
-    return results
+    return results, how
 
 
 def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
@@ -157,7 +153,9 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
         log("Telegram not configured; clip saved locally only.")
         return
     esc = telegram.esc
-    score = f" · virality {rec['score']}/10" if rec.get("score") is not None else " · picked by loudness only"
+    s = rec.get("score")
+    score = (f" · {'🔥 strong' if float(s) >= 7 else '👍 decent'} ({s}/10)" if s is not None
+             else " · picked by loudness only")
     lines = [f"<b>🎬 Clip {i}/{n}</b>" + (f" · <a href=\"{camp['url']}\">{esc(camp['title'][:50])}</a>" if camp else ""),
              f"From {hms(rec['start'])}–{hms(rec['end'])} of the VOD{score}",
              f"Why: {esc(rec.get('why', ''))}" if rec.get("why") else "",
@@ -173,7 +171,7 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
 
 
 CFG = {"scan_model": "base.en", "subtitle_model": "small.en", "claude_model": "sonnet",
-       "min_len": 15, "max_len": 45, "min_score": 7,
+       "min_len": 15, "max_len": 45, "min_score": 6, "max_vods_per_run": 3,
        "default_hashtags": ["#twitch", "#streamer", "#gaming", "#clips"]}
 
 
@@ -195,15 +193,31 @@ def main() -> int:
     cfg = {**CFG, **load_json(ROOT / "config.json", {}).get("clipper", {})}
     camp = None
     try:
+        results, tried, reasons = [], [], []
         if a.url:
-            vod_url = a.url
+            results, how = process(a.url, None, a.creator, a.clips, a.max_minutes, not a.no_send, cfg)
+            tried, reasons = [a.url], [how]
         else:
             camp = campaign_info(a.campaign or auto_campaign())
             if not camp["video_links"]:
                 raise SystemExit(f"Campaign '{camp['title']}' lists no VOD links; use --url with a VOD from it.")
-            vod_url = next_vod(camp["video_links"])
             log(f"campaign: {camp['title']}")
-        results = process(vod_url, camp, a.creator, a.clips, a.max_minutes, not a.no_send, cfg)
+            # A VOD with nothing clip-worthy is remembered as done; move on to the next one.
+            for _ in range(min(cfg["max_vods_per_run"], len(camp["video_links"]))):
+                vod_url = next_vod(camp["video_links"])
+                if vod_url in tried:
+                    break
+                tried.append(vod_url)
+                results, how = process(vod_url, camp, a.creator, a.clips, a.max_minutes, not a.no_send, cfg)
+                reasons.append(how)
+                if results:
+                    break
+                shutil.rmtree(WORK, ignore_errors=True)
+        env = load_env()
+        if not results and not a.no_send and env.get("TELEGRAM_BOT_TOKEN") and env.get("TELEGRAM_CHAT_ID"):
+            telegram.send(env["TELEGRAM_BOT_TOKEN"], env["TELEGRAM_CHAT_ID"],
+                          f"🤷 Checked {len(tried)} VOD(s), no clip-worthy moment: "
+                          f"{telegram.esc('; '.join(reasons))[:600]}. The next run tries other VODs.")
         print(json.dumps([{k: r[k] for k in ("file", "start", "end", "hook", "layout", "size_mb", "how")}
                           for r in results], indent=2, ensure_ascii=False))
         return 0 if results else 1
