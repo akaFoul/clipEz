@@ -4,7 +4,30 @@ An automated clipping side hustle: find paid clipping campaigns, cut the viral m
 streams, post them, and get paid per view.
 
 - **Part 1, campaign finder: working.** Runs daily on GitHub Actions and sends a Telegram digest.
-- **Part 2, clipper: next.** VOD → viral moments → 9:16 clip with subtitles → post → submit.
+- **Part 2, clipper: Phase 1 working.** VOD → viral moments → 9:16 clip with subtitles → Telegram.
+  Auto-posting (Phase 2) and campaign submission (Phase 3) come next.
+
+## Clipper
+
+Run it from **Actions → Clipper → Run workflow**. Leave everything empty to clip the best
+campaign in today's finder report, or give a campaign id or a VOD URL.
+
+1. Picks a VOD the campaign lists (Twitch, YouTube or Kick) that hasn't been clipped yet.
+2. Downloads only its audio, transcribes it with Whisper, and measures loudness (and chat
+   activity where a replay exists) to find hype peaks.
+3. Claude reads the transcript, the peaks and the campaign rules, and picks the best 18–59 s
+   moments with an on-screen hook and a post caption (needs the `CLAUDE_CODE_OAUTH_TOKEN`
+   secret from `claude setup-token`; without it, the strongest peaks are used).
+4. Downloads just those sections, picks a layout by face detection (face cam on top + gameplay
+   below, a face-following crop, or the full frame on a blurred background), and burns in
+   word-by-word subtitles.
+5. Sends each clip to Telegram with the caption and hashtags ready to paste. Clips are also kept
+   as a run artifact for 7 days. Clipped moments are remembered in `data/clipped.json`.
+
+Locally: `pip install -r requirements-clipper.txt`, then
+`python -m clipper run --campaign <id> --clips 2 --max-minutes 15 --no-send`.
+
+Only clip VODs from campaigns that pay for clips, or creators who allow clipping.
 
 ## Campaign finder
 

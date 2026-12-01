@@ -30,10 +30,33 @@ def source_links(description: str) -> list[str]:
     return [u.rstrip(".,;:") for u in _URL_RE.findall(description or "") if _NOT_RULES.search(u)]
 
 
-def page_text(url: str) -> str:
+_VIDEO_RE = re.compile(
+    r"https?://(?:www\.)?(?:twitch\.tv/videos/\d+|youtube\.com/(?:watch\?v=|live/|shorts/)[\w-]+|youtu\.be/[\w-]+|"
+    r"kick\.com/[\w-]+/videos/[\w-]+|kick\.com/video/[\w-]+)[^\s\"'<>]*",
+    re.I,
+)
+
+
+def video_links(text: str) -> list[str]:
+    """VOD / video links (Twitch, YouTube, Kick) in order, de-duplicated."""
+    seen, out = set(), []
+    for u in _VIDEO_RE.findall(htmllib.unescape(text or "")):
+        key = re.sub(r"[?&]t=[^&]*", "", u)
+        if key not in seen:
+            seen.add(key)
+            out.append(u)
+    return out
+
+
+def page_html(url: str) -> str:
     r = requests.get(url, headers={"User-Agent": UA}, timeout=30)
     r.raise_for_status()
-    t = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", r.text, flags=re.S | re.I)
+    return r.text
+
+
+def page_text(url: str, raw: str | None = None) -> str:
+    raw = raw if raw is not None else page_html(url)
+    t = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", raw, flags=re.S | re.I)
     t = re.sub(r"<(br|/p|/div|/li|/h\d)\b[^>]*>", "\n", t, flags=re.I)
     t = htmllib.unescape(re.sub(r"<[^>]+>", " ", t))
     t = re.sub(r"[ \t\r\f\v]+", " ", t)
@@ -73,10 +96,13 @@ def extract(text: str) -> dict:
 def fetch_rules(description: str) -> dict:
     url = rules_url(description)
     text = description or ""
-    result: dict = {"rules_url": url, "source_links": source_links(description)}
+    result: dict = {"rules_url": url, "source_links": source_links(description),
+                    "video_links": video_links(description)}
     if url:
         try:
-            text = text + "\n\n" + page_text(url)
+            raw = page_html(url)
+            text = text + "\n\n" + page_text(url, raw)
+            result["video_links"] = video_links(description + " " + raw)
         except Exception as e:  # a dead rules link shouldn't kill the run
             result["rules_error"] = str(e)[:200]
     result.update(extract(text))

@@ -3,3 +3,6 @@ logs/
 __pycache__/
 *.tmp
 .browsers/
+work/
+out/
+.bin/

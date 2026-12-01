@@ -1,0 +1,87 @@
+name: Clipper
+
+on:
+  workflow_dispatch:
+    inputs:
+      campaign:
+        description: "Content Rewards campaign id (leave empty for the best campaign in today's report)"
+        required: false
+      url:
+        description: "Or: a VOD URL you have permission to clip (overrides campaign)"
+        required: false
+      creator:
+        description: "Creator name(s) to mention (for --url)"
+        required: false
+      clips:
+        description: "How many clips"
+        default: "3"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clipper
+  cancel-in-progress: false
+
+jobs:
+  clip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      PYTHONIOENCODING: utf-8
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install ffmpeg, fonts, Claude Code
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          npm install -g @anthropic-ai/claude-code > /dev/null
+          pip install -r requirements.txt -r requirements-clipper.txt
+
+      - name: Cache Whisper models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-tiny.en-small.en
+
+      - name: Make clips
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          IN_CAMPAIGN: ${{ inputs.campaign }}
+          IN_URL: ${{ inputs.url }}
+          IN_CREATOR: ${{ inputs.creator }}
+          IN_CLIPS: ${{ inputs.clips }}
+        run: |
+          if [ -n "$IN_URL" ]; then SRC=(--url "$IN_URL" --creator "$IN_CREATOR");
+          elif [ -n "$IN_CAMPAIGN" ]; then SRC=(--campaign "$IN_CAMPAIGN");
+          else SRC=(--auto); fi
+          python -m clipper run "${SRC[@]}" --clips "${IN_CLIPS:-3}"
+
+      - name: Upload clips
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clips
+          path: out/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Remember what was clipped
+        if: always()
+        run: |
+          git config user.name "clipEz bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/clipped.json 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Clipped $(date -u +%F)"
+          git pull --rebase --quiet origin main
+          git push

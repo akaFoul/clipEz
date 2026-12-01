@@ -55,6 +55,20 @@ def send(token: str, chat_id: str, text: str) -> None:
                                           "parse_mode": "HTML", "disable_web_page_preview": True})
 
 
+def send_video(token: str, chat_id: str, path, caption: str) -> None:
+    """Upload a clip (bots may send files up to 50 MB)."""
+    try:
+        with open(path, "rb") as f:
+            r = requests.post(API.format(token=token.strip(), method="sendVideo"),
+                              data={"chat_id": chat_id.strip(), "caption": caption[:1024], "parse_mode": "HTML",
+                                    "supports_streaming": "true", "width": 1080, "height": 1920},
+                              files={"video": f}, timeout=300)
+    except requests.RequestException as e:
+        raise TelegramError(f"sendVideo: can't reach Telegram ({type(e).__name__})") from None
+    if not r.ok:
+        raise TelegramError(f"sendVideo: HTTP {r.status_code}: {r.json().get('description', '')[:200]}")
+
+
 def find_chats(token: str, private_only: bool = False) -> dict:
     """Chats that messaged the bot recently (Telegram keeps updates ~24h)."""
     chats = {}
