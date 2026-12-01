@@ -191,8 +191,12 @@ def build_report(today: str, us: list[dict], india: list[dict], new_ids: set, er
         tg.append(f"{i}. {new}<a href=\"{c['url']}\">{telegram.esc(c['title'][:60])}</a>\n"
                   f"   {telegram.esc(c['rate_label'])}/1K · {', '.join(c['platforms'])} · {used} used")
     if not india:
-        md.append("| - | none found | | | |")
-        tg.append("none found")
+        if os.environ.get("GITHUB_ACTIONS"):
+            md.append(f"| - | Musubi blocks cloud servers, so check it by hand: [{musubi.URL}]({musubi.URL}) | | | |")
+            tg.append(f"Musubi blocks cloud servers. <a href=\"{musubi.URL}\">Check its campaigns here</a> (about 4, rarely change).")
+        else:
+            md.append("| - | none found | | | |")
+            tg.append("none found")
 
     if errors:
         md += ["", "## Problems this run", ""] + [f"- {e}" for e in errors]
@@ -222,10 +226,14 @@ def cmd_run(send: bool) -> int:
         errors.append(f"Content Rewards: {e}")
 
     mu_all: list[dict] = []
-    try:
-        mu_all = musubi.list_campaigns()
-    except Exception as e:
-        errors.append(f"Musubi: {e}")
+    if os.environ.get("GITHUB_ACTIONS"):
+        # Musubi's Cloudflare check blocks cloud servers; don't try to get around it.
+        pass
+    else:
+        try:
+            mu_all = musubi.list_campaigns()
+        except Exception as e:
+            errors.append(f"Musubi: {e}")
 
     us_cfg = cfg["tracks"]["us"]
     us = us_candidates(cr_all, us_cfg)
