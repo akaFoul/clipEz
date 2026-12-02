@@ -48,6 +48,21 @@ def video_links(text: str) -> list[str]:
     return out
 
 
+_DRIVE_RE = re.compile(r"https?://(?:drive|docs)\.google\.com/(?:drive/(?:u/\d+/)?folders/[\w-]+|file/d/[\w-]+|"
+                       r"open\?id=[\w-]+|uc\?[^\s\"'<>]*id=[\w-]+)[^\s\"'<>]*", re.I)
+
+
+def drive_links(text: str) -> list[str]:
+    """Google Drive file/folder links (campaign footage), de-duplicated."""
+    seen, out = set(), []
+    for u in _DRIVE_RE.findall(htmllib.unescape(text or "")):
+        u = u.rstrip(".,;:)")
+        if u not in seen:
+            seen.add(u)
+            out.append(u)
+    return out
+
+
 def page_html(url: str) -> str:
     r = requests.get(url, headers={"User-Agent": UA}, timeout=30)
     r.raise_for_status()
@@ -97,12 +112,13 @@ def fetch_rules(description: str) -> dict:
     url = rules_url(description)
     text = description or ""
     result: dict = {"rules_url": url, "source_links": source_links(description),
-                    "video_links": video_links(description)}
+                    "video_links": video_links(description), "drive_links": drive_links(description)}
     if url:
         try:
             raw = page_html(url)
             text = text + "\n\n" + page_text(url, raw)
             result["video_links"] = video_links(description + " " + raw)
+            result["drive_links"] = drive_links(description + " " + raw)
         except Exception as e:  # a dead rules link shouldn't kill the run
             result["rules_error"] = str(e)[:200]
     result.update(extract(text))

@@ -4,20 +4,25 @@ An automated clipping side hustle: find paid clipping campaigns, cut the viral m
 streams, post them, and get paid per view.
 
 - **Part 1, campaign finder: working.** Runs daily on GitHub Actions and sends a Telegram digest.
-- **Part 2, clipper: Phase 1 working.** VOD → viral moments → 9:16 clip with subtitles → Telegram.
+- **Part 2, clipper: Phase 1 working.** Footage → viral moments → 9:16 clip with subtitles → Telegram.
   Auto-posting (Phase 2) and campaign submission (Phase 3) come next.
 
 ## Clipper
 
-Run it from **Actions → Clipper → Run workflow**. Leave everything empty to clip the best
-campaign in today's finder report, or give a campaign id or a VOD URL.
+Run it from **Actions → Clipper → Run workflow**. Leave everything empty to clip the top 3
+campaigns in today's finder report, or give a campaign id and/or a footage link (Twitch,
+YouTube, Kick VOD, or a public Google Drive file/folder). Pick **where = home** to run it on
+your own PC (see [docs/home-runner.md](docs/home-runner.md)): YouTube blocks GitHub's servers.
 
-1. Picks a VOD the campaign lists (Twitch, YouTube or Kick) that hasn't been clipped yet.
+1. Picks footage the campaign gives (listed VODs, Drive files, else the latest streams of the
+   linked channels) that hasn't been clipped yet.
 2. Downloads only its audio, transcribes it with Whisper, and measures loudness (and chat
    activity where a replay exists) to find hype peaks.
-3. Claude reads the transcript, the peaks and the campaign rules, and picks the best 18–59 s
-   moments with an on-screen hook and a post caption (needs the `CLAUDE_CODE_OAUTH_TOKEN`
-   secret from `claude setup-token`; without it, the strongest peaks are used).
+3. Claude reads the transcript, the peaks and the campaign rules, and picks the best 15–45 s
+   moments: reactions, funny bits, and also talking moments (hot takes, advice, stories,
+   rants) judged on the words. Then it looks at frames of each and trims them (needs the
+   `CLAUDE_CODE_OAUTH_TOKEN` secret from `claude setup-token`; without it, the strongest
+   peaks are used). Moments scored 6+ are sent as ready; up to 2 scored 5 come as "maybe".
 4. Downloads just those sections, picks a layout by face detection (face cam on top + gameplay
    below, a face-following crop, or the full frame on a blurred background), and burns in
    word-by-word subtitles.

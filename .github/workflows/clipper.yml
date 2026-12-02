@@ -3,17 +3,25 @@ name: Clipper
 on:
   workflow_dispatch:
     inputs:
+      where:
+        description: "Run on GitHub's servers (cloud) or your own PC (home: needs the home runner started; can clip YouTube)"
+        type: choice
+        options: [cloud, home]
+        default: cloud
       campaign:
-        description: "Content Rewards campaign id (leave empty for the best campaign in today's report)"
+        description: "Content Rewards campaign id (empty = top campaigns from today's report)"
         required: false
       url:
-        description: "Or: a VOD URL you have permission to clip (overrides campaign)"
+        description: "Footage link: VOD or Google Drive file/folder (with a campaign id, that campaign's rules apply)"
         required: false
       creator:
-        description: "Creator name(s) to mention (for --url)"
+        description: "Creator name(s) to mention (only needed with a link and no campaign)"
         required: false
       clips:
-        description: "How many clips"
+        description: "Clips per campaign"
+        default: "3"
+      campaigns:
+        description: "How many campaigns per run (auto mode)"
         default: "3"
 
 permissions:
@@ -25,8 +33,11 @@ concurrency:
 
 jobs:
   clip:
-    runs-on: ubuntu-latest
-    timeout-minutes: 300
+    runs-on: ${{ inputs.where == 'home' && fromJSON('["self-hosted", "home"]') || 'ubuntu-latest' }}
+    timeout-minutes: 330
+    defaults:
+      run:
+        shell: bash   # on the home PC this is Git Bash
     env:
       PYTHONIOENCODING: utf-8
       HF_HUB_DISABLE_TELEMETRY: "1"
@@ -34,18 +45,27 @@ jobs:
       - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v7
+        if: inputs.where != 'home'
         with:
           python-version: "3.11"
           cache: pip
 
-      - name: Install ffmpeg, fonts, Claude Code
+      - name: Install ffmpeg, fonts, Claude Code (cloud)
+        if: inputs.where != 'home'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
           npm install -g @anthropic-ai/claude-code > /dev/null
           pip install -r requirements.txt -r requirements-clipper.txt
 
+      - name: Install Python packages, Claude Code (home)
+        if: inputs.where == 'home'
+        run: |
+          python -m pip install -q -r requirements.txt -r requirements-clipper.txt
+          command -v claude > /dev/null || npm install -g @anthropic-ai/claude-code > /dev/null
+
       - name: Cache Whisper models
+        if: inputs.where != 'home'
         uses: actions/cache@v6
         with:
           path: |
@@ -62,11 +82,14 @@ jobs:
           IN_URL: ${{ inputs.url }}
           IN_CREATOR: ${{ inputs.creator }}
           IN_CLIPS: ${{ inputs.clips }}
+          IN_CAMPAIGNS: ${{ inputs.campaigns }}
         run: |
-          if [ -n "$IN_URL" ]; then SRC=(--url "$IN_URL" --creator "$IN_CREATOR");
-          elif [ -n "$IN_CAMPAIGN" ]; then SRC=(--campaign "$IN_CAMPAIGN");
-          else SRC=(--auto); fi
-          python -m clipper run "${SRC[@]}" --clips "${IN_CLIPS:-3}"
+          ARGS=()
+          [ -n "$IN_URL" ] && ARGS+=(--url "$IN_URL")
+          [ -n "$IN_CREATOR" ] && ARGS+=(--creator "$IN_CREATOR")
+          [ -n "$IN_CAMPAIGN" ] && ARGS+=(--campaign "$IN_CAMPAIGN")
+          [ -z "$IN_URL$IN_CAMPAIGN" ] && ARGS+=(--auto --campaigns "${IN_CAMPAIGNS:-3}")
+          python -m clipper run "${ARGS[@]}" --clips "${IN_CLIPS:-3}"
 
       - name: Upload clips
         if: always()

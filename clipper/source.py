@@ -13,8 +13,73 @@ from pathlib import Path
 import yt_dlp
 from yt_dlp.utils import download_range_func
 
-from .tools import ffmpeg
+from .tools import ffmpeg, run
 
+# ---------- Google Drive (footage that campaigns share as public Drive files/folders) ----------
+
+DRIVE_DIR = Path(__file__).resolve().parent.parent / "work" / "drive"
+VIDEO_EXT = (".mp4", ".mov", ".mkv", ".webm", ".m4v", ".avi", ".ts", ".flv")
+
+
+def is_drive(url: str) -> bool:
+    return bool(re.match(r"https?://(?:drive|docs)\.google\.com/", url or ""))
+
+
+def _drive_id(url: str) -> tuple[str, str] | None:
+    """('file' | 'folder', id) for a Drive link."""
+    m = re.search(r"/folders/([\w-]{10,})", url)
+    if m:
+        return "folder", m.group(1)
+    m = re.search(r"/file/d/([\w-]{10,})", url) or re.search(r"[?&]id=([\w-]{10,})", url)
+    return ("file", m.group(1)) if m else None
+
+
+def drive_videos(url: str, limit: int = 10) -> list[str]:
+    """Video files behind a Drive link: the file itself, or the videos in a folder (as file links).
+    Only works for links shared as "anyone with the link"."""
+    kind = _drive_id(url)
+    if not kind:
+        return []
+    if kind[0] == "file":
+        return [f"https://drive.google.com/file/d/{kind[1]}/view"]
+    import gdown
+    try:
+        files = gdown.download_folder(id=kind[1], skip_download=True, quiet=True) or []
+    except Exception:
+        return []
+    vids = [f for f in files if str(getattr(f, "path", "")).lower().endswith(VIDEO_EXT)]
+    return [f"https://drive.google.com/file/d/{f.id}/view#{Path(f.path).name}" for f in vids[:limit]]
+
+
+def _drive_file(url: str) -> Path:
+    """Download a Drive video once (whole file: Drive can't serve partial sections)."""
+    kind = _drive_id(url)
+    if not kind or kind[0] != "file":
+        raise RuntimeError(f"not a Drive file link: {url}")
+    folder = DRIVE_DIR / kind[1]
+    have = [p for p in folder.glob("*") if p.is_file() and not p.name.endswith(".part")] if folder.exists() else []
+    if have:
+        return have[0]
+    folder.mkdir(parents=True, exist_ok=True)
+    import gdown
+    try:
+        path = gdown.download(id=kind[1], output=str(folder) + "/", quiet=True)
+    except Exception as e:
+        raise RuntimeError(f"Drive download failed (is the link shared with 'anyone with the link'?): {e}") from None
+    if not path:
+        raise RuntimeError("Drive download failed (private link, or Drive's daily download limit for this file)")
+    return Path(path)
+
+
+def _media_duration(path: Path) -> float:
+    import cv2
+    cap = cv2.VideoCapture(str(path))
+    n, fps = cap.get(cv2.CAP_PROP_FRAME_COUNT), cap.get(cv2.CAP_PROP_FPS) or 30
+    cap.release()
+    return float(n / fps) if n > 0 else 0.0
+
+
+# ---------- yt-dlp sources (Twitch, Kick, YouTube) ----------
 
 def _opts(**extra) -> dict:
     return {"quiet": True, "no_warnings": True, "noprogress": True,
@@ -62,6 +127,10 @@ def recent_vods(channel: str, n: int = 3) -> list[str]:
 
 
 def info(url: str) -> dict:
+    if is_drive(url):
+        path = _drive_file(url)
+        return {"id": "gd_" + _drive_id(url)[1][:16], "title": path.stem, "uploader": "",
+                "duration": _media_duration(path), "url": url, "has_chat": False}
     with yt_dlp.YoutubeDL(_opts(skip_download=True)) as ydl:
         i = ydl.extract_info(clean_url(url), download=False)
     return {"id": i.get("id"), "title": i.get("title") or "", "uploader": i.get("uploader") or "",
@@ -71,6 +140,11 @@ def info(url: str) -> dict:
 
 def audio(url: str, workdir: Path) -> Path:
     """Download the full VOD's audio track (Twitch has an audio-only rendition)."""
+    if is_drive(url):  # already have the whole file; extract its audio
+        out = workdir / "audio.m4a"
+        run([ffmpeg(), "-y", "-v", "error", "-i", str(_drive_file(url)), "-vn", "-ac", "1",
+             "-c:a", "aac", "-b:a", "96k", str(out)])
+        return out
     out = workdir / "audio.%(ext)s"
     with yt_dlp.YoutubeDL(_opts(format="bestaudio/ba/worst", outtmpl=str(out))) as ydl:
         i = ydl.extract_info(clean_url(url), download=True)
@@ -79,6 +153,8 @@ def audio(url: str, workdir: Path) -> Path:
 
 def chat_times(url: str, workdir: Path) -> list[tuple[float, str]]:
     """(seconds, message) pairs from the chat replay, if the site provides one."""
+    if is_drive(url):
+        return []
     opts = _opts(skip_download=True, writesubtitles=True, subtitleslangs=["rechat", "live_chat"],
                  outtmpl=str(workdir / "chat"))
     try:
@@ -111,6 +187,12 @@ def chat_times(url: str, workdir: Path) -> list[tuple[float, str]]:
 
 def section(url: str, start: float, end: float, out: Path) -> Path:
     """Download only [start, end] of the video, up to 1080p."""
+    if is_drive(url):  # cut it from the downloaded file (re-encode for frame-accurate cuts)
+        mp4 = out.with_suffix(".mp4")
+        run([ffmpeg(), "-y", "-v", "error", "-ss", f"{start:.2f}", "-i", str(_drive_file(url)),
+             "-t", f"{end - start:.2f}", "-vf", "scale='min(1920,iw)':-2", "-c:v", "libx264",
+             "-preset", "veryfast", "-crf", "17", "-c:a", "aac", "-b:a", "192k", str(mp4)])
+        return mp4
     opts = _opts(
         format="bv*[height<=1080]+ba/b[height<=1080]/b",
         merge_output_format="mp4",

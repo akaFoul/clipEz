@@ -45,16 +45,20 @@ _CHANNEL_RE = re.compile(r"https?://(?:www\.)?(?:twitch\.tv/[\w-]+|kick\.com/[\w
 
 def _rules_cache(c: dict) -> dict:
     cache = load_json(DATA / "rules" / f"{c['id']}.json", {})
-    if "video_links" not in cache:  # cached before VOD links were collected
+    if "drive_links" not in cache:  # cached before VOD/Drive links were collected
         cache.update(rules_mod.fetch_rules(c.get("description", "")))
     return cache
 
 
 def campaign_vods(cache: dict) -> tuple[list[str], str]:
-    """VODs to clip for a campaign: the ones it lists, else the latest streams of the channels it
-    links (campaigns that say "clip content from <creator>'s channels")."""
-    if cache.get("video_links"):
-        return cache["video_links"], "listed VODs"
+    """Footage to clip for a campaign: the VODs and Google Drive videos it lists, else the latest
+    streams of the channels it links (campaigns that say "clip content from <creator>'s channels")."""
+    drive: list[str] = []
+    for d in (cache.get("drive_links") or [])[:3]:
+        drive += source.drive_videos(d)
+    if cache.get("video_links") or drive:
+        how = " + ".join(x for x, ok in (("listed VODs", cache.get("video_links")), ("Drive files", drive)) if ok)
+        return (cache.get("video_links") or []) + drive, how
     channels = [u.rstrip(".,") for u in cache.get("source_links") or [] if _CHANNEL_RE.match(u.rstrip(".,"))]
     vods: list[str] = []
     for ch in channels[:3]:
@@ -152,7 +156,7 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
                              vod=vod, campaign=(camp or {}).get("title"), rules_text=(camp or {}).get("rules_text"),
                              creators=creator, n=pool, min_len=cfg["min_len"], max_len=cfg["max_len"],
                              model=cfg["claude_model"], loud_z=signals._z(loud, 3),
-                             min_score=cfg["min_score"] - (1 if use_refine else 0))
+                             min_score=(cfg["maybe_score"] - 1) if use_refine else cfg["min_score"])
     clips = [c for c in clips if not any(c["start"] < d["end"] and c["end"] > d["start"] for d in done)]
     log(f"first pass: {len(clips)} candidates ({how})")
 
@@ -175,7 +179,8 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     if use_refine and cands:
         try:
             final_clips, how2 = pick.refine(cands, work, creator or vod["uploader"], (camp or {}).get("rules_text", ""),
-                                            cfg["claude_model"], cfg["min_score"], n)
+                                            cfg["claude_model"], cfg["min_score"], n,
+                                            maybe_score=cfg["maybe_score"], max_maybe=cfg["max_maybe"])
             how = f"{how}; {how2}"
         except Exception as e:  # keep the first-pass picks if the second pass fails
             log(f"second pass failed: {e}")
@@ -200,7 +205,7 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
         lay = render.render(c["sec"], words, c["hook"], final, ss=s, to=e)
         hashtags = " ".join((camp or {}).get("hashtags", []) or cfg["default_hashtags"])
         caption = f"{c['caption']}\n\n{hashtags}".strip()
-        rec = {k: v for k, v in c.items() if k in ("score", "hook", "caption", "why")}
+        rec = {k: v for k, v in c.items() if k in ("score", "hook", "caption", "why", "type", "maybe")}
         rec.update({"start": round(start_abs, 1), "end": round(end_abs, 1), "file": str(final.relative_to(ROOT)),
                     "layout": lay["kind"], "layout_note": lay.get("why"), "caption_full": caption,
                     "vod": source.clean_url(vod_url), "campaign": (camp or {}).get("id"), "how": how,
@@ -244,9 +249,16 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
         return
     esc = telegram.esc
     s = rec.get("score")
-    score = (f" · {'🔥 strong' if float(s) >= 7 else '👍 decent'} ({s}/10)" if s is not None
-             else " · picked by loudness only")
-    lines = [f"<b>🎬 Clip {i}/{n}</b>" + (f" · <a href=\"{camp['url']}\">{esc(camp['title'][:50])}</a>" if camp else ""),
+    if s is None:
+        score = " · picked by loudness only"
+    elif rec.get("maybe"):
+        score = f" · 🤔 maybe ({s}/10): interesting, but not a sure hit. Post only if you like it"
+    else:
+        score = f" · {'🔥 strong' if float(s) >= 7 else '👍 decent'} ({s}/10)"
+    kind = {"hot_take": "🌶 hot take", "advice": "💡 advice", "story": "📖 story", "rant": "😤 rant",
+            "funny": "😂 funny", "reaction": "😱 reaction", "skill": "🎯 skill"}.get(rec.get("type") or "", "")
+    lines = [f"<b>🎬 Clip {i}/{n}</b>" + (f" · {kind}" if kind else "")
+             + (f" · <a href=\"{camp['url']}\">{esc(camp['title'][:50])}</a>" if camp else ""),
              f"From {hms(rec['start'])}–{hms(rec['end'])} of the VOD{score}",
              f"Why: {esc(rec.get('why', ''))}" if rec.get("why") else "",
              "", "<b>Caption to post:</b>", f"<code>{esc(rec['caption_full'])}</code>"]
@@ -261,7 +273,8 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
 
 
 CFG = {"scan_model": "base.en", "subtitle_model": "small.en", "claude_model": "sonnet",
-       "min_len": 15, "max_len": 45, "min_score": 6, "max_vods_per_run": 3,
+       "min_len": 15, "max_len": 45, "min_score": 6, "maybe_score": 5, "max_maybe": 2,
+       "campaigns_per_run": 3, "vods_per_campaign": 2,
        "refine": True, "candidate_pool": 6, "frames_per_candidate": 5,
        "default_hashtags": ["#twitch", "#streamer", "#gaming", "#clips"]}
 
@@ -270,33 +283,39 @@ def main() -> int:
     ap = argparse.ArgumentParser(prog="python -m clipper")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    g = r.add_mutually_exclusive_group(required=True)
-    g.add_argument("--campaign")
-    g.add_argument("--auto", action="store_true")
-    g.add_argument("--url")
+    r.add_argument("--campaign", help="Content Rewards campaign id")
+    r.add_argument("--auto", action="store_true", help="top campaigns from today's finder report")
+    r.add_argument("--url", help="VOD or Google Drive link (with --campaign: footage for that campaign)")
     r.add_argument("--creator", default="")
-    r.add_argument("--clips", type=int, default=3)
+    r.add_argument("--clips", type=int, default=3, help="clips per campaign")
+    r.add_argument("--campaigns", type=int, default=None, help="auto mode: how many campaigns per run")
     r.add_argument("--max-minutes", type=int, default=None)
     r.add_argument("--no-send", action="store_true")
     r.add_argument("--keep-work", action="store_true")
     a = ap.parse_args()
 
     cfg = {**CFG, **load_json(ROOT / "config.json", {}).get("clipper", {})}
-    camp = None
+    if not (a.auto or a.campaign or a.url):
+        ap.error("give --auto, --campaign or --url")
+    if a.auto and a.campaign:
+        ap.error("--auto and --campaign can't be combined")
     try:
         results, tried, reasons = [], [], []
         if a.url:
-            results, how = process(a.url, None, a.creator, a.clips, a.max_minutes, not a.no_send, cfg)
+            camp = campaign_info(a.campaign) if a.campaign else None
+            results, how = process(a.url, camp, a.creator, a.clips, a.max_minutes, not a.no_send, cfg)
             tried, reasons = [a.url], [how]
         else:
-            # Try up to max_vods_per_run VODs. A VOD with nothing clip-worthy, or one that can't be
-            # downloaded (deleted, age-restricted), is marked used up. If YouTube refuses GitHub's
-            # servers ("not a bot"), the campaign is skipped for this run only. In auto mode we then
-            # move on to the next campaign in the finder's ranking.
-            budget = cfg["max_vods_per_run"]
-            attempts = 15  # hard cap, since instant refusals don't use up the budget
+            # Auto mode walks the finder's ranking and clips up to `campaigns_per_run` campaigns,
+            # trying up to `vods_per_campaign` VODs each until one gives clips. A VOD with nothing
+            # clip-worthy, or one that can't be downloaded (deleted, age-restricted), is marked used
+            # up. If YouTube refuses GitHub's servers ("not a bot"), that campaign is skipped for this
+            # run only (it works from a home runner).
+            want = 1 if a.campaign else (a.campaigns or cfg["campaigns_per_run"])
+            attempts = 20  # hard cap, since instant refusals don't count
             skip: set[str] = set()
-            while budget > 0 and attempts > 0 and not results:
+            done_campaigns = 0
+            while done_campaigns < want and attempts > 0:
                 try:
                     cid = a.campaign or auto_campaign(skip)
                 except SystemExit as e:  # nothing left anywhere in today's report
@@ -306,11 +325,12 @@ def main() -> int:
                 skip.add(cid)
                 if not camp["video_links"]:
                     if a.campaign:
-                        raise SystemExit(f"Campaign '{camp['title']}' has no VODs or channels to clip; use --url.")
+                        raise SystemExit(f"Campaign '{camp['title']}' has no VODs, Drive files or channels "
+                                         "to clip; pass the footage with --url.")
                     continue
-                log(f"campaign: {camp['title']} (VODs from {camp['vod_source']})")
-                blocked = False
-                while budget > 0 and attempts > 0 and not results:
+                log(f"campaign {done_campaigns + 1}/{want}: {camp['title']} (VODs from {camp['vod_source']})")
+                got, budget = [], cfg["vods_per_campaign"]
+                while budget > 0 and attempts > 0 and not got:
                     vod_url = next_vod([u for u in camp["video_links"] if u not in tried])
                     if not vod_url:
                         break
@@ -318,32 +338,41 @@ def main() -> int:
                     budget -= 1
                     attempts -= 1
                     try:
-                        results, how = process(vod_url, camp, a.creator, a.clips, a.max_minutes,
-                                               not a.no_send, cfg)
+                        got, how = process(vod_url, camp, a.creator, a.clips, a.max_minutes,
+                                           not a.no_send, cfg)
                     except Exception as e:
                         msg = str(e)
                         how = f"{source.clean_url(vod_url)} failed: {msg.splitlines()[0][:160]}"
                         log(how)
                         if "Sign in to confirm" in msg or "Private video" in msg or "unavailable" in msg.lower():
-                            budget += 1  # refused before any real work: doesn't count against the run
+                            budget += 1  # refused before any real work: doesn't count
                         if "not a bot" in msg:
                             # YouTube refusing GitHub's servers: a property of the run, not the VOD.
                             # Don't mark it used up and don't try around it; move to the next campaign.
-                            how = f"{camp['title'][:40]}: YouTube blocks cloud servers, skipped this run"
-                            blocked = True
-                        else:
-                            mark_used_up(vod_url, how)
+                            reasons.append(f"{camp['title'][:40]}: YouTube blocks cloud servers, skipped this run")
+                            shutil.rmtree(WORK, ignore_errors=True)
+                            break
+                        mark_used_up(vod_url, how)
                     reasons.append(how)
                     shutil.rmtree(WORK, ignore_errors=True)
-                    if blocked:
-                        break
+                if got:
+                    results += got
+                    done_campaigns += 1
                 if a.campaign:
                     break
         env = load_env()
-        if not results and not a.no_send and env.get("TELEGRAM_BOT_TOKEN") and env.get("TELEGRAM_CHAT_ID"):
-            telegram.send(env["TELEGRAM_BOT_TOKEN"], env["TELEGRAM_CHAT_ID"],
-                          f"🤷 No clips this run (checked {len(tried)} VOD(s)): "
-                          f"{telegram.esc('; '.join(reasons))[:700]}. Used-up VODs are skipped next time.")
+        if not a.no_send and env.get("TELEGRAM_BOT_TOKEN") and env.get("TELEGRAM_CHAT_ID"):
+            if not results:
+                telegram.send(env["TELEGRAM_BOT_TOKEN"], env["TELEGRAM_CHAT_ID"],
+                              f"🤷 No clips this run (checked {len(tried)} VOD(s)): "
+                              f"{telegram.esc('; '.join(reasons))[:700]}. Used-up VODs are skipped next time.")
+            elif len(tried) > 1:
+                camps = len({r.get("campaign") for r in results})
+                maybes = sum(1 for r in results if r.get("maybe"))
+                telegram.send(env["TELEGRAM_BOT_TOKEN"], env["TELEGRAM_CHAT_ID"],
+                              f"✅ Run finished: {len(results)} clip(s) from {camps} campaign(s)"
+                              + (f", {maybes} marked 🤔 maybe" if maybes else "")
+                              + f". Checked {len(tried)} VOD(s).")
         print(json.dumps([{k: r[k] for k in ("file", "start", "end", "hook", "layout", "size_mb", "how")}
                           for r in results], indent=2, ensure_ascii=False))
         # "Nothing worth posting" is a normal outcome, not a failed run.

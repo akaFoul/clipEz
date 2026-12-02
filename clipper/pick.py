@@ -21,17 +21,27 @@ YouTube Shorts, Instagram Reels and X videos for an English-speaking (US/UK/CA/A
 Find the {k} strongest candidate moments in this stream, score each one honestly, and return them.
 Only clips a stranger scrolling Shorts would stop for are worth anything; most of a stream is filler.
 
-What makes a moment go viral:
-- A hook in the first 1-2 seconds: a scream, a shocking/quotable line, a huge fail, a clutch play,
-  a big laugh, a heated argument, an unexpected event.
-- A clear payoff inside the clip: the joke lands, the play succeeds or fails, the reaction peaks.
-- It makes sense with zero context about the stream or the people.
-- Lines marked 🔊 had a loud spike (shouting/laughing): strong evidence of a real reaction.
+Two kinds of moments go viral; look for BOTH with equal effort:
+
+1. Reaction moments: a scream, a huge fail, a clutch play, a big laugh, a jump scare, a heated
+   argument, an unexpected event. Lines marked 🔊 had a loud spike (shouting/laughing): strong evidence.
+2. Talking moments, which are often quiet, so never skip a line just because it has no 🔊:
+   - hot takes and controversial opinions ("unpopular opinion...", "X is overrated", calling someone out)
+   - real advice or life lessons (money, dating, fitness, career, streaming, mindset) said with conviction
+   - rants where the streamer gets passionate about something
+   - wild personal stories with a punchline or a twist
+   - roasts, savage comebacks, brutally honest answers to chat questions
+   - quotable one-liners people would repost or argue about in the comments
+   For these the hook is the claim itself: start ON the bold sentence (or 1 s before it), never on
+   the lead-up. Comment-section arguments are good: a take people disagree with spreads.
+
+Either way: the clip needs a clear payoff (the joke lands, the play resolves, the take is fully
+stated and justified) and must make sense with zero context about the stream or the people.
 
 NEVER pick (score these 1-3 if they appear): stream intros and "are we live", setting up, tech/audio/
 mic problems, reading chat or donations, talking about schedules, sponsors or merch, loading screens,
-waiting in lobbies, explaining rules or menus, calm small talk, anything from the first 8 minutes
-unless it is truly exceptional.
+waiting in lobbies, explaining rules or menus, small talk with no opinion, story or joke in it,
+anything from the first 8 minutes unless it is truly exceptional.
 
 Hard rules:
 - Each clip is {min_len}-{max_len} seconds; 20-35 s is ideal. Start 1-2 s before the hook/setup,
@@ -43,14 +53,18 @@ Hard rules:
 
 For each candidate return:
 - "start", "end": seconds from the start of the VOD (numbers).
-- "score": 1-10, how likely it is to get 100k+ views as a standalone Short (be strict: 7+ only for
-  moments you would bet on).
-- "hook": on-screen title, max 7 words, punchy curiosity-gap style, no hashtags, no emojis.
+- "type": one of "reaction", "funny", "hot_take", "advice", "story", "rant", "skill".
+- "score": 1-10, would a stranger scrolling Shorts stop and watch this to the end? 7+ only for
+  moments you would bet on; 5-6 = clearly interesting but not a sure hit; 1-4 = filler. Small or new
+  streamers have quieter streams: score the moment itself, not how big the streamer is.
+- "hook": on-screen title, max 7 words. Reactions: curiosity gap ("He did NOT expect this").
+  Talking moments: the take itself, sharpened ("Most streamers quit for this reason"). No hashtags, no emojis.
 - "caption": post caption, 1-2 short sentences, must name the creator(s), may use 1 emoji, no hashtags.
+  For hot takes, end with a short question that invites people to argue in the comments.
 - "why": one short sentence.
 
 Reply with ONLY a JSON object, best first:
-{{"clips": [{{"start": 0, "end": 0, "score": 0, "hook": "", "caption": "", "why": ""}}]}}
+{{"clips": [{{"start": 0, "end": 0, "type": "", "score": 0, "hook": "", "caption": "", "why": ""}}]}}
 
 CAMPAIGN: {campaign}
 CREATOR(S): {creators}
@@ -141,6 +155,7 @@ def _validate(clips: list[dict], duration: float, min_len: int, max_len: int, n:
         if any(s < o["end"] and e > o["start"] for o in out):
             continue
         out.append({"start": round(s, 1), "end": round(e, 1), "score": c.get("score"),
+                    "type": str(c.get("type", ""))[:20],
                     "hook": str(c.get("hook", ""))[:60], "caption": str(c.get("caption", ""))[:300],
                     "why": str(c.get("why", ""))[:200]})
     return out[:n]
@@ -177,24 +192,32 @@ REFINE = """You are the final editor for vertical clips (YouTube Shorts / Reels 
 start of that candidate's footage) and frame images you MUST open with the Read tool before judging,
 so you know what is actually on screen.
 
+Candidates are either reaction moments (fails, clutches, screams, laughs) or talking moments (hot takes,
+advice, rants, stories, roasts, quotable lines). Talking moments are judged on the words: is the take
+bold, clear and complete? Is the advice concrete? Does the story pay off? A quiet clip can be great.
+
 For every candidate decide:
 - Is there ONE clear arc: hook in the first 1-2 seconds -> build -> payoff? Trim "start"/"end" (seconds
   within that candidate's footage) to the tightest version of that arc: 15-40 s, no dead air at the
-  start, end right after the payoff/reaction. If there is no real arc, set "keep": false.
+  start, end right after the payoff/reaction. For a hot take, start on the bold claim and end once it is
+  fully argued. If there is no real arc, set "keep": false.
 - Never end in the middle of a sentence, an action or a reaction: let the laugh/scream/punchline
   finish, then end 0.5-1 s later. The footage runs past the first-pass idea on purpose, so extend
   "end" when the moment continues. Ending too early is worse than ending 2 s late.
 - "score" 1-10: would a stranger stop scrolling and watch to the end? Be strict and compare the
-  candidates with each other; 7+ only if you would bet on it.
+  candidates with each other; 7+ only if you would bet on it; 5-6 = clearly interesting but not a sure
+  hit; 1-4 = filler. Score the moment itself, not how famous the streamer is.
+- "type": one of "reaction", "funny", "hot_take", "advice", "story", "rant", "skill".
 - "hook": on-screen title for the first 3 s, max 7 words, describes what really happens in THIS clip
-  (curiosity gap, no spoilers of the payoff, no emojis, no hashtags).
+  (reactions: curiosity gap, no spoilers of the payoff; talking moments: the take itself, sharpened).
+  No emojis, no hashtags.
 - "caption": 1-2 short sentences that match exactly what is said and shown in THIS clip, naming the
-  creator(s). May use 1 emoji. No hashtags.
+  creator(s). May use 1 emoji. No hashtags. For hot takes, end with a short question for the comments.
 - "why": one short sentence.
 Never invent things that are not in the words or frames. Follow the campaign rules: {rules}
 
 Reply with ONLY a JSON object:
-{{"clips": [{{"id": 1, "keep": true, "score": 0, "start": 0, "end": 0, "hook": "", "caption": "", "why": ""}}]}}
+{{"clips": [{{"id": 1, "keep": true, "type": "", "score": 0, "start": 0, "end": 0, "hook": "", "caption": "", "why": ""}}]}}
 
 CANDIDATES:
 {blocks}
@@ -216,9 +239,13 @@ def _words_text(words: list[dict]) -> str:
 
 
 def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, min_score: float,
-           n: int) -> tuple[list[dict], str]:
+           n: int, maybe_score: float | None = None, max_maybe: int = 0) -> tuple[list[dict], str]:
     """Second pass with real footage. Each cand: id, words (relative), frames [(path, t)], length,
-    and the first-pass hook/caption/score. Returns the kept clips with relative start/end."""
+    and the first-pass hook/caption/score. Returns the kept clips with relative start/end.
+
+    Clips scoring >= min_score are ready to post. If there are fewer than n of those, up to
+    max_maybe clips scoring >= maybe_score are added with "maybe": True for the user to judge."""
+    floor = min_score if maybe_score is None else min(min_score, maybe_score)
     blocks = []
     for c in cands:
         fr = "\n".join(f"  frame at {t:4.1f}s: {p.relative_to(workdir).as_posix()}"
@@ -239,10 +266,14 @@ def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, mi
         except (KeyError, TypeError, ValueError):
             continue
         s, e = max(0.0, s), min(c["length"], e)
-        if score < min_score or e - s < 12:
+        if score < floor or e - s < 12:
             continue
-        kept.append({**c, "rel_start": s, "rel_end": e, "score": score,
+        kept.append({**c, "rel_start": s, "rel_end": e, "score": score, "maybe": score < min_score,
+                     "type": str(r.get("type") or c.get("type") or "")[:20],
                      "hook": str(r.get("hook", ""))[:60], "caption": str(r.get("caption", ""))[:300],
                      "why": str(r.get("why", ""))[:200]})
     kept.sort(key=lambda c: c["score"], reverse=True)
-    return kept[:n], f"refined with frames: kept {min(len(kept), n)} of {len(cands)}"
+    ready = [c for c in kept if not c["maybe"]][:n]
+    maybes = [c for c in kept if c["maybe"]][:max(0, min(max_maybe, n - len(ready)))]
+    note = f"refined with frames: {len(ready)} ready" + (f" + {len(maybes)} maybe" if maybes else "")
+    return ready + maybes, f"{note} (of {len(cands)})"
