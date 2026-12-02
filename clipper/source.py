@@ -26,6 +26,41 @@ def clean_url(url: str) -> str:
     return re.sub(r"[?&]t=[^&]*", "", url)
 
 
+def recent_vods(channel: str, n: int = 3) -> list[str]:
+    """Latest finished streams of a Twitch / YouTube / Kick channel (newest first)."""
+    m = re.match(r"https?://(?:www\.)?twitch\.tv/([\w-]+)/?$", channel)
+    if m:
+        lists = [f"https://www.twitch.tv/{m.group(1)}/videos?filter=archives&sort=time"]
+    elif re.match(r"https?://(?:www\.)?youtube\.com/(@[\w.-]+|channel/[\w-]+|c/[\w-]+)/?$", channel):
+        base = channel.rstrip("/")
+        lists = [base + "/streams", base + "/videos"]  # past livestreams first, then uploads
+    elif re.match(r"https?://(?:www\.)?kick\.com/[\w-]+/?$", channel):
+        lists = [channel.rstrip("/") + "/videos"]
+    else:
+        return []
+    for lst in lists:
+        try:
+            with yt_dlp.YoutubeDL(_opts(extract_flat="in_playlist", playlistend=n * 2, skip_download=True)) as ydl:
+                data = ydl.extract_info(lst, download=False)
+        except Exception:
+            continue
+        urls = []
+        for e in (data or {}).get("entries") or []:
+            if e.get("live_status") in ("is_live", "is_upcoming"):
+                continue
+            dur = e.get("duration") or 0
+            if dur and dur < 600:  # skip shorts/trailers: we need real streams or long videos
+                continue
+            u = e.get("url") or e.get("webpage_url")
+            if u and u.startswith("http"):
+                urls.append(u)
+            if len(urls) >= n:
+                break
+        if urls:
+            return urls
+    return []
+
+
 def info(url: str) -> dict:
     with yt_dlp.YoutubeDL(_opts(skip_download=True)) as ydl:
         i = ydl.extract_info(clean_url(url), download=False)

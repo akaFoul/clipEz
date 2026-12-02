@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import shutil
 import sys
 import time
@@ -37,40 +38,77 @@ def log(msg: str) -> None:
 
 # ---------- campaign / VOD selection ----------
 
+MAX_CLIPS_PER_VOD = 6
+_CHANNEL_RE = re.compile(r"https?://(?:www\.)?(?:twitch\.tv/[\w-]+|kick\.com/[\w-]+|"
+                         r"youtube\.com/(?:@[\w.-]+|channel/[\w-]+|c/[\w-]+))/?$", re.I)
+
+
+def _rules_cache(c: dict) -> dict:
+    cache = load_json(DATA / "rules" / f"{c['id']}.json", {})
+    if "video_links" not in cache:  # cached before VOD links were collected
+        cache.update(rules_mod.fetch_rules(c.get("description", "")))
+    return cache
+
+
+def campaign_vods(cache: dict) -> tuple[list[str], str]:
+    """VODs to clip for a campaign: the ones it lists, else the latest streams of the channels it
+    links (campaigns that say "clip content from <creator>'s channels")."""
+    if cache.get("video_links"):
+        return cache["video_links"], "listed VODs"
+    channels = [u.rstrip(".,") for u in cache.get("source_links") or [] if _CHANNEL_RE.match(u.rstrip(".,"))]
+    vods: list[str] = []
+    for ch in channels[:3]:
+        vods += source.recent_vods(ch, 3)
+    return vods, f"latest streams of {', '.join(channels[:3])}" if channels else "none"
+
+
 def campaign_info(cid: str) -> dict:
     latest = load_json(DATA / "latest.json", {})
     camp = next((c for c in latest.get("us", []) if c["id"] == cid), None)
-    cache = load_json(DATA / "rules" / f"{cid}.json", {})
-    if not cache.get("video_links") and camp:
-        cache.update(rules_mod.fetch_rules(camp.get("description", "")))
-    if not camp and not cache:
+    if not camp and not (DATA / "rules" / f"{cid}.json").exists():
         raise SystemExit(f"Campaign {cid} not found in data/latest.json; run the finder first.")
     camp = camp or {"id": cid, "title": cid, "url": f"https://contentrewards.com/c/campaigns/{cid}"}
+    cache = _rules_cache(camp)
+    vods, how = campaign_vods(cache)
     return {"id": cid, "title": camp.get("title", cid), "url": camp.get("url"),
             "rules_text": cache.get("text", ""), "hashtags": cache.get("hashtags", []),
-            "submit_within": cache.get("submit_within"), "video_links": cache.get("video_links", [])}
+            "submit_within": cache.get("submit_within"), "video_links": vods, "vod_source": how}
 
 
-def auto_campaign() -> str:
-    """Highest-ranked campaign in today's report that lists VODs we haven't fully clipped."""
+def usable(url: str, done: dict) -> bool:
+    e = done.get(source.clean_url(url))
+    return not e or (not e.get("exhausted") and len(e.get("clips", [])) < MAX_CLIPS_PER_VOD)
+
+
+def mark_used_up(url: str, reason: str) -> None:
+    state = load_json(CLIPPED, {})
+    e = state.setdefault(source.clean_url(url), {"title": "", "clips": []})
+    e["exhausted"], e["note"] = True, reason[:200]
+    save_json(CLIPPED, state)
+
+
+def auto_campaign(skip: set[str] | None = None) -> str:
+    """Highest-ranked campaign in today's report that still has a VOD worth clipping."""
     latest = load_json(DATA / "latest.json", {})
     done = load_json(CLIPPED, {})
     for c in latest.get("us", []):
-        cache = load_json(DATA / "rules" / f"{c['id']}.json", {})
-        if "video_links" not in cache:  # cached before VOD links were collected
-            cache = rules_mod.fetch_rules(c.get("description", ""))
-        links = cache.get("video_links") or []
-        if any(source.clean_url(u) not in done for u in links):
+        if skip and c["id"] in skip:
+            continue
+        vods, how = campaign_vods(_rules_cache(c))
+        if any(usable(u, done) for u in vods):
+            log(f"auto: {c['title'][:60]} ({how})")
             return c["id"]
-    raise SystemExit("No campaign in today's report has unclipped VODs.")
+    raise SystemExit("No campaign in today's report has a VOD or channel left to clip.")
 
 
-def next_vod(links: list[str]) -> str:
+def next_vod(links: list[str]) -> str | None:
+    """A never-clipped VOD first, then the one with the fewest clips that isn't used up."""
     done = load_json(CLIPPED, {})
     fresh = [u for u in links if source.clean_url(u) not in done]
     if fresh:
         return fresh[0]
-    return min(links, key=lambda u: len(done.get(source.clean_url(u), {}).get("clips", [])))
+    left = [u for u in links if usable(u, done)]
+    return min(left, key=lambda u: len(done[source.clean_url(u)].get("clips", []))) if left else None
 
 
 # ---------- pipeline ----------
@@ -177,6 +215,8 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     entry = state.setdefault(source.clean_url(vod_url), {"title": vod["title"], "clips": []})
     entry["clips"] += [{"start": r["start"], "end": r["end"], "date": dt.date.today().isoformat(),
                         "campaign": r["campaign"]} for r in results]
+    if not results:  # nothing worth posting in this VOD: don't spend another run on it
+        entry["exhausted"] = True
     save_json(CLIPPED, state)
     save_json(day / f"{vod['id']}.json", results)
     log(f"done in {int(time.time() - t0)} s")
@@ -249,29 +289,50 @@ def main() -> int:
             results, how = process(a.url, None, a.creator, a.clips, a.max_minutes, not a.no_send, cfg)
             tried, reasons = [a.url], [how]
         else:
-            camp = campaign_info(a.campaign or auto_campaign())
-            if not camp["video_links"]:
-                raise SystemExit(f"Campaign '{camp['title']}' lists no VOD links; use --url with a VOD from it.")
-            log(f"campaign: {camp['title']}")
-            # A VOD with nothing clip-worthy is remembered as done; move on to the next one.
-            for _ in range(min(cfg["max_vods_per_run"], len(camp["video_links"]))):
-                vod_url = next_vod(camp["video_links"])
-                if vod_url in tried:
+            # Try up to max_vods_per_run VODs. A VOD with nothing clip-worthy, or one that can't be
+            # downloaded (e.g. YouTube refusing cloud servers), is marked used up; in auto mode we
+            # then move on to the next campaign in the finder's ranking.
+            budget = cfg["max_vods_per_run"]
+            skip: set[str] = set()
+            while budget > 0 and not results:
+                try:
+                    cid = a.campaign or auto_campaign(skip)
+                except SystemExit as e:  # nothing left anywhere in today's report
+                    reasons.append(str(e))
                     break
-                tried.append(vod_url)
-                results, how = process(vod_url, camp, a.creator, a.clips, a.max_minutes, not a.no_send, cfg)
-                reasons.append(how)
-                if results:
+                camp = campaign_info(cid)
+                skip.add(cid)
+                if not camp["video_links"]:
+                    if a.campaign:
+                        raise SystemExit(f"Campaign '{camp['title']}' has no VODs or channels to clip; use --url.")
+                    continue
+                log(f"campaign: {camp['title']} (VODs from {camp['vod_source']})")
+                while budget > 0 and not results:
+                    vod_url = next_vod(camp["video_links"])
+                    if not vod_url or vod_url in tried:
+                        break
+                    tried.append(vod_url)
+                    budget -= 1
+                    try:
+                        results, how = process(vod_url, camp, a.creator, a.clips, a.max_minutes,
+                                               not a.no_send, cfg)
+                    except Exception as e:
+                        how = f"{source.clean_url(vod_url)} failed: {str(e).splitlines()[0][:160]}"
+                        log(how)
+                        mark_used_up(vod_url, how)
+                    reasons.append(how)
+                    shutil.rmtree(WORK, ignore_errors=True)
+                if a.campaign:
                     break
-                shutil.rmtree(WORK, ignore_errors=True)
         env = load_env()
         if not results and not a.no_send and env.get("TELEGRAM_BOT_TOKEN") and env.get("TELEGRAM_CHAT_ID"):
             telegram.send(env["TELEGRAM_BOT_TOKEN"], env["TELEGRAM_CHAT_ID"],
-                          f"🤷 Checked {len(tried)} VOD(s), no clip-worthy moment: "
-                          f"{telegram.esc('; '.join(reasons))[:600]}. The next run tries other VODs.")
+                          f"🤷 No clips this run (checked {len(tried)} VOD(s)): "
+                          f"{telegram.esc('; '.join(reasons))[:700]}. Used-up VODs are skipped next time.")
         print(json.dumps([{k: r[k] for k in ("file", "start", "end", "hook", "layout", "size_mb", "how")}
                           for r in results], indent=2, ensure_ascii=False))
-        return 0 if results else 1
+        # "Nothing worth posting" is a normal outcome, not a failed run.
+        return 0 if (results or tried or reasons) else 1
     except SystemExit:
         raise
     except Exception:
