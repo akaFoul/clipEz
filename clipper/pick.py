@@ -190,25 +190,45 @@ def strategy(age_hours: float | None, fresh_hours: float) -> tuple[str, str]:
     return OLD.format(age=age), f"older stream ({age} old): moments others skipped"
 
 
+PART_CHARS = 150_000  # transcript size Claude reads in one go; longer streams are read in parts
+
+
 def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_len, model,
            loud_z=None, min_score: float = 7, strategy_text: str = "") -> tuple[list[dict], str]:
+    """Ask Claude for the best moments. A long stream (6+ hours) is too big to read at once, so it is
+    split into equal time parts; each part is read on its own and the best moments of all parts win."""
     top = {p["t"] for p in sorted(peaks, key=lambda p: p["score"], reverse=True)[:3]}
-    sig = "\n".join(f"{hms(p['t'])}  {p['score']}  {p['loud_z']}  {p['chat_z']}{'  TOP' if p['t'] in top else ''}"
-                    for p in peaks) or "(none)"
-    prompt = PROMPT.format(k=max(12, n * 4), min_len=min_len, max_len=max_len, campaign=campaign or "(none)",
-                           creators=creators or vod.get("uploader", ""), rules=(rules_text or "(none)")[:6000],
-                           title=vod["title"], uploader=vod["uploader"], duration=hms(vod["duration"]),
-                           strategy=strategy_text, signals=sig, transcript=_transcript_text(segs, loud_z))
-    try:
-        cands = _parse(_claude(prompt, model))
+    full = _transcript_text(segs, loud_z, max_chars=10**9)
+    parts = max(1, -(-len(full) // PART_CHARS))
+    span = (max((s["end"] for s in segs), default=0) + 1) / parts
+    cands, errors = [], []
+    for k in range(parts):
+        a, b = k * span, (k + 1) * span
+        part_segs = [s for s in segs if a <= s["start"] < b]
+        if not part_segs:
+            continue
+        part_peaks = [p for p in peaks if a <= p["t"] < b]
+        sig = "\n".join(f"{hms(p['t'])}  {p['score']}  {p['loud_z']}  {p['chat_z']}{'  TOP' if p['t'] in top else ''}"
+                        for p in part_peaks) or "(none)"
+        note = (f"\nPART {k + 1} OF {parts}: this stream is long, so you only get {hms(a)}-{hms(b)}. "
+                "Find the best moments in this part.\n") if parts > 1 else ""
+        prompt = PROMPT.format(k=max(12, n * 4) if parts == 1 else max(8, n * 3), min_len=min_len, max_len=max_len,
+                               campaign=campaign or "(none)", creators=creators or vod.get("uploader", ""),
+                               rules=(rules_text or "(none)")[:6000], title=vod["title"], uploader=vod["uploader"],
+                               duration=hms(vod["duration"]), strategy=strategy_text + note, signals=sig,
+                               transcript=_transcript_text(part_segs, loud_z, max_chars=PART_CHARS + 20_000))
+        try:
+            cands += _parse(_claude(prompt, model))
+        except Exception as e:  # one bad part shouldn't lose the others
+            errors.append(f"part {k + 1}: {str(e)[:120]}")
+    where = f", read in {parts} parts" if parts > 1 else ""
+    if cands:
         clips = _validate(cands, vod["duration"], min_len, max_len, n, min_score)
         if clips:
-            return clips, f"claude ({len(cands)} candidates, kept score >= {min_score:g})"
-        if cands:  # nothing good enough: say so instead of sending filler
-            return [], f"claude found no moment scoring >= {min_score:g} (best {max(float(c.get('score') or 0) for c in cands):g})"
-        reason = "Claude returned no usable clips"
-    except Exception as e:
-        reason = str(e)
+            return clips, f"claude ({len(cands)} candidates{where}, kept score >= {min_score:g})"
+        return [], (f"claude found no moment scoring >= {min_score:g}{where} "
+                    f"(best {max(float(c.get('score') or 0) for c in cands):g})")
+    reason = "; ".join(errors) or "Claude returned no usable clips"
     return _validate(fallback(peaks, n), vod["duration"], min_len, max_len, n), f"signals only ({reason})"
 
 
