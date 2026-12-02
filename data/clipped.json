@@ -36,5 +36,22 @@
         "campaign": "ae573d30-b451-4d3b-ac9b-2cd3f72edd11"
       }
     ]
+  },
+  "https://www.twitch.tv/videos/2932480450": {
+    "title": "Checking out games in Fortnite with Emerome! || !epic || #EpicPartner #Fortnite @fortnite",
+    "clips": [
+      {
+        "start": 3645.0,
+        "end": 3668.0,
+        "date": "2026-12-02",
+        "campaign": "ae573d30-b451-4d3b-ac9b-2cd3f72edd11"
+      },
+      {
+        "start": 5388.0,
+        "end": 5417.0,
+        "date": "2026-12-02",
+        "campaign": "ae573d30-b451-4d3b-ac9b-2cd3f72edd11"
+      }
+    ]
   }
 }
