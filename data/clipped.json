@@ -56,9 +56,7 @@
   },
   "https://www.youtube.com/watch?v=kIX2s09pJMM": {
     "title": "",
-    "clips": [],
-    "exhausted": true,
-    "note": "https://www.youtube.com/watch?v=kIX2s09pJMM failed: ERROR: [youtube] kIX2s09pJMM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the"
+    "clips": []
   },
   "https://www.youtube.com/watch?v=ewSHp8DFyzU": {
     "title": "",

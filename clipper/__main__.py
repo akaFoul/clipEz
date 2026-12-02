@@ -290,11 +290,13 @@ def main() -> int:
             tried, reasons = [a.url], [how]
         else:
             # Try up to max_vods_per_run VODs. A VOD with nothing clip-worthy, or one that can't be
-            # downloaded (e.g. YouTube refusing cloud servers), is marked used up; in auto mode we
-            # then move on to the next campaign in the finder's ranking.
+            # downloaded (deleted, age-restricted), is marked used up. If YouTube refuses GitHub's
+            # servers ("not a bot"), the campaign is skipped for this run only. In auto mode we then
+            # move on to the next campaign in the finder's ranking.
             budget = cfg["max_vods_per_run"]
+            attempts = 15  # hard cap, since instant refusals don't use up the budget
             skip: set[str] = set()
-            while budget > 0 and not results:
+            while budget > 0 and attempts > 0 and not results:
                 try:
                     cid = a.campaign or auto_campaign(skip)
                 except SystemExit as e:  # nothing left anywhere in today's report
@@ -307,21 +309,34 @@ def main() -> int:
                         raise SystemExit(f"Campaign '{camp['title']}' has no VODs or channels to clip; use --url.")
                     continue
                 log(f"campaign: {camp['title']} (VODs from {camp['vod_source']})")
-                while budget > 0 and not results:
-                    vod_url = next_vod(camp["video_links"])
-                    if not vod_url or vod_url in tried:
+                blocked = False
+                while budget > 0 and attempts > 0 and not results:
+                    vod_url = next_vod([u for u in camp["video_links"] if u not in tried])
+                    if not vod_url:
                         break
                     tried.append(vod_url)
                     budget -= 1
+                    attempts -= 1
                     try:
                         results, how = process(vod_url, camp, a.creator, a.clips, a.max_minutes,
                                                not a.no_send, cfg)
                     except Exception as e:
-                        how = f"{source.clean_url(vod_url)} failed: {str(e).splitlines()[0][:160]}"
+                        msg = str(e)
+                        how = f"{source.clean_url(vod_url)} failed: {msg.splitlines()[0][:160]}"
                         log(how)
-                        mark_used_up(vod_url, how)
+                        if "Sign in to confirm" in msg or "Private video" in msg or "unavailable" in msg.lower():
+                            budget += 1  # refused before any real work: doesn't count against the run
+                        if "not a bot" in msg:
+                            # YouTube refusing GitHub's servers: a property of the run, not the VOD.
+                            # Don't mark it used up and don't try around it; move to the next campaign.
+                            how = f"{camp['title'][:40]}: YouTube blocks cloud servers, skipped this run"
+                            blocked = True
+                        else:
+                            mark_used_up(vod_url, how)
                     reasons.append(how)
                     shutil.rmtree(WORK, ignore_errors=True)
+                    if blocked:
+                        break
                 if a.campaign:
                     break
         env = load_env()
