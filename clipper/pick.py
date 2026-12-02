@@ -73,7 +73,9 @@ CAMPAIGN RULES (excerpt):
 
 VOD: "{title}" by {uploader}, {duration}
 {strategy}
-HYPE SIGNALS (time, combined z-score, loudness z, chat z; TOP = one of the 3 biggest peaks):
+HYPE SIGNALS (time, combined z-score, loudness z, chat z, most-replayed z; TOP = one of the 3 biggest
+peaks). Chat z is how hard chat reacted: a high chat z with low loudness is often a quiet streamer making
+a great play. Most-replayed z is from YouTube viewers rewatching that part: very strong evidence.
 {signals}
 
 TRANSCRIPT ([h:mm:ss] text):
@@ -208,7 +210,8 @@ def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_
         if not part_segs:
             continue
         part_peaks = [p for p in peaks if a <= p["t"] < b]
-        sig = "\n".join(f"{hms(p['t'])}  {p['score']}  {p['loud_z']}  {p['chat_z']}{'  TOP' if p['t'] in top else ''}"
+        sig = "\n".join(f"{hms(p['t'])}  {p['score']}  {p['loud_z']}  {p['chat_z']}  {p.get('replay_z')}"
+                        f"{'  TOP' if p['t'] in top else ''}"
                         for p in part_peaks) or "(none)"
         note = (f"\nPART {k + 1} OF {parts}: this stream is long, so you only get {hms(a)}-{hms(b)}. "
                 "Find the best moments in this part.\n") if parts > 1 else ""

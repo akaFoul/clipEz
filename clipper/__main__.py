@@ -151,10 +151,12 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     log(f"transcript: {len(segs)} segments")
 
     loud = signals.loudness(audio)
-    msgs = source.chat_times(vod_url, work)
+    msgs = source.chat_times(vod_url, work, duration=vod["duration"] or len(loud))
     chat = signals.chat_rate(msgs, len(loud)) if msgs else None
-    peaks = signals.peaks(loud, chat)
-    log(f"signals: {len(loud)} s audio, {len(msgs)} chat messages, {len(peaks)} peaks")
+    replay = signals.replay_curve(vod.get("heatmap"), len(loud))
+    peaks = signals.peaks(loud, chat, replay=replay)
+    log(f"signals: {len(loud)} s audio, {len(msgs)} chat messages, "
+        f"most-replayed graph: {'yes' if replay is not None else 'no'}, {len(peaks)} peaks")
 
     age_h = (time.time() - vod["timestamp"]) / 3600 if vod.get("timestamp") else None
     strat, strat_label = pick.strategy(age_h, cfg["fresh_hours"])

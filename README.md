@@ -13,11 +13,13 @@ Run it from **Actions → Clipper → Run workflow**. Leave everything empty to 
 campaigns in today's finder report, or give a campaign id and/or a footage link (Twitch,
 YouTube, Kick VOD, or a public Google Drive file/folder). Pick **where = home** to run it on
 your own PC (see [docs/home-runner.md](docs/home-runner.md)): YouTube blocks GitHub's servers.
+Twitch API setup for viewer clips: [docs/twitch-app.md](docs/twitch-app.md).
 
 1. Picks footage the campaign gives (listed VODs, Drive files, else the latest streams of the
    linked channels) that hasn't been clipped yet, newest stream first.
 2. Downloads only its audio, transcribes it with Whisper, and measures loudness (and chat
-   activity where a replay exists) to find hype peaks.
+   activity where a chat replay exists, and YouTube's "most replayed" graph when there is one)
+   to find hype peaks. Twitch no longer gives out chat replays.
 3. Claude reads the transcript, the peaks and the campaign rules, and picks the best 15–45 s
    moments: reactions, funny bits, and also talking moments (hot takes, advice, stories,
    rants) judged on the words. Then it looks at frames of each and trims them (needs the
@@ -35,16 +37,6 @@ Locally: `pip install -r requirements-clipper.txt`, then
 `python -m clipper run --campaign <id> --clips 2 --max-minutes 15 --no-send`.
 
 Only clip VODs from campaigns that pay for clips, or creators who allow clipping.
-
-## TODO (later)
-
-- **Social-media source campaigns.** Some campaigns say "clip content from the creator's
-  socials" and give no streams. Pull the creator's own long posts and videos (YouTube uploads,
-  podcasts, X/Instagram videos) and recut them into new clips with our own hook and subtitles.
-  Never repost them as-is: reposts break the rules and don't get paid. Today the clipper only
-  falls back to the latest streams of linked Twitch/YouTube/Kick channels.
-- Run the clipper on a schedule (after the whole flow is automated).
-- Phase 2: auto-posting. Phase 3: campaign submission.
 
 ## Campaign finder
 

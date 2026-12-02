@@ -50,16 +50,35 @@ def _z(x: np.ndarray, win: int) -> np.ndarray:
     return (s - s.mean()) / sd
 
 
-def peaks(loud: np.ndarray, chat: np.ndarray | None, top: int = 25, gap: int = 90) -> list[dict]:
-    """Top moments by combined loudness/chat z-score, at least `gap` seconds apart."""
+def replay_curve(heatmap: list[dict] | None, seconds: int) -> np.ndarray | None:
+    """YouTube's "most replayed" graph (yt-dlp `heatmap`: start_time, end_time, value 0-1) per second."""
+    if not heatmap or seconds <= 0:
+        return None
+    r = np.zeros(seconds, dtype=np.float32)
+    for h in heatmap:
+        a, b = int(h.get("start_time") or 0), int(h.get("end_time") or 0)
+        if a < 0.03 * seconds:  # everyone watches the start: that bar is always "most replayed"
+            continue
+        r[max(a, 0):min(max(b, a + 1), seconds)] = float(h.get("value") or 0)
+    return r if r.any() else None
+
+
+def peaks(loud: np.ndarray, chat: np.ndarray | None, top: int = 25, gap: int = 90,
+          replay: np.ndarray | None = None) -> list[dict]:
+    """Top moments by combined loudness / chat / most-replayed z-score, at least `gap` seconds apart."""
     n = len(loud)
     score = _z(loud, 5)
-    cz = None
+    cz = rz = None
     if chat is not None and chat.sum() > 20:
         # Chat reacts a few seconds after the moment: shift it back.
         shifted = np.roll(chat[:n] if len(chat) >= n else np.pad(chat, (0, n - len(chat))), -6)
         cz = _z(shifted, 10)
         score = 0.45 * score + 0.55 * cz
+    if replay is not None:
+        # Viewers rewatched this part: the strongest sign that it's worth clipping. The graph is
+        # coarse (100 bars per video), so loudness/chat still pick the exact second inside a bar.
+        rz = _z(replay[:n] if len(replay) >= n else np.pad(replay, (0, n - len(replay))), 1)
+        score = 0.55 * score + 0.45 * rz
     order = np.argsort(score)[::-1]
     chosen: list[int] = []
     for i in order:
@@ -69,4 +88,5 @@ def peaks(loud: np.ndarray, chat: np.ndarray | None, top: int = 25, gap: int = 9
             chosen.append(int(i))
     return [{"t": c, "score": round(float(score[c]), 2),
              "loud_z": round(float(_z(loud, 5)[c]), 2),
-             "chat_z": round(float(cz[c]), 2) if cz is not None else None} for c in sorted(chosen)]
+             "chat_z": round(float(cz[c]), 2) if cz is not None else None,
+             "replay_z": round(float(rz[c]), 2) if rz is not None else None} for c in sorted(chosen)]

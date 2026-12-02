@@ -172,6 +172,7 @@ def info(url: str) -> dict:
         i = ydl.extract_info(clean_url(url), download=False)
     return {"id": i.get("id"), "title": i.get("title") or "", "uploader": i.get("uploader") or "",
             "duration": i.get("duration") or 0, "url": clean_url(url), "timestamp": _timestamp(i),
+            "heatmap": i.get("heatmap"),  # YouTube "most replayed" graph, when the video has one
             "has_chat": "rechat" in (i.get("subtitles") or {}) or "live_chat" in (i.get("subtitles") or {})}
 
 
@@ -188,9 +189,14 @@ def audio(url: str, workdir: Path) -> Path:
         return Path(ydl.prepare_filename(i))
 
 
-def chat_times(url: str, workdir: Path) -> list[tuple[float, str]]:
+def chat_times(url: str, workdir: Path, duration: float = 0) -> list[tuple[float, str]]:
     """(seconds, message) pairs from the chat replay, if the site provides one."""
     if is_drive(url):
+        return []
+    if re.search(r"twitch\.tv/videos/", url):
+        # Twitch stopped serving VOD chat replays to anything but its own website (yt-dlp gets
+        # nothing, and its web API answers "failed integrity check"). Viewer clips from the
+        # official API are used instead (see docs/twitch-app.md).
         return []
     opts = _opts(skip_download=True, writesubtitles=True, subtitleslangs=["rechat", "live_chat"],
                  outtmpl=str(workdir / "chat"))
