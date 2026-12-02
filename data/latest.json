@@ -212,7 +212,7 @@
       "rate_label": "$3",
       "pool": 0,
       "budget_total": 20833,
-      "budget_left": 15320.26,
+      "budget_left": 15170,
       "creators": 39,
       "submissions": 74,
       "requires_application": false,
@@ -269,7 +269,7 @@
       "budget_total": 25000,
       "budget_left": 25000,
       "creators": 1874,
-      "submissions": 12529,
+      "submissions": 12556,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794341417000,
@@ -377,9 +377,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12334.47,
+      "budget_left": 12319.38,
       "creators": 38,
-      "submissions": 76,
+      "submissions": 77,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795384259000,
@@ -476,7 +476,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 8000,
-      "budget_left": 7220.27,
+      "budget_left": 7219.97,
       "creators": 27,
       "submissions": 34,
       "requires_application": false,
@@ -526,7 +526,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 2239.02,
+      "budget_left": 2233.14,
       "creators": 51,
       "submissions": 54,
       "requires_application": false,
@@ -549,7 +549,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.44
+      "score": 1.438
     },
     {
       "source": "contentrewards",
@@ -567,7 +567,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4353.29,
+      "budget_left": 4353.28,
       "creators": 8,
       "submissions": 10,
       "requires_application": false,
@@ -711,7 +711,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1243.58,
+      "budget_left": 1236.77,
       "creators": 129,
       "submissions": 367,
       "requires_application": false,
@@ -740,7 +740,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.991
+      "score": 0.988
     },
     {
       "source": "contentrewards",
@@ -809,7 +809,7 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1371.3200000000002,
+      "budget_left": 1344.21,
       "creators": 342,
       "submissions": 2998,
       "requires_application": false,
@@ -838,7 +838,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.79
+      "score": 0.782
     },
     {
       "source": "contentrewards",
@@ -898,55 +898,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "bd74e532-4a7c-4da7-9d25-76a99142b79b",
-      "url": "https://contentrewards.com/c/campaigns/bd74e532-4a7c-4da7-9d25-76a99142b79b",
-      "title": "Roblox App Clipping | Rig Directors",
-      "brand": "ClipScales",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "⁦$0.80–$2⁩",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 616.1700000000001,
-      "creators": 56,
-      "submissions": 229,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1795572410000,
-      "description": "Create short-form content clipping for Rig Directors, an AI animation tool for Roblox developers. Easy Virality. Earn Big.\n\n",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.5,
-          "min_payout": 2.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.8,
-          "min_payout": 1.2,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": []
-      },
-      "score": 0.745
-    },
-    {
-      "source": "contentrewards",
       "id": "0afd04db-e183-4411-9957-0b890ef272b5",
       "url": "https://contentrewards.com/c/campaigns/0afd04db-e183-4411-9957-0b890ef272b5",
       "title": "Call of Duty MW4 عربي V2",
@@ -963,7 +914,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 10505.76,
+      "budget_left": 10498.45,
       "creators": 113,
       "submissions": 950,
       "requires_application": false,
@@ -996,6 +947,55 @@
     },
     {
       "source": "contentrewards",
+      "id": "bd74e532-4a7c-4da7-9d25-76a99142b79b",
+      "url": "https://contentrewards.com/c/campaigns/bd74e532-4a7c-4da7-9d25-76a99142b79b",
+      "title": "Roblox App Clipping | Rig Directors",
+      "brand": "ClipScales",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "⁦$0.80–$2⁩",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 582.8399999999999,
+      "creators": 58,
+      "submissions": 233,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795572410000,
+      "description": "Create short-form content clipping for Rig Directors, an AI animation tool for Roblox developers. Easy Virality. Earn Big.\n\n",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 2.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.8,
+          "min_payout": 1.2,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.72
+    },
+    {
+      "source": "contentrewards",
       "id": "b1f0f5bb-2b6e-4dad-a816-80e21ef45616",
       "url": "https://contentrewards.com/c/campaigns/b1f0f5bb-2b6e-4dad-a816-80e21ef45616",
       "title": "Toy Store 🧸",
@@ -1012,7 +1012,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 3254.7,
+      "budget_left": 3249.22,
       "creators": 7,
       "submissions": 16,
       "requires_application": true,
@@ -1062,7 +1062,7 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 923.6199999999999,
+      "budget_left": 914.46,
       "creators": 28,
       "submissions": 165,
       "requires_application": false,
@@ -1091,7 +1091,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.507
+      "score": 0.505
     },
     {
       "source": "contentrewards",
@@ -1111,7 +1111,7 @@
       "rate_label": "$1.30",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1030.7,
+      "budget_left": 1006.6400000000001,
       "creators": 30,
       "submissions": 67,
       "requires_application": false,
@@ -1140,7 +1140,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.293
+      "score": 0.29
     },
     {
       "source": "contentrewards",
@@ -1218,7 +1218,7 @@
       "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 758.31,
+      "budget_left": 758.3,
       "creators": 59,
       "submissions": 105,
       "requires_application": false,
