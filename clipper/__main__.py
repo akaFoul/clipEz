@@ -119,7 +119,7 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     log(f"first pass: {len(clips)} candidates ({how})")
 
     # Download each candidate with some padding so the second pass can trim in either direction.
-    pad_a, pad_b = 4.0, 6.0
+    pad_a, pad_b = 4.0, 14.0
     cands = []
     for i, c in enumerate(clips, 1):
         a = max(0.0, c["start"] - pad_a)
@@ -152,7 +152,7 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     env = load_env()
     results = []
     for i, c in enumerate(final_clips, 1):
-        s, e = c["rel_start"], c["rel_end"]
+        s, e = c["rel_start"], snap_end(c["words"], c["rel_end"], c["length"])
         start_abs, end_abs = c["abs_start"] + s, c["abs_start"] + e
         tag = f"{vod['id']}_{int(start_abs)}"
         log(f"clip {i}/{len(final_clips)}: {hms(start_abs)}-{hms(end_abs)} score {c.get('score')} {c['hook']!r}")
@@ -181,6 +181,20 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     save_json(day / f"{vod['id']}.json", results)
     log(f"done in {int(time.time() - t0)} s")
     return results, how
+
+
+def snap_end(words: list[dict], end: float, limit: float, max_extend: float = 6.0) -> float:
+    """Move the end past the sentence in progress: keep extending while the next word follows
+    within 0.5 s, then add a short tail. Never more than max_extend seconds later."""
+    stop = min(limit, end + max_extend)
+    new_end = end
+    for w in words:
+        if w["end"] <= new_end:
+            continue
+        if w["start"] - new_end > 0.5 or w["end"] > stop:
+            break
+        new_end = w["end"]
+    return min(limit, new_end + 0.6)
 
 
 def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:

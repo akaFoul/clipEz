@@ -181,6 +181,9 @@ For every candidate decide:
 - Is there ONE clear arc: hook in the first 1-2 seconds -> build -> payoff? Trim "start"/"end" (seconds
   within that candidate's footage) to the tightest version of that arc: 15-40 s, no dead air at the
   start, end right after the payoff/reaction. If there is no real arc, set "keep": false.
+- Never end in the middle of a sentence, an action or a reaction: let the laugh/scream/punchline
+  finish, then end 0.5-1 s later. The footage runs past the first-pass idea on purpose, so extend
+  "end" when the moment continues. Ending too early is worse than ending 2 s late.
 - "score" 1-10: would a stranger stop scrolling and watch to the end? Be strict and compare the
   candidates with each other; 7+ only if you would bet on it.
 - "hook": on-screen title for the first 3 s, max 7 words, describes what really happens in THIS clip

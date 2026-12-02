@@ -3,8 +3,8 @@
 Layouts (picked automatically from face detection on sampled frames):
 - split:  a face cam that stays in one place -> face cam on top (1080x576), gameplay below (1080x1344)
 - crop:   a big, steady face (just-chatting / IRL) -> 9:16 crop centred on it
-- fit:    no reliable face cam -> full frame centred on a blurred copy of itself
-          (better than a wrong crop that shows no face)
+- fill:   no reliable face cam (e.g. a VTuber avatar) -> 9:16 crop of the gameplay that fills
+          the whole phone screen
 """
 from __future__ import annotations
 
@@ -69,7 +69,7 @@ def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
         raise RuntimeError("could not read video")
     found = np.array([b for b in boxes if b is not None])
     if len(found) < len(boxes) * 0.5:
-        return {"kind": "fit", "fw": fw, "fh": fh, "why": f"face in {len(found)}/{len(boxes)} frames"}
+        return {"kind": "fill", "fw": fw, "fh": fh, "cx": fw / 2, "why": f"face in {len(found)}/{len(boxes)} frames"}
     cx_all = found[:, 0] + found[:, 2] / 2
     cy_all = found[:, 1] + found[:, 3] / 2
     mx, my = np.median(cx_all), np.median(cy_all)
@@ -82,12 +82,12 @@ def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
         left = int(min(max(mx - cw / 2, 0), fw - cw))
         inside = ((cx_all > left + cw * 0.12) & (cx_all < left + cw * 0.88)).mean()
         if inside < 0.7:  # person moves too much for one fixed crop
-            return {"kind": "fit", "fw": fw, "fh": fh, "why": "full camera, subject moves a lot"}
+            return {"kind": "fill", "fw": fw, "fh": fh, "cx": float(mx), "why": "full camera, subject moves a lot"}
         return {"kind": "crop", "fw": fw, "fh": fh, "crop": (cw, fh, left, 0)}
     # Otherwise a face cam overlay: it sits still, so most detections must be near the median.
     steady = (np.abs(cx_all - mx) < fw * 0.06) & (np.abs(cy_all - my) < fh * 0.08)
     if steady.sum() < len(boxes) * 0.5:
-        return {"kind": "fit", "fw": fw, "fh": fh, "why": "face moves around (not a face cam)"}
+        return {"kind": "fill", "fw": fw, "fh": fh, "cx": fw / 2, "why": "face moves around (not a face cam)"}
     w, h = np.median(found[steady, 2]), np.median(found[steady, 3])
     # Small steady face = face cam overlay. Box it at the top band's aspect.
     # Leave room around the head: the box is at least 1.6x the face height (and 3x its width).
@@ -115,9 +115,12 @@ def _filter(lay: dict) -> tuple[str, int]:
     if lay["kind"] == "crop":
         cw, ch, cx, cy = lay["crop"]
         return f"[0:v]crop={cw}:{ch}:{cx}:{cy},scale={W}:{H}[base]", 1380
-    return (f"[0:v]split=2[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-            f"boxblur=30:3,eq=brightness=-0.12[bg];[b]scale={W}:-2[fg];"
-            f"[bg][fg]overlay=(W-w)/2:(H-h)/2[base]"), 1450
+    # No usable face cam: fill the whole phone screen with a 9:16 crop of the gameplay
+    # (centred, where the action and crosshair usually are).
+    fw, fh = lay["fw"], lay["fh"]
+    cw = min(fw, int(fh * W / H) // 2 * 2)
+    left = int(min(max(lay.get("cx", fw / 2) - cw / 2, 0), fw - cw))
+    return f"[0:v]crop={cw}:{fh}:{left}:0,scale={W}:{H}[base]", 1380
 
 
 # ---------- subtitles ----------
