@@ -34,6 +34,16 @@ Locally: `pip install -r requirements-clipper.txt`, then
 
 Only clip VODs from campaigns that pay for clips, or creators who allow clipping.
 
+## TODO (later)
+
+- **Social-media source campaigns.** Some campaigns say "clip content from the creator's
+  socials" and give no streams. Pull the creator's own long posts and videos (YouTube uploads,
+  podcasts, X/Instagram videos) and recut them into new clips with our own hook and subtitles.
+  Never repost them as-is: reposts break the rules and don't get paid. Today the clipper only
+  falls back to the latest streams of linked Twitch/YouTube/Kick channels.
+- Run the clipper on a schedule (after the whole flow is automated).
+- Phase 2: auto-posting. Phase 3: campaign submission.
+
 ## Campaign finder
 
 Every day at about 09:30 IST a GitHub Actions job:
