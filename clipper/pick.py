@@ -92,15 +92,23 @@ def _transcript_text(segs: list[dict], loud_z=None, max_chars: int = 180_000) ->
     return text
 
 
-def _claude(prompt: str, model: str) -> str:
+def available() -> bool:
+    return bool(shutil.which("claude")) and bool(
+        os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")
+        or os.environ.get("CLIPPER_ALLOW_LOCAL_CLAUDE"))
+
+
+def _claude(prompt: str, model: str, cwd: str | None = None, read_files: bool = False) -> str:
     exe = shutil.which("claude")
     if not exe:
         raise RuntimeError("claude CLI not installed")
-    if not (os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")
-            or os.environ.get("CLIPPER_ALLOW_LOCAL_CLAUDE")):
+    if not available():
         raise RuntimeError("no CLAUDE_CODE_OAUTH_TOKEN")
-    p = subprocess.run([exe, "-p", "--output-format", "json", "--model", model, "--max-turns", "1"],
-                       input=prompt, capture_output=True, text=True, encoding="utf-8", timeout=900)
+    cmd = [exe, "-p", "--output-format", "json", "--model", model]
+    # Reading images needs the Read tool and a turn per file; nothing else is allowed.
+    cmd += ["--allowedTools", "Read", "--max-turns", "60"] if read_files else ["--max-turns", "1"]
+    p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
+                       timeout=1500, cwd=cwd)
     if p.returncode != 0:
         raise RuntimeError(f"claude exited {p.returncode}: {p.stderr[-500:]}")
     return json.loads(p.stdout).get("result", "")
@@ -162,3 +170,76 @@ def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_
     except Exception as e:
         reason = str(e)
     return _validate(fallback(peaks, n), vod["duration"], min_len, max_len, n), f"signals only ({reason})"
+
+
+REFINE = """You are the final editor for vertical clips (YouTube Shorts / Reels / X) cut from a stream by
+{creators}. Below are {k} candidate clips. For each one you get the exact words spoken (seconds from the
+start of that candidate's footage) and frame images you MUST open with the Read tool before judging,
+so you know what is actually on screen.
+
+For every candidate decide:
+- Is there ONE clear arc: hook in the first 1-2 seconds -> build -> payoff? Trim "start"/"end" (seconds
+  within that candidate's footage) to the tightest version of that arc: 15-40 s, no dead air at the
+  start, end right after the payoff/reaction. If there is no real arc, set "keep": false.
+- "score" 1-10: would a stranger stop scrolling and watch to the end? Be strict and compare the
+  candidates with each other; 7+ only if you would bet on it.
+- "hook": on-screen title for the first 3 s, max 7 words, describes what really happens in THIS clip
+  (curiosity gap, no spoilers of the payoff, no emojis, no hashtags).
+- "caption": 1-2 short sentences that match exactly what is said and shown in THIS clip, naming the
+  creator(s). May use 1 emoji. No hashtags.
+- "why": one short sentence.
+Never invent things that are not in the words or frames. Follow the campaign rules: {rules}
+
+Reply with ONLY a JSON object:
+{{"clips": [{{"id": 1, "keep": true, "score": 0, "start": 0, "end": 0, "hook": "", "caption": "", "why": ""}}]}}
+
+CANDIDATES:
+{blocks}
+"""
+
+
+def _words_text(words: list[dict]) -> str:
+    lines, cur, t0 = [], [], None
+    for w in words:
+        if t0 is None:
+            t0 = w["start"]
+        cur.append(w["word"])
+        if w["end"] - t0 >= 2.5:
+            lines.append(f"  [{t0:5.1f}s] {' '.join(cur)}")
+            cur, t0 = [], None
+    if cur:
+        lines.append(f"  [{t0:5.1f}s] {' '.join(cur)}")
+    return "\n".join(lines) or "  (no speech)"
+
+
+def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, min_score: float,
+           n: int) -> tuple[list[dict], str]:
+    """Second pass with real footage. Each cand: id, words (relative), frames [(path, t)], length,
+    and the first-pass hook/caption/score. Returns the kept clips with relative start/end."""
+    blocks = []
+    for c in cands:
+        fr = "\n".join(f"  frame at {t:4.1f}s: {p.relative_to(workdir).as_posix()}"
+                       for p, t in c["frames"])
+        blocks.append(f"### Candidate {c['id']} (footage length {c['length']:.0f}s; first-pass idea: "
+                      f"\"{c.get('hook', '')}\" - {c.get('why', '')})\nFRAMES:\n{fr}\nWORDS:\n{_words_text(c['words'])}")
+    prompt = REFINE.format(creators=creators or "the streamer", k=len(cands),
+                           rules=(rules or "(none)")[:1500], blocks="\n\n".join(blocks))
+    out = _parse(_claude(prompt, model, cwd=str(workdir), read_files=True))
+    by_id = {c["id"]: c for c in cands}
+    kept = []
+    for r in out:
+        c = by_id.get(r.get("id"))
+        if not c or not r.get("keep", True):
+            continue
+        try:
+            s, e, score = float(r["start"]), float(r["end"]), float(r.get("score") or 0)
+        except (KeyError, TypeError, ValueError):
+            continue
+        s, e = max(0.0, s), min(c["length"], e)
+        if score < min_score or e - s < 12:
+            continue
+        kept.append({**c, "rel_start": s, "rel_end": e, "score": score,
+                     "hook": str(r.get("hook", ""))[:60], "caption": str(r.get("caption", ""))[:300],
+                     "why": str(r.get("why", ""))[:200]})
+    kept.sort(key=lambda c: c["score"], reverse=True)
+    return kept[:n], f"refined with frames: kept {min(len(kept), n)} of {len(cands)}"

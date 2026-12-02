@@ -108,34 +108,70 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     log(f"signals: {len(loud)} s audio, {len(msgs)} chat messages, {len(peaks)} peaks")
 
     done = load_json(CLIPPED, {}).get(source.clean_url(vod_url), {}).get("clips", [])
+    use_refine = pick.available() and cfg["refine"]
+    pool = cfg["candidate_pool"] if use_refine else n
     clips, how = pick.choose(segs=segs, peaks=[p for p in peaks if not any(d["start"] <= p["t"] <= d["end"] for d in done)],
                              vod=vod, campaign=(camp or {}).get("title"), rules_text=(camp or {}).get("rules_text"),
-                             creators=creator, n=n, min_len=cfg["min_len"], max_len=cfg["max_len"],
+                             creators=creator, n=pool, min_len=cfg["min_len"], max_len=cfg["max_len"],
                              model=cfg["claude_model"], loud_z=signals._z(loud, 3),
-                             min_score=cfg["min_score"])
+                             min_score=cfg["min_score"] - (1 if use_refine else 0))
     clips = [c for c in clips if not any(c["start"] < d["end"] and c["end"] > d["start"] for d in done)]
-    log(f"picked {len(clips)} moments ({how})")
+    log(f"first pass: {len(clips)} candidates ({how})")
+
+    # Download each candidate with some padding so the second pass can trim in either direction.
+    pad_a, pad_b = 4.0, 6.0
+    cands = []
+    for i, c in enumerate(clips, 1):
+        a = max(0.0, c["start"] - pad_a)
+        b = min(vod["duration"] or c["end"] + pad_b, c["end"] + pad_b)
+        sec = source.section(vod_url, a, b, work / f"sec_{vod['id']}_{int(a)}")
+        words = transcribe.words(sec, cfg["subtitle_model"])
+        length = b - a
+        fr_dir = work / f"frames_{i}"
+        fr = render.frames(sec, 0.5, length - 0.5, fr_dir, cfg["frames_per_candidate"]) if use_refine else []
+        times = [0.5 + (length - 1) * (k + 0.5) / max(len(fr), 1) for k in range(len(fr))]
+        cands.append({**c, "id": i, "sec": sec, "abs_start": a, "length": length, "words": words,
+                      "frames": list(zip(fr, times)), "rel_start": c["start"] - a, "rel_end": c["end"] - a})
+        log(f"candidate {i}: {hms(c['start'])}-{hms(c['end'])} score {c.get('score')} {c['hook']!r}")
+
+    if use_refine and cands:
+        try:
+            final_clips, how2 = pick.refine(cands, work, creator or vod["uploader"], (camp or {}).get("rules_text", ""),
+                                            cfg["claude_model"], cfg["min_score"], n)
+            how = f"{how}; {how2}"
+        except Exception as e:  # keep the first-pass picks if the second pass fails
+            log(f"second pass failed: {e}")
+            final_clips = sorted(cands, key=lambda c: float(c.get("score") or 0), reverse=True)[:n]
+            how = f"{how}; second pass failed"
+    else:
+        final_clips = cands[:n]
+    log(f"final: {len(final_clips)} clips ({how})")
 
     day = OUT / dt.date.today().isoformat()
     day.mkdir(parents=True, exist_ok=True)
     env = load_env()
     results = []
-    for i, c in enumerate(clips, 1):
-        tag = f"{vod['id']}_{int(c['start'])}"
-        log(f"clip {i}/{len(clips)}: {hms(c['start'])}-{hms(c['end'])} {c['hook']!r}")
-        sec = source.section(vod_url, c["start"], c["end"], work / f"sec_{tag}")
-        words = transcribe.words(sec, cfg["subtitle_model"])
+    for i, c in enumerate(final_clips, 1):
+        s, e = c["rel_start"], c["rel_end"]
+        start_abs, end_abs = c["abs_start"] + s, c["abs_start"] + e
+        tag = f"{vod['id']}_{int(start_abs)}"
+        log(f"clip {i}/{len(final_clips)}: {hms(start_abs)}-{hms(end_abs)} score {c.get('score')} {c['hook']!r}")
+        words = [{**w, "start": w["start"] - s, "end": w["end"] - s} for w in c["words"]
+                 if w["end"] > s and w["start"] < e]
         final = day / f"{tag}.mp4"
-        lay = render.render(sec, words, c["hook"], final)
+        lay = render.render(c["sec"], words, c["hook"], final, ss=s, to=e)
         hashtags = " ".join((camp or {}).get("hashtags", []) or cfg["default_hashtags"])
         caption = f"{c['caption']}\n\n{hashtags}".strip()
-        rec = {**c, "file": str(final.relative_to(ROOT)), "layout": lay["kind"], "caption_full": caption,
-               "vod": source.clean_url(vod_url), "campaign": (camp or {}).get("id"), "how": how,
-               "size_mb": round(final.stat().st_size / 2**20, 1)}
+        rec = {k: v for k, v in c.items() if k in ("score", "hook", "caption", "why")}
+        rec.update({"start": round(start_abs, 1), "end": round(end_abs, 1), "file": str(final.relative_to(ROOT)),
+                    "layout": lay["kind"], "layout_note": lay.get("why"), "caption_full": caption,
+                    "vod": source.clean_url(vod_url), "campaign": (camp or {}).get("id"), "how": how,
+                    "size_mb": round(final.stat().st_size / 2**20, 1)})
         results.append(rec)
         if send:
-            deliver(rec, i, len(clips), camp, env)
-        sec.unlink(missing_ok=True)
+            deliver(rec, i, len(final_clips), camp, env)
+    for c in cands:
+        c["sec"].unlink(missing_ok=True)
 
     state = load_json(CLIPPED, {})
     entry = state.setdefault(source.clean_url(vod_url), {"title": vod["title"], "clips": []})
@@ -172,6 +208,7 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
 
 CFG = {"scan_model": "base.en", "subtitle_model": "small.en", "claude_model": "sonnet",
        "min_len": 15, "max_len": 45, "min_score": 6, "max_vods_per_run": 3,
+       "refine": True, "candidate_pool": 6, "frames_per_candidate": 5,
        "default_hashtags": ["#twitch", "#streamer", "#gaming", "#clips"]}
 
 

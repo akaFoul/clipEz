@@ -1,12 +1,14 @@
 """Turn a 16:9 stream section into a 1080x1920 clip with burned-in subtitles.
 
 Layouts (picked automatically from face detection on sampled frames):
-- split:  small face cam found -> face cam on top (1080x640), gameplay below (1080x1280)
-- crop:   big face (just-chatting / IRL) -> 9:16 crop that follows the face
-- fit:    no face -> full frame centred on a blurred copy of itself
+- split:  a face cam that stays in one place -> face cam on top (1080x576), gameplay below (1080x1344)
+- crop:   a big, steady face (just-chatting / IRL) -> 9:16 crop centred on it
+- fit:    no reliable face cam -> full frame centred on a blurred copy of itself
+          (better than a wrong crop that shows no face)
 """
 from __future__ import annotations
 
+import urllib.request
 from pathlib import Path
 
 import cv2
@@ -15,57 +17,93 @@ import numpy as np
 from .tools import ffmpeg, run
 
 W, H = 1080, 1920
-TOP_H = 640  # face cam band in split layout
+TOP_H = 576  # face cam band in split layout (10% smaller than the first version)
 FONT = "DejaVu Sans"
+ROOT = Path(__file__).resolve().parent.parent
+YUNET_URL = ("https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/"
+             "face_detection_yunet_2023mar.onnx")
 
 
-# ---------- layout ----------
+# ---------- face detection ----------
 
-def _faces(video: Path, samples: int = 12) -> tuple[list[tuple[int, int, int, int]], int, int]:
+def _yunet():
+    model = ROOT / ".models" / "face_detection_yunet_2023mar.onnx"
+    if not model.exists():
+        model.parent.mkdir(exist_ok=True)
+        urllib.request.urlretrieve(YUNET_URL, model)
+    return cv2.FaceDetectorYN.create(str(model), "", (320, 320), score_threshold=0.75, nms_threshold=0.3)
+
+
+def _faces(video: Path, ss: float, to: float | None, samples: int = 24):
+    """Best real-face box per sampled frame (None where no face)."""
     cap = cv2.VideoCapture(str(video))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 1
     fw, fh = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-    det = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-    found = []
+    a = int(ss * fps)
+    b = min(n, int(to * fps)) if to else n
+    det = _yunet()
+    scale = 640 / max(fw, 1)  # detect on a 640-wide copy: fast and plenty for face cams
+    sw, sh = int(fw * scale), int(fh * scale)
+    det.setInputSize((sw, sh))
+    boxes = []
     for k in range(samples):
-        cap.set(cv2.CAP_PROP_POS_FRAMES, int(n * (k + 0.5) / samples))
+        cap.set(cv2.CAP_PROP_POS_FRAMES, a + int((b - a) * (k + 0.5) / samples))
         ok, frame = cap.read()
         if not ok:
+            boxes.append(None)
             continue
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        fs = det.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=6, minSize=(max(24, fh // 40),) * 2)
-        if len(fs):
-            found.append(tuple(int(v) for v in max(fs, key=lambda f: f[2] * f[3])))
+        _, faces = det.detect(cv2.resize(frame, (sw, sh)))
+        if faces is None or not len(faces):
+            boxes.append(None)
+            continue
+        x, y, w, h = (faces[np.argmax(faces[:, 2] * faces[:, 3])][:4] / scale).tolist()
+        boxes.append((x, y, w, h))
     cap.release()
-    return found, fw, fh
+    return boxes, fw, fh
 
 
-def layout(video: Path) -> dict:
-    faces, fw, fh = _faces(video)
+def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
+    boxes, fw, fh = _faces(video, ss, to)
     if not fw or not fh:
         raise RuntimeError("could not read video")
-    if len(faces) < 4:
-        return {"kind": "fit", "fw": fw, "fh": fh}
-    arr = np.array(faces)
-    x, y, w, h = (int(v) for v in np.median(arr, axis=0))
-    cx = x + w / 2
-    if w > fw * 0.12:  # face fills a lot of the frame: camera-only content
+    found = np.array([b for b in boxes if b is not None])
+    if len(found) < len(boxes) * 0.5:
+        return {"kind": "fit", "fw": fw, "fh": fh, "why": f"face in {len(found)}/{len(boxes)} frames"}
+    cx_all = found[:, 0] + found[:, 2] / 2
+    cy_all = found[:, 1] + found[:, 3] / 2
+    mx, my = np.median(cx_all), np.median(cy_all)
+    # Full-screen camera (just chatting / IRL): a big face, or one near the middle of the frame.
+    # Measured: full camera ~11% of frame width at x=0.50; face cam overlay ~8% in a corner.
+    w_med = np.median(found[:, 2])
+    centred = 0.3 < mx / fw < 0.7 and 0.15 < my / fh < 0.75
+    if w_med >= fw * 0.095 or centred:
         cw = int(fh * W / H) // 2 * 2
-        left = int(min(max(cx - cw / 2, 0), fw - cw))
+        left = int(min(max(mx - cw / 2, 0), fw - cw))
+        inside = ((cx_all > left + cw * 0.12) & (cx_all < left + cw * 0.88)).mean()
+        if inside < 0.7:  # person moves too much for one fixed crop
+            return {"kind": "fit", "fw": fw, "fh": fh, "why": "full camera, subject moves a lot"}
         return {"kind": "crop", "fw": fw, "fh": fh, "crop": (cw, fh, left, 0)}
-    # Small face = face cam overlay. Box it generously, at the top band's aspect.
-    bw = int(min(fw, w * 2.7)) // 2 * 2
+    # Otherwise a face cam overlay: it sits still, so most detections must be near the median.
+    steady = (np.abs(cx_all - mx) < fw * 0.06) & (np.abs(cy_all - my) < fh * 0.08)
+    if steady.sum() < len(boxes) * 0.5:
+        return {"kind": "fit", "fw": fw, "fh": fh, "why": "face moves around (not a face cam)"}
+    w, h = np.median(found[steady, 2]), np.median(found[steady, 3])
+    # Small steady face = face cam overlay. Box it at the top band's aspect.
+    # Leave room around the head: the box is at least 1.6x the face height (and 3x its width).
+    bh = max(h * 1.6, w * 3.0 * TOP_H / W)
+    bw = int(min(fw, bh * W / TOP_H)) // 2 * 2
     bh = int(min(fh, bw * TOP_H / W)) // 2 * 2
-    bx = int(min(max(cx - bw / 2, 0), fw - bw))
-    by = int(min(max(y + h / 2 - bh * 0.45, 0), fh - bh))
-    gw = int(fh * W / (H - TOP_H)) // 2 * 2  # gameplay crop for the 1080x1280 band
-    gw = min(gw, fw)
+    bx = int(min(max(mx - bw / 2, 0), fw - bw))
+    by = int(min(max(my - bh * 0.45, 0), fh - bh))
+    gw = min(int(fh * W / (H - TOP_H)) // 2 * 2, fw)  # gameplay crop for the bottom band
     gx = (fw - gw) // 2
     return {"kind": "split", "fw": fw, "fh": fh, "cam": (bw, bh, bx, by), "game": (gw, fh, gx, 0)}
 
 
 def _filter(lay: dict) -> tuple[str, int]:
-    """ffmpeg filtergraph producing [base]; returns (graph, subtitle_y)."""
+    """ffmpeg filtergraph producing [base]; returns (graph, subtitle_y). The hook title goes on the
+    seam between the bands in split layout (so it doesn't cover the face), at the top otherwise."""
     if lay["kind"] == "split":
         bw, bh, bx, by = lay["cam"]
         gw, gh, gx, gy = lay["game"]
@@ -73,7 +111,7 @@ def _filter(lay: dict) -> tuple[str, int]:
              f"crop={W}:{TOP_H}[top];"
              f"[0:v]crop={gw}:{gh}:{gx}:{gy},scale={W}:{H - TOP_H}:force_original_aspect_ratio=increase,"
              f"crop={W}:{H - TOP_H}[bot];[top][bot]vstack=inputs=2[base]")
-        return g, TOP_H + 260
+        return g, TOP_H + 280
     if lay["kind"] == "crop":
         cw, ch, cx, cy = lay["crop"]
         return f"[0:v]crop={cw}:{ch}:{cx}:{cy},scale={W}:{H}[base]", 1380
@@ -86,14 +124,15 @@ def _filter(lay: dict) -> tuple[str, int]:
 
 def _ts(t: float) -> str:
     t = max(t, 0)
-    return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+    cs = int(round(t * 100))
+    return f"{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}"
 
 
 def _esc(s: str) -> str:
     return s.replace("\\", "").replace("{", "(").replace("}", ")")
 
 
-def write_ass(words: list[dict], hook: str, sub_y: int, path: Path) -> None:
+def write_ass(words: list[dict], hook: str, sub_y: int, path: Path, hook_y: int | None = None) -> None:
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -110,7 +149,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
     if hook:
-        ev.append(f"Dialogue: 1,{_ts(0)},{_ts(3.2)},Hook,,0,0,0,,{{\\fad(0,250)}}{_esc(hook.upper())}")
+        pos = f"\\an5\\pos({W // 2},{hook_y})" if hook_y else ""
+        ev.append(f"Dialogue: 1,{_ts(0)},{_ts(3.2)},Hook,,0,0,0,,{{{pos}\\fad(0,250)}}{_esc(hook.upper())}")
     # Group words into short chunks (max 3 words / 16 chars); highlight the word being said.
     chunks, cur = [], []
     for w in words:
@@ -121,27 +161,50 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         cur.append(w)
     if cur:
         chunks.append(cur)
+    # One event per spoken word; every event ends exactly when the next one starts, so two
+    # subtitle lines are never on screen together (no lingering previous sentence).
+    subs = []
     for ch in chunks:
         for i, w in enumerate(ch):
-            end = ch[i + 1]["start"] if i + 1 < len(ch) else w["end"] + 0.15
             text = " ".join(
                 ("{\\c&H00E5FF&\\fscx108\\fscy108}" + _esc(x["word"].upper()) + "{\\r}") if j == i
                 else _esc(x["word"].upper()) for j, x in enumerate(ch))
-            ev.append(f"Dialogue: 0,{_ts(w['start'])},{_ts(end)},Sub,,0,0,0,,{{\\pos({W // 2},{sub_y})}}{text}")
+            end = ch[i + 1]["start"] if i + 1 < len(ch) else w["end"] + 0.12
+            subs.append([w["start"], end, text])
+    for k in range(len(subs) - 1):
+        subs[k][1] = min(subs[k][1], subs[k + 1][0])
+    for s, e, text in subs:
+        if e - s >= 0.02:
+            ev.append(f"Dialogue: 0,{_ts(s)},{_ts(e)},Sub,,0,0,0,,{{\\pos({W // 2},{sub_y})}}{text}")
     path.write_text(head + "\n".join(ev) + "\n", encoding="utf8")
 
 
 # ---------- render ----------
 
-def render(src: Path, words: list[dict], hook: str, out: Path) -> dict:
-    lay = layout(src)
+def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to: float | None = None) -> dict:
+    """Render [ss, to] of src. `words` must already be relative to ss."""
+    lay = layout(src, ss, to)
     graph, sub_y = _filter(lay)
     ass = out.with_suffix(".ass")
-    write_ass(words, hook, sub_y, ass)
+    write_ass(words, hook, sub_y, ass, hook_y=TOP_H if lay["kind"] == "split" else None)
     # Run from the clip's folder so the ass= path needs no Windows drive-letter escaping.
     graph += f";[base]ass={ass.name}[v]"
-    run([ffmpeg(), "-y", "-v", "error", "-i", str(src.resolve()), "-filter_complex", graph,
+    trim = ["-ss", f"{ss:.2f}"] + (["-to", f"{to:.2f}"] if to else [])
+    run([ffmpeg(), "-y", "-v", "error", *trim, "-i", str(src.resolve()), "-filter_complex", graph,
          "-map", "[v]", "-map", "0:a:0?", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
          "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
          "-movflags", "+faststart", out.name], cwd=str(out.parent))
-    return {k: v for k, v in lay.items() if k in ("kind", "cam", "game", "crop")}
+    return {k: v for k, v in lay.items() if k in ("kind", "cam", "game", "crop", "why")}
+
+
+def frames(src: Path, ss: float, to: float, outdir: Path, n: int = 5) -> list[Path]:
+    """n evenly spaced 640px JPEG frames from [ss, to], for Claude to look at."""
+    outdir.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for k in range(n):
+        t = ss + (to - ss) * (k + 0.5) / n
+        p = outdir / f"f{k}.jpg"
+        run([ffmpeg(), "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", str(src.resolve()), "-frames:v", "1",
+             "-vf", "scale=640:-2", "-q:v", "4", str(p.resolve())])
+        paths.append(p)
+    return paths
