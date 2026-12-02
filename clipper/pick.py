@@ -38,14 +38,23 @@ Two kinds of moments go viral; look for BOTH with equal effort:
 Either way: the clip needs a clear payoff (the joke lands, the play resolves, the take is fully
 stated and justified) and must make sense with zero context about the stream or the people.
 
+Our channel is gaming-first. If this stream has gameplay, make at least half of your candidates gameplay
+moments: great plays, clutches, outplays, big fails, rage, funny game events, reactions to something that
+happened in the game. In the transcript these show up as game callouts ("he's one HP", "no way he
+flashed", "let's go"), sudden shouting, teammates yelling, or chat-spike/🔊 lines while playing. A
+quiet streamer can make a great play with little reaction, so a gameplay line with a big chat or
+replay signal is worth a candidate even when the words are calm. Talking moments still count when
+they are strong; don't fill the list with weak gameplay either.
+
 NEVER pick (score these 1-3 if they appear): stream intros and "are we live", setting up, tech/audio/
 mic problems, reading chat or donations, talking about schedules, sponsors or merch, loading screens,
 waiting in lobbies, explaining rules or menus, small talk with no opinion, story or joke in it,
 anything from the first 8 minutes unless it is truly exceptional.
 
 Hard rules:
-- Each clip is {min_len}-{max_len} seconds; 20-35 s is ideal. Start 1-2 s before the hook/setup,
-  end right after the payoff. No slow build-ups.
+- Each clip is {min_len}-{max_len} seconds. Quick moments (a reaction, a play, a one-liner) work best at
+  20-45 s; a story, rant or long play may run up to {max_len} s only when every second earns its place.
+  Start 1-2 s before the hook/setup, end right after the payoff. No slow build-ups.
 - Clips must not overlap and must come from the transcript time range.
 - Follow the campaign rules below (e.g. who must be on screen, what content is allowed).
 - No negative or hateful framing of the creators.
@@ -246,7 +255,8 @@ bold, clear and complete? Is the advice concrete? Does the story pay off? A quie
 
 For every candidate decide:
 - Is there ONE clear arc: hook in the first 1-2 seconds -> build -> payoff? Trim "start"/"end" (seconds
-  within that candidate's footage) to the tightest version of that arc: 15-40 s, no dead air at the
+  within that candidate's footage) to the tightest version of that arc: 15-{max_len} s (quick moments
+  20-45 s; only a story, rant or long play that needs it runs longer), no dead air at the
   start, end right after the payoff/reaction. For a hot take, start on the bold claim and end once it is
   fully argued. If there is no real arc, set "keep": false.
 - Never end in the middle of a sentence, an action or a reaction: let the laugh/scream/punchline
@@ -258,7 +268,11 @@ For every candidate decide:
 - "type": one of "reaction", "funny", "hot_take", "advice", "story", "rant", "skill".
 - "hook": title shown on screen for the whole clip, max 7 words, describes what really happens in THIS clip
   (reactions: curiosity gap, no spoilers of the payoff; talking moments: the take itself, sharpened).
-  No emojis, no hashtags.
+  No emojis, no hashtags. Every fact in it (objects, numbers, names, what happened) must be exactly what
+  is said or shown: if she says "heat-seeking binoculars", never write "drone". Re-read the words
+  before you write it; when unsure, keep the title more general instead of guessing a detail.
+- When a gameplay moment and a talking moment are about equally good, score the gameplay one higher:
+  the channel is gaming-first.
 - "caption": 1-2 short sentences that match exactly what is said and shown in THIS clip, naming the
   creator(s). May use 1 emoji. No hashtags. For hot takes, end with a short question for the comments.
 - "why": one short sentence.
@@ -287,7 +301,8 @@ def _words_text(words: list[dict]) -> str:
 
 
 def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, min_score: float,
-           n: int, maybe_score: float | None = None, max_maybe: int = 0) -> tuple[list[dict], str]:
+           n: int, maybe_score: float | None = None, max_maybe: int = 0,
+           max_len: int = 90) -> tuple[list[dict], str]:
     """Second pass with real footage. Each cand: id, words (relative), frames [(path, t)], length,
     and the first-pass hook/caption/score. Returns the kept clips with relative start/end.
 
@@ -300,7 +315,7 @@ def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, mi
                        for p, t in c["frames"])
         blocks.append(f"### Candidate {c['id']} (footage length {c['length']:.0f}s; first-pass idea: "
                       f"\"{c.get('hook', '')}\" - {c.get('why', '')})\nFRAMES:\n{fr}\nWORDS:\n{_words_text(c['words'])}")
-    prompt = REFINE.format(creators=creators or "the streamer", k=len(cands),
+    prompt = REFINE.format(creators=creators or "the streamer", k=len(cands), max_len=max_len,
                            rules=(rules or "(none)")[:1500], blocks="\n\n".join(blocks))
     out = _parse(_claude(prompt, model, cwd=str(workdir), read_files=True))
     by_id = {c["id"]: c for c in cands}

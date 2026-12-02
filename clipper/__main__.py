@@ -195,7 +195,8 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
         try:
             final_clips, how2 = pick.refine(cands, work, creator or vod["uploader"], (camp or {}).get("rules_text", ""),
                                             cfg["claude_model"], cfg["min_score"], n,
-                                            maybe_score=cfg["maybe_score"], max_maybe=cfg["max_maybe"])
+                                            maybe_score=cfg["maybe_score"], max_maybe=cfg["max_maybe"],
+                                            max_len=cfg["max_len"])
             how = f"{how}; {how2}"
         except Exception as e:  # keep the first-pass picks if the second pass fails
             log(f"second pass failed: {e}")
@@ -302,7 +303,7 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
 
 
 CFG = {"scan_model": "base.en", "subtitle_model": "small.en", "claude_model": "sonnet",
-       "min_len": 15, "max_len": 45, "min_score": 6, "maybe_score": 5, "max_maybe": 2,
+       "min_len": 15, "max_len": 90, "min_score": 6, "maybe_score": 5, "max_maybe": 2,
        "campaigns_per_run": 3, "vods_per_campaign": 2,
        "refine": True, "fresh_hours": 48, "candidate_pool": 6, "frames_per_candidate": 5,
        "default_hashtags": ["#twitch", "#streamer", "#gaming", "#clips"]}
