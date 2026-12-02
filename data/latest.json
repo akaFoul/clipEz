@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "us": [
     {
       "source": "contentrewards",
@@ -145,8 +145,8 @@
       "pool": 25000.0,
       "budget_total": 25000,
       "budget_left": 25000,
-      "creators": 1830,
-      "submissions": 12137,
+      "creators": 1851,
+      "submissions": 12288,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794341417000,
@@ -184,7 +184,7 @@
           "https://www.youtube.com/@createownruneverything"
         ]
       },
-      "score": 2.162
+      "score": 2.138
     },
     {
       "source": "contentrewards",
@@ -254,9 +254,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12418.39,
-      "creators": 32,
-      "submissions": 62,
+      "budget_left": 12345.92,
+      "creators": 38,
+      "submissions": 76,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795384259000,
@@ -283,7 +283,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.762
+      "score": 1.731
     },
     {
       "source": "contentrewards",
@@ -304,9 +304,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4390.65,
-      "creators": 15,
-      "submissions": 218,
+      "budget_left": 4389.13,
+      "creators": 16,
+      "submissions": 219,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1790894296000,
@@ -333,7 +333,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.524
+      "score": 1.519
     },
     {
       "source": "contentrewards",
@@ -353,7 +353,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 8000,
-      "budget_left": 7221.37,
+      "budget_left": 7220.43,
       "creators": 27,
       "submissions": 34,
       "requires_application": false,
@@ -403,9 +403,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 2112.02,
-      "creators": 56,
-      "submissions": 60,
+      "budget_left": 2243.13,
+      "creators": 51,
+      "submissions": 54,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795655848000,
@@ -426,7 +426,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.379
+      "score": 1.441
     },
     {
       "source": "contentrewards",
@@ -444,7 +444,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4353.65,
+      "budget_left": 4353.3,
       "creators": 8,
       "submissions": 10,
       "requires_application": false,
@@ -522,6 +522,56 @@
     },
     {
       "source": "contentrewards",
+      "id": "bec622f6-681c-4243-a60d-d3463c7c746d",
+      "url": "https://contentrewards.com/c/campaigns/bec622f6-681c-4243-a60d-d3463c7c746d",
+      "title": "Gameful",
+      "brand": "BloxClips",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 4993.18,
+      "creators": 1,
+      "submissions": 2,
+      "requires_application": true,
+      "verified": true,
+      "launched_ms": 1795661424000,
+      "description": "Make your own videos about Roblox trading, item values and the community around your game, show Gameful in them, and get your viewers to use gameful.com.",
+      "max_payout": 200.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 200.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 200.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": []
+      },
+      "score": 1.096
+    },
+    {
+      "source": "contentrewards",
       "id": "098c2c7a-a338-4638-a53f-3de82008151c",
       "url": "https://contentrewards.com/c/campaigns/098c2c7a-a338-4638-a53f-3de82008151c",
       "title": "RoAutomation (Roblox)",
@@ -538,9 +588,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1249.77,
-      "creators": 128,
-      "submissions": 373,
+      "budget_left": 1251.67,
+      "creators": 129,
+      "submissions": 367,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795502792000,
@@ -567,7 +617,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.995
+      "score": 0.994
     },
     {
       "source": "contentrewards",
@@ -587,9 +637,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 1463,
-      "budget_left": 1463,
-      "creators": 0,
-      "submissions": 0,
+      "budget_left": 1460.8,
+      "creators": 1,
+      "submissions": 1,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795457043000,
@@ -616,65 +666,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.908
-    },
-    {
-      "source": "contentrewards",
-      "id": "73b97c7d-37aa-4ba3-9e2a-be2b93458a2a",
-      "url": "https://contentrewards.com/c/campaigns/73b97c7d-37aa-4ba3-9e2a-be2b93458a2a",
-      "title": "$1,700 Marlon Clipping Campaign",
-      "brand": "Reach",
-      "category": "Streamer",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 0.75,
-      "rate_label": "$0.75",
-      "pool": 0,
-      "budget_total": 1700,
-      "budget_left": 1700,
-      "creators": 0,
-      "submissions": 0,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1795982936000,
-      "description": "Get paid to clip content from the Marlon x Whop originals video ⬇️\n\nhttps://www.youtube.com/watch?v=MgXKzk8u6ng\n\nRules & Requirements: https://reachclipping.com/MarlonWHOP",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 0.75,
-          "min_payout": 7.5,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.75,
-          "min_payout": 7.5,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 0.75,
-      "rules": {
-        "rules_url": "https://reachclipping.com/MarlonWHOP",
-        "source_links": [
-          "https://www.youtube.com/watch?v=MgXKzk8u6ng"
-        ],
-        "min_views": 10000,
-        "audience_rule": "50% native English",
-        "no_ai_generated": true,
-        "submit_within": "30 minutes",
-        "hashtags": [
-          "#Marlon"
-        ]
-      },
-      "score": 0.821
+      "score": 0.904
     },
     {
       "source": "contentrewards",
@@ -694,9 +686,9 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1383.94,
-      "creators": 335,
-      "submissions": 2855,
+      "budget_left": 1373.13,
+      "creators": 337,
+      "submissions": 2899,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1791245014000,
@@ -723,56 +715,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.802
-    },
-    {
-      "source": "contentrewards",
-      "id": "bd74e532-4a7c-4da7-9d25-76a99142b79b",
-      "url": "https://contentrewards.com/c/campaigns/bd74e532-4a7c-4da7-9d25-76a99142b79b",
-      "title": "Roblox App Clipping | Rig Directors",
-      "brand": "ClipScales",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "⁦$0.80–$2⁩",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 625.6,
-      "creators": 51,
-      "submissions": 218,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1795572410000,
-      "description": "Create short-form content clipping for Rig Directors, an AI animation tool for Roblox developers. Easy Virality. Earn Big.\n\n",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.5,
-          "min_payout": 2.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.8,
-          "min_payout": 1.2,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": []
-      },
-      "score": 0.761
+      "score": 0.797
     },
     {
       "source": "contentrewards",
@@ -832,6 +775,55 @@
     },
     {
       "source": "contentrewards",
+      "id": "bd74e532-4a7c-4da7-9d25-76a99142b79b",
+      "url": "https://contentrewards.com/c/campaigns/bd74e532-4a7c-4da7-9d25-76a99142b79b",
+      "title": "Roblox App Clipping | Rig Directors",
+      "brand": "ClipScales",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "⁦$0.80–$2⁩",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 619.51,
+      "creators": 56,
+      "submissions": 229,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795572410000,
+      "description": "Create short-form content clipping for Rig Directors, an AI animation tool for Roblox developers. Easy Virality. Earn Big.\n\n",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 2.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.8,
+          "min_payout": 1.2,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.747
+    },
+    {
+      "source": "contentrewards",
       "id": "0afd04db-e183-4411-9957-0b890ef272b5",
       "url": "https://contentrewards.com/c/campaigns/0afd04db-e183-4411-9957-0b890ef272b5",
       "title": "Call of Duty MW4 عربي V2",
@@ -848,9 +840,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 10826.79,
-      "creators": 111,
-      "submissions": 934,
+      "budget_left": 10509.9,
+      "creators": 113,
+      "submissions": 950,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1790060852000,
@@ -877,7 +869,71 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.73
+      "score": 0.726
+    },
+    {
+      "source": "contentrewards",
+      "id": "938147e3-328b-4700-b53c-a2b327556c0b",
+      "url": "https://contentrewards.com/c/campaigns/938147e3-328b-4700-b53c-a2b327556c0b",
+      "title": "$10,000 TapCaps Clipping Campaign",
+      "brand": "Reach",
+      "category": "Personal Brand",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 0.7,
+      "rate_label": "$0.70",
+      "pool": 0,
+      "budget_total": 10000,
+      "budget_left": 10000,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796155146000,
+      "description": "Content may be sourced from any video, stream, or clip featuring the TapCaps × Fortnite drop on 12.3.26, as well as from any streamer participating in the TapCaps Fortnite Tournament.\n\nRules & Requirements: https://reachclipping.com/TapCaps",
+      "max_payout": 500.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.7,
+          "min_payout": 7.0,
+          "max_payout": 500.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.7,
+          "min_payout": 7.0,
+          "max_payout": 500.0
+        },
+        "x": {
+          "rate_per_1k": 0.7,
+          "min_payout": 7.0,
+          "max_payout": 500.0
+        }
+      },
+      "best_rate": 0.7,
+      "rules": {
+        "rules_url": "https://reachclipping.com/TapCaps",
+        "source_links": [],
+        "video_links": [],
+        "min_views": 10000,
+        "audience_rule": "50% native English",
+        "no_ai_generated": true,
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#TapCaps"
+        ]
+      },
+      "score": 0.636
     },
     {
       "source": "contentrewards",
@@ -896,7 +952,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 1500,
-      "budget_left": 611.31,
+      "budget_left": 583.94,
       "creators": 34,
       "submissions": 52,
       "requires_application": false,
@@ -919,15 +975,15 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.649
+      "score": 0.634
     },
     {
       "source": "contentrewards",
-      "id": "19859ab5-057c-4cff-847c-93155c896827",
-      "url": "https://contentrewards.com/c/campaigns/19859ab5-057c-4cff-847c-93155c896827",
-      "title": "The Chris Heyn Show Clipping",
-      "brand": "Chris Heyn Jr. Clipping",
-      "category": "Podcasts",
+      "id": "b1f0f5bb-2b6e-4dad-a816-80e21ef45616",
+      "url": "https://contentrewards.com/c/campaigns/b1f0f5bb-2b6e-4dad-a816-80e21ef45616",
+      "title": "Toy Store 🧸",
+      "brand": "BloxClips",
+      "category": "Roblox",
       "type": "cpm",
       "platforms": [
         "instagram",
@@ -938,86 +994,38 @@
       "rate_per_1k": 1.5,
       "rate_label": "$1.50",
       "pool": 0,
-      "budget_total": 2500,
-      "budget_left": 1052.78,
-      "creators": 124,
-      "submissions": 1243,
+      "budget_total": 3500,
+      "budget_left": 3257.46,
+      "creators": 7,
+      "submissions": 16,
       "requires_application": true,
-      "verified": false,
-      "launched_ms": 1791320972000,
-      "description": "Clip the newest Chris Heyn Show episode. Find the best moments, make them engaging, and post on TikTok, Reels and Shorts. Get paid per view.",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.5,
-          "min_payout": 1.5,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 1.5,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": []
-      },
-      "score": 0.629
-    },
-    {
-      "source": "contentrewards",
-      "id": "705f6e21-38af-408c-9e55-c77e4611bf09",
-      "url": "https://contentrewards.com/c/campaigns/705f6e21-38af-408c-9e55-c77e4611bf09",
-      "title": "Let Him Mansplain Podcast Clipping",
-      "brand": "ClipLaunch",
-      "category": "Podcasts",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "⁦$0.50–$1⁩",
-      "pool": 0,
-      "budget_total": 10500,
-      "budget_left": 3327.6000000000004,
-      "creators": 180,
-      "submissions": 437,
-      "requires_application": false,
       "verified": true,
-      "launched_ms": 1793541733000,
-      "description": "Clip for Let Him Mansplain, the weekly podcast asking where all the good men went! Host Lily Kate gets men to open up about dating and marriage from a Christian point of view. The goal is to help women find good men! Clip content that grows awareness and turns viewers into long-term fans!",
-      "max_payout": 300.0,
+      "launched_ms": 1795897691000,
+      "description": "Make short videos about Toy Store, an upcoming Roblox horror game, and get viewers to join its Discord.",
+      "max_payout": 250.0,
       "usable_platforms": [
         "instagram",
         "youtube"
       ],
       "platform_rates": {
         "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 5.0,
-          "max_payout": 300.0
+          "rate_per_1k": 0.5,
+          "min_payout": 1.5,
+          "max_payout": 250.0
         },
         "youtube": {
           "rate_per_1k": 0.5,
-          "min_payout": 5.0,
-          "max_payout": 300.0
+          "min_payout": 1.5,
+          "max_payout": 250.0
         }
       },
-      "best_rate": 1.0,
+      "best_rate": 0.5,
       "rules": {
         "rules_url": null,
-        "source_links": []
+        "source_links": [],
+        "video_links": []
       },
-      "score": 0.625
+      "score": 0.537
     },
     {
       "source": "contentrewards",
@@ -1037,7 +1045,7 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 931.95,
+      "budget_left": 924.3299999999999,
       "creators": 28,
       "submissions": 165,
       "requires_application": false,
@@ -1066,7 +1074,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.51
+      "score": 0.508
     },
     {
       "source": "contentrewards",
@@ -1086,10 +1094,10 @@
       "rate_label": "$1.30",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1116.6,
+      "budget_left": 1053.43,
       "creators": 30,
       "submissions": 67,
-      "requires_application": true,
+      "requires_application": false,
       "verified": true,
       "launched_ms": 1795553478000,
       "description": "Build hype for Superhero Multiverse, the Roblox superhero RPG coming out on December 5, and get viewers to join its Discord before launch.\n",
@@ -1115,7 +1123,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.305
+      "score": 0.296
     },
     {
       "source": "contentrewards",
@@ -1137,8 +1145,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 1483,
-      "submissions": 6979,
+      "creators": 1490,
+      "submissions": 7053,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1173,7 +1181,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.29
+      "score": 0.289
     },
     {
       "source": "contentrewards",
@@ -1193,7 +1201,7 @@
       "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 758.38,
+      "budget_left": 758.33,
       "creators": 59,
       "submissions": 105,
       "requires_application": false,
