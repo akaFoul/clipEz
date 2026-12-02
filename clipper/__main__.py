@@ -146,7 +146,7 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     segs = load_json(segs_file, None)
     if segs is None:
         log(f"transcribing with {cfg['scan_model']}...")
-        segs = transcribe.segments(audio, cfg["scan_model"])
+        segs = transcribe.segments(audio, cfg["scan_model"], duration=vod["duration"] or 0, log=log)
         save_json(segs_file, segs)
     log(f"transcript: {len(segs)} segments")
 
