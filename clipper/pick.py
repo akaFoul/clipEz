@@ -57,7 +57,7 @@ For each candidate return:
 - "score": 1-10, would a stranger scrolling Shorts stop and watch this to the end? 7+ only for
   moments you would bet on; 5-6 = clearly interesting but not a sure hit; 1-4 = filler. Small or new
   streamers have quieter streams: score the moment itself, not how big the streamer is.
-- "hook": on-screen title, max 7 words. Reactions: curiosity gap ("He did NOT expect this").
+- "hook": title shown on screen for the whole clip, max 7 words, about what THIS clip shows. Reactions: curiosity gap ("He did NOT expect this").
   Talking moments: the take itself, sharpened ("Most streamers quit for this reason"). No hashtags, no emojis.
 - "caption": post caption, 1-2 short sentences, must name the creator(s), may use 1 emoji, no hashtags.
   For hot takes, end with a short question that invites people to argue in the comments.
@@ -233,7 +233,7 @@ For every candidate decide:
   candidates with each other; 7+ only if you would bet on it; 5-6 = clearly interesting but not a sure
   hit; 1-4 = filler. Score the moment itself, not how famous the streamer is.
 - "type": one of "reaction", "funny", "hot_take", "advice", "story", "rant", "skill".
-- "hook": on-screen title for the first 3 s, max 7 words, describes what really happens in THIS clip
+- "hook": title shown on screen for the whole clip, max 7 words, describes what really happens in THIS clip
   (reactions: curiosity gap, no spoilers of the payoff; talking moments: the take itself, sharpened).
   No emojis, no hashtags.
 - "caption": 1-2 short sentences that match exactly what is said and shown in THIS clip, naming the

@@ -63,6 +63,13 @@ def _faces(video: Path, ss: float, to: float | None, samples: int = 24):
     return boxes, fw, fh
 
 
+def _duration(video: Path) -> float:
+    cap = cv2.VideoCapture(str(video))
+    n, fps = cap.get(cv2.CAP_PROP_FRAME_COUNT), cap.get(cv2.CAP_PROP_FPS) or 30
+    cap.release()
+    return float(n / fps) if n > 0 else 0.0
+
+
 def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
     boxes, fw, fh = _faces(video, ss, to)
     if not fw or not fh:
@@ -135,7 +142,41 @@ def _esc(s: str) -> str:
     return s.replace("\\", "").replace("{", "(").replace("}", ")")
 
 
-def write_ass(words: list[dict], hook: str, sub_y: int, path: Path, hook_y: int | None = None) -> None:
+def wrap_hook(hook: str) -> tuple[str, int]:
+    """Break the title into lines that fit the frame (WrapStyle 2 never wraps on its own).
+    Returns (text with ASS line breaks, font size); long titles get a smaller font."""
+    words = [_esc(w) for w in hook.upper().split()]
+    for size, per_line in ((64, 20), (56, 23), (50, 26)):
+        lines, cur = [], ""
+        for w in words:
+            if cur and len(cur) + 1 + len(w) > per_line:
+                lines.append(cur)
+                cur = w
+            else:
+                cur = f"{cur} {w}".strip()
+        if cur:
+            lines.append(cur)
+        if len(lines) <= 3:
+            break
+    return r"\N".join(_balance(words, len(lines))), size
+
+
+def _balance(words: list[str], n: int) -> list[str]:
+    """Split words into n lines with the longest line as short as possible (no lone last word)."""
+    from itertools import combinations
+    if n <= 1 or len(words) <= n:
+        return [" ".join(words)] if n <= 1 else words
+    best = None
+    for cuts in combinations(range(1, len(words)), n - 1):
+        b = (0, *cuts, len(words))
+        lines = [" ".join(words[b[i]:b[i + 1]]) for i in range(n)]
+        if best is None or max(map(len, lines)) < max(map(len, best)):
+            best = lines
+    return best
+
+
+def write_ass(words: list[dict], hook: str, sub_y: int, path: Path, hook_y: int | None = None,
+              duration: float = 0) -> None:
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -151,9 +192,11 @@ Style: Hook,{FONT},64,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,1
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
-    if hook:
+    if hook:  # title bar for the whole clip, wrapped to fit the frame
         pos = f"\\an5\\pos({W // 2},{hook_y})" if hook_y else ""
-        ev.append(f"Dialogue: 1,{_ts(0)},{_ts(3.2)},Hook,,0,0,0,,{{{pos}\\fad(0,250)}}{_esc(hook.upper())}")
+        text, size = wrap_hook(hook)
+        end = max(duration, max((w["end"] for w in words), default=0) + 0.5, 3.2)
+        ev.append(f"Dialogue: 1,{_ts(0)},{_ts(end)},Hook,,0,0,0,,{{{pos}\\fs{size}}}{text}")
     # Group words into short chunks (max 3 words / 16 chars); highlight the word being said.
     chunks, cur = [], []
     for w in words:
@@ -189,7 +232,8 @@ def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to
     lay = layout(src, ss, to)
     graph, sub_y = _filter(lay)
     ass = out.with_suffix(".ass")
-    write_ass(words, hook, sub_y, ass, hook_y=TOP_H if lay["kind"] == "split" else None)
+    write_ass(words, hook, sub_y, ass, hook_y=TOP_H if lay["kind"] == "split" else None,
+              duration=(to - ss) if to else _duration(src) - ss)
     # Run from the clip's folder so the ass= path needs no Windows drive-letter escaping.
     graph += f";[base]ass={ass.name}[v]"
     trim = ["-ss", f"{ss:.2f}"] + (["-to", f"{to:.2f}"] if to else [])
