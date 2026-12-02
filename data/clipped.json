@@ -53,5 +53,23 @@
         "campaign": "ae573d30-b451-4d3b-ac9b-2cd3f72edd11"
       }
     ]
+  },
+  "https://www.youtube.com/watch?v=kIX2s09pJMM": {
+    "title": "",
+    "clips": [],
+    "exhausted": true,
+    "note": "https://www.youtube.com/watch?v=kIX2s09pJMM failed: ERROR: [youtube] kIX2s09pJMM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the"
+  },
+  "https://www.youtube.com/watch?v=ewSHp8DFyzU": {
+    "title": "",
+    "clips": [],
+    "exhausted": true,
+    "note": "https://www.youtube.com/watch?v=ewSHp8DFyzU failed: ERROR: [youtube] ewSHp8DFyzU: Sign in to confirm your age. This video may be inappropriate for some users. Use --cookies-from-browser or --cookies f"
+  },
+  "https://www.youtube.com/watch?v=xZusik8L8jg": {
+    "title": "",
+    "clips": [],
+    "exhausted": true,
+    "note": "https://www.youtube.com/watch?v=xZusik8L8jg failed: ERROR: [youtube] xZusik8L8jg: Sign in to confirm your age. This video may be inappropriate for some users. Use --cookies-from-browser or --cookies f"
   }
 }
