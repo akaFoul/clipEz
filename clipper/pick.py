@@ -72,8 +72,8 @@ CAMPAIGN RULES (excerpt):
 {rules}
 
 VOD: "{title}" by {uploader}, {duration}
-
-HYPE SIGNALS (time, combined z-score, loudness z, chat z):
+{strategy}
+HYPE SIGNALS (time, combined z-score, loudness z, chat z; TOP = one of the 3 biggest peaks):
 {signals}
 
 TRANSCRIPT ([h:mm:ss] text):
@@ -167,13 +167,38 @@ def fallback(peaks: list[dict], n: int, length: int = 35) -> list[dict]:
              "why": f"signal peak (score {p['score']})"} for p in sorted(best, key=lambda p: p["t"])]
 
 
+FRESH = """
+STRATEGY: this stream is NEW (went out {age} ago). Speed wins here: other clippers haven't posted
+its moments yet, so the biggest, most obvious moments (the TOP peaks, where chat exploded, the loudest
+reactions) are the best bets. Make sure the strongest of those are in your list.
+"""
+OLD = """
+STRATEGY: this stream went out {age} ago. Other clippers have most likely already posted its biggest,
+loudest moments (the TOP peaks), and a copy of a moment that's already out gets few views. Prefer strong
+moments they probably skipped: talking moments (hot takes, advice, stories, rants) and smaller reactions
+that still pay off. Pick a TOP peak only if it is clearly better than everything else.
+"""
+
+
+def strategy(age_hours: float | None, fresh_hours: float) -> tuple[str, str]:
+    """(prompt paragraph, short label) for a stream of this age; nothing if the age is unknown."""
+    if age_hours is None:
+        return "", "stream age unknown"
+    age = f"{age_hours:.0f} hours" if age_hours < 48 else f"{age_hours / 24:.0f} days"
+    if age_hours <= fresh_hours:
+        return FRESH.format(age=age), f"new stream ({age} old): biggest moments"
+    return OLD.format(age=age), f"older stream ({age} old): moments others skipped"
+
+
 def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_len, model,
-           loud_z=None, min_score: float = 7) -> tuple[list[dict], str]:
-    sig = "\n".join(f"{hms(p['t'])}  {p['score']}  {p['loud_z']}  {p['chat_z']}" for p in peaks) or "(none)"
+           loud_z=None, min_score: float = 7, strategy_text: str = "") -> tuple[list[dict], str]:
+    top = {p["t"] for p in sorted(peaks, key=lambda p: p["score"], reverse=True)[:3]}
+    sig = "\n".join(f"{hms(p['t'])}  {p['score']}  {p['loud_z']}  {p['chat_z']}{'  TOP' if p['t'] in top else ''}"
+                    for p in peaks) or "(none)"
     prompt = PROMPT.format(k=max(12, n * 4), min_len=min_len, max_len=max_len, campaign=campaign or "(none)",
                            creators=creators or vod.get("uploader", ""), rules=(rules_text or "(none)")[:6000],
                            title=vod["title"], uploader=vod["uploader"], duration=hms(vod["duration"]),
-                           signals=sig, transcript=_transcript_text(segs, loud_z))
+                           strategy=strategy_text, signals=sig, transcript=_transcript_text(segs, loud_z))
     try:
         cands = _parse(_claude(prompt, model))
         clips = _validate(cands, vod["duration"], min_len, max_len, n, min_score)

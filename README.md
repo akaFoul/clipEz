@@ -15,17 +15,19 @@ YouTube, Kick VOD, or a public Google Drive file/folder). Pick **where = home** 
 your own PC (see [docs/home-runner.md](docs/home-runner.md)): YouTube blocks GitHub's servers.
 
 1. Picks footage the campaign gives (listed VODs, Drive files, else the latest streams of the
-   linked channels) that hasn't been clipped yet.
+   linked channels) that hasn't been clipped yet, newest stream first.
 2. Downloads only its audio, transcribes it with Whisper, and measures loudness (and chat
    activity where a replay exists) to find hype peaks.
 3. Claude reads the transcript, the peaks and the campaign rules, and picks the best 15–45 s
    moments: reactions, funny bits, and also talking moments (hot takes, advice, stories,
    rants) judged on the words. Then it looks at frames of each and trims them (needs the
    `CLAUDE_CODE_OAUTH_TOKEN` secret from `claude setup-token`; without it, the strongest
-   peaks are used). Moments scored 6+ are sent as ready; up to 2 scored 5 come as "maybe".
+   peaks are used). On a stream under 48 h old it goes for the biggest moments (speed wins);
+   on older ones, for good moments other clippers likely skipped. Moments scored 6+ are sent as ready; up to 2 scored 5 come as "maybe".
 4. Downloads just those sections, picks a layout by face detection (face cam on top + gameplay
    below, a face-following crop, or the full frame on a blurred background), and burns in
-   word-by-word subtitles.
+   word-by-word subtitles. In talking clips (hot takes, advice, stories, rants) pauses over
+   0.5 s are cut out.
 5. Sends each clip to Telegram with the caption and hashtags ready to paste. Clips are also kept
    as a run artifact for 7 days. Clipped moments are remembered in `data/clipped.json`.
 

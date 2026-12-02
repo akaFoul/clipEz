@@ -105,12 +105,19 @@ def auto_campaign(skip: set[str] | None = None) -> str:
     raise SystemExit("No campaign in today's report has a VOD or channel left to clip.")
 
 
+def newest_first(links: list[str], probe: int = 10) -> list[str]:
+    """Sort VODs newest first by their upload date (the first `probe` links are looked up).
+    Links without a date (Drive files, blocked lookups) keep their order, after the dated ones."""
+    dated = [(source.published(u) if k < probe else None, k, u) for k, u in enumerate(links)]
+    return [u for t, k, u in sorted(dated, key=lambda x: (x[0] is None, -(x[0] or 0), x[1]))]
+
+
 def next_vod(links: list[str]) -> str | None:
-    """A never-clipped VOD first, then the one with the fewest clips that isn't used up."""
+    """The newest never-clipped VOD first, then the one with the fewest clips that isn't used up."""
     done = load_json(CLIPPED, {})
     fresh = [u for u in links if source.clean_url(u) not in done]
     if fresh:
-        return fresh[0]
+        return newest_first(fresh)[0]
     left = [u for u in links if usable(u, done)]
     return min(left, key=lambda u: len(done[source.clean_url(u)].get("clips", []))) if left else None
 
@@ -149,6 +156,10 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     peaks = signals.peaks(loud, chat)
     log(f"signals: {len(loud)} s audio, {len(msgs)} chat messages, {len(peaks)} peaks")
 
+    age_h = (time.time() - vod["timestamp"]) / 3600 if vod.get("timestamp") else None
+    strat, strat_label = pick.strategy(age_h, cfg["fresh_hours"])
+    log(f"strategy: {strat_label}")
+
     done = load_json(CLIPPED, {}).get(source.clean_url(vod_url), {}).get("clips", [])
     use_refine = pick.available() and cfg["refine"]
     pool = cfg["candidate_pool"] if use_refine else n
@@ -156,7 +167,9 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
                              vod=vod, campaign=(camp or {}).get("title"), rules_text=(camp or {}).get("rules_text"),
                              creators=creator, n=pool, min_len=cfg["min_len"], max_len=cfg["max_len"],
                              model=cfg["claude_model"], loud_z=signals._z(loud, 3),
-                             min_score=(cfg["maybe_score"] - 1) if use_refine else cfg["min_score"])
+                             min_score=(cfg["maybe_score"] - 1) if use_refine else cfg["min_score"],
+                             strategy_text=strat)
+    how = f"{strat_label}; {how}"
     clips = [c for c in clips if not any(c["start"] < d["end"] and c["end"] > d["start"] for d in done)]
     log(f"first pass: {len(clips)} candidates ({how})")
 
@@ -202,12 +215,26 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
         words = [{**w, "start": w["start"] - s, "end": w["end"] - s} for w in c["words"]
                  if w["end"] > s and w["start"] < e]
         final = day / f"{tag}.mp4"
-        lay = render.render(c["sec"], words, c["hook"], final, ss=s, to=e)
+        src, ss, to, cut = c["sec"], s, e, 0.0
+        if c.get("type") in render.TALK_TYPES:  # talking clips: remove the pauses (jump cuts)
+            try:
+                src, words, cut = render.tighten(c["sec"], words, s, e, work / f"tight_{tag}.mp4")
+                if cut:
+                    ss, to = 0, None
+                    log(f"  cut {cut} s of pauses")
+            except Exception as ex:
+                log(f"  pause cut failed, keeping the clip as is: {ex}")
+                src, cut = c["sec"], 0.0
+                words = [{**w, "start": w["start"] - s, "end": w["end"] - s} for w in c["words"]
+                         if w["end"] > s and w["start"] < e]
+        lay = render.render(src, words, c["hook"], final, ss=ss, to=to)
+        if src != c["sec"]:
+            src.unlink(missing_ok=True)
         hashtags = " ".join((camp or {}).get("hashtags", []) or cfg["default_hashtags"])
         caption = f"{c['caption']}\n\n{hashtags}".strip()
         rec = {k: v for k, v in c.items() if k in ("score", "hook", "caption", "why", "type", "maybe")}
         rec.update({"start": round(start_abs, 1), "end": round(end_abs, 1), "file": str(final.relative_to(ROOT)),
-                    "layout": lay["kind"], "layout_note": lay.get("why"), "caption_full": caption,
+                    "layout": lay["kind"], "layout_note": lay.get("why"), "pauses_cut_s": cut, "caption_full": caption,
                     "vod": source.clean_url(vod_url), "campaign": (camp or {}).get("id"), "how": how,
                     "size_mb": round(final.stat().st_size / 2**20, 1)})
         results.append(rec)
@@ -275,7 +302,7 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
 CFG = {"scan_model": "base.en", "subtitle_model": "small.en", "claude_model": "sonnet",
        "min_len": 15, "max_len": 45, "min_score": 6, "maybe_score": 5, "max_maybe": 2,
        "campaigns_per_run": 3, "vods_per_campaign": 2,
-       "refine": True, "candidate_pool": 6, "frames_per_candidate": 5,
+       "refine": True, "fresh_hours": 48, "candidate_pool": 6, "frames_per_candidate": 5,
        "default_hashtags": ["#twitch", "#streamer", "#gaming", "#clips"]}
 
 

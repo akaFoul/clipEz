@@ -200,6 +200,44 @@ def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to
     return {k: v for k, v in lay.items() if k in ("kind", "cam", "game", "crop", "why")}
 
 
+TALK_TYPES = ("hot_take", "advice", "story", "rant")
+
+
+def tighten(src: Path, words: list[dict], ss: float, to: float, out: Path,
+            max_gap: float = 0.5, keep: float = 0.15) -> tuple[Path, list[dict], float]:
+    """Cut the pauses out of a talking clip (jump cuts): every silence between words longer than
+    `max_gap` s is shortened to `keep` s on each side. `words` are relative to ss.
+    Returns (new source, words relative to its start, seconds removed); the original if little would change."""
+    length = to - ss
+    ws = [w for w in words if 0 <= w["start"] < length]
+    if len(ws) < 2:
+        return src, words, 0.0
+    segs = [[0.0 if ws[0]["start"] <= max_gap else ws[0]["start"] - keep, None]]
+    for a, b in zip(ws, ws[1:]):
+        if b["start"] - a["end"] > max_gap:
+            segs[-1][1] = a["end"] + keep
+            segs.append([b["start"] - keep, None])
+    segs[-1][1] = length
+    cut = length - sum(b - a for a, b in segs)
+    if cut < 0.8:
+        return src, words, 0.0
+    parts, labels, offset, new_words = [], "", 0.0, []
+    for i, (a, b) in enumerate(segs):
+        d = b - a
+        fade = f",afade=t=in:d=0.01,afade=t=out:st={max(d - 0.01, 0):.3f}:d=0.01"
+        parts.append(f"[0:v]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS[v{i}];"
+                     f"[0:a]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS{fade}[a{i}]")
+        labels += f"[v{i}][a{i}]"
+        new_words += [{**w, "start": w["start"] - a + offset, "end": min(w["end"], b) - a + offset}
+                      for w in ws if a <= w["start"] < b]
+        offset += d
+    graph = ";".join(parts) + f";{labels}concat=n={len(segs)}:v=1:a=1[v][a]"
+    run([ffmpeg(), "-y", "-v", "error", "-ss", f"{ss:.2f}", "-t", f"{length:.2f}", "-i", str(src.resolve()),
+         "-filter_complex", graph, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast",
+         "-crf", "16", "-c:a", "aac", "-b:a", "192k", str(out.resolve())])
+    return out, new_words, round(cut, 1)
+
+
 def frames(src: Path, ss: float, to: float, outdir: Path, n: int = 5) -> list[Path]:
     """n evenly spaced 640px JPEG frames from [ss, to], for Claude to look at."""
     outdir.mkdir(parents=True, exist_ok=True)

@@ -6,6 +6,7 @@ video is downloaded just for the chosen sections, so a 3-hour stream costs
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 from pathlib import Path
@@ -126,15 +127,51 @@ def recent_vods(channel: str, n: int = 3) -> list[str]:
     return []
 
 
+def _timestamp(i: dict) -> float | None:
+    """When the stream/video went out (unix seconds), if the site says."""
+    t = i.get("release_timestamp") or i.get("timestamp")
+    if t:
+        return float(t)
+    d = i.get("release_date") or i.get("upload_date")
+    if d and re.fullmatch(r"\d{8}", str(d)):
+        return dt.datetime.strptime(str(d), "%Y%m%d").replace(tzinfo=dt.timezone.utc).timestamp()
+    return None
+
+
+_DATES = Path(__file__).resolve().parent.parent / "work" / "vod_dates.json"
+
+
+def published(url: str) -> float | None:
+    """Unix time a VOD went out, or None (Drive files, blocked or dead links). Cached in work/."""
+    if is_drive(url):
+        return None
+    key = clean_url(url)
+    try:
+        cache = json.loads(_DATES.read_text(encoding="utf8"))
+    except (OSError, ValueError):
+        cache = {}
+    if key in cache:
+        return cache[key]
+    try:
+        with yt_dlp.YoutubeDL(_opts(skip_download=True)) as ydl:
+            t = _timestamp(ydl.extract_info(key, download=False, process=False) or {})
+    except Exception:
+        return None  # don't cache failures: a home run may succeed where the cloud was blocked
+    cache[key] = t
+    _DATES.parent.mkdir(parents=True, exist_ok=True)
+    _DATES.write_text(json.dumps(cache, indent=1), encoding="utf8")
+    return t
+
+
 def info(url: str) -> dict:
     if is_drive(url):
         path = _drive_file(url)
         return {"id": "gd_" + _drive_id(url)[1][:16], "title": path.stem, "uploader": "",
-                "duration": _media_duration(path), "url": url, "has_chat": False}
+                "duration": _media_duration(path), "url": url, "has_chat": False, "timestamp": None}
     with yt_dlp.YoutubeDL(_opts(skip_download=True)) as ydl:
         i = ydl.extract_info(clean_url(url), download=False)
     return {"id": i.get("id"), "title": i.get("title") or "", "uploader": i.get("uploader") or "",
-            "duration": i.get("duration") or 0, "url": clean_url(url),
+            "duration": i.get("duration") or 0, "url": clean_url(url), "timestamp": _timestamp(i),
             "has_chat": "rechat" in (i.get("subtitles") or {}) or "live_chat" in (i.get("subtitles") or {})}
 
 
