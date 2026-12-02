@@ -62,6 +62,75 @@
     },
     {
       "source": "contentrewards",
+      "id": "71fd4b6c-f7d6-457f-a18d-843e3f8cc620",
+      "url": "https://contentrewards.com/c/campaigns/71fd4b6c-f7d6-457f-a18d-843e3f8cc620",
+      "title": "$7,500 Emiru Clipping Campaign",
+      "brand": "Reach",
+      "category": "Streamer",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 7500,
+      "budget_left": 7500,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796169666000,
+      "description": "Content must be sourced from Emiru or ExtraEmily's streams on November 29th. Footage from both streams is linked under \"Resources\".\n\nRULES & REQUIREMENTS: https://reachclipping.com/Emiru",
+      "max_payout": 500.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 20.0,
+          "max_payout": 500.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 20.0,
+          "max_payout": 500.0
+        },
+        "x": {
+          "rate_per_1k": 2.0,
+          "min_payout": 20.0,
+          "max_payout": 500.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": "https://reachclipping.com/Emiru",
+        "source_links": [],
+        "video_links": [
+          "https://www.twitch.tv/videos/2944650569?t=5h34m2s",
+          "https://www.twitch.tv/videos/2944718982?t=4h12m9s"
+        ],
+        "min_views": 10000,
+        "audience_rule": "50% native English",
+        "no_ai_generated": true,
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#fortnitecreative",
+          "#uefn"
+        ],
+        "english_only": true
+      },
+      "score": 2.909
+    },
+    {
+      "source": "contentrewards",
       "id": "ae573d30-b451-4d3b-ac9b-2cd3f72edd11",
       "url": "https://contentrewards.com/c/campaigns/ae573d30-b451-4d3b-ac9b-2cd3f72edd11",
       "title": "Nogla $5,000 Clipping Campaign",
@@ -127,6 +196,60 @@
     },
     {
       "source": "contentrewards",
+      "id": "cc01471a-0dd5-471d-95b7-90955b037974",
+      "url": "https://contentrewards.com/c/campaigns/cc01471a-0dd5-471d-95b7-90955b037974",
+      "title": "$20,000+ Social Media Justice Clipping Campaign",
+      "brand": "Reach",
+      "category": "Podcasts",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 3,
+      "rate_label": "$3",
+      "pool": 0,
+      "budget_total": 20833,
+      "budget_left": 15320.26,
+      "creators": 39,
+      "submissions": 74,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1793990853000,
+      "description": "Clip AJ's podcast or anything else. Content from AJ's Social Media Justice podcast is eligible, and so is any footage that clearly shows the impact of social media addiction on young people.\n\nhttps://www.youtube.com/watch?v=6uSskUaDL90\nhttps://socialmediajusticereview.com/",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 3.0,
+          "min_payout": 15.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 3.0,
+          "min_payout": 15.0,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 3.0,
+      "rules": {
+        "rules_url": "https://socialmediajusticereview.com/",
+        "source_links": [
+          "https://www.youtube.com/watch?v=6uSskUaDL90"
+        ],
+        "video_links": [
+          "https://www.youtube.com/watch?v=6uSskUaDL90"
+        ]
+      },
+      "score": 2.655
+    },
+    {
+      "source": "contentrewards",
       "id": "2886f500-f062-48dd-a9b4-9de5725f8186",
       "url": "https://contentrewards.com/c/campaigns/2886f500-f062-48dd-a9b4-9de5725f8186",
       "title": "$25,000 CORE Pool Campaign",
@@ -145,8 +268,8 @@
       "pool": 25000.0,
       "budget_total": 25000,
       "budget_left": 25000,
-      "creators": 1851,
-      "submissions": 12288,
+      "creators": 1874,
+      "submissions": 12529,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794341417000,
@@ -184,7 +307,7 @@
           "https://www.youtube.com/@createownruneverything"
         ]
       },
-      "score": 2.138
+      "score": 2.112
     },
     {
       "source": "contentrewards",
@@ -254,7 +377,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12345.92,
+      "budget_left": 12334.47,
       "creators": 38,
       "submissions": 76,
       "requires_application": false,
@@ -353,7 +476,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 8000,
-      "budget_left": 7220.43,
+      "budget_left": 7220.27,
       "creators": 27,
       "submissions": 34,
       "requires_application": false,
@@ -403,7 +526,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 2243.13,
+      "budget_left": 2239.02,
       "creators": 51,
       "submissions": 54,
       "requires_application": false,
@@ -426,7 +549,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.441
+      "score": 1.44
     },
     {
       "source": "contentrewards",
@@ -444,7 +567,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4353.3,
+      "budget_left": 4353.29,
       "creators": 8,
       "submissions": 10,
       "requires_application": false,
@@ -538,7 +661,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4993.18,
+      "budget_left": 4993.16,
       "creators": 1,
       "submissions": 2,
       "requires_application": true,
@@ -588,7 +711,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1251.67,
+      "budget_left": 1243.58,
       "creators": 129,
       "submissions": 367,
       "requires_application": false,
@@ -617,7 +740,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.994
+      "score": 0.991
     },
     {
       "source": "contentrewards",
@@ -686,9 +809,9 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1373.13,
-      "creators": 337,
-      "submissions": 2899,
+      "budget_left": 1371.3200000000002,
+      "creators": 342,
+      "submissions": 2998,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1791245014000,
@@ -715,7 +838,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.797
+      "score": 0.79
     },
     {
       "source": "contentrewards",
@@ -791,7 +914,7 @@
       "rate_label": "⁦$0.80–$2⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 619.51,
+      "budget_left": 616.1700000000001,
       "creators": 56,
       "submissions": 229,
       "requires_application": false,
@@ -820,7 +943,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.747
+      "score": 0.745
     },
     {
       "source": "contentrewards",
@@ -840,7 +963,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 10509.9,
+      "budget_left": 10505.76,
       "creators": 113,
       "submissions": 950,
       "requires_application": false,
@@ -873,112 +996,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "938147e3-328b-4700-b53c-a2b327556c0b",
-      "url": "https://contentrewards.com/c/campaigns/938147e3-328b-4700-b53c-a2b327556c0b",
-      "title": "$10,000 TapCaps Clipping Campaign",
-      "brand": "Reach",
-      "category": "Personal Brand",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 0.7,
-      "rate_label": "$0.70",
-      "pool": 0,
-      "budget_total": 10000,
-      "budget_left": 10000,
-      "creators": 0,
-      "submissions": 0,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796155146000,
-      "description": "Content may be sourced from any video, stream, or clip featuring the TapCaps × Fortnite drop on 12.3.26, as well as from any streamer participating in the TapCaps Fortnite Tournament.\n\nRules & Requirements: https://reachclipping.com/TapCaps",
-      "max_payout": 500.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 0.7,
-          "min_payout": 7.0,
-          "max_payout": 500.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.7,
-          "min_payout": 7.0,
-          "max_payout": 500.0
-        },
-        "x": {
-          "rate_per_1k": 0.7,
-          "min_payout": 7.0,
-          "max_payout": 500.0
-        }
-      },
-      "best_rate": 0.7,
-      "rules": {
-        "rules_url": "https://reachclipping.com/TapCaps",
-        "source_links": [],
-        "video_links": [],
-        "min_views": 10000,
-        "audience_rule": "50% native English",
-        "no_ai_generated": true,
-        "submit_within": "30 minutes",
-        "hashtags": [
-          "#TapCaps"
-        ]
-      },
-      "score": 0.636
-    },
-    {
-      "source": "contentrewards",
-      "id": "45508e74-e67d-4922-b89d-53dafe4cf70d",
-      "url": "https://contentrewards.com/c/campaigns/45508e74-e67d-4922-b89d-53dafe4cf70d",
-      "title": "Austin Millz Clips",
-      "brand": "Austin Millz",
-      "category": "Streamer",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 1500,
-      "budget_left": 583.94,
-      "creators": 34,
-      "submissions": 52,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1794420211000,
-      "description": "Get paid to create viral clips from Austin Millz livestreams!\n\nEarn $1 per 1,000 views clipping Austin Millz streams\n\n🚨 TOP PRIORITY: AUSTIN MILLZ × DJ SODA STREAM 🚨\nThe Austin Millz and DJ Soda livestream is the #1 priority for this campaign. \n\nLook at reference document for clipping content.\n\n\n",
-      "max_payout": 100.0,
-      "usable_platforms": [
-        "instagram"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 5.0,
-          "max_payout": 100.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": []
-      },
-      "score": 0.634
-    },
-    {
-      "source": "contentrewards",
       "id": "b1f0f5bb-2b6e-4dad-a816-80e21ef45616",
       "url": "https://contentrewards.com/c/campaigns/b1f0f5bb-2b6e-4dad-a816-80e21ef45616",
       "title": "Toy Store 🧸",
@@ -995,7 +1012,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 3257.46,
+      "budget_left": 3254.7,
       "creators": 7,
       "submissions": 16,
       "requires_application": true,
@@ -1045,7 +1062,7 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 924.3299999999999,
+      "budget_left": 923.6199999999999,
       "creators": 28,
       "submissions": 165,
       "requires_application": false,
@@ -1074,7 +1091,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.508
+      "score": 0.507
     },
     {
       "source": "contentrewards",
@@ -1094,7 +1111,7 @@
       "rate_label": "$1.30",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1053.43,
+      "budget_left": 1030.7,
       "creators": 30,
       "submissions": 67,
       "requires_application": false,
@@ -1123,7 +1140,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.296
+      "score": 0.293
     },
     {
       "source": "contentrewards",
@@ -1145,8 +1162,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 1490,
-      "submissions": 7053,
+      "creators": 1518,
+      "submissions": 7242,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1181,7 +1198,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.289
+      "score": 0.284
     },
     {
       "source": "contentrewards",
@@ -1201,7 +1218,7 @@
       "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 758.33,
+      "budget_left": 758.31,
       "creators": 59,
       "submissions": 105,
       "requires_application": false,
