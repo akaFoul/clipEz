@@ -17,9 +17,15 @@ Twitch API setup for viewer clips: [docs/twitch-app.md](docs/twitch-app.md).
 
 1. Picks footage the campaign gives (listed VODs, Drive files, else the latest streams of the
    linked channels) that hasn't been clipped yet, newest stream first.
-2. Downloads only its audio, transcribes it with Whisper, and measures loudness (and chat
-   activity where a chat replay exists, and YouTube's "most replayed" graph when there is one)
-   to find hype peaks. Twitch no longer gives out chat replays.
+2. Downloads only its audio, transcribes it with Whisper, and measures loudness to find hype
+   peaks, adding the audience signals it can get:
+   - **Twitch viewer clips** of that VOD (where viewers clipped it, how many views, their titles),
+     from Twitch's API.
+   - **Live chat** recorded during the stream by the chat recorder (below). Twitch no longer
+     gives out chat replays, so we record chat while they're live.
+   - YouTube's **"most replayed"** graph, and YouTube chat replays, when there are any.
+   - The **streamer's size and account age** (Partner/Affiliate, followers): for big streamers the
+     audience signals count more; for small ones Claude relies on the transcript and gameplay.
 3. Claude reads the transcript, the peaks and the campaign rules, and picks the best 15–45 s
    moments: reactions, funny bits, and also talking moments (hot takes, advice, stories,
    rants) judged on the words. Then it looks at frames of each and trims them (needs the
@@ -37,6 +43,16 @@ Locally: `pip install -r requirements-clipper.txt`, then
 `python -m clipper run --campaign <id> --clips 2 --max-minutes 15 --no-send`.
 
 Only clip VODs from campaigns that pay for clips, or creators who allow clipping.
+
+## Chat recorder
+
+`.github/workflows/chat-recorder.yml` starts every 20 minutes. It finds the Twitch streamers behind
+today's campaigns, checks who is live, and records their chat through Twitch's official read-only
+chat (anonymous login) until they stop, for up to 5.5 h per run. If nobody is live it exits within
+seconds. Each stream is saved as a small file in `data/chat/<streamer>/<stream id>.json.gz`:
+messages per second, "hype" messages per second (KEKW, "no way", W...), and sample messages
+around the biggest spikes. The clipper lines it up with the VOD afterwards.
+**Actions → Twitch check** tests the Twitch app, the campaigns' Twitch VODs and the chat login.
 
 ## Campaign finder
 

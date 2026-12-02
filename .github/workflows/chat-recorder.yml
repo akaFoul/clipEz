@@ -1,0 +1,57 @@
+name: Chat recorder
+
+# Records live Twitch chat of the campaign streamers (official read-only chat), so the clipper can
+# use chat spikes as a moment signal. Starts every 20 minutes; if nobody is live it exits in seconds.
+# While one recording runs, the next start waits (GitHub keeps one waiting run).
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+    inputs:
+      max_minutes:
+        description: "Stop after this many minutes (max 330)"
+        default: "330"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chat-recorder
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install -q requests numpy
+
+      - name: Record live chat
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+          MAX_MINUTES: ${{ inputs.max_minutes }}
+        run: python -m clipper.chatrec watch --max-minutes "${MAX_MINUTES:-330}"
+
+      - name: Save recordings
+        if: always()
+        run: |
+          git config user.name "clipEz bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/chat data/streamers.json 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "Chat recordings $(date -u +'%F %H:%M')"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --quiet origin main && git push --quiet && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

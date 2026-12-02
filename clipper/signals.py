@@ -45,7 +45,9 @@ def _z(x: np.ndarray, win: int) -> np.ndarray:
     if len(x) == 0:
         return x
     k = np.ones(win) / win
-    s = np.convolve(x, k, mode="same")
+    # Pad with the edge values: zero padding made the first/last seconds look like huge spikes
+    # (loudness is negative dB, so the zeros pulled the average up).
+    s = np.convolve(np.pad(x, (win // 2, win - 1 - win // 2), mode="edge"), k, mode="valid")
     sd = s.std() or 1.0
     return (s - s.mean()) / sd
 
@@ -63,12 +65,23 @@ def replay_curve(heatmap: list[dict] | None, seconds: int) -> np.ndarray | None:
     return r if r.any() else None
 
 
+def _fit(x: np.ndarray, n: int) -> np.ndarray:
+    return x[:n] if len(x) >= n else np.pad(x, (0, n - len(x)))
+
+
 def peaks(loud: np.ndarray, chat: np.ndarray | None, top: int = 25, gap: int = 90,
-          replay: np.ndarray | None = None) -> list[dict]:
-    """Top moments by combined loudness / chat / most-replayed z-score, at least `gap` seconds apart."""
+          replay: np.ndarray | None = None, clips: np.ndarray | None = None,
+          audience_weight: float = 0.5) -> list[dict]:
+    """Top moments by combined loudness / chat / most-replayed / viewer-clips z-score, at least `gap`
+    seconds apart. `audience_weight` is how much the audience signals (chat, replays, viewer clips) count
+    against loudness: higher for big streamers, whose audience signals are reliable."""
     n = len(loud)
     score = _z(loud, 5)
-    cz = rz = None
+    cz = rz = kz = None
+    if clips is not None and clips.any():
+        # Viewers clipped this part themselves: the audience pointing at the moment.
+        kz = _z(_fit(clips, n), 3)
+        score = (1 - audience_weight) * score + audience_weight * kz
     if chat is not None and chat.sum() > 20:
         # Chat reacts a few seconds after the moment: shift it back.
         shifted = np.roll(chat[:n] if len(chat) >= n else np.pad(chat, (0, n - len(chat))), -6)
@@ -89,4 +102,5 @@ def peaks(loud: np.ndarray, chat: np.ndarray | None, top: int = 25, gap: int = 9
     return [{"t": c, "score": round(float(score[c]), 2),
              "loud_z": round(float(_z(loud, 5)[c]), 2),
              "chat_z": round(float(cz[c]), 2) if cz is not None else None,
-             "replay_z": round(float(rz[c]), 2) if rz is not None else None} for c in sorted(chosen)]
+             "replay_z": round(float(rz[c]), 2) if rz is not None else None,
+             "clips_z": round(float(kz[c]), 2) if kz is not None else None} for c in sorted(chosen)]

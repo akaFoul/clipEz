@@ -82,10 +82,12 @@ CAMPAIGN RULES (excerpt):
 
 VOD: "{title}" by {uploader}, {duration}
 {strategy}
-HYPE SIGNALS (time, combined z-score, loudness z, chat z, most-replayed z; TOP = one of the 3 biggest
-peaks). Chat z is how hard chat reacted: a high chat z with low loudness is often a quiet streamer making
-a great play. Most-replayed z is from YouTube viewers rewatching that part: very strong evidence.
+HYPE SIGNALS (time, combined z-score, loudness z, chat z, most-replayed z, viewer-clips z; TOP = one of
+the 3 biggest peaks). Chat z is how hard chat reacted: a high chat z with low loudness is often a quiet
+streamer making a great play. Most-replayed z is from YouTube viewers rewatching that part, and
+viewer-clips z is where Twitch viewers made their own clips: both are very strong evidence.
 {signals}
+{audience}
 
 TRANSCRIPT ([h:mm:ss] text):
 {transcript}
@@ -204,8 +206,41 @@ def strategy(age_hours: float | None, fresh_hours: float) -> tuple[str, str]:
 PART_CHARS = 150_000  # transcript size Claude reads in one go; longer streams are read in parts
 
 
+def audience_text(streamer: dict | None, clips: list[dict] | None, chat_samples: dict | None) -> str:
+    """Streamer size, viewers' own clips and live chat samples, as prompt text."""
+    out = []
+    if streamer:
+        tier_note = {
+            "big": "Big streamer: chat spikes, viewer clips and replays are reliable; lean on them.",
+            "mid": "Mid-size streamer: audience signals are useful but noisier; confirm with the transcript.",
+            "small": "Small or new streamer: audience signals are thin. Judge mainly by the transcript and the "
+                     "gameplay; a quiet moment can still be great.",
+        }[streamer["tier"]]
+        out.append(f"STREAMER: {streamer['login']}, Twitch {streamer['type']}, {streamer['followers']:,} followers, "
+                   f"account {streamer.get('account_years')} years old. {tier_note}")
+    if clips:
+        out.append("VIEWER CLIPS (moments Twitch viewers clipped themselves: time in VOD, views, their title; the "
+                   "title often says what happened):")
+        out += [f"  {hms(c['t'])}  {c['views']:>6} views  {c['title']}" for c in clips[:20]]
+    if chat_samples:
+        out.append("LIVE CHAT AT THE BIGGEST SPIKES (time in VOD: sample messages):")
+        for t in sorted(chat_samples)[:25]:
+            out.append(f"  {hms(t)}: " + " | ".join(m[:60] for m in chat_samples[t][:6]))
+    return "\n".join(out) + ("\n" if out else "")
+
+
+def _part_audience(aud: dict | None, a: float, b: float) -> str:
+    """Audience info limited to the [a, b) part of the stream that Claude is reading."""
+    if not aud:
+        return ""
+    return audience_text(aud.get("streamer"),
+                         [c for c in aud.get("clips") or [] if a <= c["t"] < b],
+                         {t: m for t, m in (aud.get("chat_samples") or {}).items() if a <= t < b})
+
+
 def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_len, model,
-           loud_z=None, min_score: float = 7, strategy_text: str = "") -> tuple[list[dict], str]:
+           loud_z=None, min_score: float = 7, strategy_text: str = "",
+           audience: dict | None = None) -> tuple[list[dict], str]:
     """Ask Claude for the best moments. A long stream (6+ hours) is too big to read at once, so it is
     split into equal time parts; each part is read on its own and the best moments of all parts win."""
     top = {p["t"] for p in sorted(peaks, key=lambda p: p["score"], reverse=True)[:3]}
@@ -219,7 +254,7 @@ def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_
         if not part_segs:
             continue
         part_peaks = [p for p in peaks if a <= p["t"] < b]
-        sig = "\n".join(f"{hms(p['t'])}  {p['score']}  {p['loud_z']}  {p['chat_z']}  {p.get('replay_z')}"
+        sig = "\n".join(f"{hms(p['t'])}  {p['score']}  {p['loud_z']}  {p['chat_z']}  {p.get('replay_z')}  {p.get('clips_z')}"
                         f"{'  TOP' if p['t'] in top else ''}"
                         for p in part_peaks) or "(none)"
         note = (f"\nPART {k + 1} OF {parts}: this stream is long, so you only get {hms(a)}-{hms(b)}. "
@@ -228,6 +263,7 @@ def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_
                                campaign=campaign or "(none)", creators=creators or vod.get("uploader", ""),
                                rules=(rules_text or "(none)")[:6000], title=vod["title"], uploader=vod["uploader"],
                                duration=hms(vod["duration"]), strategy=strategy_text + note, signals=sig,
+                               audience=_part_audience(audience, a, b),
                                transcript=_transcript_text(part_segs, loud_z, max_chars=PART_CHARS + 20_000))
         try:
             cands += _parse(_claude(prompt, model))

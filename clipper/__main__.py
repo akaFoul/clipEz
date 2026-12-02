@@ -22,7 +22,7 @@ from finder import rules as rules_mod
 from finder import telegram
 from finder.__main__ import load_env, load_json, save_json
 
-from . import pick, render, signals, source, transcribe
+from . import chatrec, pick, render, signals, source, transcribe, twitch
 from .tools import ffmpeg, hms, run
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -154,9 +154,16 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     msgs = source.chat_times(vod_url, work, duration=vod["duration"] or len(loud))
     chat = signals.chat_rate(msgs, len(loud)) if msgs else None
     replay = signals.replay_curve(vod.get("heatmap"), len(loud))
-    peaks = signals.peaks(loud, chat, replay=replay)
-    log(f"signals: {len(loud)} s audio, {len(msgs)} chat messages, "
-        f"most-replayed graph: {'yes' if replay is not None else 'no'}, {len(peaks)} peaks")
+    aud = twitch_audience(vod_url, len(loud))
+    if chat is None and aud.get("chat") is not None:
+        chat = aud["chat"]  # recorded live by the chat recorder
+    clip_curve = twitch.clip_curve(aud["clips"], len(loud)) if len(aud.get("clips") or []) >= 3 else None
+    weight = {"big": 0.5, "mid": 0.4, "small": 0.25}.get((aud.get("streamer") or {}).get("tier"), 0.4)
+    peaks = signals.peaks(loud, chat, replay=replay, clips=clip_curve, audience_weight=weight)
+    st = aud.get("streamer")
+    log(f"signals: {len(loud)} s audio, chat: {'live recording' if aud.get('chat') is not None and chat is aud.get('chat') else len(msgs)}, "
+        f"most-replayed graph: {'yes' if replay is not None else 'no'}, viewer clips: {len(aud.get('clips') or [])}, "
+        f"{len(peaks)} peaks" + (f"; streamer {st['login']} {st['tier']} ({st['followers']:,} followers)" if st else ""))
 
     age_h = (time.time() - vod["timestamp"]) / 3600 if vod.get("timestamp") else None
     strat, strat_label = pick.strategy(age_h, cfg["fresh_hours"])
@@ -170,7 +177,7 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
                              creators=creator, n=pool, min_len=cfg["min_len"], max_len=cfg["max_len"],
                              model=cfg["claude_model"], loud_z=signals._z(loud, 3),
                              min_score=(cfg["maybe_score"] - 1) if use_refine else cfg["min_score"],
-                             strategy_text=strat)
+                             strategy_text=strat, audience=aud)
     how = f"{strat_label}; {how}"
     clips = [c for c in clips if not any(c["start"] < d["end"] and c["end"] > d["start"] for d in done)]
     log(f"first pass: {len(clips)} candidates ({how})")
@@ -256,6 +263,24 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     save_json(day / f"{vod['id']}.json", results)
     log(f"done in {int(time.time() - t0)} s")
     return results, how
+
+
+def twitch_audience(vod_url: str, seconds: int) -> dict:
+    """For a Twitch VOD: the streamer's size/age, viewers' own clips of it, and live chat recorded
+    during the stream. Empty when it isn't a Twitch VOD or the Twitch app isn't set up."""
+    vid = twitch.video_id(vod_url)
+    if not vid or not twitch.configured():
+        return {}
+    try:
+        v = twitch.video(vid)
+        if not v:
+            return {}
+        out = {"streamer": twitch.streamer(v["user_id"]), "clips": twitch.viewer_clips(v)}
+        out["chat"], out["chat_samples"] = chatrec.for_vod(v, seconds)
+        return out
+    except (twitch.TwitchError, OSError, ValueError) as e:  # never let this block clipping
+        log(f"Twitch info unavailable: {e}")
+        return {}
 
 
 def snap_end(words: list[dict], end: float, limit: float, max_extend: float = 6.0) -> float:
