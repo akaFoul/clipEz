@@ -24,7 +24,14 @@
   },
   "https://www.twitch.tv/videos/2928896805": {
     "title": "🔴Checking out games in Fortnite with Emerome and Nogla! #EpicPartner #ad #Fortnite🔴 !epic !maps",
-    "clips": []
+    "clips": [
+      {
+        "start": 2975.3,
+        "end": 3009.1,
+        "date": "2026-12-03",
+        "campaign": "ae573d30-b451-4d3b-ac9b-2cd3f72edd11"
+      }
+    ]
   },
   "https://www.twitch.tv/videos/2932512087": {
     "title": "⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami house updates & special unboxing! 👀⭐ #EpicPartner !Fortnite #ad",
@@ -102,6 +109,12 @@
         "start": 1729.0,
         "end": 1767.0,
         "date": "2026-12-02",
+        "campaign": "71fd4b6c-f7d6-457f-a18d-843e3f8cc620"
+      },
+      {
+        "start": 6220.0,
+        "end": 6272.1,
+        "date": "2026-12-03",
         "campaign": "71fd4b6c-f7d6-457f-a18d-843e3f8cc620"
       }
     ]
