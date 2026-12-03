@@ -37,11 +37,23 @@ jobs:
     timeout-minutes: 330
     defaults:
       run:
-        shell: bash   # on the home PC this is Git Bash
+        shell: bash   # on the home PC this is Git Bash (see the next step)
     env:
       PYTHONIOENCODING: utf-8
       HF_HUB_DISABLE_TELEMETRY: "1"
     steps:
+      # On Windows a bare "bash" can resolve to C:\Windows\System32\bash.exe (the WSL launcher),
+      # which fails with "no installed distributions". Put Git Bash first on PATH for later steps.
+      - name: Use Git Bash (home)
+        if: inputs.where == 'home'
+        shell: powershell
+        run: |
+          $git = (Get-Command git.exe -ErrorAction Stop).Source
+          $bin = Join-Path (Split-Path (Split-Path $git)) 'bin'
+          if (-not (Test-Path (Join-Path $bin 'bash.exe'))) { throw "Git Bash not found in $bin" }
+          [IO.File]::AppendAllText($env:GITHUB_PATH, "$bin`n")
+          Write-Host "Using $bin\bash.exe"
+
       - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v7
