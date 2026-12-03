@@ -187,18 +187,24 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     log(f"first pass: {len(clips)} candidates ({how})")
 
     # Download each candidate with some padding so the second pass can trim in either direction.
-    pad_a, pad_b = 4.0, 14.0
+    # The footage runs 30 s past the first-pass end so the second pass can let a moment finish (or
+    # see that the last line opens a new point it would have to pay off).
+    pad_a, pad_b = 4.0, 30.0
+    hint = vocab_hint(vod, camp, aud.get("clips") or [])
     cands = []
     for i, c in enumerate(clips, 1):
         a = max(0.0, c["start"] - pad_a)
         b = min(vod["duration"] or c["end"] + pad_b, c["end"] + pad_b)
         sec = source.section(vod_url, a, b, work / f"sec_{vod['id']}_{int(a)}")
-        words = transcribe.words(sec, cfg["subtitle_model"])
+        words = transcribe.words(sec, cfg["subtitle_model"], hint=hint)
         length = b - a
         fr_dir = work / f"frames_{i}"
         times = frame_times(length, loud[int(a):int(b) + 1], cfg["frames_per_candidate"]) if use_refine else []
         fr = render.frames(sec, times, fr_dir) if times else []
+        near = [(round(v["t"] - a, 1), v["title"][:80]) for v in sorted(aud.get("clips") or [], key=lambda v: v["t"])
+                if a - 20 <= v["t"] <= b and v.get("title")][:8]
         cands.append({**c, "id": i, "sec": sec, "abs_start": a, "length": length, "words": words,
+                      "viewer_titles": near,
                       "frames": list(zip(fr, times)), "rel_start": c["start"] - a, "rel_end": c["end"] - a})
         log(f"candidate {i}: {hms(c['start'])}-{hms(c['end'])} score {c.get('score')} {c['hook']!r}")
 
@@ -207,7 +213,7 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
             final_clips, how2 = pick.refine(cands, work, creator or vod["uploader"], (camp or {}).get("rules_text", ""),
                                             cfg["refine_model"], cfg["min_score"], n,
                                             maybe_score=cfg["maybe_score"], max_maybe=cfg["max_maybe"],
-                                            max_len=cfg["max_len"])
+                                            max_len=cfg["max_len"], stream=f"\"{vod['title']}\" by {vod['uploader']}")
             how = f"{how}; {how2}"
         except Exception as e:  # keep the first-pass picks if the second pass fails
             log(f"second pass failed: {e}")
@@ -222,6 +228,9 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     env = load_env()
     results = []
     for i, c in enumerate(final_clips, 1):
+        if c.get("spelling"):
+            c["words"] = pick.fix_spelling(c["words"], c["spelling"])
+            log(f"  spelling fixed: {c['spelling']}")
         s, e = c["rel_start"], snap_end(c["words"], c["rel_end"], c["length"])
         start_abs, end_abs = c["abs_start"] + s, c["abs_start"] + e
         tag = f"{vod['id']}_{int(start_abs)}"
@@ -307,6 +316,20 @@ def snap_end(words: list[dict], end: float, limit: float, max_extend: float = 6.
 
 SPEAKERS = {"game": "the game (dialogue / character)", "chat": "chat / donation / superchat",
             "other": "someone else (guest, teammate)"}
+
+
+def vocab_hint(vod: dict, camp: dict | None, clips: list[dict]) -> str:
+    """Names Whisper should expect (stream title, campaign, viewer clip titles): it spells game items,
+    characters and people better when it has seen them written."""
+    parts = [vod.get("title") or "", vod.get("uploader") or "", (camp or {}).get("title") or ""]
+    parts += [c["title"] for c in clips[:30] if c.get("title")]
+    import re
+    words, seen = [], set()
+    for w in re.findall(r"[A-Za-z][A-Za-z0-9'-]{2,}", " ".join(parts)):
+        if w.lower() not in seen:
+            seen.add(w.lower())
+            words.append(w)
+    return " ".join(words)[:600]
 
 
 def frame_times(length: float, loud, n: int) -> list[float]:

@@ -326,8 +326,12 @@ For every candidate decide:
   place. No dead air at the start. For a hot take, start on the bold claim and end once it is fully
   argued. If there is no real arc, set "keep": false.
 - Never end in the middle of a sentence, an action or a reaction: let the laugh/scream/punchline
-  finish, then end 0.5-1 s later. The footage runs past the first-pass idea on purpose, so extend
+  finish, then end 0.5-1 s later. The footage runs well past the first-pass idea on purpose, so extend
   "end" when the moment continues. Ending too early is worse than ending 2 s late.
+- Never end on a new hook you don't pay off. If the last seconds open something new (a big number like
+  "25 billion", a question, "here's the crazy part", someone starting a new point), the viewer is left
+  wanting an answer the clip never gives. Either end BEFORE that line, or extend the clip until it is
+  answered. Read the words after your chosen end to check.
 - "score" 1-10: would a stranger stop scrolling and watch to the end? Be strict and compare the
   candidates with each other; 7+ only if you would bet on it; 5-6 = clearly interesting but not a sure
   hit; 1-4 = filler. Score the moment itself, not how famous the streamer is.
@@ -347,10 +351,17 @@ For every candidate decide:
   creator(s). May use 1 emoji. No hashtags. For hot takes, end with a short question for the comments.
   Same proof rule as the hook: nothing in it that the words or frames don't show.
 - "why": one short sentence.
+- "spelling": the words are from speech recognition, which mishears names. Names of games, items,
+  characters, creatures, places and people can be checked against on-screen text in the frames, the
+  stream title and the viewer clip titles given with each candidate (e.g. heard "crocodile" but the game
+  shows "Crocodon"). Return the corrections as {{"heard words": "correct spelling"}} (empty when none),
+  and use the correct spelling in the hook and caption too. Only fix what you can see proof of.
 Never invent things that are not in the words or frames. Follow the campaign rules: {rules}
 
 Reply with ONLY a JSON object:
-{{"clips": [{{"id": 1, "keep": true, "type": "", "speaker": "", "score": 0, "start": 0, "end": 0, "hook": "", "hook_evidence": "", "caption": "", "why": ""}}]}}
+{{"clips": [{{"id": 1, "keep": true, "type": "", "speaker": "", "score": 0, "start": 0, "end": 0, "hook": "", "hook_evidence": "", "caption": "", "why": "", "spelling": {{}}}}]}}
+
+STREAM: {stream}
 
 CANDIDATES:
 {blocks}
@@ -369,6 +380,28 @@ def _words_text(words: list[dict]) -> str:
     if cur:
         lines.append(f"  [{t0:5.1f}s] {' '.join(cur)}")
     return "\n".join(lines) or "  (no speech)"
+
+
+def fix_spelling(words: list[dict], fixes: dict[str, str]) -> list[dict]:
+    """Apply {"heard words": "Correct"} to subtitle words. A multi-word "heard" ("croco dawn") is
+    merged into one word that spans their times; punctuation stuck to the last word is kept."""
+    if not fixes:
+        return words
+    out, i = [], 0
+    rules = sorted(((_norm(k), v) for k, v in fixes.items()), key=lambda r: -len(r[0]))
+    while i < len(words):
+        for heard, right in rules:
+            n = len(heard)
+            if n and [t for w in words[i:i + n] for t in _norm(w["word"])] == heard:
+                tail = re.search(r"[.,!?…]+$", words[i + n - 1]["word"])
+                out.append({**words[i], "end": words[i + n - 1]["end"],
+                            "word": right + (tail.group(0) if tail else "")})
+                i += n
+                break
+        else:
+            out.append(words[i])
+            i += 1
+    return out
 
 
 def _norm(t: str) -> list[str]:
@@ -391,7 +424,7 @@ def _quotes_found(evidence: str, words: list[dict]) -> bool:
 
 def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, min_score: float,
            n: int, maybe_score: float | None = None, max_maybe: int = 0,
-           max_len: int = 90) -> tuple[list[dict], str]:
+           max_len: int = 90, stream: str = "") -> tuple[list[dict], str]:
     """Second pass with real footage. Each cand: id, words (relative), frames [(path, t)], length,
     and the first-pass hook/caption/score. Returns the kept clips with relative start/end.
 
@@ -402,10 +435,14 @@ def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, mi
     for c in cands:
         fr = "\n".join(f"  frame at {t:4.1f}s: {p.relative_to(workdir).as_posix()}"
                        for p, t in c["frames"])
+        near = "".join(f"\n  {t:5.1f}s: {title}" for t, title in c.get("viewer_titles", []))
         blocks.append(f"### Candidate {c['id']} (footage length {c['length']:.0f}s; first-pass idea: "
-                      f"\"{c.get('hook', '')}\" - {c.get('why', '')})\nFRAMES:\n{fr}\nWORDS:\n{_words_text(c['words'])}")
+                      f"\"{c.get('hook', '')}\" - {c.get('why', '')})\nFRAMES:\n{fr}\n"
+                      + (f"VIEWER CLIP TITLES NEAR HERE (time in this footage: title):{near}\n" if near else "")
+                      + f"WORDS:\n{_words_text(c['words'])}")
     prompt = REFINE.format(creators=creators or "the streamer", k=len(cands), max_len=max_len,
-                           rules=(rules or "(none)")[:1500], blocks="\n\n".join(blocks))
+                           rules=(rules or "(none)")[:1500], blocks="\n\n".join(blocks),
+                           stream=stream or "(unknown)")
     out = _parse(_claude(prompt, model, cwd=str(workdir), read_files=True))
     by_id = {c["id"]: c for c in cands}
     kept = []
@@ -422,7 +459,10 @@ def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, mi
             continue
         hook, ev = str(r.get("hook", ""))[:60], str(r.get("hook_evidence", ""))[:400]
         proven = _quotes_found(ev, c["words"])
-        kept.append({**c, "rel_start": s, "rel_end": e, "score": score,
+        fixes = r.get("spelling") if isinstance(r.get("spelling"), dict) else {}
+        fixes = {str(k).strip(): str(v).strip() for k, v in fixes.items()
+                 if str(k).strip() and str(v).strip() and len(str(k)) <= 40 and len(str(v)) <= 40}
+        kept.append({**c, "rel_start": s, "rel_end": e, "score": score, "spelling": fixes,
                      "maybe": score < min_score or not proven,
                      "type": str(r.get("type") or c.get("type") or "")[:20],
                      "speaker": str(r.get("speaker") or c.get("speaker") or "")[:20],

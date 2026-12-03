@@ -20,6 +20,11 @@ from .tools import ffmpeg, h264, run
 W, H = 1080, 1920
 TOP_H = 576  # face cam band in split layout (10% smaller than the first version)
 FONT = "DejaVu Sans"
+SUB_DROP = 100     # subtitles sit this much lower than the first version (user, 2026-12-03)
+TITLE_SECONDS = 7  # the title shows for the first 7 s, then fades out
+TITLE_FONTS = ["C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/segoeuib.ttf",
+               "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+               "/System/Library/Fonts/Supplemental/Arial Bold.ttf"]
 ROOT = Path(__file__).resolve().parent.parent
 YUNET_URL = ("https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/"
              "face_detection_yunet_2023mar.onnx")
@@ -89,6 +94,10 @@ def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
         cw = int(fh * W / H) // 2 * 2
         left = int(min(max(mx - cw / 2, 0), fw - cw))
         inside = ((cx_all > left + cw * 0.12) & (cx_all < left + cw * 0.88)).mean()
+        track = _crop_track(video, ss, to, fw, cw)
+        if len(track) > 1:  # several camera shots (podcast cutting between people): follow each shot
+            return {"kind": "crop", "fw": fw, "fh": fh, "crop": (cw, fh, track[0][1], 0), "track": track,
+                    "why": f"{len(track)} camera shots, crop follows each"}
         if inside < 0.7:  # person moves too much for one fixed crop
             return {"kind": "fill", "fw": fw, "fh": fh, "cx": float(mx), "why": "full camera, subject moves a lot"}
         return {"kind": "crop", "fw": fw, "fh": fh, "crop": (cw, fh, left, 0)}
@@ -109,6 +118,69 @@ def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
     return {"kind": "split", "fw": fw, "fh": fh, "cam": (bw, bh, bx, by), "game": (gw, fh, gx, 0)}
 
 
+def _cut_time(video: Path, t0: float, t1: float) -> float:
+    """The exact moment of the camera cut between t0 and t1 (s into the video): the biggest jump
+    between two consecutive frames."""
+    cap = cv2.VideoCapture(str(video))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30
+    cap.set(cv2.CAP_PROP_POS_FRAMES, int(t0 * fps))
+    prev, best, best_t = None, -1.0, (t0 + t1) / 2
+    for k in range(int((t1 - t0) * fps) + 2):
+        ok, frame = cap.read()
+        if not ok:
+            break
+        small = cv2.cvtColor(cv2.resize(frame, (160, 90)), cv2.COLOR_BGR2GRAY).astype(np.float32)
+        if prev is not None:
+            d = float(np.abs(small - prev).mean())
+            if d > best:
+                best, best_t = d, t0 + k / fps
+        prev = small
+    cap.release()
+    return best_t
+
+
+def _crop_track(video: Path, ss: float, to: float | None, fw: int, cw: int,
+                step: float = 0.5) -> list[tuple[float, int]]:
+    """For footage that cuts between camera shots (a podcast showing whoever talks): where the 9:16
+    crop should sit in each shot, as [(start s from ss, crop left x)]. One entry = a single shot."""
+    dur = ((to or _duration(video)) - ss)
+    n = int(min(360, max(dur / step, 1)))
+    boxes, _, _ = _faces(video, ss, to, n)
+    pts = [(dur * (k + 0.5) / n, b[0] + b[2] / 2) for k, b in enumerate(boxes) if b is not None]
+    if not pts:
+        return []
+    shots = [[0.0, [pts[0][1]]]]  # [start, face centres seen in this shot]
+    pending: list[tuple[float, float]] = []
+    for t, x in pts[1:]:
+        cur = float(np.median(shots[-1][1]))
+        if abs(x - cur) <= fw * 0.12:
+            shots[-1][1].append(x)
+            pending = []
+            continue
+        pending.append((t, x))
+        # A new shot needs its face in the new place for 2 samples in a row (not a quick head turn).
+        if len(pending) >= 2 and abs(pending[-1][1] - pending[0][1]) <= fw * 0.06:
+            prev_t = max(pending[0][0] - dur / n, 0.0)
+            start = _cut_time(video, ss + prev_t, ss + pending[0][0]) - ss
+            shots.append([max(start, 0.0), [x for _, x in pending]])
+            pending = []
+    track = []
+    for start, xs in shots:
+        left = int(min(max(float(np.median(xs)) - cw / 2, 0), fw - cw)) // 2 * 2
+        if track and abs(left - track[-1][1]) < fw * 0.05:
+            continue  # same place as the previous shot: keep one crop
+        track.append((round(start, 2), left))
+    return track
+
+
+def _x_expr(track: list[tuple[float, int]]) -> str:
+    """ffmpeg crop x that jumps to each shot's position at its cut (commas escaped for the graph)."""
+    expr = str(track[-1][1])
+    for (t, left), (t_next, _) in reversed(list(zip(track, track[1:]))):
+        expr = f"if(lt(t\\,{t_next:.2f})\\,{left}\\,{expr})"
+    return expr
+
+
 def _filter(lay: dict) -> tuple[str, int]:
     """ffmpeg filtergraph producing [base]; returns (graph, subtitle_y). The hook title goes on the
     seam between the bands in split layout (so it doesn't cover the face), at the top otherwise."""
@@ -119,16 +191,17 @@ def _filter(lay: dict) -> tuple[str, int]:
              f"crop={W}:{TOP_H}[top];"
              f"[0:v]crop={gw}:{gh}:{gx}:{gy},scale={W}:{H - TOP_H}:force_original_aspect_ratio=increase,"
              f"crop={W}:{H - TOP_H}[bot];[top][bot]vstack=inputs=2[base]")
-        return g, TOP_H + 280
+        return g, TOP_H + 280 + SUB_DROP
     if lay["kind"] == "crop":
         cw, ch, cx, cy = lay["crop"]
-        return f"[0:v]crop={cw}:{ch}:{cx}:{cy},scale={W}:{H}[base]", 1380
+        x = _x_expr(lay["track"]) if lay.get("track") else cx
+        return f"[0:v]crop={cw}:{ch}:{x}:{cy},scale={W}:{H}[base]", 1380 + SUB_DROP
     # No usable face cam: fill the whole phone screen with a 9:16 crop of the gameplay
     # (centred, where the action and crosshair usually are).
     fw, fh = lay["fw"], lay["fh"]
     cw = min(fw, int(fh * W / H) // 2 * 2)
     left = int(min(max(lay.get("cx", fw / 2) - cw / 2, 0), fw - cw))
-    return f"[0:v]crop={cw}:{fh}:{left}:0,scale={W}:{H}[base]", 1380
+    return f"[0:v]crop={cw}:{fh}:{left}:0,scale={W}:{H}[base]", 1380 + SUB_DROP
 
 
 # ---------- subtitles ----------
@@ -174,6 +247,40 @@ def _balance(words: list[str], n: int) -> list[str]:
         if best is None or max(map(len, lines)) < max(map(len, best)):
             best = lines
     return best
+
+
+def title_png(hook: str, path: Path) -> tuple[int, int] | None:
+    """The on-screen title as a PNG: black bold text on white boxes with rounded corners, one box per
+    line hugging it (Instagram/TikTok style). None when Pillow or a bold font isn't available."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        return None
+    font_file = next((f for f in TITLE_FONTS if Path(f).exists()), None)
+    if not font_file or not hook.strip():
+        return None
+    text, size = wrap_hook(hook)
+    lines = text.split(r"\N")
+    size = int(size * 1.05)
+    font = ImageFont.truetype(font_file, size)
+    pad_x, pad_y, radius = 30, 14, 26
+    asc, desc = font.getmetrics()
+    line_h = asc + desc + pad_y * 2
+    widths = [int(font.getlength(ln)) + pad_x * 2 for ln in lines]
+    w, h = min(max(widths), W - 60), line_h * len(lines)
+    img = Image.new("RGBA", (w + 8, h + 8), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for i, (ln, lw) in enumerate(zip(lines, widths)):
+        lw = min(lw, w)
+        x0, y0 = 4 + (w - lw) // 2, 4 + i * line_h
+        # Boxes overlap a little so the lines read as one shape.
+        d.rounded_rectangle((x0, y0 - (6 if i else 0), x0 + lw, y0 + line_h + (6 if i < len(lines) - 1 else 0)),
+                            radius=radius, fill=(255, 255, 255, 255))
+    for i, ln in enumerate(lines):
+        y = 4 + i * line_h + pad_y
+        d.text((4 + w / 2, y), ln, font=font, fill=(0, 0, 0, 255), anchor="ma")
+    img.save(path)
+    return img.size
 
 
 def write_ass(words: list[dict], hook: str, sub_y: int, path: Path, hook_y: int | None = None,
@@ -249,16 +356,29 @@ def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to
     lay = layout(src, ss, to)
     graph, sub_y = _filter(lay)
     ass = out.with_suffix(".ass")
-    write_ass(words, hook, sub_y, ass, hook_y=TOP_H if lay["kind"] == "split" else None,
+    png = out.with_name(out.stem + "_title.png")
+    size = title_png(hook, png)
+    hook_y = TOP_H if lay["kind"] == "split" else None
+    write_ass(words, "" if size else hook, sub_y, ass, hook_y=hook_y,
               duration=(to - ss) if to else _duration(src) - ss, pop=pop)
     # Run from the clip's folder so the ass= path needs no Windows drive-letter escaping.
-    graph += f";[base]ass={ass.name}[v]"
+    graph += f";[base]ass={ass.name}"
+    extra_in: list[str] = []
+    if size:
+        y = (hook_y - size[1] // 2) if hook_y else 90
+        fade = TITLE_SECONDS - 0.4
+        graph += (f"[subbed];[1:v]format=rgba,fade=t=out:st={fade:.1f}:d=0.4:alpha=1[ttl];"
+                  f"[subbed][ttl]overlay=x=(W-w)/2:y={y}:eof_action=pass[v]")
+        extra_in = ["-loop", "1", "-t", str(TITLE_SECONDS), "-i", png.name]
+    else:
+        graph += "[v]"
     trim = ["-ss", f"{ss:.2f}"] + (["-to", f"{to:.2f}"] if to else [])
-    _encode([ffmpeg(), "-y", "-v", "error", *trim, "-i", str(src.resolve()), "-filter_complex", graph,
+    _encode([ffmpeg(), "-y", "-v", "error", *trim, "-i", str(src.resolve()), *extra_in, "-filter_complex", graph,
              "-map", "[v]", "-map", "0:a:0?"], 21, "medium",
             ["-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", out.name],
             cwd=str(out.parent))
-    return {k: v for k, v in lay.items() if k in ("kind", "cam", "game", "crop", "why")}
+    png.unlink(missing_ok=True)
+    return {k: v for k, v in lay.items() if k in ("kind", "cam", "game", "crop", "track", "why")}
 
 
 TALK_TYPES = ("hot_take", "advice", "story", "rant")
