@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "us": [
     {
       "source": "contentrewards",
@@ -212,9 +212,9 @@
       "rate_label": "$3",
       "pool": 0,
       "budget_total": 20833,
-      "budget_left": 14951.34,
-      "creators": 40,
-      "submissions": 75,
+      "budget_left": 14732.76,
+      "creators": 41,
+      "submissions": 76,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1793990853000,
@@ -246,7 +246,7 @@
           "https://www.youtube.com/watch?v=6uSskUaDL90"
         ]
       },
-      "score": 2.647
+      "score": 2.639
     },
     {
       "source": "contentrewards",
@@ -268,8 +268,8 @@
       "pool": 25000.0,
       "budget_total": 25000,
       "budget_left": 25000,
-      "creators": 1874,
-      "submissions": 12568,
+      "creators": 1885,
+      "submissions": 12621,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794341417000,
@@ -307,7 +307,7 @@
           "https://www.youtube.com/@createownruneverything"
         ]
       },
-      "score": 2.112
+      "score": 2.1
     },
     {
       "source": "contentrewards",
@@ -377,9 +377,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12383.84,
-      "creators": 38,
-      "submissions": 85,
+      "budget_left": 12379.65,
+      "creators": 35,
+      "submissions": 81,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795384259000,
@@ -406,7 +406,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.731
+      "score": 1.746
     },
     {
       "source": "contentrewards",
@@ -427,7 +427,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4389.12,
+      "budget_left": 4389.09,
       "creators": 16,
       "submissions": 219,
       "requires_application": false,
@@ -476,7 +476,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 8000,
-      "budget_left": 7218.96,
+      "budget_left": 7217.97,
       "creators": 27,
       "submissions": 34,
       "requires_application": false,
@@ -511,48 +511,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
-      "url": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
-      "title": "GTA 6 x Foltyn",
-      "brand": "Clipping Hall of Fame",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 2177.6,
-      "creators": 51,
-      "submissions": 54,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1795655848000,
-      "description": "Clip Foltyn Playing GTA 6 ",
-      "max_payout": 400.0,
-      "usable_platforms": [
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 20.0,
-          "max_payout": 350.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": []
-      },
-      "score": 1.42
-    },
-    {
-      "source": "contentrewards",
       "id": "dd617572-f0f7-4754-8df5-4c0deb81763a",
       "url": "https://contentrewards.com/c/campaigns/dd617572-f0f7-4754-8df5-4c0deb81763a",
       "title": "$5,000 Lauren Hamden GTA 6 Clipping Campaign",
@@ -567,7 +525,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4353.21,
+      "budget_left": 4342.32,
       "creators": 8,
       "submissions": 10,
       "requires_application": false,
@@ -600,6 +558,48 @@
         ]
       },
       "score": 1.328
+    },
+    {
+      "source": "contentrewards",
+      "id": "ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
+      "url": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
+      "title": "GTA 6 x Foltyn",
+      "brand": "Clipping Hall of Fame",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 1765.9099999999999,
+      "creators": 66,
+      "submissions": 70,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795655848000,
+      "description": "Clip Foltyn Playing GTA 6 ",
+      "max_payout": 400.0,
+      "usable_platforms": [
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 20.0,
+          "max_payout": 350.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 1.226
     },
     {
       "source": "contentrewards",
@@ -661,7 +661,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4991.77,
+      "budget_left": 4991.64,
       "creators": 2,
       "submissions": 3,
       "requires_application": true,
@@ -695,6 +695,50 @@
     },
     {
       "source": "contentrewards",
+      "id": "3b812086-de29-45e7-9cff-1120b96dd35b",
+      "url": "https://contentrewards.com/c/campaigns/3b812086-de29-45e7-9cff-1120b96dd35b",
+      "title": "Marathon - Bungie",
+      "brand": "Clouted",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 981.66,
+      "creators": 54,
+      "submissions": 92,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1796173333000,
+      "description": "Promote Marathon's Symbiosis update launching December 8, highlighting new gameplay features, improvements, and the opportunity to experience the full game for free.\n\nThe goal is to show players what has changed, why Marathon is worth trying, and encourage new and returning players to jump in.\n",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 250.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.945
+    },
+    {
+      "source": "contentrewards",
       "id": "6c7baa32-18e4-4901-b14a-cc8eb471f4a7",
       "url": "https://contentrewards.com/c/campaigns/6c7baa32-18e4-4901-b14a-cc8eb471f4a7",
       "title": "GTA 6 & Movie Edits | Daniel Donato",
@@ -711,7 +755,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 1463,
-      "budget_left": 1460.8,
+      "budget_left": 1460.79,
       "creators": 1,
       "submissions": 1,
       "requires_application": false,
@@ -760,7 +804,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 920.3299999999999,
+      "budget_left": 890.3699999999999,
       "creators": 153,
       "submissions": 470,
       "requires_application": false,
@@ -789,7 +833,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.807
+      "score": 0.794
     },
     {
       "source": "contentrewards",
@@ -809,9 +853,9 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1307.5700000000002,
-      "creators": 342,
-      "submissions": 2998,
+      "budget_left": 1345.9699999999998,
+      "creators": 347,
+      "submissions": 3109,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1791245014000,
@@ -838,7 +882,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.771
+      "score": 0.776
     },
     {
       "source": "contentrewards",
@@ -965,9 +1009,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 10486.27,
-      "creators": 113,
-      "submissions": 950,
+      "budget_left": 10367.64,
+      "creators": 115,
+      "submissions": 977,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1790060852000,
@@ -994,56 +1038,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.726
-    },
-    {
-      "source": "contentrewards",
-      "id": "705f6e21-38af-408c-9e55-c77e4611bf09",
-      "url": "https://contentrewards.com/c/campaigns/705f6e21-38af-408c-9e55-c77e4611bf09",
-      "title": "Let Him Mansplain Podcast Clipping",
-      "brand": "ClipLaunch",
-      "category": "Podcasts",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "⁦$0.50–$1⁩",
-      "pool": 0,
-      "budget_total": 10500,
-      "budget_left": 3041.84,
-      "creators": 183,
-      "submissions": 451,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1793541733000,
-      "description": "Clip for Let Him Mansplain, the weekly podcast asking where all the good men went! Host Lily Kate gets men to open up about dating and marriage from a Christian point of view. The goal is to help women find good men! Clip content that grows awareness and turns viewers into long-term fans!",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 5.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.5,
-          "min_payout": 5.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": []
-      },
-      "score": 0.621
+      "score": 0.723
     },
     {
       "source": "contentrewards",
@@ -1063,9 +1058,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 2917.67,
-      "creators": 12,
-      "submissions": 27,
+      "budget_left": 2824.13,
+      "creators": 15,
+      "submissions": 35,
       "requires_application": true,
       "verified": true,
       "launched_ms": 1795897691000,
@@ -1093,7 +1088,7 @@
         "source_links": [],
         "video_links": []
       },
-      "score": 0.522
+      "score": 0.508
     },
     {
       "source": "contentrewards",
@@ -1113,7 +1108,7 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 774.28,
+      "budget_left": 714.49,
       "creators": 29,
       "submissions": 176,
       "requires_application": false,
@@ -1142,7 +1137,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.463
+      "score": 0.445
     },
     {
       "source": "contentrewards",
@@ -1164,8 +1159,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 1518,
-      "submissions": 7242,
+      "creators": 1686,
+      "submissions": 8296,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1200,7 +1195,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.284
+      "score": 0.256
     },
     {
       "source": "contentrewards",
@@ -1220,9 +1215,9 @@
       "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 750.14,
-      "creators": 60,
-      "submissions": 107,
+      "budget_left": 746.17,
+      "creators": 61,
+      "submissions": 108,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1792618486000,
@@ -1249,7 +1244,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.208
+      "score": 0.207
     }
   ],
   "india": [],
