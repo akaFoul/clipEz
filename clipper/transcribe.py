@@ -12,34 +12,52 @@ def _model(name: str):
 
 
 CHUNK = 20 * 60  # seconds per piece
+RATE = 16000     # Whisper's sample rate
+
+
+def _samples(media: Path, start: float | None = None, length: float | None = None):
+    """Decode audio with ffmpeg into what Whisper takes: 16 kHz mono float32.
+    We hand Whisper samples instead of a file path because faster-whisper opens files with PyAV and
+    passes an argument (metadata_errors) that newer PyAV versions removed."""
+    import subprocess
+
+    import numpy as np
+
+    from .tools import ffmpeg
+    cmd = [ffmpeg(), "-v", "error"]
+    if start is not None:
+        cmd += ["-ss", str(start)]
+    if length is not None:
+        cmd += ["-t", str(length)]
+    cmd += ["-i", str(media), "-vn", "-ac", "1", "-ar", str(RATE), "-f", "s16le", "-"]
+    p = subprocess.run(cmd, capture_output=True)
+    if p.returncode != 0:
+        raise RuntimeError(f"ffmpeg failed ({p.returncode}): {p.stderr.decode('utf-8', 'replace')[-1500:]}")
+    return np.frombuffer(p.stdout, np.int16).astype(np.float32) / 32768.0
 
 
 def segments(audio: Path, model: str = "tiny.en", duration: float = 0, log=print) -> list[dict]:
     """Sentence-level segments for the whole VOD (used to pick moments).
     Long VODs are transcribed in 20-minute pieces: faster-whisper loads the whole file into memory,
     and a 6-hour stream ran a GitHub runner out of memory."""
-    from .tools import ffmpeg, run
-    piece = audio.with_name(f"piece_{audio.stem}.wav")
     out: list[dict] = []
     k = 0
     while not duration or k * CHUNK < duration:
-        run([ffmpeg(), "-y", "-v", "error", "-ss", str(k * CHUNK), "-t", str(CHUNK), "-i", str(audio),
-             "-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(piece)])
-        if not piece.exists() or piece.stat().st_size < 16000 * 2:  # under 1 s left: done
+        piece = _samples(audio, k * CHUNK, CHUNK)
+        if len(piece) < RATE:  # under 1 s left: done
             break
-        segs, _ = _model(model).transcribe(str(piece), language="en", vad_filter=True, beam_size=1,
+        segs, _ = _model(model).transcribe(piece, language="en", vad_filter=True, beam_size=1,
                                            condition_on_previous_text=False)
         out += [{"start": round(s.start + k * CHUNK, 1), "end": round(s.end + k * CHUNK, 1),
                  "text": s.text.strip()} for s in segs]
         log(f"  transcribed {(k + 1) * CHUNK // 60} min")
         k += 1
-    piece.unlink(missing_ok=True)
     return out
 
 
 def words(media: Path, model: str = "small.en") -> list[dict]:
     """Word-level timings for one short clip (used for subtitles)."""
-    segs, _ = _model(model).transcribe(str(media), language="en", vad_filter=True, word_timestamps=True,
+    segs, _ = _model(model).transcribe(_samples(media), language="en", vad_filter=True, word_timestamps=True,
                                        beam_size=5)
     out = []
     for s in segs:

@@ -24,9 +24,7 @@
   },
   "https://www.twitch.tv/videos/2928896805": {
     "title": "🔴Checking out games in Fortnite with Emerome and Nogla! #EpicPartner #ad #Fortnite🔴 !epic !maps",
-    "clips": [],
-    "exhausted": true,
-    "note": "https://www.twitch.tv/videos/2928896805 failed: open() got an unexpected keyword argument 'metadata_errors'"
+    "clips": []
   },
   "https://www.twitch.tv/videos/2932512087": {
     "title": "⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami house updates & special unboxing! 👀⭐ #EpicPartner !Fortnite #ad",
@@ -37,9 +35,7 @@
         "date": "2026-12-01",
         "campaign": "ae573d30-b451-4d3b-ac9b-2cd3f72edd11"
       }
-    ],
-    "exhausted": true,
-    "note": "https://www.twitch.tv/videos/2932512087 failed: open() got an unexpected keyword argument 'metadata_errors'"
+    ]
   },
   "https://www.twitch.tv/videos/2932480450": {
     "title": "Checking out games in Fortnite with Emerome! || !epic || #EpicPartner #Fortnite @fortnite",
@@ -91,9 +87,7 @@
         "date": "2026-12-02",
         "campaign": "71fd4b6c-f7d6-457f-a18d-843e3f8cc620"
       }
-    ],
-    "exhausted": true,
-    "note": "https://www.twitch.tv/videos/2944718982 failed: open() got an unexpected keyword argument 'metadata_errors'"
+    ]
   },
   "https://www.twitch.tv/videos/2944650569": {
     "title": "SUB SUNDAY!!! :D ❄️ IM HOME VARIETY GAMING ❄️ SUB/GIFT = BADGE ❄️ CHEDDAR RUINED THANKSGIVING ❄️ FORTNITE W/ @EXTRAEMILY LATER ❄️ @EMIRU247",
@@ -110,50 +104,34 @@
         "date": "2026-12-02",
         "campaign": "71fd4b6c-f7d6-457f-a18d-843e3f8cc620"
       }
-    ],
-    "exhausted": true,
-    "note": "https://www.twitch.tv/videos/2944650569 failed: open() got an unexpected keyword argument 'metadata_errors'"
+    ]
   },
   "https://www.youtube.com/watch?v=6uSskUaDL90": {
     "title": "",
-    "clips": [],
-    "exhausted": true,
-    "note": "https://www.youtube.com/watch?v=6uSskUaDL90 failed: open() got an unexpected keyword argument 'metadata_errors'"
+    "clips": []
   },
   "https://www.youtube.com/watch?v=b60TDR5qWt0": {
     "title": "",
-    "clips": [],
-    "exhausted": true,
-    "note": "https://www.youtube.com/watch?v=b60TDR5qWt0 failed: open() got an unexpected keyword argument 'metadata_errors'"
+    "clips": []
   },
   "https://www.youtube.com/watch?v=WpIC1KgHOEM": {
     "title": "",
-    "clips": [],
-    "exhausted": true,
-    "note": "https://www.youtube.com/watch?v=WpIC1KgHOEM failed: open() got an unexpected keyword argument 'metadata_errors'"
+    "clips": []
   },
   "https://www.youtube.com/watch?v=nOi0TmZw6uM": {
     "title": "",
-    "clips": [],
-    "exhausted": true,
-    "note": "https://www.youtube.com/watch?v=nOi0TmZw6uM failed: open() got an unexpected keyword argument 'metadata_errors'"
+    "clips": []
   },
   "https://www.youtube.com/watch?v=91c96JtcIFg": {
     "title": "",
-    "clips": [],
-    "exhausted": true,
-    "note": "https://www.youtube.com/watch?v=91c96JtcIFg failed: open() got an unexpected keyword argument 'metadata_errors'"
+    "clips": []
   },
   "https://www.twitch.tv/videos/2934045907": {
     "title": "",
-    "clips": [],
-    "exhausted": true,
-    "note": "https://www.twitch.tv/videos/2934045907 failed: open() got an unexpected keyword argument 'metadata_errors'"
+    "clips": []
   },
   "https://www.twitch.tv/videos/2932652958": {
     "title": "",
-    "clips": [],
-    "exhausted": true,
-    "note": "https://www.twitch.tv/videos/2932652958 failed: open() got an unexpected keyword argument 'metadata_errors'"
+    "clips": []
   }
 }

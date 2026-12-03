@@ -30,6 +30,9 @@ DATA = ROOT / "data"
 WORK = ROOT / "work"
 OUT = ROOT / "out"
 CLIPPED = DATA / "clipped.json"
+# Errors that mean the clipper itself is broken (code bug, wrong library version, missing module),
+# so a VOD that hits one must not be marked used up.
+BROKEN_SETUP = (TypeError, AttributeError, NameError, ImportError, MemoryError)
 
 
 def log(msg: str) -> None:
@@ -370,6 +373,7 @@ def main() -> int:
             attempts = 20  # hard cap, since instant refusals don't count
             skip: set[str] = set()
             done_campaigns = 0
+            fatal = ""
             while done_campaigns < want and attempts > 0:
                 try:
                     cid = a.campaign or auto_campaign(skip)
@@ -407,14 +411,23 @@ def main() -> int:
                             reasons.append(f"{camp['title'][:40]}: YouTube blocks cloud servers, skipped this run")
                             shutil.rmtree(WORK, ignore_errors=True)
                             break
+                        if isinstance(e, BROKEN_SETUP):
+                            # A bug or a broken install, not a bad VOD: every VOD would fail the same
+                            # way. Keep the VOD for later and stop the run instead of downloading more.
+                            fatal = how
+                            shutil.rmtree(WORK, ignore_errors=True)
+                            break
                         mark_used_up(vod_url, how)
                     reasons.append(how)
                     shutil.rmtree(WORK, ignore_errors=True)
                 if got:
                     results += got
                     done_campaigns += 1
-                if a.campaign:
+                if a.campaign or fatal:
                     break
+            if fatal:
+                reasons.append("Stopped early: this looks like a problem with the clipper or its install, "
+                               "not the footage. No VOD was marked used up.")
         env = load_env()
         if not a.no_send and env.get("TELEGRAM_BOT_TOKEN") and env.get("TELEGRAM_CHAT_ID"):
             if not results:
