@@ -147,7 +147,7 @@
       "rate_label": "$3",
       "pool": 0,
       "budget_total": 20833,
-      "budget_left": 14543.14,
+      "budget_left": 14536.15,
       "creators": 41,
       "submissions": 76,
       "requires_application": false,
@@ -363,7 +363,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12370.6,
+      "budget_left": 12369.79,
       "creators": 36,
       "submissions": 83,
       "requires_application": false,
@@ -511,7 +511,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4324.48,
+      "budget_left": 4324.47,
       "creators": 8,
       "submissions": 10,
       "requires_application": false,
@@ -563,9 +563,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 2395.1,
-      "creators": 113,
-      "submissions": 263,
+      "budget_left": 2263.58,
+      "creators": 118,
+      "submissions": 269,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1796190225000,
@@ -594,7 +594,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.298
+      "score": 1.247
     },
     {
       "source": "contentrewards",
@@ -655,9 +655,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 1687.87,
-      "creators": 66,
-      "submissions": 70,
+      "budget_left": 1675.27,
+      "creators": 67,
+      "submissions": 71,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795655848000,
@@ -678,7 +678,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.199
+      "score": 1.191
     },
     {
       "source": "contentrewards",
@@ -797,9 +797,9 @@
       "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
       "budget_total": 14200,
-      "budget_left": 1569.8799999999992,
+      "budget_left": 1436.5599999999995,
       "creators": 186,
-      "submissions": 416,
+      "submissions": 418,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794250957000,
@@ -828,7 +828,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.893
+      "score": 0.854
     },
     {
       "source": "contentrewards",
@@ -848,7 +848,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 672.7,
+      "budget_left": 672.47,
       "creators": 56,
       "submissions": 97,
       "requires_application": false,
@@ -894,7 +894,7 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1340.6799999999998,
+      "budget_left": 1337.67,
       "creators": 347,
       "submissions": 3109,
       "requires_application": false,
@@ -923,56 +923,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.775
-    },
-    {
-      "source": "contentrewards",
-      "id": "098c2c7a-a338-4638-a53f-3de82008151c",
-      "url": "https://contentrewards.com/c/campaigns/098c2c7a-a338-4638-a53f-3de82008151c",
-      "title": "RoAutomation (Roblox)",
-      "brand": "ClipMatrix",
-      "category": "Roblox",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 3000,
-      "budget_left": 819.8299999999999,
-      "creators": 155,
-      "submissions": 475,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1795502792000,
-      "description": "RoAutomation is an all-in-one AI studio for making Roblox games. Its agents help you go from an idea to a playable game: plan it, build the world and game systems, make the UI and assets, playtest, prep the launch, and read your game’s numbers after it goes live.",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": []
-      },
-      "score": 0.758
+      "score": 0.774
     },
     {
       "source": "contentrewards",
@@ -1032,6 +983,55 @@
     },
     {
       "source": "contentrewards",
+      "id": "098c2c7a-a338-4638-a53f-3de82008151c",
+      "url": "https://contentrewards.com/c/campaigns/098c2c7a-a338-4638-a53f-3de82008151c",
+      "title": "RoAutomation (Roblox)",
+      "brand": "ClipMatrix",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 3000,
+      "budget_left": 815.4000000000001,
+      "creators": 155,
+      "submissions": 476,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795502792000,
+      "description": "RoAutomation is an all-in-one AI studio for making Roblox games. Its agents help you go from an idea to a playable game: plan it, build the world and game systems, make the UI and assets, playtest, prep the launch, and read your game’s numbers after it goes live.",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.756
+    },
+    {
+      "source": "contentrewards",
       "id": "b1f0f5bb-2b6e-4dad-a816-80e21ef45616",
       "url": "https://contentrewards.com/c/campaigns/b1f0f5bb-2b6e-4dad-a816-80e21ef45616",
       "title": "Toy Store 🧸",
@@ -1048,9 +1048,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 2746.98,
-      "creators": 17,
-      "submissions": 37,
+      "budget_left": 2733.52,
+      "creators": 18,
+      "submissions": 44,
       "requires_application": true,
       "verified": true,
       "launched_ms": 1795897691000,
@@ -1078,7 +1078,7 @@
         "source_links": [],
         "video_links": []
       },
-      "score": 0.498
+      "score": 0.495
     },
     {
       "source": "contentrewards",
@@ -1098,7 +1098,7 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 659.54,
+      "budget_left": 659.05,
       "creators": 31,
       "submissions": 182,
       "requires_application": false,
@@ -1149,8 +1149,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 1813,
-      "submissions": 9470,
+      "creators": 1834,
+      "submissions": 9919,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1185,7 +1185,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.238
+      "score": 0.235
     },
     {
       "source": "contentrewards",
