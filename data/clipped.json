@@ -93,6 +93,12 @@
         "end": 1692.0,
         "date": "2026-12-02",
         "campaign": "71fd4b6c-f7d6-457f-a18d-843e3f8cc620"
+      },
+      {
+        "start": 20665.0,
+        "end": 20709.1,
+        "date": "2026-12-03",
+        "campaign": "71fd4b6c-f7d6-457f-a18d-843e3f8cc620"
       }
     ]
   },
@@ -121,7 +127,20 @@
   },
   "https://www.youtube.com/watch?v=6uSskUaDL90": {
     "title": "",
-    "clips": []
+    "clips": [
+      {
+        "start": 514.0,
+        "end": 574.0,
+        "date": "2026-12-03",
+        "campaign": "cc01471a-0dd5-471d-95b7-90955b037974"
+      },
+      {
+        "start": 718.0,
+        "end": 740.9,
+        "date": "2026-12-03",
+        "campaign": "cc01471a-0dd5-471d-95b7-90955b037974"
+      }
+    ]
   },
   "https://www.youtube.com/watch?v=b60TDR5qWt0": {
     "title": "",
