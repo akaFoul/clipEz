@@ -147,7 +147,7 @@
       "rate_label": "$3",
       "pool": 0,
       "budget_total": 20833,
-      "budget_left": 14579.77,
+      "budget_left": 14545.75,
       "creators": 41,
       "submissions": 76,
       "requires_application": false,
@@ -254,8 +254,8 @@
       "pool": 25000.0,
       "budget_total": 25000,
       "budget_left": 25000,
-      "creators": 1912,
-      "submissions": 12765,
+      "creators": 1925,
+      "submissions": 12802,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794341417000,
@@ -293,7 +293,7 @@
           "https://www.youtube.com/@createownruneverything"
         ]
       },
-      "score": 2.07
+      "score": 2.057
     },
     {
       "source": "contentrewards",
@@ -363,9 +363,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12377.55,
-      "creators": 35,
-      "submissions": 81,
+      "budget_left": 12370.79,
+      "creators": 36,
+      "submissions": 83,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795384259000,
@@ -392,7 +392,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.746
+      "score": 1.741
     },
     {
       "source": "contentrewards",
@@ -462,7 +462,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 8000,
-      "budget_left": 7217.42,
+      "budget_left": 7217.34,
       "creators": 27,
       "submissions": 34,
       "requires_application": false,
@@ -497,57 +497,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
-      "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
-      "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
-      "brand": "Freecash.com",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 3000,
-      "budget_left": 2726.44,
-      "creators": 99,
-      "submissions": 222,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1796190225000,
-      "description": "We bought an RV, turned into Santa and are driving 5,000+ miles from New York to LA, livestreaming 24/7 until Christmas.\n\nEvery day: 1 surprise gift for a Freecash community member + 1 crazy challenge (tank crushing a car, shark cage dive, cowboy ranch, spicy food challenges and more).",
-      "max_payout": 400.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 5.0,
-          "max_payout": 400.0
-        },
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 5.0,
-          "max_payout": 400.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.434
-    },
-    {
-      "source": "contentrewards",
       "id": "dd617572-f0f7-4754-8df5-4c0deb81763a",
       "url": "https://contentrewards.com/c/campaigns/dd617572-f0f7-4754-8df5-4c0deb81763a",
       "title": "$5,000 Lauren Hamden GTA 6 Clipping Campaign",
@@ -562,7 +511,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4337.29,
+      "budget_left": 4324.48,
       "creators": 8,
       "submissions": 10,
       "requires_application": false,
@@ -595,6 +544,57 @@
         ]
       },
       "score": 1.328
+    },
+    {
+      "source": "contentrewards",
+      "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
+      "brand": "Freecash.com",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 3000,
+      "budget_left": 2395.59,
+      "creators": 113,
+      "submissions": 263,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1796190225000,
+      "description": "We bought an RV, turned into Santa and are driving 5,000+ miles from New York to LA, livestreaming 24/7 until Christmas.\n\nEvery day: 1 surprise gift for a Freecash community member + 1 crazy challenge (tank crushing a car, shark cage dive, cowboy ranch, spicy food challenges and more).",
+      "max_payout": 400.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 5.0,
+          "max_payout": 400.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 5.0,
+          "max_payout": 400.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 1.298
     },
     {
       "source": "contentrewards",
@@ -655,7 +655,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 1721.5500000000002,
+      "budget_left": 1688.3200000000002,
       "creators": 66,
       "submissions": 70,
       "requires_application": false,
@@ -678,7 +678,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.211
+      "score": 1.199
     },
     {
       "source": "contentrewards",
@@ -698,7 +698,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4991.59,
+      "budget_left": 4991.54,
       "creators": 2,
       "submissions": 3,
       "requires_application": true,
@@ -748,9 +748,9 @@
       "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
       "budget_total": 14200,
-      "budget_left": 1995.2999999999993,
-      "creators": 179,
-      "submissions": 402,
+      "budget_left": 1705.7600000000002,
+      "creators": 183,
+      "submissions": 412,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794250957000,
@@ -779,7 +779,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.022
+      "score": 0.937
     },
     {
       "source": "contentrewards",
@@ -832,55 +832,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "098c2c7a-a338-4638-a53f-3de82008151c",
-      "url": "https://contentrewards.com/c/campaigns/098c2c7a-a338-4638-a53f-3de82008151c",
-      "title": "RoAutomation (Roblox)",
-      "brand": "ClipMatrix",
-      "category": "Roblox",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 3000,
-      "budget_left": 867.0100000000002,
-      "creators": 153,
-      "submissions": 473,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1795502792000,
-      "description": "RoAutomation is an all-in-one AI studio for making Roblox games. Its agents help you go from an idea to a playable game: plan it, build the world and game systems, make the UI and assets, playtest, prep the launch, and read your game’s numbers after it goes live.",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": []
-      },
-      "score": 0.783
-    },
-    {
-      "source": "contentrewards",
       "id": "3b812086-de29-45e7-9cff-1120b96dd35b",
       "url": "https://contentrewards.com/c/campaigns/3b812086-de29-45e7-9cff-1120b96dd35b",
       "title": "Marathon - Bungie",
@@ -897,7 +848,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 678.03,
+      "budget_left": 673.98,
       "creators": 56,
       "submissions": 97,
       "requires_application": false,
@@ -923,7 +874,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.781
+      "score": 0.779
     },
     {
       "source": "contentrewards",
@@ -943,7 +894,7 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1341.1999999999998,
+      "budget_left": 1340.6799999999998,
       "creators": 347,
       "submissions": 3109,
       "requires_application": false,
@@ -973,6 +924,55 @@
         "source_links": []
       },
       "score": 0.775
+    },
+    {
+      "source": "contentrewards",
+      "id": "098c2c7a-a338-4638-a53f-3de82008151c",
+      "url": "https://contentrewards.com/c/campaigns/098c2c7a-a338-4638-a53f-3de82008151c",
+      "title": "RoAutomation (Roblox)",
+      "brand": "ClipMatrix",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 3000,
+      "budget_left": 820.96,
+      "creators": 155,
+      "submissions": 475,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795502792000,
+      "description": "RoAutomation is an all-in-one AI studio for making Roblox games. Its agents help you go from an idea to a playable game: plan it, build the world and game systems, make the UI and assets, playtest, prep the launch, and read your game’s numbers after it goes live.",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.759
     },
     {
       "source": "contentrewards",
@@ -1048,9 +1048,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 2727.21,
+      "budget_left": 2753.91,
       "creators": 15,
-      "submissions": 36,
+      "submissions": 34,
       "requires_application": true,
       "verified": true,
       "launched_ms": 1795897691000,
@@ -1078,7 +1078,7 @@
         "source_links": [],
         "video_links": []
       },
-      "score": 0.499
+      "score": 0.502
     },
     {
       "source": "contentrewards",
@@ -1098,7 +1098,7 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 677.9200000000001,
+      "budget_left": 659.5699999999999,
       "creators": 31,
       "submissions": 182,
       "requires_application": false,
@@ -1127,7 +1127,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.431
+      "score": 0.425
     },
     {
       "source": "contentrewards",
@@ -1149,8 +1149,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 1795,
-      "submissions": 9272,
+      "creators": 1800,
+      "submissions": 9337,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1205,7 +1205,7 @@
       "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 717.3299999999999,
+      "budget_left": 717.3199999999999,
       "creators": 64,
       "submissions": 117,
       "requires_application": false,
