@@ -5,11 +5,12 @@ official chat server (IRC) in anonymous read-only mode. For each stream we save 
 messages per second, "hype" messages per second (LUL, KEKW, "no way"...), and a few sample
 messages around the biggest spikes, in data/chat/<login>/<stream_id>.json.gz.
 
-    python -m clipper.chatrec watch [--max-minutes 330]   record whoever is live until they all stop
-    python -m clipper.chatrec channels                    list the channels we'd watch
+    python -m clipper.chatrec watch [--max-minutes 330] [--stay]   record whoever is live
+    python -m clipper.chatrec channels                             list the channels we'd watch
 
-Runs every 20 minutes on GitHub Actions (.github/workflows/chat-recorder.yml). If nobody is live
-it exits within seconds.
+Runs non-stop on GitHub Actions (.github/workflows/chat-recorder.yml): each run watches for 5.5 hours
+(--stay: checks who is live every 5 minutes, records whoever is) and then starts the next run itself.
+GitHub's own schedule never fired reliably for this workflow, so it is only a backup.
 """
 from __future__ import annotations
 
@@ -206,7 +207,9 @@ class Recording:
         self.n = 0
 
 
-def watch(max_minutes: float, poll: int = 300) -> int:
+def watch(max_minutes: float, poll: int = 300, stay: bool = False) -> int:
+    """Record whoever is live. stay=False: stop as soon as nobody is live. stay=True: keep checking
+    every `poll` s until `max_minutes` is up (the workflow then starts the next run itself)."""
     if not twitch.configured():
         log("TWITCH_CLIENT_ID / TWITCH_CLIENT_SECRET not set")
         return 2
@@ -217,6 +220,7 @@ def watch(max_minutes: float, poll: int = 300) -> int:
     recs: dict[str, Recording] = {}
     chat = Chat()
     next_poll = 0.0
+    idle_logged = False
     next_save = time.time() + 900
     while time.time() < deadline:
         if time.time() >= next_poll:
@@ -241,8 +245,21 @@ def watch(max_minutes: float, poll: int = 300) -> int:
                     chat.part(login) if chat.sock else None
                     del recs[login]
             if not recs:
-                log("nobody we track is live")
-                break
+                if not stay:
+                    log("nobody we track is live")
+                    break
+                if not idle_logged:
+                    log(f"nobody we track is live; checking again every {poll // 60} min")
+                    idle_logged = True
+                if chat.sock is not None:  # don't hold an idle connection open for hours
+                    try:
+                        chat.sock.close()
+                    except OSError:
+                        pass
+                    chat.sock, chat.joined = None, set()
+                time.sleep(max(0.0, min(next_poll, deadline) - time.time()))
+                continue
+            idle_logged = False
             if chat.sock is None:
                 chat.connect()
             for login in recs:
@@ -294,13 +311,14 @@ def main() -> int:
     w = sub.add_parser("watch")
     w.add_argument("--max-minutes", type=float, default=330)
     w.add_argument("--poll", type=int, default=300)
+    w.add_argument("--stay", action="store_true", help="keep checking while nobody is live, until --max-minutes")
     sub.add_parser("channels")
     a = ap.parse_args()
     if a.cmd == "channels":
         for l, i in sorted(channels().items()):
             print(l, i)
         return 0
-    return watch(a.max_minutes, a.poll)
+    return watch(a.max_minutes, a.poll, a.stay)
 
 
 if __name__ == "__main__":
