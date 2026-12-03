@@ -212,7 +212,7 @@
       "rate_label": "$3",
       "pool": 0,
       "budget_total": 20833,
-      "budget_left": 14732.76,
+      "budget_left": 14707.51,
       "creators": 41,
       "submissions": 76,
       "requires_application": false,
@@ -268,8 +268,8 @@
       "pool": 25000.0,
       "budget_total": 25000,
       "budget_left": 25000,
-      "creators": 1885,
-      "submissions": 12621,
+      "creators": 1908,
+      "submissions": 12728,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794341417000,
@@ -307,7 +307,7 @@
           "https://www.youtube.com/@createownruneverything"
         ]
       },
-      "score": 2.1
+      "score": 2.075
     },
     {
       "source": "contentrewards",
@@ -377,9 +377,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12379.65,
-      "creators": 35,
-      "submissions": 81,
+      "budget_left": 12357.58,
+      "creators": 36,
+      "submissions": 83,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795384259000,
@@ -406,7 +406,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.746
+      "score": 1.741
     },
     {
       "source": "contentrewards",
@@ -561,48 +561,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
-      "url": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
-      "title": "GTA 6 x Foltyn",
-      "brand": "Clipping Hall of Fame",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 1765.9099999999999,
-      "creators": 66,
-      "submissions": 70,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1795655848000,
-      "description": "Clip Foltyn Playing GTA 6 ",
-      "max_payout": 400.0,
-      "usable_platforms": [
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 20.0,
-          "max_payout": 350.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": []
-      },
-      "score": 1.226
-    },
-    {
-      "source": "contentrewards",
       "id": "9dedcdfc-7e4d-4e56-8036-846bfdbdc676",
       "url": "https://contentrewards.com/c/campaigns/9dedcdfc-7e4d-4e56-8036-846bfdbdc676",
       "title": "Ishowspeed spotted with Rayhaan",
@@ -645,6 +603,48 @@
     },
     {
       "source": "contentrewards",
+      "id": "ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
+      "url": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
+      "title": "GTA 6 x Foltyn",
+      "brand": "Clipping Hall of Fame",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 1757.69,
+      "creators": 66,
+      "submissions": 70,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795655848000,
+      "description": "Clip Foltyn Playing GTA 6 ",
+      "max_payout": 400.0,
+      "usable_platforms": [
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 20.0,
+          "max_payout": 350.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 1.223
+    },
+    {
+      "source": "contentrewards",
       "id": "bec622f6-681c-4243-a60d-d3463c7c746d",
       "url": "https://contentrewards.com/c/campaigns/bec622f6-681c-4243-a60d-d3463c7c746d",
       "title": "Gameful",
@@ -661,7 +661,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4991.64,
+      "budget_left": 4991.63,
       "creators": 2,
       "submissions": 3,
       "requires_application": true,
@@ -710,7 +710,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 981.66,
+      "budget_left": 977.9,
       "creators": 54,
       "submissions": 92,
       "requires_application": false,
@@ -735,7 +735,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.945
+      "score": 0.943
     },
     {
       "source": "contentrewards",
@@ -804,7 +804,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 890.3699999999999,
+      "budget_left": 888.75,
       "creators": 153,
       "submissions": 470,
       "requires_application": false,
@@ -833,7 +833,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.794
+      "score": 0.793
     },
     {
       "source": "contentrewards",
@@ -853,7 +853,7 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1345.9699999999998,
+      "budget_left": 1345.85,
       "creators": 347,
       "submissions": 3109,
       "requires_application": false,
@@ -1009,7 +1009,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 10367.64,
+      "budget_left": 10366.36,
       "creators": 115,
       "submissions": 977,
       "requires_application": false,
@@ -1058,7 +1058,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 2824.13,
+      "budget_left": 2821.64,
       "creators": 15,
       "submissions": 35,
       "requires_application": true,
@@ -1108,7 +1108,7 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 714.49,
+      "budget_left": 713.94,
       "creators": 29,
       "submissions": 176,
       "requires_application": false,
@@ -1159,8 +1159,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 1686,
-      "submissions": 8296,
+      "creators": 1716,
+      "submissions": 8555,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1195,7 +1195,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.256
+      "score": 0.251
     },
     {
       "source": "contentrewards",
