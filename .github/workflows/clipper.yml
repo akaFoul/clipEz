@@ -37,7 +37,10 @@ jobs:
     timeout-minutes: 330
     defaults:
       run:
-        shell: bash   # on the home PC this is Git Bash (see the next step)
+        # Same as plain "bash", but the script path is quoted: the home runner lives in
+        # "D:\Per Pro\actions-runner" and the space would split the path. On the home PC this is
+        # Git Bash (see the first step).
+        shell: bash --noprofile --norc -eo pipefail "{0}"
     env:
       PYTHONIOENCODING: utf-8
       HF_HUB_DISABLE_TELEMETRY: "1"
