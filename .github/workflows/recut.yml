@@ -53,12 +53,11 @@ jobs:
     steps:
       - name: Use Git Bash (home)
         if: inputs.where == 'home'
-        shell: powershell
+        # cmd, not PowerShell: the home PC's execution policy blocks the runner's .ps1 step scripts.
+        shell: cmd
         run: |
-          $git = (Get-Command git.exe -ErrorAction Stop).Source
-          $bin = Join-Path (Split-Path (Split-Path $git)) 'bin'
-          if (-not (Test-Path (Join-Path $bin 'bash.exe'))) { throw "Git Bash not found in $bin" }
-          [IO.File]::AppendAllText($env:GITHUB_PATH, "$bin`n")
+          if not exist "C:\Program Files\Git\bin\bash.exe" (echo Git Bash not found in C:\Program Files\Git\bin & exit /b 1)
+          echo C:\Program Files\Git\bin>> "%GITHUB_PATH%"
 
       - uses: actions/checkout@v7
 
