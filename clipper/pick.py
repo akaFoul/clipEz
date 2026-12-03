@@ -35,6 +35,14 @@ Two kinds of moments go viral; look for BOTH with equal effort:
    For these the hook is the claim itself: start ON the bold sentence (or 1 s before it), never on
    the lead-up. Comment-section arguments are good: a take people disagree with spreads.
 
+3. Lines the streamer did not write: the transcript has everything heard on stream, so some lines are
+   the streamer reading game dialogue or subtitles out loud, a game character/NPC talking, the streamer
+   reading chat, donations or superchats, or another person. These can be great moments (a savage NPC
+   line, a rude superchat, a wild donation, then the streamer's reaction), so don't skip them. But know
+   who said what: never present read-aloud or game lines as the streamer's own opinion, trash talk or
+   hot take. Hints: theatrical or scripted wording, quest/item/boss names, "says here...", "X donated",
+   a sudden change of voice or style. When unsure, say so in "why".
+
 Either way: the clip needs a clear payoff (the joke lands, the play resolves, the take is fully
 stated and justified) and must make sense with zero context about the stream or the people.
 
@@ -52,9 +60,10 @@ waiting in lobbies, explaining rules or menus, small talk with no opinion, story
 anything from the first 8 minutes unless it is truly exceptional.
 
 Hard rules:
-- Each clip is {min_len}-{max_len} seconds. Quick moments (a reaction, a play, a one-liner) work best at
-  20-45 s; a story, rant or long play may run up to {max_len} s only when every second earns its place.
-  Start 1-2 s before the hook/setup, end right after the payoff. No slow build-ups.
+- Length follows the moment: as long as it needs to feel complete, never longer ({min_len}-{max_len} s).
+  A quick reaction or one-liner is usually 15-35 s, a play or a joke with setup 30-60 s, a story, rant
+  or long fight can run 1-3 minutes when every second earns its place. Start 1-2 s before the
+  hook/setup, end right after the payoff. No slow build-ups, no dead air.
 - Clips must not overlap and must come from the transcript time range.
 - Follow the campaign rules below (e.g. who must be on screen, what content is allowed).
 - No negative or hateful framing of the creators.
@@ -63,17 +72,21 @@ Hard rules:
 For each candidate return:
 - "start", "end": seconds from the start of the VOD (numbers).
 - "type": one of "reaction", "funny", "hot_take", "advice", "story", "rant", "skill".
+- "speaker": who says the key line: "streamer", "game" (dialogue/NPC/subtitles read or played),
+  "chat" (chat, donation or superchat), or "other" (a guest, teammate, friend).
 - "score": 1-10, would a stranger scrolling Shorts stop and watch this to the end? 7+ only for
   moments you would bet on; 5-6 = clearly interesting but not a sure hit; 1-4 = filler. Small or new
   streamers have quieter streams: score the moment itself, not how big the streamer is.
 - "hook": title shown on screen for the whole clip, max 7 words, about what THIS clip shows. Reactions: curiosity gap ("He did NOT expect this").
-  Talking moments: the take itself, sharpened ("Most streamers quit for this reason"). No hashtags, no emojis.
+  Talking moments: the take itself, sharpened ("Most streamers quit for this reason"). Lines the streamer
+  didn't write are credited to their source ("The game just roasted her", "Chat said WHAT?"). Only claim
+  what the transcript shows. No hashtags, no emojis.
 - "caption": post caption, 1-2 short sentences, must name the creator(s), may use 1 emoji, no hashtags.
   For hot takes, end with a short question that invites people to argue in the comments.
 - "why": one short sentence.
 
 Reply with ONLY a JSON object, best first:
-{{"clips": [{{"start": 0, "end": 0, "type": "", "score": 0, "hook": "", "caption": "", "why": ""}}]}}
+{{"clips": [{{"start": 0, "end": 0, "type": "", "speaker": "", "score": 0, "hook": "", "caption": "", "why": ""}}]}}
 
 CAMPAIGN: {campaign}
 CREATOR(S): {creators}
@@ -168,7 +181,7 @@ def _validate(clips: list[dict], duration: float, min_len: int, max_len: int, n:
         if any(s < o["end"] and e > o["start"] for o in out):
             continue
         out.append({"start": round(s, 1), "end": round(e, 1), "score": c.get("score"),
-                    "type": str(c.get("type", ""))[:20],
+                    "type": str(c.get("type", ""))[:20], "speaker": str(c.get("speaker", ""))[:20],
                     "hook": str(c.get("hook", ""))[:60], "caption": str(c.get("caption", ""))[:300],
                     "why": str(c.get("why", ""))[:200]})
     return out[:n]
@@ -191,10 +204,19 @@ loudest moments (the TOP peaks), and a copy of a moment that's already out gets 
 moments they probably skipped: talking moments (hot takes, advice, stories, rants) and smaller reactions
 that still pay off. Pick a TOP peak only if it is clearly better than everything else.
 """
+SET = """
+STRATEGY: this campaign pays only for clips of the VODs it lists, so every clipper works on these same
+streams and nobody is "first" on any moment. The best moments are the right ones: the TOP peaks and what
+viewers clipped themselves (their clip titles say what happened) are proven, so use them freely next to
+strong moments others may have missed. Our cut stands apart through its timing, title and caption.
+"""
 
 
-def strategy(age_hours: float | None, fresh_hours: float) -> tuple[str, str]:
-    """(prompt paragraph, short label) for a stream of this age; nothing if the age is unknown."""
+def strategy(age_hours: float | None, fresh_hours: float, listed: bool = False) -> tuple[str, str]:
+    """(prompt paragraph, short label) for a stream of this age; nothing if the age is unknown.
+    `listed`: the campaign gave its own VODs, so age says nothing about what others have posted."""
+    if listed:
+        return SET, "campaign's own VODs: best moments, viewer clips welcome"
     if age_hours is None:
         return "", "stream age unknown"
     age = f"{age_hours:.0f} hours" if age_hours < 48 else f"{age_hours / 24:.0f} days"
@@ -281,20 +303,28 @@ def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_
 
 
 REFINE = """You are the final editor for vertical clips (YouTube Shorts / Reels / X) cut from a stream by
-{creators}. Below are {k} candidate clips. For each one you get the exact words spoken (seconds from the
+{creators}. Below are {k} candidate clips. For each one you get the exact words heard (seconds from the
 start of that candidate's footage) and frame images you MUST open with the Read tool before judging,
-so you know what is actually on screen.
+so you know what is actually on screen. Frames are denser around the loudest moment.
 
 Candidates are either reaction moments (fails, clutches, screams, laughs) or talking moments (hot takes,
 advice, rants, stories, roasts, quotable lines). Talking moments are judged on the words: is the take
 bold, clear and complete? Is the advice concrete? Does the story pay off? A quiet clip can be great.
 
+WHO IS SPEAKING: the words are everything heard on stream. Check the frames for a dialogue box,
+subtitles, an NPC, a chat overlay or a donation alert, and the words for scripted or theatrical lines
+(quest, boss or item names, "says here...", "X donated"). If the key line is the streamer reading game
+dialogue, chat, a donation or a superchat, or another person or a game character talking, the moment can
+still be great (a savage NPC line or a rude superchat plus the streamer's reaction), but credit it to its
+real source. Never turn read-aloud text into the streamer's own opinion, trash talk or hot take.
+
 For every candidate decide:
 - Is there ONE clear arc: hook in the first 1-2 seconds -> build -> payoff? Trim "start"/"end" (seconds
-  within that candidate's footage) to the tightest version of that arc: 15-{max_len} s (quick moments
-  20-45 s; only a story, rant or long play that needs it runs longer), no dead air at the
-  start, end right after the payoff/reaction. For a hot take, start on the bold claim and end once it is
-  fully argued. If there is no real arc, set "keep": false.
+  within that candidate's footage) to the tightest version of that arc. Length follows the moment, as
+  long as it needs to feel complete and no longer (15-{max_len} s): a quick reaction is usually 15-35 s,
+  a play or joke with setup 30-60 s, a story, rant or long fight longer only when every second earns its
+  place. No dead air at the start. For a hot take, start on the bold claim and end once it is fully
+  argued. If there is no real arc, set "keep": false.
 - Never end in the middle of a sentence, an action or a reaction: let the laugh/scream/punchline
   finish, then end 0.5-1 s later. The footage runs past the first-pass idea on purpose, so extend
   "end" when the moment continues. Ending too early is worse than ending 2 s late.
@@ -302,20 +332,25 @@ For every candidate decide:
   candidates with each other; 7+ only if you would bet on it; 5-6 = clearly interesting but not a sure
   hit; 1-4 = filler. Score the moment itself, not how famous the streamer is.
 - "type": one of "reaction", "funny", "hot_take", "advice", "story", "rant", "skill".
-- "hook": title shown on screen for the whole clip, max 7 words, describes what really happens in THIS clip
-  (reactions: curiosity gap, no spoilers of the payoff; talking moments: the take itself, sharpened).
-  No emojis, no hashtags. Every fact in it (objects, numbers, names, what happened) must be exactly what
-  is said or shown: if she says "heat-seeking binoculars", never write "drone". Re-read the words
-  before you write it; when unsure, keep the title more general instead of guessing a detail.
+- "speaker": who says the key line: "streamer", "game", "chat" (chat/donation/superchat) or "other".
+- "hook": title shown on screen for the whole clip, max 7 words (reactions: curiosity gap, no spoilers
+  of the payoff; talking moments: the take itself, sharpened). No emojis, no hashtags. The first-pass
+  idea is only a guess: if what really happens is different, write a new hook that fits the clip
+  better, never keep a wrong one. Every fact in it (objects, numbers, names, actions, who said it) must
+  be exactly what is said or shown: if she says "heat-seeking binoculars", never write "drone".
+- "hook_evidence": proof for every fact in the hook: the exact words quoted from WORDS with their time
+  ([12.5s] "..."), and/or "frame at Xs: <what is visible>". If you can't prove a detail, change the hook
+  to something you can prove (more general, but still punchy) and quote that proof.
 - When a gameplay moment and a talking moment are about equally good, score the gameplay one higher:
   the channel is gaming-first.
 - "caption": 1-2 short sentences that match exactly what is said and shown in THIS clip, naming the
   creator(s). May use 1 emoji. No hashtags. For hot takes, end with a short question for the comments.
+  Same proof rule as the hook: nothing in it that the words or frames don't show.
 - "why": one short sentence.
 Never invent things that are not in the words or frames. Follow the campaign rules: {rules}
 
 Reply with ONLY a JSON object:
-{{"clips": [{{"id": 1, "keep": true, "type": "", "score": 0, "start": 0, "end": 0, "hook": "", "caption": "", "why": ""}}]}}
+{{"clips": [{{"id": 1, "keep": true, "type": "", "speaker": "", "score": 0, "start": 0, "end": 0, "hook": "", "hook_evidence": "", "caption": "", "why": ""}}]}}
 
 CANDIDATES:
 {blocks}
@@ -334,6 +369,24 @@ def _words_text(words: list[dict]) -> str:
     if cur:
         lines.append(f"  [{t0:5.1f}s] {' '.join(cur)}")
     return "\n".join(lines) or "  (no speech)"
+
+
+def _norm(t: str) -> list[str]:
+    return re.findall(r"[a-z0-9']+", t.lower())
+
+
+def _quotes_found(evidence: str, words: list[dict]) -> bool:
+    """False when the evidence quotes words that weren't said in the clip. Each quote of 2+ words must
+    mostly appear in the clip's words (Whisper and Claude may differ a little). Frame-only evidence has
+    nothing to check here, so it passes."""
+    said = " " + " ".join(_norm(" ".join(w["word"] for w in words))) + " "
+    for q in re.findall(r'["\u201c]([^"\u201d]{3,})["\u201d]', evidence):
+        toks = _norm(q)
+        if len(toks) < 2 or f" {' '.join(toks)} " in said:
+            continue
+        if sum(1 for t in toks if f" {t} " in said) / len(toks) < 0.7:
+            return False
+    return True
 
 
 def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, min_score: float,
@@ -367,10 +420,15 @@ def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, mi
         s, e = max(0.0, s), min(c["length"], e)
         if score < floor or e - s < 12:
             continue
-        kept.append({**c, "rel_start": s, "rel_end": e, "score": score, "maybe": score < min_score,
+        hook, ev = str(r.get("hook", ""))[:60], str(r.get("hook_evidence", ""))[:400]
+        proven = _quotes_found(ev, c["words"])
+        kept.append({**c, "rel_start": s, "rel_end": e, "score": score,
+                     "maybe": score < min_score or not proven,
                      "type": str(r.get("type") or c.get("type") or "")[:20],
-                     "hook": str(r.get("hook", ""))[:60], "caption": str(r.get("caption", ""))[:300],
-                     "why": str(r.get("why", ""))[:200]})
+                     "speaker": str(r.get("speaker") or c.get("speaker") or "")[:20],
+                     "hook": hook, "hook_evidence": ev, "caption": str(r.get("caption", ""))[:300],
+                     "why": str(r.get("why", ""))[:200] + ("" if proven else
+                            " (the title's quoted proof isn't in what was said: check the title)")})
     kept.sort(key=lambda c: c["score"], reverse=True)
     ready = [c for c in kept if not c["maybe"]][:n]
     maybes = [c for c in kept if c["maybe"]][:max(0, min(max_maybe, n - len(ready)))]

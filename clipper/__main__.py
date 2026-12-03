@@ -148,7 +148,7 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     segs_file = work / f"segments_{audio.stem}.json"
     segs = load_json(segs_file, None)
     if segs is None:
-        log(f"transcribing with {cfg['scan_model']}...")
+        log(f"transcribing with {transcribe.describe(cfg['scan_model'], 'scan')}...")
         segs = transcribe.segments(audio, cfg["scan_model"], duration=vod["duration"] or 0, log=log)
         save_json(segs_file, segs)
     log(f"transcript: {len(segs)} segments")
@@ -169,7 +169,8 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
         f"{len(peaks)} peaks" + (f"; streamer {st['login']} {st['tier']} ({st['followers']:,} followers)" if st else ""))
 
     age_h = (time.time() - vod["timestamp"]) / 3600 if vod.get("timestamp") else None
-    strat, strat_label = pick.strategy(age_h, cfg["fresh_hours"])
+    listed = bool(camp) and any(x in (camp.get("vod_source") or "") for x in ("listed VODs", "Drive files"))
+    strat, strat_label = pick.strategy(age_h, cfg["fresh_hours"], listed=listed)
     log(f"strategy: {strat_label}")
 
     done = load_json(CLIPPED, {}).get(source.clean_url(vod_url), {}).get("clips", [])
@@ -195,8 +196,8 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
         words = transcribe.words(sec, cfg["subtitle_model"])
         length = b - a
         fr_dir = work / f"frames_{i}"
-        fr = render.frames(sec, 0.5, length - 0.5, fr_dir, cfg["frames_per_candidate"]) if use_refine else []
-        times = [0.5 + (length - 1) * (k + 0.5) / max(len(fr), 1) for k in range(len(fr))]
+        times = frame_times(length, loud[int(a):int(b) + 1], cfg["frames_per_candidate"]) if use_refine else []
+        fr = render.frames(sec, times, fr_dir) if times else []
         cands.append({**c, "id": i, "sec": sec, "abs_start": a, "length": length, "words": words,
                       "frames": list(zip(fr, times)), "rel_start": c["start"] - a, "rel_end": c["end"] - a})
         log(f"candidate {i}: {hms(c['start'])}-{hms(c['end'])} score {c.get('score')} {c['hook']!r}")
@@ -204,7 +205,7 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     if use_refine and cands:
         try:
             final_clips, how2 = pick.refine(cands, work, creator or vod["uploader"], (camp or {}).get("rules_text", ""),
-                                            cfg["claude_model"], cfg["min_score"], n,
+                                            cfg["refine_model"], cfg["min_score"], n,
                                             maybe_score=cfg["maybe_score"], max_maybe=cfg["max_maybe"],
                                             max_len=cfg["max_len"])
             how = f"{how}; {how2}"
@@ -224,7 +225,10 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
         s, e = c["rel_start"], snap_end(c["words"], c["rel_end"], c["length"])
         start_abs, end_abs = c["abs_start"] + s, c["abs_start"] + e
         tag = f"{vod['id']}_{int(start_abs)}"
-        log(f"clip {i}/{len(final_clips)}: {hms(start_abs)}-{hms(end_abs)} score {c.get('score')} {c['hook']!r}")
+        log(f"clip {i}/{len(final_clips)}: {hms(start_abs)}-{hms(end_abs)} ({e - s:.0f} s) score {c.get('score')} "
+            f"{c['hook']!r} [speaker: {c.get('speaker') or '?'}]")
+        if c.get("hook_evidence"):
+            log(f"  title proof: {c['hook_evidence'][:300]}")
         words = [{**w, "start": w["start"] - s, "end": w["end"] - s} for w in c["words"]
                  if w["end"] > s and w["start"] < e]
         final = day / f"{tag}.mp4"
@@ -240,12 +244,13 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
                 src, cut = c["sec"], 0.0
                 words = [{**w, "start": w["start"] - s, "end": w["end"] - s} for w in c["words"]
                          if w["end"] > s and w["start"] < e]
-        lay = render.render(src, words, c["hook"], final, ss=ss, to=to)
+        lay = render.render(src, words, c["hook"], final, ss=ss, to=to, pop=cfg["sub_pop"])
         if src != c["sec"]:
             src.unlink(missing_ok=True)
         hashtags = " ".join((camp or {}).get("hashtags", []) or cfg["default_hashtags"])
         caption = f"{c['caption']}\n\n{hashtags}".strip()
-        rec = {k: v for k, v in c.items() if k in ("score", "hook", "caption", "why", "type", "maybe")}
+        rec = {k: v for k, v in c.items() if k in ("score", "hook", "hook_evidence", "caption", "why", "type",
+                                                   "speaker", "maybe")}
         rec.update({"start": round(start_abs, 1), "end": round(end_abs, 1), "file": str(final.relative_to(ROOT)),
                     "layout": lay["kind"], "layout_note": lay.get("why"), "pauses_cut_s": cut, "caption_full": caption,
                     "vod": source.clean_url(vod_url), "campaign": (camp or {}).get("id"), "how": how,
@@ -300,6 +305,23 @@ def snap_end(words: list[dict], end: float, limit: float, max_extend: float = 6.
     return min(limit, new_end + 0.6)
 
 
+SPEAKERS = {"game": "the game (dialogue / character)", "chat": "chat / donation / superchat",
+            "other": "someone else (guest, teammate)"}
+
+
+def frame_times(length: float, loud, n: int) -> list[float]:
+    """Times (s into the candidate footage) of the frames Claude looks at: half spread evenly, half
+    packed around the loudest second, where the moment most likely happens."""
+    import numpy as np
+    lo, hi = 0.5, max(length - 0.5, 1.0)
+    spread = [lo + (hi - lo) * (k + 0.5) / max(n - n // 2, 1) for k in range(n - n // 2)]
+    loud = np.asarray(loud, dtype=float)
+    key = float(np.argmax(loud)) if len(loud) else length / 2
+    near = [key + d for d in (-3, -1, 1, 3, -5, 5)[:n // 2]]
+    out = sorted({round(min(max(t, lo), hi), 1) for t in spread + near})
+    return out
+
+
 def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
     token, chat = env.get("TELEGRAM_BOT_TOKEN"), env.get("TELEGRAM_CHAT_ID")
     if not (token and chat):
@@ -319,6 +341,9 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
              + (f" · <a href=\"{camp['url']}\">{esc(camp['title'][:50])}</a>" if camp else ""),
              f"From {hms(rec['start'])}–{hms(rec['end'])} of the VOD{score}",
              f"Why: {esc(rec.get('why', ''))}" if rec.get("why") else "",
+             f"Key line from: {esc(SPEAKERS.get(rec.get('speaker') or '', rec.get('speaker') or ''))}"
+             if rec.get("speaker") and rec.get("speaker") != "streamer" else "",
+             f"Title proof: <i>{esc(rec['hook_evidence'][:300])}</i>" if rec.get("hook_evidence") else "",
              "", "<b>Caption to post:</b>", f"<code>{esc(rec['caption_full'])}</code>"]
     if camp:
         lines += ["", f"⏱ Post, then submit the link on Content Rewards within "
@@ -330,10 +355,11 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
         telegram.send_video(token, chat, ROOT / rec["file"], "\n".join(lines))
 
 
-CFG = {"scan_model": "base.en", "subtitle_model": "small.en", "claude_model": "sonnet",
-       "min_len": 15, "max_len": 90, "min_score": 6, "maybe_score": 5, "max_maybe": 2,
+# "auto" Whisper models: large-v3-turbo when an NVIDIA GPU works (home PC), else base.en / small.en.
+CFG = {"scan_model": "auto", "subtitle_model": "auto", "claude_model": "sonnet", "refine_model": "opus",
+       "sub_pop": True, "min_len": 15, "max_len": 180, "min_score": 6, "maybe_score": 5, "max_maybe": 2,
        "campaigns_per_run": 3, "vods_per_campaign": 2,
-       "refine": True, "fresh_hours": 48, "candidate_pool": 6, "frames_per_candidate": 5,
+       "refine": True, "fresh_hours": 48, "candidate_pool": 6, "frames_per_candidate": 8,
        "default_hashtags": ["#twitch", "#streamer", "#gaming", "#clips"]}
 
 

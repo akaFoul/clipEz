@@ -28,6 +28,28 @@ def ffmpeg() -> str:
     return str(dst)
 
 
+@lru_cache(maxsize=1)
+def nvenc() -> bool:
+    """True when this ffmpeg can encode H.264 on an NVIDIA GPU (the home PC's RTX 3060).
+    Tested with a real tiny encode, because a build can list h264_nvenc without a usable GPU.
+    CLIPPER_NVENC=0 turns it off."""
+    if os.environ.get("CLIPPER_NVENC", "1") == "0":
+        return False
+    p = subprocess.run([ffmpeg(), "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=256x256:d=0.2",
+                        "-c:v", "h264_nvenc", "-f", "null", "-"], capture_output=True)
+    return p.returncode == 0
+
+
+def h264(quality: int, speed: str = "medium") -> list[str]:
+    """ffmpeg video-encoder arguments: NVENC on the GPU when it works, else libx264 on the CPU.
+    `quality` is x264's CRF scale (lower = better); NVENC's CQ is matched to it."""
+    if nvenc():
+        preset = {"veryfast": "p3", "medium": "p5"}.get(speed, "p5")
+        return ["-c:v", "h264_nvenc", "-preset", preset, "-tune", "hq", "-rc", "vbr",
+                "-cq", str(quality + 2), "-b:v", "0", "-pix_fmt", "yuv420p"]
+    return ["-c:v", "libx264", "-preset", speed, "-crf", str(quality), "-pix_fmt", "yuv420p"]
+
+
 def run(cmd: list[str], cwd: str | None = None) -> None:
     p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if p.returncode != 0:

@@ -14,7 +14,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from .tools import ffmpeg, run
+from . import tools
+from .tools import ffmpeg, h264, run
 
 W, H = 1080, 1920
 TOP_H = 576  # face cam band in split layout (10% smaller than the first version)
@@ -176,7 +177,7 @@ def _balance(words: list[str], n: int) -> list[str]:
 
 
 def write_ass(words: list[dict], hook: str, sub_y: int, path: Path, hook_y: int | None = None,
-              duration: float = 0) -> None:
+              duration: float = 0, pop: bool = True) -> None:
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -212,8 +213,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     subs = []
     for ch in chunks:
         for i, w in enumerate(ch):
+            on = ("{\\c&H00E5FF&\\fscx85\\fscy85\\t(0,90,\\fscx112\\fscy112)}" if pop
+                  else "{\\c&H00E5FF&\\fscx108\\fscy108}")
             text = " ".join(
-                ("{\\c&H00E5FF&\\fscx108\\fscy108}" + _esc(x["word"].upper()) + "{\\r}") if j == i
+                (on + _esc(x["word"].upper()) + "{\\r}") if j == i
                 else _esc(x["word"].upper()) for j, x in enumerate(ch))
             end = ch[i + 1]["start"] if i + 1 < len(ch) else w["end"] + 0.12
             subs.append([w["start"], end, text])
@@ -227,20 +230,34 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 # ---------- render ----------
 
-def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to: float | None = None) -> dict:
+def _encode(args_before: list[str], quality: int, speed: str, args_after: list[str], cwd: str | None = None) -> None:
+    """Run ffmpeg with the GPU encoder when available; if that fails, once more on the CPU."""
+    try:
+        run([*args_before, *h264(quality, speed), *args_after], cwd=cwd)
+    except RuntimeError:
+        if not tools.nvenc():
+            raise
+        tools.nvenc.cache_clear()
+        import os
+        os.environ["CLIPPER_NVENC"] = "0"
+        run([*args_before, *h264(quality, speed), *args_after], cwd=cwd)
+
+
+def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to: float | None = None,
+           pop: bool = True) -> dict:
     """Render [ss, to] of src. `words` must already be relative to ss."""
     lay = layout(src, ss, to)
     graph, sub_y = _filter(lay)
     ass = out.with_suffix(".ass")
     write_ass(words, hook, sub_y, ass, hook_y=TOP_H if lay["kind"] == "split" else None,
-              duration=(to - ss) if to else _duration(src) - ss)
+              duration=(to - ss) if to else _duration(src) - ss, pop=pop)
     # Run from the clip's folder so the ass= path needs no Windows drive-letter escaping.
     graph += f";[base]ass={ass.name}[v]"
     trim = ["-ss", f"{ss:.2f}"] + (["-to", f"{to:.2f}"] if to else [])
-    run([ffmpeg(), "-y", "-v", "error", *trim, "-i", str(src.resolve()), "-filter_complex", graph,
-         "-map", "[v]", "-map", "0:a:0?", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
-         "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
-         "-movflags", "+faststart", out.name], cwd=str(out.parent))
+    _encode([ffmpeg(), "-y", "-v", "error", *trim, "-i", str(src.resolve()), "-filter_complex", graph,
+             "-map", "[v]", "-map", "0:a:0?"], 21, "medium",
+            ["-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", out.name],
+            cwd=str(out.parent))
     return {k: v for k, v in lay.items() if k in ("kind", "cam", "game", "crop", "why")}
 
 
@@ -276,20 +293,20 @@ def tighten(src: Path, words: list[dict], ss: float, to: float, out: Path,
                       for w in ws if a <= w["start"] < b]
         offset += d
     graph = ";".join(parts) + f";{labels}concat=n={len(segs)}:v=1:a=1[v][a]"
-    run([ffmpeg(), "-y", "-v", "error", "-ss", f"{ss:.2f}", "-t", f"{length:.2f}", "-i", str(src.resolve()),
-         "-filter_complex", graph, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast",
-         "-crf", "16", "-c:a", "aac", "-b:a", "192k", str(out.resolve())])
+    _encode([ffmpeg(), "-y", "-v", "error", "-ss", f"{ss:.2f}", "-t", f"{length:.2f}", "-i", str(src.resolve()),
+             "-filter_complex", graph, "-map", "[v]", "-map", "[a]"], 16, "veryfast",
+            ["-c:a", "aac", "-b:a", "192k", str(out.resolve())])
     return out, new_words, round(cut, 1)
 
 
-def frames(src: Path, ss: float, to: float, outdir: Path, n: int = 5) -> list[Path]:
-    """n evenly spaced 640px JPEG frames from [ss, to], for Claude to look at."""
+def frames(src: Path, times: list[float], outdir: Path) -> list[Path]:
+    """960px JPEG frames at the given times (s into src), for Claude to look at. 960 px keeps
+    in-game dialogue boxes, subtitles and chat overlays readable."""
     outdir.mkdir(parents=True, exist_ok=True)
     paths = []
-    for k in range(n):
-        t = ss + (to - ss) * (k + 0.5) / n
+    for k, t in enumerate(times):
         p = outdir / f"f{k}.jpg"
         run([ffmpeg(), "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", str(src.resolve()), "-frames:v", "1",
-             "-vf", "scale=640:-2", "-q:v", "4", str(p.resolve())])
+             "-vf", "scale=960:-2", "-q:v", "4", str(p.resolve())])
         paths.append(p)
     return paths

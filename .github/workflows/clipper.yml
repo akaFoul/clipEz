@@ -77,6 +77,10 @@ jobs:
         if: inputs.where == 'home'
         run: |
           python -m pip install -q -r requirements.txt -r requirements-clipper.txt
+          # NVIDIA GPU libraries for Whisper (first time ~1 GB); without them Whisper uses the CPU.
+          if command -v nvidia-smi > /dev/null; then
+            python -m pip install -q -r requirements-gpu.txt || echo "GPU libraries not installed; Whisper will use the CPU"
+          fi
           command -v claude > /dev/null || npm install -g @anthropic-ai/claude-code > /dev/null
 
       - name: Cache Whisper models

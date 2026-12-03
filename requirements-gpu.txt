@@ -1,0 +1,4 @@
+# Home runner only (NVIDIA GPU): CUDA libraries faster-whisper / CTranslate2 need on Windows.
+# Without them (or without a GPU) Whisper simply runs on the CPU.
+nvidia-cublas-cu12>=12.4,<13
+nvidia-cudnn-cu12>=9.1,<10
