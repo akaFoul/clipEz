@@ -352,7 +352,9 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
         return
     esc = telegram.esc
     s = rec.get("score")
-    if s is None:
+    if rec.get("recut"):
+        score = " · ✂️ recut with your changes"
+    elif s is None:
         score = " · picked by loudness only"
     elif rec.get("maybe"):
         score = f" · 🤔 maybe ({s}/10): interesting, but not a sure hit. Post only if you like it"
@@ -362,7 +364,8 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
             "funny": "😂 funny", "reaction": "😱 reaction", "skill": "🎯 skill"}.get(rec.get("type") or "", "")
     lines = [f"<b>🎬 Clip {i}/{n}</b>" + (f" · {kind}" if kind else "")
              + (f" · <a href=\"{camp['url']}\">{esc(camp['title'][:50])}</a>" if camp else ""),
-             f"From {hms(rec['start'])}–{hms(rec['end'])} of the VOD{score}",
+             f"From {hms(rec['start'])}–{hms(rec['end'])} of the "
+             + (f"<a href=\"{rec['vod']}\">VOD</a>" if rec.get("vod") else "VOD") + score,
              f"Why: {esc(rec.get('why', ''))}" if rec.get("why") else "",
              f"Key line from: {esc(SPEAKERS.get(rec.get('speaker') or '', rec.get('speaker') or ''))}"
              if rec.get("speaker") and rec.get("speaker") != "streamer" else "",
@@ -386,6 +389,61 @@ CFG = {"scan_model": "auto", "subtitle_model": "auto", "claude_model": "sonnet",
        "default_hashtags": ["#twitch", "#streamer", "#gaming", "#clips"]}
 
 
+def parse_time(t: str) -> float:
+    """"5:44:25", "44:25" or "20665" -> seconds."""
+    sec = 0.0
+    for part in str(t).strip().split(":"):
+        sec = sec * 60 + float(part)
+    return sec
+
+
+def parse_fixes(text: str) -> dict[str, str]:
+    """"crocodile=Crocodon; bob=Bobb" -> {"crocodile": "Crocodon", "bob": "Bobb"}."""
+    out = {}
+    for item in re.split(r"[;\n]", text or ""):
+        if "=" in item:
+            k, v = item.split("=", 1)
+            if k.strip() and v.strip():
+                out[k.strip()] = v.strip()
+    return out
+
+
+def recut(a, cfg: dict) -> int:
+    """One clip exactly as asked: your start/end, title and spelling fixes, then to Telegram.
+    For fixing a clip the clipper got almost right without another full run."""
+    t0 = time.time()
+    camp = campaign_info(a.campaign) if a.campaign else None
+    start, end = parse_time(a.start), parse_time(a.end)
+    if end - start < 3:
+        raise SystemExit("--end must be after --start")
+    fixes = parse_fixes(a.spelling)
+    vod = source.info(a.url)
+    log(f"recut: {vod['title']!r} by {vod['uploader']}, {hms(start)}-{hms(end)} ({end - start:.0f} s)")
+    WORK.mkdir(parents=True, exist_ok=True)
+    pad = 2.0
+    sa = max(0.0, start - pad)
+    sec = source.section(a.url, sa, end + pad, WORK / f"recut_{vod['id']}_{int(start)}")
+    hint = (vocab_hint(vod, camp, []) + " " + " ".join(fixes.values())).strip()
+    words = pick.fix_spelling(transcribe.words(sec, cfg["subtitle_model"], hint=hint), fixes)
+    s, e = start - sa, end - sa
+    words = [{**w, "start": w["start"] - s, "end": w["end"] - s} for w in words if w["end"] > s and w["start"] < e]
+    day = OUT / dt.date.today().isoformat()
+    day.mkdir(parents=True, exist_ok=True)
+    final = day / f"{vod['id']}_{int(start)}_recut.mp4"
+    lay = render.render(sec, words, a.title, final, ss=s, to=e, pop=cfg["sub_pop"])
+    hashtags = " ".join((camp or {}).get("hashtags", []) or cfg["default_hashtags"])
+    rec = {"recut": True, "score": None, "hook": a.title, "start": round(start, 1), "end": round(end, 1),
+           "file": str(final.relative_to(ROOT)), "layout": lay["kind"], "caption": a.caption,
+           "caption_full": f"{a.caption}\n\n{hashtags}".strip(), "vod": source.clean_url(a.url),
+           "campaign": (camp or {}).get("id"), "size_mb": round(final.stat().st_size / 2**20, 1),
+           "why": f"spelling fixed: {fixes}" if fixes else ""}
+    if not a.no_send:
+        deliver(rec, 1, 1, camp, load_env())
+    print(json.dumps(rec, indent=2, ensure_ascii=False))
+    log(f"done in {int(time.time() - t0)} s")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(prog="python -m clipper")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -399,9 +457,25 @@ def main() -> int:
     r.add_argument("--max-minutes", type=int, default=None)
     r.add_argument("--no-send", action="store_true")
     r.add_argument("--keep-work", action="store_true")
+    rc = sub.add_parser("recut", help="re-render one clip with your own times, title and spelling fixes")
+    rc.add_argument("--url", required=True, help="VOD link")
+    rc.add_argument("--start", required=True, help="start in the VOD: seconds or h:mm:ss")
+    rc.add_argument("--end", required=True, help="end in the VOD: seconds or h:mm:ss")
+    rc.add_argument("--title", default="", help="on-screen title (empty = none)")
+    rc.add_argument("--caption", default="", help="post caption (hashtags are added)")
+    rc.add_argument("--spelling", default="", help='fixes for the subtitles: "crocodile=Crocodon; bob=Bobb"')
+    rc.add_argument("--campaign", default="", help="campaign id (for hashtags and the Telegram link)")
+    rc.add_argument("--no-send", action="store_true")
+    rc.add_argument("--keep-work", action="store_true")
     a = ap.parse_args()
 
     cfg = {**CFG, **load_json(ROOT / "config.json", {}).get("clipper", {})}
+    if a.cmd == "recut":
+        try:
+            return recut(a, cfg)
+        finally:
+            if not a.keep_work and WORK.exists():
+                shutil.rmtree(WORK, ignore_errors=True)
     if not (a.auto or a.campaign or a.url):
         ap.error("give --auto, --campaign or --url")
     if a.auto and a.campaign:

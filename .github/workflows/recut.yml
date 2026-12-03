@@ -1,0 +1,108 @@
+name: Recut clip
+
+# Fix a clip the Clipper got almost right: your own start/end, title, caption and subtitle spelling.
+# The new version goes to Telegram like any other clip.
+
+on:
+  workflow_dispatch:
+    inputs:
+      where:
+        description: "home (your PC: needed for YouTube, uses the GPU) or cloud"
+        type: choice
+        options: [home, cloud]
+        default: home
+      url:
+        description: "VOD link (from the clip's Telegram message or the run log)"
+        required: true
+      start:
+        description: "Start in the VOD (h:mm:ss or seconds)"
+        required: true
+      end:
+        description: "End in the VOD (h:mm:ss or seconds)"
+        required: true
+      title:
+        description: "On-screen title (empty = no title)"
+        required: false
+      caption:
+        description: "Post caption (hashtags are added for you)"
+        required: false
+      spelling:
+        description: "Subtitle fixes, e.g. crocodile=Crocodon; zuck=Zuck"
+        required: false
+      campaign:
+        description: "Campaign id (for its hashtags)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clipper
+  cancel-in-progress: false
+
+jobs:
+  recut:
+    runs-on: ${{ inputs.where == 'home' && fromJSON('["self-hosted", "home"]') || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash --noprofile --norc -eo pipefail "{0}"   # quoted path: see clipper.yml
+    env:
+      PYTHONIOENCODING: utf-8
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - name: Use Git Bash (home)
+        if: inputs.where == 'home'
+        shell: powershell
+        run: |
+          $git = (Get-Command git.exe -ErrorAction Stop).Source
+          $bin = Join-Path (Split-Path (Split-Path $git)) 'bin'
+          if (-not (Test-Path (Join-Path $bin 'bash.exe'))) { throw "Git Bash not found in $bin" }
+          [IO.File]::AppendAllText($env:GITHUB_PATH, "$bin`n")
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        if: inputs.where != 'home'
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install (cloud)
+        if: inputs.where != 'home'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          pip install -r requirements.txt -r requirements-clipper.txt
+
+      - name: Install (home)
+        if: inputs.where == 'home'
+        run: |
+          python -m pip install -q -r requirements.txt -r requirements-clipper.txt
+          if command -v nvidia-smi > /dev/null; then
+            python -m pip install -q -r requirements-gpu.txt || echo "GPU libraries not installed; Whisper will use the CPU"
+          fi
+
+      - name: Recut
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IN_URL: ${{ inputs.url }}
+          IN_START: ${{ inputs.start }}
+          IN_END: ${{ inputs.end }}
+          IN_TITLE: ${{ inputs.title }}
+          IN_CAPTION: ${{ inputs.caption }}
+          IN_SPELLING: ${{ inputs.spelling }}
+          IN_CAMPAIGN: ${{ inputs.campaign }}
+        run: |
+          python -m clipper recut --url "$IN_URL" --start "$IN_START" --end "$IN_END" \
+            --title "$IN_TITLE" --caption "$IN_CAPTION" --spelling "$IN_SPELLING" --campaign "$IN_CAMPAIGN"
+
+      - name: Upload clip
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: recut
+          path: out/
+          retention-days: 7
+          if-no-files-found: ignore
