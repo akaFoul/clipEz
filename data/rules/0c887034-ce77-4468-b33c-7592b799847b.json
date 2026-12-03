@@ -1,0 +1,25 @@
+{
+  "fetched_at": 1796300548.8227456,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 2.0,
+      "min_payout": 4.0,
+      "max_payout": 300.0
+    },
+    "instagram": {
+      "rate_per_1k": 2.0,
+      "min_payout": 4.0,
+      "max_payout": 300.0
+    },
+    "youtube": {
+      "rate_per_1k": 0.5,
+      "min_payout": 4.0,
+      "max_payout": 300.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "text": "FOMO's founders and traders are doing podcasts and interviews, and the stories are wild; the trades, the numbers, the takes. Clip the best moments from the approved videos, post them anywhere your audience would watch a founder tell a story. No dedicated page needed"
+}

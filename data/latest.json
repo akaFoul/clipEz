@@ -131,71 +131,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "ae573d30-b451-4d3b-ac9b-2cd3f72edd11",
-      "url": "https://contentrewards.com/c/campaigns/ae573d30-b451-4d3b-ac9b-2cd3f72edd11",
-      "title": "Nogla $5,000 Clipping Campaign",
-      "brand": "Reach",
-      "category": "Streamer",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 5000,
-      "creators": 0,
-      "submissions": 0,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1795629530000,
-      "description": "Get paid to clip content from either the Nogla + Pastaroniravioli VODs from their November 11/14 stream, or the Emerome + MoomooClover VODs from their November 11/18 stream ⬇️\n\nRead the rules & requirements here: https://reachclipping.com/Nogla",
-      "max_payout": 500.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 20.0,
-          "max_payout": 500.0
-        },
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 20.0,
-          "max_payout": 500.0
-        },
-        "x": {
-          "rate_per_1k": 2.0,
-          "min_payout": 20.0,
-          "max_payout": 500.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": "https://reachclipping.com/Nogla",
-        "source_links": [],
-        "min_views": 10000,
-        "audience_rule": "50% native English",
-        "no_ai_generated": true,
-        "submit_within": "30 minutes",
-        "hashtags": [
-          "#fortnitecreative",
-          "#uefn"
-        ],
-        "english_only": true
-      },
-      "score": 2.909
-    },
-    {
-      "source": "contentrewards",
       "id": "cc01471a-0dd5-471d-95b7-90955b037974",
       "url": "https://contentrewards.com/c/campaigns/cc01471a-0dd5-471d-95b7-90955b037974",
       "title": "$20,000+ Social Media Justice Clipping Campaign",
@@ -212,7 +147,7 @@
       "rate_label": "$3",
       "pool": 0,
       "budget_total": 20833,
-      "budget_left": 14680.5,
+      "budget_left": 14579.77,
       "creators": 41,
       "submissions": 76,
       "requires_application": false,
@@ -250,6 +185,57 @@
     },
     {
       "source": "contentrewards",
+      "id": "d53f84bb-44b2-4f34-97ae-cb8e58dc2bfe",
+      "url": "https://contentrewards.com/c/campaigns/d53f84bb-44b2-4f34-97ae-cb8e58dc2bfe",
+      "title": "Marathon Symbiosis Game Clipping",
+      "brand": "Clip Influence",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.8,
+      "rate_label": "$1.80",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 5000,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796268271000,
+      "description": "Earn $1.80 per 1,000 verified views clipping official Bungie footage for Marathon: Symbiosis. Build hype for the December 8 update and free week by featuring Expedition PvE, Bishop, new gear, 3v3 Deathmatch, developer insights, and squad gameplay.",
+      "max_payout": 500.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.8,
+          "min_payout": 1.8,
+          "max_payout": 500.0
+        },
+        "instagram": {
+          "rate_per_1k": 1.8,
+          "min_payout": 1.8,
+          "max_payout": 500.0
+        }
+      },
+      "best_rate": 1.8,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 2.34
+    },
+    {
+      "source": "contentrewards",
       "id": "2886f500-f062-48dd-a9b4-9de5725f8186",
       "url": "https://contentrewards.com/c/campaigns/2886f500-f062-48dd-a9b4-9de5725f8186",
       "title": "$25,000 CORE Pool Campaign",
@@ -268,8 +254,8 @@
       "pool": 25000.0,
       "budget_total": 25000,
       "budget_left": 25000,
-      "creators": 1908,
-      "submissions": 12728,
+      "creators": 1912,
+      "submissions": 12765,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794341417000,
@@ -307,7 +293,7 @@
           "https://www.youtube.com/@createownruneverything"
         ]
       },
-      "score": 2.075
+      "score": 2.07
     },
     {
       "source": "contentrewards",
@@ -377,9 +363,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12354.66,
-      "creators": 36,
-      "submissions": 83,
+      "budget_left": 12377.55,
+      "creators": 35,
+      "submissions": 81,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795384259000,
@@ -406,7 +392,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.741
+      "score": 1.746
     },
     {
       "source": "contentrewards",
@@ -427,7 +413,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4389.09,
+      "budget_left": 4389.04,
       "creators": 16,
       "submissions": 219,
       "requires_application": false,
@@ -476,7 +462,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 8000,
-      "budget_left": 7217.88,
+      "budget_left": 7217.42,
       "creators": 27,
       "submissions": 34,
       "requires_application": false,
@@ -511,6 +497,57 @@
     },
     {
       "source": "contentrewards",
+      "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
+      "brand": "Freecash.com",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 3000,
+      "budget_left": 2726.44,
+      "creators": 99,
+      "submissions": 222,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1796190225000,
+      "description": "We bought an RV, turned into Santa and are driving 5,000+ miles from New York to LA, livestreaming 24/7 until Christmas.\n\nEvery day: 1 surprise gift for a Freecash community member + 1 crazy challenge (tank crushing a car, shark cage dive, cowboy ranch, spicy food challenges and more).",
+      "max_payout": 400.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 5.0,
+          "max_payout": 400.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 5.0,
+          "max_payout": 400.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 1.434
+    },
+    {
+      "source": "contentrewards",
       "id": "dd617572-f0f7-4754-8df5-4c0deb81763a",
       "url": "https://contentrewards.com/c/campaigns/dd617572-f0f7-4754-8df5-4c0deb81763a",
       "title": "$5,000 Lauren Hamden GTA 6 Clipping Campaign",
@@ -525,7 +562,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4342.32,
+      "budget_left": 4337.29,
       "creators": 8,
       "submissions": 10,
       "requires_application": false,
@@ -618,7 +655,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 1749.65,
+      "budget_left": 1721.5500000000002,
       "creators": 66,
       "submissions": 70,
       "requires_application": false,
@@ -641,7 +678,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.221
+      "score": 1.211
     },
     {
       "source": "contentrewards",
@@ -661,7 +698,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4991.62,
+      "budget_left": 4991.59,
       "creators": 2,
       "submissions": 3,
       "requires_application": true,
@@ -695,47 +732,54 @@
     },
     {
       "source": "contentrewards",
-      "id": "3b812086-de29-45e7-9cff-1120b96dd35b",
-      "url": "https://contentrewards.com/c/campaigns/3b812086-de29-45e7-9cff-1120b96dd35b",
-      "title": "Marathon - Bungie",
-      "brand": "Clouted",
-      "category": "Gaming",
+      "id": "0c887034-ce77-4468-b33c-7592b799847b",
+      "url": "https://contentrewards.com/c/campaigns/0c887034-ce77-4468-b33c-7592b799847b",
+      "title": "FOMO x ClipFarm (Creator Clipping)",
+      "brand": "Clip Farm",
+      "category": "Entertainment",
       "type": "cpm",
       "platforms": [
+        "instagram",
         "tiktok",
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
+      "rate_per_1k": 2,
+      "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 970.86,
-      "creators": 54,
-      "submissions": 92,
+      "budget_total": 14200,
+      "budget_left": 1995.2999999999993,
+      "creators": 179,
+      "submissions": 402,
       "requires_application": false,
-      "verified": false,
-      "launched_ms": 1796173333000,
-      "description": "Promote Marathon's Symbiosis update launching December 8, highlighting new gameplay features, improvements, and the opportunity to experience the full game for free.\n\nThe goal is to show players what has changed, why Marathon is worth trying, and encourage new and returning players to jump in.\n",
-      "max_payout": 250.0,
+      "verified": true,
+      "launched_ms": 1794250957000,
+      "description": "FOMO's founders and traders are doing podcasts and interviews, and the stories are wild; the trades, the numbers, the takes. Clip the best moments from the approved videos, post them anywhere your audience would watch a founder tell a story. No dedicated page needed",
+      "max_payout": 300.0,
       "usable_platforms": [
+        "instagram",
         "youtube"
       ],
       "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 4.0,
+          "max_payout": 300.0
+        },
         "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 1.5,
-          "max_payout": 250.0
+          "rate_per_1k": 0.5,
+          "min_payout": 4.0,
+          "max_payout": 300.0
         }
       },
-      "best_rate": 1.5,
+      "best_rate": 2.0,
       "rules": {
         "rules_url": null,
         "source_links": [],
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.94
+      "score": 1.022
     },
     {
       "source": "contentrewards",
@@ -804,9 +848,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 886.98,
+      "budget_left": 867.0100000000002,
       "creators": 153,
-      "submissions": 470,
+      "submissions": 473,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795502792000,
@@ -833,7 +877,53 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.792
+      "score": 0.783
+    },
+    {
+      "source": "contentrewards",
+      "id": "3b812086-de29-45e7-9cff-1120b96dd35b",
+      "url": "https://contentrewards.com/c/campaigns/3b812086-de29-45e7-9cff-1120b96dd35b",
+      "title": "Marathon - Bungie",
+      "brand": "Clouted",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 678.03,
+      "creators": 56,
+      "submissions": 97,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1796173333000,
+      "description": "Promote Marathon's Symbiosis update launching December 8, highlighting new gameplay features, improvements, and the opportunity to experience the full game for free.\n\nThe goal is to show players what has changed, why Marathon is worth trying, and encourage new and returning players to jump in.\n",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 250.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.781
     },
     {
       "source": "contentrewards",
@@ -853,7 +943,7 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1341.9499999999998,
+      "budget_left": 1341.1999999999998,
       "creators": 347,
       "submissions": 3109,
       "requires_application": false,
@@ -942,106 +1032,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "c8a1a319-b1c9-4196-a6b4-e906df70f531",
-      "url": "https://contentrewards.com/c/campaigns/c8a1a319-b1c9-4196-a6b4-e906df70f531",
-      "title": "AutoFeed GTA 6 Clipping Campaign",
-      "brand": "AutoFeed",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 994.74,
-      "creators": 1,
-      "submissions": 1,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1795886634000,
-      "description": "Create engaging GTA 6 content using gameplay or streamer clips, add our official AutoFeed watermark throughout, and attach the provided product demonstration and branding video at the end. Add the AutoFeed campaign link to your bio and help us reach more users!",
-      "max_payout": 150.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 2.0,
-          "max_payout": 150.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 2.0,
-          "max_payout": 150.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.746
-    },
-    {
-      "source": "contentrewards",
-      "id": "0afd04db-e183-4411-9957-0b890ef272b5",
-      "url": "https://contentrewards.com/c/campaigns/0afd04db-e183-4411-9957-0b890ef272b5",
-      "title": "Call of Duty MW4 عربي V2",
-      "brand": "Arabic Clipping",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 26300,
-      "budget_left": 10365,
-      "creators": 115,
-      "submissions": 977,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1790060852000,
-      "description": "🔥 Call of Duty MW4 انضم إلى حملة كليبينغ   \nانشر مقاطع قصيرة عن اللعبة على حساباتك، واحصل على أرباح حسب عدد المشاهدات \nالمحتوى  جاهز عليك ان تقص و تنزل فقط ",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "x"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 2.0,
-          "max_payout": 150.0
-        },
-        "x": {
-          "rate_per_1k": 1.0,
-          "min_payout": 2.0,
-          "max_payout": 225.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": []
-      },
-      "score": 0.723
-    },
-    {
-      "source": "contentrewards",
       "id": "b1f0f5bb-2b6e-4dad-a816-80e21ef45616",
       "url": "https://contentrewards.com/c/campaigns/b1f0f5bb-2b6e-4dad-a816-80e21ef45616",
       "title": "Toy Store 🧸",
@@ -1058,7 +1048,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 2811.07,
+      "budget_left": 2727.21,
       "creators": 15,
       "submissions": 36,
       "requires_application": true,
@@ -1088,7 +1078,7 @@
         "source_links": [],
         "video_links": []
       },
-      "score": 0.507
+      "score": 0.499
     },
     {
       "source": "contentrewards",
@@ -1108,9 +1098,9 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 713.71,
-      "creators": 29,
-      "submissions": 176,
+      "budget_left": 677.9200000000001,
+      "creators": 31,
+      "submissions": 182,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1794514052000,
@@ -1137,7 +1127,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.445
+      "score": 0.431
     },
     {
       "source": "contentrewards",
@@ -1159,8 +1149,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 1768,
-      "submissions": 8989,
+      "creators": 1795,
+      "submissions": 9272,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1195,7 +1185,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.244
+      "score": 0.24
     },
     {
       "source": "contentrewards",
@@ -1215,9 +1205,9 @@
       "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 746.16,
-      "creators": 61,
-      "submissions": 108,
+      "budget_left": 717.3299999999999,
+      "creators": 64,
+      "submissions": 117,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1792618486000,
@@ -1244,7 +1234,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.207
+      "score": 0.202
     }
   ],
   "india": [],
