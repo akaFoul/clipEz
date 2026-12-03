@@ -147,7 +147,7 @@
       "rate_label": "$3",
       "pool": 0,
       "budget_total": 20833,
-      "budget_left": 14545.75,
+      "budget_left": 14543.14,
       "creators": 41,
       "submissions": 76,
       "requires_application": false,
@@ -363,7 +363,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12370.79,
+      "budget_left": 12370.6,
       "creators": 36,
       "submissions": 83,
       "requires_application": false,
@@ -413,7 +413,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4389.04,
+      "budget_left": 4389.03,
       "creators": 16,
       "submissions": 219,
       "requires_application": false,
@@ -563,7 +563,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 2395.59,
+      "budget_left": 2395.1,
       "creators": 113,
       "submissions": 263,
       "requires_application": false,
@@ -655,7 +655,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 1688.3200000000002,
+      "budget_left": 1687.87,
       "creators": 66,
       "submissions": 70,
       "requires_application": false,
@@ -732,57 +732,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "0c887034-ce77-4468-b33c-7592b799847b",
-      "url": "https://contentrewards.com/c/campaigns/0c887034-ce77-4468-b33c-7592b799847b",
-      "title": "FOMO x ClipFarm (Creator Clipping)",
-      "brand": "Clip Farm",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "⁦$0.50–$2⁩",
-      "pool": 0,
-      "budget_total": 14200,
-      "budget_left": 1705.7600000000002,
-      "creators": 183,
-      "submissions": 412,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1794250957000,
-      "description": "FOMO's founders and traders are doing podcasts and interviews, and the stories are wild; the trades, the numbers, the takes. Clip the best moments from the approved videos, post them anywhere your audience would watch a founder tell a story. No dedicated page needed",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 4.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.5,
-          "min_payout": 4.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.937
-    },
-    {
-      "source": "contentrewards",
       "id": "6c7baa32-18e4-4901-b14a-cc8eb471f4a7",
       "url": "https://contentrewards.com/c/campaigns/6c7baa32-18e4-4901-b14a-cc8eb471f4a7",
       "title": "GTA 6 & Movie Edits | Daniel Donato",
@@ -832,6 +781,57 @@
     },
     {
       "source": "contentrewards",
+      "id": "0c887034-ce77-4468-b33c-7592b799847b",
+      "url": "https://contentrewards.com/c/campaigns/0c887034-ce77-4468-b33c-7592b799847b",
+      "title": "FOMO x ClipFarm (Creator Clipping)",
+      "brand": "Clip Farm",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "⁦$0.50–$2⁩",
+      "pool": 0,
+      "budget_total": 14200,
+      "budget_left": 1569.8799999999992,
+      "creators": 186,
+      "submissions": 416,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1794250957000,
+      "description": "FOMO's founders and traders are doing podcasts and interviews, and the stories are wild; the trades, the numbers, the takes. Clip the best moments from the approved videos, post them anywhere your audience would watch a founder tell a story. No dedicated page needed",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 4.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.5,
+          "min_payout": 4.0,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.893
+    },
+    {
+      "source": "contentrewards",
       "id": "3b812086-de29-45e7-9cff-1120b96dd35b",
       "url": "https://contentrewards.com/c/campaigns/3b812086-de29-45e7-9cff-1120b96dd35b",
       "title": "Marathon - Bungie",
@@ -848,7 +848,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 673.98,
+      "budget_left": 672.7,
       "creators": 56,
       "submissions": 97,
       "requires_application": false,
@@ -874,7 +874,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.779
+      "score": 0.778
     },
     {
       "source": "contentrewards",
@@ -943,7 +943,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 820.96,
+      "budget_left": 819.8299999999999,
       "creators": 155,
       "submissions": 475,
       "requires_application": false,
@@ -972,7 +972,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.759
+      "score": 0.758
     },
     {
       "source": "contentrewards",
@@ -1048,9 +1048,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 2753.91,
-      "creators": 15,
-      "submissions": 34,
+      "budget_left": 2746.98,
+      "creators": 17,
+      "submissions": 37,
       "requires_application": true,
       "verified": true,
       "launched_ms": 1795897691000,
@@ -1078,7 +1078,7 @@
         "source_links": [],
         "video_links": []
       },
-      "score": 0.502
+      "score": 0.498
     },
     {
       "source": "contentrewards",
@@ -1098,7 +1098,7 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 659.5699999999999,
+      "budget_left": 659.54,
       "creators": 31,
       "submissions": 182,
       "requires_application": false,
@@ -1149,8 +1149,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 1800,
-      "submissions": 9337,
+      "creators": 1813,
+      "submissions": 9470,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1185,7 +1185,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.24
+      "score": 0.238
     },
     {
       "source": "contentrewards",
