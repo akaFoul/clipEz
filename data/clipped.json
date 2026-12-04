@@ -112,7 +112,8 @@
         "date": "2026-12-04",
         "campaign": "71fd4b6c-f7d6-457f-a18d-843e3f8cc620"
       }
-    ]
+    ],
+    "exhausted": true
   },
   "https://www.twitch.tv/videos/2944650569": {
     "title": "SUB SUNDAY!!! :D ❄️ IM HOME VARIETY GAMING ❄️ SUB/GIFT = BADGE ❄️ CHEDDAR RUINED THANKSGIVING ❄️ FORTNITE W/ @EXTRAEMILY LATER ❄️ @EMIRU247",
@@ -147,7 +148,8 @@
         "date": "2026-12-04",
         "campaign": "71fd4b6c-f7d6-457f-a18d-843e3f8cc620"
       }
-    ]
+    ],
+    "exhausted": true
   },
   "https://www.youtube.com/watch?v=6uSskUaDL90": {
     "title": "",
@@ -180,15 +182,20 @@
   },
   "https://www.youtube.com/watch?v=b60TDR5qWt0": {
     "title": "",
-    "clips": []
+    "clips": [],
+    "exhausted": true
   },
   "https://www.youtube.com/watch?v=WpIC1KgHOEM": {
     "title": "",
-    "clips": []
+    "clips": [],
+    "exhausted": true,
+    "note": "https://www.youtube.com/watch?v=WpIC1KgHOEM failed: no gameplay to clip: gameplay in 0/16 sampled frames"
   },
   "https://www.youtube.com/watch?v=nOi0TmZw6uM": {
     "title": "",
-    "clips": []
+    "clips": [],
+    "exhausted": true,
+    "note": "https://www.youtube.com/watch?v=nOi0TmZw6uM failed: [WinError 32] The process cannot access the file because it is being used by another process: 'D:\\\\Per Pro\\\\actions-runner\\\\_work\\\\clipEz\\\\clipEz\\\\w"
   },
   "https://www.youtube.com/watch?v=91c96JtcIFg": {
     "title": "",
@@ -196,7 +203,32 @@
   },
   "https://www.twitch.tv/videos/2934045907": {
     "title": "",
-    "clips": []
+    "clips": [
+      {
+        "start": 424.0,
+        "end": 454.4,
+        "date": "2026-12-04",
+        "campaign": "dd617572-f0f7-4754-8df5-4c0deb81763a"
+      },
+      {
+        "start": 1152.8,
+        "end": 1204.8,
+        "date": "2026-12-04",
+        "campaign": "dd617572-f0f7-4754-8df5-4c0deb81763a"
+      },
+      {
+        "start": 1104.3,
+        "end": 1129.8,
+        "date": "2026-12-04",
+        "campaign": "dd617572-f0f7-4754-8df5-4c0deb81763a"
+      },
+      {
+        "start": 780.8,
+        "end": 812.5,
+        "date": "2026-12-04",
+        "campaign": "dd617572-f0f7-4754-8df5-4c0deb81763a"
+      }
+    ]
   },
   "https://www.twitch.tv/videos/2932652958": {
     "title": "",
@@ -218,5 +250,16 @@
         "campaign": "2886f500-f062-48dd-a9b4-9de5725f8186"
       }
     ]
+  },
+  "https://www.youtube.com/watch?v=izXcd-bU72k": {
+    "title": "",
+    "clips": [],
+    "exhausted": true,
+    "note": "https://www.youtube.com/watch?v=izXcd-bU72k failed: [WinError 32] The process cannot access the file because it is being used by another process: 'D:\\\\Per Pro\\\\actions-runner\\\\_work\\\\clipEz\\\\clipEz\\\\w"
+  },
+  "https://www.twitch.tv/videos/2895397626": {
+    "title": "SCARY GAMES",
+    "clips": [],
+    "exhausted": true
   }
 }
