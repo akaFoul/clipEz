@@ -147,9 +147,9 @@
       "rate_label": "$3",
       "pool": 0,
       "budget_total": 20833,
-      "budget_left": 14148.48,
-      "creators": 41,
-      "submissions": 77,
+      "budget_left": 14075.92,
+      "creators": 42,
+      "submissions": 78,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1793990853000,
@@ -181,58 +181,7 @@
           "https://www.youtube.com/watch?v=6uSskUaDL90"
         ]
       },
-      "score": 2.639
-    },
-    {
-      "source": "contentrewards",
-      "id": "d53f84bb-44b2-4f34-97ae-cb8e58dc2bfe",
-      "url": "https://contentrewards.com/c/campaigns/d53f84bb-44b2-4f34-97ae-cb8e58dc2bfe",
-      "title": "Marathon Symbiosis Game Clipping",
-      "brand": "Clip Influence",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.8,
-      "rate_label": "$1.80",
-      "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 4950.69,
-      "creators": 2,
-      "submissions": 4,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796268271000,
-      "description": "Earn $1.80 per 1,000 verified views clipping official Bungie footage for Marathon: Symbiosis. Build hype for the December 8 update and free week by featuring Expedition PvE, Bishop, new gear, 3v3 Deathmatch, developer insights, and squad gameplay.",
-      "max_payout": 500.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.8,
-          "min_payout": 1.8,
-          "max_payout": 500.0
-        },
-        "instagram": {
-          "rate_per_1k": 1.8,
-          "min_payout": 1.8,
-          "max_payout": 500.0
-        }
-      },
-      "best_rate": 1.8,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 2.325
+      "score": 2.632
     },
     {
       "source": "contentrewards",
@@ -406,7 +355,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12310.11,
+      "budget_left": 12305.69,
       "creators": 42,
       "submissions": 98,
       "requires_application": false,
@@ -505,7 +454,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 8000,
-      "budget_left": 7201.07,
+      "budget_left": 7200.5,
       "creators": 28,
       "submissions": 35,
       "requires_application": false,
@@ -554,7 +503,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4323.61,
+      "budget_left": 4321.84,
       "creators": 8,
       "submissions": 10,
       "requires_application": false,
@@ -632,6 +581,56 @@
     },
     {
       "source": "contentrewards",
+      "id": "bec622f6-681c-4243-a60d-d3463c7c746d",
+      "url": "https://contentrewards.com/c/campaigns/bec622f6-681c-4243-a60d-d3463c7c746d",
+      "title": "Gameful",
+      "brand": "BloxClips",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 4990.08,
+      "creators": 2,
+      "submissions": 4,
+      "requires_application": true,
+      "verified": true,
+      "launched_ms": 1795661424000,
+      "description": "Make your own videos about Roblox trading, item values and the community around your game, show Gameful in them, and get your viewers to use gameful.com.",
+      "max_payout": 200.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 200.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 200.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": []
+      },
+      "score": 1.093
+    },
+    {
+      "source": "contentrewards",
       "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
       "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
       "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
@@ -648,7 +647,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1801.69,
+      "budget_left": 1703.15,
       "creators": 119,
       "submissions": 267,
       "requires_application": false,
@@ -679,57 +678,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.11
-    },
-    {
-      "source": "contentrewards",
-      "id": "bec622f6-681c-4243-a60d-d3463c7c746d",
-      "url": "https://contentrewards.com/c/campaigns/bec622f6-681c-4243-a60d-d3463c7c746d",
-      "title": "Gameful",
-      "brand": "BloxClips",
-      "category": "Roblox",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 4991.46,
-      "creators": 2,
-      "submissions": 3,
-      "requires_application": true,
-      "verified": true,
-      "launched_ms": 1795661424000,
-      "description": "Make your own videos about Roblox trading, item values and the community around your game, show Gameful in them, and get your viewers to use gameful.com.",
-      "max_payout": 200.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 200.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 200.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": []
-      },
-      "score": 1.093
+      "score": 1.079
     },
     {
       "source": "contentrewards",
@@ -784,48 +733,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
-      "url": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
-      "title": "GTA 6 x Foltyn",
-      "brand": "Clipping Hall of Fame",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 1056.4299999999998,
-      "creators": 83,
-      "submissions": 92,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1795655848000,
-      "description": "Clip Foltyn Playing GTA 6 ",
-      "max_payout": 400.0,
-      "usable_platforms": [
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 20.0,
-          "max_payout": 350.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": []
-      },
-      "score": 0.906
-    },
-    {
-      "source": "contentrewards",
       "id": "6c7baa32-18e4-4901-b14a-cc8eb471f4a7",
       "url": "https://contentrewards.com/c/campaigns/6c7baa32-18e4-4901-b14a-cc8eb471f4a7",
       "title": "GTA 6 & Movie Edits | Daniel Donato",
@@ -875,6 +782,48 @@
     },
     {
       "source": "contentrewards",
+      "id": "ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
+      "url": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
+      "title": "GTA 6 x Foltyn",
+      "brand": "Clipping Hall of Fame",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 1039.4899999999998,
+      "creators": 83,
+      "submissions": 92,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795655848000,
+      "description": "Clip Foltyn Playing GTA 6 ",
+      "max_payout": 400.0,
+      "usable_platforms": [
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 20.0,
+          "max_payout": 350.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.899
+    },
+    {
+      "source": "contentrewards",
       "id": "0c887034-ce77-4468-b33c-7592b799847b",
       "url": "https://contentrewards.com/c/campaigns/0c887034-ce77-4468-b33c-7592b799847b",
       "title": "FOMO x ClipFarm (Creator Clipping)",
@@ -891,7 +840,7 @@
       "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
       "budget_total": 14200,
-      "budget_left": 1265.9799999999996,
+      "budget_left": 1264.83,
       "creators": 188,
       "submissions": 428,
       "requires_application": false,
@@ -922,7 +871,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.799
+      "score": 0.798
     },
     {
       "source": "contentrewards",
@@ -998,7 +947,7 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1319.33,
+      "budget_left": 1319.0300000000002,
       "creators": 360,
       "submissions": 3303,
       "requires_application": false,
@@ -1031,6 +980,55 @@
     },
     {
       "source": "contentrewards",
+      "id": "0afd04db-e183-4411-9957-0b890ef272b5",
+      "url": "https://contentrewards.com/c/campaigns/0afd04db-e183-4411-9957-0b890ef272b5",
+      "title": "Call of Duty MW4 عربي V2",
+      "brand": "Arabic Clipping",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 26300,
+      "budget_left": 10286.94,
+      "creators": 117,
+      "submissions": 989,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1790060852000,
+      "description": "🔥 Call of Duty MW4 انضم إلى حملة كليبينغ   \nانشر مقاطع قصيرة عن اللعبة على حساباتك، واحصل على أرباح حسب عدد المشاهدات \nالمحتوى  جاهز عليك ان تقص و تنزل فقط ",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "x"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 2.0,
+          "max_payout": 150.0
+        },
+        "x": {
+          "rate_per_1k": 1.0,
+          "min_payout": 2.0,
+          "max_payout": 225.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.719
+    },
+    {
+      "source": "contentrewards",
       "id": "b1f0f5bb-2b6e-4dad-a816-80e21ef45616",
       "url": "https://contentrewards.com/c/campaigns/b1f0f5bb-2b6e-4dad-a816-80e21ef45616",
       "title": "Toy Store 🧸",
@@ -1047,7 +1045,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 2624.38,
+      "budget_left": 2609.91,
       "creators": 21,
       "submissions": 50,
       "requires_application": true,
@@ -1077,7 +1075,7 @@
         "source_links": [],
         "video_links": []
       },
-      "score": 0.481
+      "score": 0.479
     },
     {
       "source": "contentrewards",
@@ -1097,7 +1095,7 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 598.9000000000001,
+      "budget_left": 598.52,
       "creators": 32,
       "submissions": 183,
       "requires_application": false,
@@ -1148,8 +1146,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 1895,
-      "submissions": 10873,
+      "creators": 1935,
+      "submissions": 11068,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1184,7 +1182,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.228
+      "score": 0.223
     },
     {
       "source": "contentrewards",
@@ -1204,7 +1202,7 @@
       "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 717.3,
+      "budget_left": 717.28,
       "creators": 64,
       "submissions": 117,
       "requires_application": false,
@@ -1233,7 +1231,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.202
+      "score": 0.201
     }
   ],
   "india": [],
