@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "us": [
     {
       "source": "contentrewards",
@@ -21,8 +21,8 @@
       "pool": 9000.0,
       "budget_total": 9000,
       "budget_left": 9000,
-      "creators": 0,
-      "submissions": 0,
+      "creators": 2,
+      "submissions": 4,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796137115000,
@@ -147,9 +147,9 @@
       "rate_label": "$3",
       "pool": 0,
       "budget_total": 20833,
-      "budget_left": 14536.15,
+      "budget_left": 14148.48,
       "creators": 41,
-      "submissions": 76,
+      "submissions": 77,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1793990853000,
@@ -201,9 +201,9 @@
       "rate_label": "$1.80",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 5000,
-      "creators": 0,
-      "submissions": 0,
+      "budget_left": 4950.69,
+      "creators": 2,
+      "submissions": 4,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796268271000,
@@ -232,7 +232,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 2.34
+      "score": 2.325
     },
     {
       "source": "contentrewards",
@@ -254,8 +254,8 @@
       "pool": 25000.0,
       "budget_total": 25000,
       "budget_left": 25000,
-      "creators": 1925,
-      "submissions": 12802,
+      "creators": 1933,
+      "submissions": 12906,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794341417000,
@@ -293,7 +293,50 @@
           "https://www.youtube.com/@createownruneverything"
         ]
       },
-      "score": 2.057
+      "score": 2.048
+    },
+    {
+      "source": "contentrewards",
+      "id": "fca02c06-f8ae-411b-90b3-62ef6d2a6c1b",
+      "url": "https://contentrewards.com/c/campaigns/fca02c06-f8ae-411b-90b3-62ef6d2a6c1b",
+      "title": "Foltyn GTA 6 (YouTube)",
+      "brand": "Clipping Hall of Fame",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 3000,
+      "budget_left": 3000,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1796342457000,
+      "description": "Clip any Foltyn GTA 6 video and get paid!",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 30.0,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 1.95
     },
     {
       "source": "contentrewards",
@@ -363,9 +406,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12369.79,
-      "creators": 36,
-      "submissions": 83,
+      "budget_left": 12310.11,
+      "creators": 42,
+      "submissions": 98,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795384259000,
@@ -392,7 +435,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 1.741
+      "score": 1.711
     },
     {
       "source": "contentrewards",
@@ -413,9 +456,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4389.03,
+      "budget_left": 4374.63,
       "creators": 16,
-      "submissions": 219,
+      "submissions": 225,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1790894296000,
@@ -462,9 +505,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 8000,
-      "budget_left": 7217.34,
-      "creators": 27,
-      "submissions": 34,
+      "budget_left": 7201.07,
+      "creators": 28,
+      "submissions": 35,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794001660000,
@@ -493,7 +536,7 @@
           "https://www.youtube.com/@IShowSpeed"
         ]
       },
-      "score": 1.468
+      "score": 1.463
     },
     {
       "source": "contentrewards",
@@ -511,7 +554,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4324.47,
+      "budget_left": 4323.61,
       "creators": 8,
       "submissions": 10,
       "requires_application": false,
@@ -544,57 +587,6 @@
         ]
       },
       "score": 1.328
-    },
-    {
-      "source": "contentrewards",
-      "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
-      "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
-      "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
-      "brand": "Freecash.com",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 3000,
-      "budget_left": 2263.58,
-      "creators": 118,
-      "submissions": 269,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1796190225000,
-      "description": "We bought an RV, turned into Santa and are driving 5,000+ miles from New York to LA, livestreaming 24/7 until Christmas.\n\nEvery day: 1 surprise gift for a Freecash community member + 1 crazy challenge (tank crushing a car, shark cage dive, cowboy ranch, spicy food challenges and more).",
-      "max_payout": 400.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 5.0,
-          "max_payout": 400.0
-        },
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 5.0,
-          "max_payout": 400.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.247
     },
     {
       "source": "contentrewards",
@@ -640,45 +632,54 @@
     },
     {
       "source": "contentrewards",
-      "id": "ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
-      "url": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
-      "title": "GTA 6 x Foltyn",
-      "brand": "Clipping Hall of Fame",
-      "category": "Gaming",
+      "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
+      "brand": "Freecash.com",
+      "category": "Entertainment",
       "type": "cpm",
       "platforms": [
+        "instagram",
         "tiktok",
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
       "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 1675.27,
-      "creators": 67,
-      "submissions": 71,
+      "budget_total": 3000,
+      "budget_left": 1801.69,
+      "creators": 119,
+      "submissions": 267,
       "requires_application": false,
       "verified": false,
-      "launched_ms": 1795655848000,
-      "description": "Clip Foltyn Playing GTA 6 ",
+      "launched_ms": 1796190225000,
+      "description": "We bought an RV, turned into Santa and are driving 5,000+ miles from New York to LA, livestreaming 24/7 until Christmas.\n\nEvery day: 1 surprise gift for a Freecash community member + 1 crazy challenge (tank crushing a car, shark cage dive, cowboy ranch, spicy food challenges and more).",
       "max_payout": 400.0,
       "usable_platforms": [
+        "instagram",
         "youtube"
       ],
       "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 5.0,
+          "max_payout": 400.0
+        },
         "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 20.0,
-          "max_payout": 350.0
+          "rate_per_1k": 2.0,
+          "min_payout": 5.0,
+          "max_payout": 400.0
         }
       },
-      "best_rate": 1.5,
+      "best_rate": 2.0,
       "rules": {
         "rules_url": null,
-        "source_links": []
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
       },
-      "score": 1.191
+      "score": 1.11
     },
     {
       "source": "contentrewards",
@@ -698,7 +699,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4991.54,
+      "budget_left": 4991.46,
       "creators": 2,
       "submissions": 3,
       "requires_application": true,
@@ -729,6 +730,99 @@
         "video_links": []
       },
       "score": 1.093
+    },
+    {
+      "source": "contentrewards",
+      "id": "0f79433b-d984-4064-9ec0-2bda8c3f22b5",
+      "url": "https://contentrewards.com/c/campaigns/0f79433b-d984-4064-9ec0-2bda8c3f22b5",
+      "title": "Aspire With Emma Grede - IShowSpeed Episode Clips",
+      "brand": "Clipping Culture",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1.00",
+      "pool": 0,
+      "budget_total": 10500,
+      "budget_left": 10500,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796324239000,
+      "description": "Clip standout moments from the IShowSpeed episode of Aspire with Emma Grede.\nPick moments that make new viewers want the full episode.\nPost to TikTok, Instagram Reels, and YouTube Shorts.\n",
+      "max_payout": 600.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.75,
+          "max_payout": 600.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.0,
+          "min_payout": 1.0,
+          "max_payout": 600.0
+        }
+      },
+      "best_rate": 0.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 1.0
+    },
+    {
+      "source": "contentrewards",
+      "id": "ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
+      "url": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
+      "title": "GTA 6 x Foltyn",
+      "brand": "Clipping Hall of Fame",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 1056.4299999999998,
+      "creators": 83,
+      "submissions": 92,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795655848000,
+      "description": "Clip Foltyn Playing GTA 6 ",
+      "max_payout": 400.0,
+      "usable_platforms": [
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 20.0,
+          "max_payout": 350.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": []
+      },
+      "score": 0.906
     },
     {
       "source": "contentrewards",
@@ -797,9 +891,9 @@
       "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
       "budget_total": 14200,
-      "budget_left": 1436.5599999999995,
-      "creators": 186,
-      "submissions": 418,
+      "budget_left": 1265.9799999999996,
+      "creators": 188,
+      "submissions": 428,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794250957000,
@@ -828,102 +922,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.854
-    },
-    {
-      "source": "contentrewards",
-      "id": "3b812086-de29-45e7-9cff-1120b96dd35b",
-      "url": "https://contentrewards.com/c/campaigns/3b812086-de29-45e7-9cff-1120b96dd35b",
-      "title": "Marathon - Bungie",
-      "brand": "Clouted",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 672.47,
-      "creators": 56,
-      "submissions": 97,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1796173333000,
-      "description": "Promote Marathon's Symbiosis update launching December 8, highlighting new gameplay features, improvements, and the opportunity to experience the full game for free.\n\nThe goal is to show players what has changed, why Marathon is worth trying, and encourage new and returning players to jump in.\n",
-      "max_payout": 250.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 1.5,
-          "max_payout": 250.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.778
-    },
-    {
-      "source": "contentrewards",
-      "id": "5f6b6ac5-9878-4ad6-b90f-c2f2a3392e91",
-      "url": "https://contentrewards.com/c/campaigns/5f6b6ac5-9878-4ad6-b90f-c2f2a3392e91",
-      "title": "Stream House LA Clipping| $4k Budget",
-      "brand": "Motion Clipping",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2.5,
-      "rate_label": "⁦$0.50–$2.50⁩",
-      "pool": 0,
-      "budget_total": 4000,
-      "budget_left": 1337.67,
-      "creators": 347,
-      "submissions": 3109,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1791245014000,
-      "description": "Clip for Stream House LA and post viral moments across Tiktok, Instagram and YT shorts and get paid ",
-      "max_payout": 250.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.5,
-          "min_payout": 3.5,
-          "max_payout": 250.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.5,
-          "min_payout": 1.2,
-          "max_payout": 175.0
-        }
-      },
-      "best_rate": 2.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": []
-      },
-      "score": 0.774
+      "score": 0.799
     },
     {
       "source": "contentrewards",
@@ -983,11 +982,11 @@
     },
     {
       "source": "contentrewards",
-      "id": "098c2c7a-a338-4638-a53f-3de82008151c",
-      "url": "https://contentrewards.com/c/campaigns/098c2c7a-a338-4638-a53f-3de82008151c",
-      "title": "RoAutomation (Roblox)",
-      "brand": "ClipMatrix",
-      "category": "Roblox",
+      "id": "5f6b6ac5-9878-4ad6-b90f-c2f2a3392e91",
+      "url": "https://contentrewards.com/c/campaigns/5f6b6ac5-9878-4ad6-b90f-c2f2a3392e91",
+      "title": "Stream House LA Clipping| $4k Budget",
+      "brand": "Motion Clipping",
+      "category": "Entertainment",
       "type": "cpm",
       "platforms": [
         "instagram",
@@ -995,40 +994,40 @@
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
+      "rate_per_1k": 2.5,
+      "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
-      "budget_total": 3000,
-      "budget_left": 815.4000000000001,
-      "creators": 155,
-      "submissions": 476,
+      "budget_total": 4000,
+      "budget_left": 1319.33,
+      "creators": 360,
+      "submissions": 3303,
       "requires_application": false,
       "verified": false,
-      "launched_ms": 1795502792000,
-      "description": "RoAutomation is an all-in-one AI studio for making Roblox games. Its agents help you go from an idea to a playable game: plan it, build the world and game systems, make the UI and assets, playtest, prep the launch, and read your game’s numbers after it goes live.",
-      "max_payout": 300.0,
+      "launched_ms": 1791245014000,
+      "description": "Clip for Stream House LA and post viral moments across Tiktok, Instagram and YT shorts and get paid ",
+      "max_payout": 250.0,
       "usable_platforms": [
         "instagram",
         "youtube"
       ],
       "platform_rates": {
         "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 300.0
+          "rate_per_1k": 2.5,
+          "min_payout": 3.5,
+          "max_payout": 250.0
         },
         "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 300.0
+          "rate_per_1k": 0.5,
+          "min_payout": 1.2,
+          "max_payout": 175.0
         }
       },
-      "best_rate": 2.0,
+      "best_rate": 2.5,
       "rules": {
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.756
+      "score": 0.754
     },
     {
       "source": "contentrewards",
@@ -1048,9 +1047,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 2733.52,
-      "creators": 18,
-      "submissions": 44,
+      "budget_left": 2624.38,
+      "creators": 21,
+      "submissions": 50,
       "requires_application": true,
       "verified": true,
       "launched_ms": 1795897691000,
@@ -1078,7 +1077,7 @@
         "source_links": [],
         "video_links": []
       },
-      "score": 0.495
+      "score": 0.481
     },
     {
       "source": "contentrewards",
@@ -1098,9 +1097,9 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 659.05,
-      "creators": 31,
-      "submissions": 182,
+      "budget_left": 598.9000000000001,
+      "creators": 32,
+      "submissions": 183,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1794514052000,
@@ -1127,7 +1126,7 @@
         "rules_url": null,
         "source_links": []
       },
-      "score": 0.425
+      "score": 0.404
     },
     {
       "source": "contentrewards",
@@ -1149,8 +1148,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 1834,
-      "submissions": 9919,
+      "creators": 1895,
+      "submissions": 10873,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1185,7 +1184,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.235
+      "score": 0.228
     },
     {
       "source": "contentrewards",
@@ -1205,7 +1204,7 @@
       "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 717.3199999999999,
+      "budget_left": 717.3,
       "creators": 64,
       "submissions": 117,
       "requires_application": false,
