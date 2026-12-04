@@ -173,6 +173,10 @@ def info(url: str) -> dict:
     return {"id": i.get("id"), "title": i.get("title") or "", "uploader": i.get("uploader") or "",
             "duration": i.get("duration") or 0, "url": clean_url(url), "timestamp": _timestamp(i),
             "heatmap": i.get("heatmap"),  # YouTube "most replayed" graph, when the video has one
+            # Twitch: one chapter per game played (title = game name); YouTube: the uploader's category.
+            "chapters": [{"start": c.get("start_time") or 0, "end": c.get("end_time"), "title": c.get("title") or ""}
+                         for c in i.get("chapters") or []],
+            "categories": i.get("categories") or [],
             "has_chat": "rechat" in (i.get("subtitles") or {}) or "live_chat" in (i.get("subtitles") or {})}
 
 

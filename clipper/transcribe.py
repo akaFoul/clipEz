@@ -125,14 +125,16 @@ def _scan_piece(piece, model: str) -> list:
     return list(segs)
 
 
-def segments(audio: Path, model: str = "auto", duration: float = 0, log=print) -> list[dict]:
-    """Sentence-level segments for the whole VOD (used to pick moments).
+def segments(audio: Path, model: str = "auto", duration: float = 0, log=print, begin: float = 0.0) -> list[dict]:
+    """Sentence-level segments for the VOD (used to pick moments): `duration` seconds from `begin`
+    (the whole VOD by default; a campaign's part of it otherwise), times in VOD seconds.
     Long VODs are transcribed in 20-minute pieces: faster-whisper loads the whole file into memory,
     and a 6-hour stream ran a GitHub runner out of memory."""
     out: list[dict] = []
     k = 0
     while not duration or k * CHUNK < duration:
-        piece = _samples(audio, k * CHUNK, CHUNK)
+        size = min(CHUNK, duration - k * CHUNK) if duration else CHUNK
+        piece = _samples(audio, begin + k * CHUNK, size)
         if len(piece) < RATE:  # under 1 s left: done
             break
         try:
@@ -142,9 +144,10 @@ def segments(audio: Path, model: str = "auto", duration: float = 0, log=print) -
                 raise
             _to_cpu(e, log)
             segs = _scan_piece(piece, model)
-        out += [{"start": round(s.start + k * CHUNK, 1), "end": round(s.end + k * CHUNK, 1),
+        off = begin + k * CHUNK
+        out += [{"start": round(s.start + off, 1), "end": round(s.end + off, 1),
                  "text": s.text.strip()} for s in segs]
-        log(f"  transcribed {(k + 1) * CHUNK // 60} min")
+        log(f"  transcribed {int(k * CHUNK + size) // 60} min")
         k += 1
     return out
 

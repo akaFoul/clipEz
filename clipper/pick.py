@@ -240,6 +240,14 @@ def strategy(age_hours: float | None, fresh_hours: float, listed: bool = False) 
     return OLD.format(age=age), f"older stream ({age} old): moments others skipped"
 
 
+GAMING_ONLY = """
+GAMEPLAY ONLY: our channel posts only gameplay clips, so every candidate must be a moment while the
+streamer is PLAYING a game: a play, a fail, a clutch, a funny game event, rage or a reaction to
+something in the game, or a line said while playing. Skip just-chatting, talking to the camera between
+games, reading chat or watching videos, however good the talk is. The transcript you get may already
+leave out parts that are not gameplay.
+"""
+
 PART_CHARS = 150_000  # transcript size Claude reads in one go; longer streams are read in parts
 
 
@@ -287,9 +295,11 @@ def direction_text(direction: str) -> str:
 
 def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_len, model,
            loud_z=None, min_score: float = 7, strategy_text: str = "",
-           audience: dict | None = None, direction: str = "") -> tuple[list[dict], str]:
+           audience: dict | None = None, direction: str = "", gaming_only: bool = False) -> tuple[list[dict], str]:
     """Ask Claude for the best moments. A long stream (6+ hours) is too big to read at once, so it is
     split into equal time parts; each part is read on its own and the best moments of all parts win."""
+    if gaming_only:
+        strategy_text += GAMING_ONLY
     top = {p["t"] for p in sorted(peaks, key=lambda p: p["score"], reverse=True)[:3]}
     full = _transcript_text(segs, loud_z, max_chars=10**9)
     parts = max(1, -(-len(full) // PART_CHARS))
@@ -356,11 +366,13 @@ For every candidate decide:
   argued. If there is no real arc, set "keep": false.
 - "start_word" / "end_word": the numbers of the first and last word that belong in the clip. The cut is
   made on these words (they never get chopped mid-word), so get them exactly right; "start"/"end" seconds
-  only add a short silent lead-in or tail (the play before the first word, the reaction after the last),
-  at most 5 s. For a moment with no speech at all, leave them null and use the seconds.
-- Never end in the middle of a sentence, an action or a reaction: let the laugh/scream/punchline
-  finish, then end 0.5-1 s later. The footage runs well past the first-pass idea on purpose, so extend
-  "end" when the moment continues. Ending too early is worse than ending 2 s late.
+  only add a short silent lead-in (the play before the first word, at most 5 s) or tail (a laugh or
+  reaction after the last word, at most 2 s). For a moment with no speech at all, leave them null and use the seconds.
+- End on the payoff: let the laugh/scream/punchline land, then end 0.5-1 s later. Never in the middle
+  of a sentence, an action or a reaction. The footage runs past the first-pass idea so you can extend
+  "end" when the moment truly continues, but don't drift: once the payoff has landed, every extra second
+  of chat-reading, "anyway", "okay so", a sigh or the next topic makes people swipe away before the end
+  (which hurts the video). The best ending is the strongest line or reaction, not the calm after it.
 - Never end on a new hook you don't pay off. If the last seconds open something new (a big number like
   "25 billion", a question, "here's the crazy part", someone starting a new point), the viewer is left
   wanting an answer the clip never gives. Either end BEFORE that line, or extend the clip until it is
@@ -386,8 +398,10 @@ For every candidate decide:
 - "hook_evidence": proof for every fact in the hook: the exact words quoted from WORDS with their time
   ([12.5s] "..."), and/or "frame at Xs: <what is visible>". If you can't prove a detail, change the hook
   to something you can prove (more general, but still punchy) and quote that proof.
-- When a gameplay moment and a talking moment are about equally good, score the gameplay one higher:
-  the channel is gaming-first.
+- "gameplay": true only if a video game is being PLAYED on screen for most of the clip and the moment is
+  about the game or the streamer's reaction while playing (a play, a fail, a funny game event, rage,
+  a clutch). False for just chatting, talking to the camera, reading chat, menus/lobbies or watching
+  something.{gaming_rule}
 - "caption": 1-2 short sentences that match exactly what is said and shown in THIS clip, naming the
   creator(s). May use 1 emoji. No hashtags. For hot takes, end with a short question for the comments.
   Same proof rule as the hook: nothing in it that the words or frames don't show. This is the Instagram
@@ -406,7 +420,7 @@ For every candidate decide:
 Never invent things that are not in the words or frames. Follow the campaign rules: {rules}
 {direction}
 Reply with ONLY a JSON object:
-{{"clips": [{{"id": 1, "keep": true, "type": "", "speaker": "", "score": 0, "start_word": 0, "end_word": 0, "start": 0, "end": 0, "hook": "", "hook_evidence": "", "alt_hooks": [], "punch_words": [], "payoff": true, "needs_context": false, "caption": "", "yt_title": "", "x_text": "", "why": "", "spelling": {{}}}}]}}
+{{"clips": [{{"id": 1, "keep": true, "gameplay": true, "type": "", "speaker": "", "score": 0, "start_word": 0, "end_word": 0, "start": 0, "end": 0, "hook": "", "hook_evidence": "", "alt_hooks": [], "punch_words": [], "payoff": true, "needs_context": false, "caption": "", "yt_title": "", "x_text": "", "why": "", "spelling": {{}}}}]}}
 
 STREAM: {stream}
 
@@ -473,7 +487,7 @@ def _quotes_found(evidence: str, words: list[dict]) -> bool:
 def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, min_score: float,
            n: int, maybe_score: float | None = None, max_maybe: int = 0,
            max_len: int = 90, stream: str = "", rerank_model: str = "",
-           direction: str = "") -> tuple[list[dict], str]:
+           direction: str = "", gaming_only: bool = False) -> tuple[list[dict], str]:
     """Second pass with real footage. Each cand: id, words (relative), frames [(path, t)], length,
     and the first-pass hook/caption/score. Returns the kept clips with relative start/end, ordered
     by a head-to-head ranking when `rerank_model` is given.
@@ -494,13 +508,21 @@ def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, mi
                       + f"WORDS:\n{_words_text(c['words'], numbered=True)}")
     prompt = REFINE.format(creators=creators or "the streamer", k=len(cands), max_len=max_len, hook_rules=HOOK_RULES,
                            rules=(rules or "(none)")[:1500], blocks="\n\n".join(blocks),
-                           stream=stream or "(unknown)", direction=direction_text(direction))
+                           stream=stream or "(unknown)", direction=direction_text(direction),
+                           gaming_rule=(" Our channel posts ONLY gameplay clips: a clip with \"gameplay\": false "
+                                        "is dropped, so look at the frames carefully." if gaming_only else
+                                        " When a gameplay moment and a talking moment are about equally good, "
+                                        "score the gameplay one higher: the channel is gaming-first."))
     out = _parse(_claude(prompt, model, cwd=str(workdir), read_files=True))
     by_id = {c["id"]: c for c in cands}
     kept = []
+    dropped_talk = 0
     for r in out:
         c = by_id.get(r.get("id"))
         if not c or not r.get("keep", True):
+            continue
+        if gaming_only and r.get("gameplay") is False:
+            dropped_talk += 1
             continue
         try:
             score = float(r.get("score") or 0)
@@ -547,15 +569,17 @@ def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, mi
         kept, ranked = rerank(kept, creators, rerank_model)
     ready = [c for c in kept if not c["maybe"]][:n]
     maybes = [c for c in kept if c["maybe"]][:max(0, min(max_maybe, n - len(ready)))]
-    note = f"refined with frames: {len(ready)} ready" + (f" + {len(maybes)} maybe" if maybes else "")
+    note = (f"refined with frames: {len(ready)} ready" + (f" + {len(maybes)} maybe" if maybes else "")
+            + (f", {dropped_talk} dropped as not gameplay" if dropped_talk else ""))
     return ready + maybes, f"{note} (of {len(cands)}){'; ' + ranked if ranked else ''}"
 
 
 def word_bounds(words: list[dict], start_word, end_word, start: float, end: float,
-                most: float = 5.0) -> tuple[float, float]:
+                most: float = 5.0, most_tail: float = 2.0) -> tuple[float, float]:
     """Clip start/end from Claude's word numbers (models copy numbers well and do arithmetic badly, so
-    the words decide the cut). Its seconds may only add a silent lead-in/tail of up to `most` s; a
-    second that would cut into the first/last word is ignored."""
+    the words decide the cut). Its seconds may only add a silent lead-in of up to `most` s and a tail
+    of up to `most_tail` s (long tails made clips feel unfinished); a second that would cut into the
+    first/last word is ignored."""
     def idx(v):
         try:
             k = int(v)
@@ -570,8 +594,74 @@ def word_bounds(words: list[dict], start_word, end_word, start: float, end: floa
         start = ws if start > ws else max(start, ws - most)
     if j is not None:
         we = words[j]["end"] + 0.4
-        end = we if end < we else min(end, we + most)
+        end = we if end < we else min(end, we + most_tail)
     return start, end
+
+
+GAMEPLAY_CHECK = """Below are {k} small frames sampled across a livestream (time in the stream: file). Open every
+file with the Read tool. For each, decide whether a video game is being PLAYED on screen right then:
+the game world, a HUD, a character the streamer controls, a match in progress. Not gameplay: just
+chatting at the camera, a game menu, lobby or loading screen, a desktop, a video or website being
+watched, a "be right back" or starting screen, IRL footage.
+
+Reply with ONLY a JSON object: {{"frames": [{{"t": seconds, "gameplay": true, "game": "name or empty"}}]}}
+
+{files}
+"""
+
+
+def gameplay_check(frames: list[tuple], workdir, model: str) -> list[dict]:
+    """[(path, t)] -> [{"t", "gameplay", "game"}]: which sampled moments of the stream show a game being
+    played. Empty when Claude isn't available or the answer can't be read."""
+    if not frames or not available():
+        return []
+    files = "\n".join(f"  {hms(t)} ({t:.0f} s): {p.relative_to(workdir).as_posix()}" for p, t in frames)
+    try:
+        text = _claude(GAMEPLAY_CHECK.format(k=len(frames), files=files), model, cwd=str(workdir), read_files=True)
+        m = re.search(r"\{.*\}", text, re.S)
+        rows = json.loads(m.group(0)).get("frames", []) if m else []
+    except Exception:
+        return []
+    times = [t for _, t in frames]
+    out = []
+    for r in rows:
+        try:
+            t = float(r.get("t"))
+        except (TypeError, ValueError):
+            continue
+        t = min(times, key=lambda x: abs(x - t))  # snap to a frame we actually sent
+        out.append({"t": t, "gameplay": bool(r.get("gameplay")), "game": str(r.get("game") or "")[:40]})
+    return out
+
+
+CHECKLIST = """Below are the rules of a paid clipping campaign. The clipper posts its clips on our gaming clip
+channel "{channel}" (YouTube Shorts, Instagram Reels, X). Pull out what a clipper must DO or AVOID to get
+paid, as a short checklist in plain English, most important first, max 10 lines, each under 120
+characters. Include: account requirements (dedicated/new account, follower minimums, username, niche),
+what footage and which parts may be used, what must be on screen or in the caption (names, tags,
+hashtags), audience/region rules, deadlines (e.g. submit within X minutes), and anything that gets
+clips rejected or accounts banned. Skip generic payout explanations. Never add rules that are not there.
+
+Reply with ONLY a JSON object: {{"checklist": ["...", "..."], "account_warning": "one line if our channel
+may not qualify (e.g. they want a dedicated account), else empty"}}
+
+RULES:
+{rules}
+"""
+
+
+def checklist(rules: str, model: str, channel: str) -> dict:
+    """{"checklist": [...], "account_warning": str} for a campaign's rules; {} if unavailable."""
+    if not (rules or "").strip() or not available():
+        return {}
+    try:
+        text = _claude(CHECKLIST.format(rules=rules[:15000], channel=channel), model)
+        m = re.search(r"\{.*\}", text, re.S)
+        d = json.loads(m.group(0)) if m else {}
+    except Exception:
+        return {}
+    items = [str(x)[:160] for x in d.get("checklist") or [] if str(x).strip()][:10]
+    return {"checklist": items, "account_warning": str(d.get("account_warning") or "")[:200]} if items else {}
 
 
 RERANK = """You pick which vertical clips (YouTube Shorts / Reels / X) to post from a stream by {creators}.

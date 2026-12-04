@@ -18,6 +18,8 @@ import time
 import traceback
 from pathlib import Path
 
+import numpy as np
+
 from finder import rules as rules_mod
 from finder import telegram
 from finder.__main__ import gaming_related, load_env, load_json, save_json
@@ -30,6 +32,9 @@ DATA = ROOT / "data"
 WORK = ROOT / "work"
 OUT = ROOT / "out"
 CLIPPED = DATA / "clipped.json"
+# Per campaign: found to have no gameplay (skipped for NON_GAMING_DAYS), checklist already sent.
+CAMP_STATE = DATA / "campaign_state.json"
+NON_GAMING_DAYS = 14
 # Errors that mean the clipper itself is broken (code bug, wrong library version, missing module),
 # so a VOD that hits one must not be marked used up.
 BROKEN_SETUP = (TypeError, AttributeError, NameError, ImportError, MemoryError)
@@ -69,6 +74,45 @@ def campaign_vods(cache: dict) -> tuple[list[str], str]:
     return vods, f"latest streams of {', '.join(channels[:3])}" if channels else "none"
 
 
+_RANGE = re.compile(r"(\d{1,2}:\d{2}:\d{2}|\d{1,3}:\d{2})\s*[-–—]+\s*(\d{1,2}:\d{2}:\d{2}|\d{1,3}:\d{2})")
+
+
+def _link_time(url: str) -> float | None:
+    """The ?t= start of a VOD link ("5h34m2s", "20042", "1:02:03") in seconds."""
+    m = re.search(r"[?&]t=([^&#]+)", url)
+    if not m:
+        return None
+    v = m.group(1)
+    if re.fullmatch(r"[\dhms]+", v) and re.search(r"[hms]", v):
+        return sum(int(n) * {"h": 3600, "m": 60, "s": 1}[u] for n, u in re.findall(r"(\d+)([hms])", v))
+    try:
+        return parse_time(v)
+    except ValueError:
+        return None
+
+
+def resource_ranges(text: str, links: list[str]) -> dict[str, tuple[float, float | None]]:
+    """The part of each listed VOD the campaign points at: {clean url: (start, end or None)}.
+    Campaign pages often list footage as "Emiru (5:34:02 - 7:39:02)" next to a link that starts at
+    ?t=5h34m2s; only that part should be clipped. Ranges are matched to links by start time (within
+    3 min), else by order. A link with only ?t= gives a start and no end."""
+    ranges = [(parse_time(a), parse_time(b)) for a, b in _RANGE.findall(text or "")]
+    ranges = [(a, b) for a, b in ranges if b - a >= 60]
+    out: dict[str, tuple[float, float | None]] = {}
+    unused = list(ranges)
+    for k, u in enumerate(links):
+        t = _link_time(u)
+        match = next((r for r in unused if t is not None and abs(r[0] - t) <= 180), None)
+        if match is None and len(ranges) == len(links) and k < len(ranges) and ranges[k] in unused:
+            match = ranges[k]
+        if match:
+            unused.remove(match)
+            out[source.clean_url(u)] = match
+        elif t:
+            out[source.clean_url(u)] = (t, None)
+    return out
+
+
 def campaign_info(cid: str) -> dict:
     latest = load_json(DATA / "latest.json", {})
     camp = next((c for c in latest.get("us", []) if c["id"] == cid), None)
@@ -79,7 +123,8 @@ def campaign_info(cid: str) -> dict:
     vods, how = campaign_vods(cache)
     return {"id": cid, "title": camp.get("title", cid), "url": camp.get("url"),
             "rules_text": cache.get("text", ""), "hashtags": cache.get("hashtags", []),
-            "submit_within": cache.get("submit_within"), "video_links": vods, "vod_source": how}
+            "submit_within": cache.get("submit_within"), "video_links": vods, "vod_source": how,
+            "ranges": resource_ranges(cache.get("text", ""), cache.get("video_links") or [])}
 
 
 def usable(url: str, done: dict) -> bool:
@@ -99,11 +144,15 @@ def auto_campaign(skip: set[str] | None = None) -> str:
     latest = load_json(DATA / "latest.json", {})
     done = load_json(CLIPPED, {})
     us_cfg = load_json(ROOT / "config.json", {})["tracks"]["us"]
+    non_gaming = load_json(CAMP_STATE, {}).get("non_gaming", {})
     for c in latest.get("us", []):
         if skip and c["id"] in skip:
             continue
         if not gaming_related(c, us_cfg):  # e.g. podcasts: they'd hurt the gaming channel
             continue
+        seen = non_gaming.get(c["id"])
+        if seen and time.time() - seen.get("at", 0) < NON_GAMING_DAYS * 86400:
+            continue  # its footage had no gameplay recently (e.g. a "Streamer" who never games)
         vods, how = campaign_vods(_rules_cache(c))
         if any(usable(u, done) for u in vods):
             log(f"auto: {c['title'][:60]} ({how})")
@@ -148,14 +197,6 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
         audio = cut
         vod["duration"] = min(vod["duration"] or 10**9, max_minutes * 60)
 
-    segs_file = work / f"segments_{audio.stem}.json"
-    segs = load_json(segs_file, None)
-    if segs is None:
-        log(f"transcribing with {transcribe.describe(cfg['scan_model'], 'scan')}...")
-        segs = transcribe.segments(audio, cfg["scan_model"], duration=vod["duration"] or 0, log=log)
-        save_json(segs_file, segs)
-    log(f"transcript: {len(segs)} segments")
-
     loud = signals.loudness(audio)
     msgs = source.chat_times(vod_url, work, duration=vod["duration"] or len(loud))
     chat = signals.chat_rate(msgs, len(loud)) if msgs else None
@@ -171,7 +212,29 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
         motion = visual.motion(vod_url, work, len(loud), log=log, partial=bool(max_minutes))
         if motion is not None:
             log(f"motion scan: {len(motion)} s in {int(time.time() - t1)} s")
-    peaks = signals.peaks(loud, chat, replay=replay, clips=clip_curve, audience_weight=weight, motion=motion)
+    # Which seconds may be clipped: the campaign's part of the VOD, and (gaming_only) only gameplay.
+    # Done before transcribing, so a non-gaming VOD costs almost nothing and only that part is read.
+    try:
+        allowed, gate = allowed_seconds(vod, vod_url, camp, work, len(loud), cfg)
+    finally:
+        visual.cleanup(vod_url, work)
+    log("clipping: " + ("; ".join(gate) or "whole VOD"))
+    span = np.flatnonzero(allowed)
+    begin, end_s = float(span[0]), float(span[-1] + 1)
+
+    segs_file = work / f"segments_{audio.stem}_{int(begin)}_{int(end_s)}.json"
+    segs = load_json(segs_file, None)
+    if segs is None:
+        log(f"transcribing {hms(begin)}-{hms(end_s)} with {transcribe.describe(cfg['scan_model'], 'scan')}...")
+        segs = transcribe.segments(audio, cfg["scan_model"], duration=end_s - begin, log=log, begin=begin)
+        save_json(segs_file, segs)
+    segs = [s for s in segs if allowed[min(int(s["start"]), len(allowed) - 1)]]
+    log(f"transcript: {len(segs)} segments")
+
+    # Peaks over the whole VOD, then only those in the allowed seconds (best 25 of them).
+    peaks = signals.peaks(loud, chat, replay=replay, clips=clip_curve, audience_weight=weight, motion=motion, top=400)
+    peaks = sorted([p for p in peaks if allowed[p["t"]]], key=lambda p: -p["score"])[:25]
+    peaks.sort(key=lambda p: p["t"])
     st = aud.get("streamer")
     log(f"signals: {len(loud)} s audio, chat: {'live recording' if aud.get('chat') is not None and chat is aud.get('chat') else len(msgs)}, "
         f"most-replayed graph: {'yes' if replay is not None else 'no'}, viewer clips: {len(aud.get('clips') or [])}, "
@@ -192,15 +255,18 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
                              creators=creator, n=pool, min_len=cfg["min_len"], max_len=cfg["max_len"],
                              model=cfg["claude_model"], loud_z=signals._z(loud, 3),
                              min_score=(cfg["maybe_score"] - 1) if use_refine else cfg["min_score"],
-                             strategy_text=strat, audience=aud, direction=cfg["direction"])
+                             strategy_text=strat, audience=aud, direction=cfg["direction"],
+                             gaming_only=cfg["gaming_only"])
     how = f"{strat_label}; {how}"
     clips = [c for c in clips if not any(c["start"] < d["end"] and c["end"] > d["start"] for d in done)]
+    # Claude's times are read from the transcript lines; drop any that land outside the allowed part.
+    clips = [c for c in clips if allowed[min(int((c["start"] + c["end"]) / 2), len(allowed) - 1)]]
     log(f"first pass: {len(clips)} candidates ({how})")
 
     # Download each candidate with some padding so the second pass can trim in either direction.
-    # The footage runs 30 s past the first-pass end so the second pass can let a moment finish (or
+    # The footage runs 20 s past the first-pass end so the second pass can let a moment finish (or
     # see that the last line opens a new point it would have to pay off).
-    pad_a, pad_b = 4.0, 30.0
+    pad_a, pad_b = 4.0, 20.0
     hint = vocab_hint(vod, camp, aud.get("clips") or [])
     cands = []
     for i, c in enumerate(clips, 1):
@@ -234,7 +300,7 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
                                             maybe_score=cfg["maybe_score"], max_maybe=cfg["max_maybe"],
                                             max_len=cfg["max_len"], stream=f"\"{vod['title']}\" by {vod['uploader']}",
                                             rerank_model=cfg["refine_model"] if cfg["rerank"] else "",
-                                            direction=cfg["direction"])
+                                            direction=cfg["direction"], gaming_only=cfg["gaming_only"])
             how = f"{how}; {how2}"
         except Exception as e:  # keep the first-pass picks if the second pass fails
             log(f"second pass failed: {e}")
@@ -330,6 +396,106 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     return results, how
 
 
+class NotGameplay(RuntimeError):
+    """The footage (or the campaign's part of it) has no gameplay to clip."""
+
+
+# Twitch categories that aren't a game being played.
+NON_GAMES = {"just chatting", "irl", "talk shows & podcasts", "music", "art", "asmr", "pools, hot tubs, and beaches",
+             "special events", "travel & outdoors", "food & drink", "sports", "makers & crafting",
+             "science & technology", "software and game development", "fitness & health", "politics",
+             "watch party", "chess", "slots", "virtual casino", "co-working & studying", "animals, aquariums, and zoos"}
+PEEK_FRAMES = 16
+
+
+def allowed_seconds(vod: dict, vod_url: str, camp: dict | None, work: Path, n: int,
+                    cfg: dict) -> tuple[np.ndarray, list[str]]:
+    """Per second of the VOD: may it be clipped? (mask, notes for the log).
+    1. The campaign's own range when it lists one ("Emiru (5:34:02 - 7:39:02)").
+    2. gaming_only: only gameplay. Twitch game chapters when the VOD has them, else Claude looks at
+       frames sampled across the allowed part and says which show a game being played.
+    Raises NotGameplay when less than 2 minutes are left."""
+    ok = np.ones(n, dtype=bool)
+    notes = []
+    r = ((camp or {}).get("ranges") or {}).get(source.clean_url(vod_url))
+    if r:
+        a, b = int(r[0]), int(min(r[1] or n, n))
+        ok[:] = False
+        ok[a:b] = True
+        notes.append(f"campaign's part {hms(a)}-{hms(r[1] or n)}")
+        if b - a < 60:
+            raise NotGameplay(f"the campaign's part ({hms(a)}-{hms(r[1] or n)}) is outside what was loaded")
+    if not cfg["gaming_only"]:
+        return ok, notes
+    game = np.zeros(n, dtype=bool)
+    chaps = [c for c in vod.get("chapters") or [] if c.get("title")]
+    played = [c for c in chaps if c["title"].strip().lower() not in NON_GAMES]
+    if played:
+        for c in played:
+            game[int(c["start"]):int(min(c["end"] or n, n))] = True
+        how = f"gameplay from Twitch chapters ({', '.join(sorted({c['title'] for c in played}))[:120]})"
+    else:
+        idx = np.flatnonzero(ok)
+        times = list(np.linspace(idx[0], idx[-1], PEEK_FRAMES + 2)[1:-1])
+        frames = visual.peek(vod_url, work, times, work / "peek")
+        rows = pick.gameplay_check(frames, work, cfg["claude_model"])
+        if not rows:
+            notes.append("gameplay not checked (no frames or no Claude); the picker is told gameplay only")
+            return ok, notes
+        step = (times[1] - times[0]) if len(times) > 1 else n
+        for row in rows:
+            if row["gameplay"]:
+                game[max(int(row["t"] - step / 2), 0):int(row["t"] + step / 2) + 1] = True
+        games = sorted({row["game"] for row in rows if row["gameplay"] and row["game"]})
+        how = (f"gameplay in {sum(r['gameplay'] for r in rows)}/{len(rows)} sampled frames"
+               + (f" ({', '.join(games)[:100]})" if games else ""))
+        if chaps:
+            how += f"; chapters: {', '.join(c['title'] for c in chaps)[:80]}"
+    both = ok & game
+    if both.sum() < 120:
+        raise NotGameplay(f"no gameplay to clip: {how}")
+    notes.append(f"{how}: {int(both.sum()) // 60} min left")
+    return both, notes
+
+
+def mark_non_gaming(cid: str, title: str, why: str) -> None:
+    state = load_json(CAMP_STATE, {})
+    state.setdefault("non_gaming", {})[cid] = {"title": title[:80], "at": time.time(),
+                                               "date": dt.date.today().isoformat(), "why": why[:200]}
+    save_json(CAMP_STATE, state)
+
+
+def send_checklist(camp: dict, cfg: dict, env: dict) -> None:
+    """Once per campaign (and again if its rules change): what the campaign demands of the clipper,
+    read from its full rules by Claude, to Telegram. Account rules ("make a dedicated account if you
+    have under 100 followers") are easy to miss and cost the payout."""
+    import hashlib
+    token, chat = env.get("TELEGRAM_BOT_TOKEN"), env.get("TELEGRAM_CHAT_ID")
+    text = camp.get("rules_text") or ""
+    if not (token and chat and text.strip()):
+        return
+    key = hashlib.sha1(text.encode("utf8")).hexdigest()[:12]
+    state = load_json(CAMP_STATE, {})
+    if state.get("checklist_sent", {}).get(camp["id"]) == key:
+        return
+    cl = pick.checklist(text, cfg["claude_model"], cfg["channel"])
+    if not cl:
+        return
+    esc = telegram.esc
+    lines = [f"📋 <b>Campaign rules checklist</b>: <a href=\"{camp['url']}\">{esc(camp['title'][:60])}</a>"]
+    if cl.get("account_warning"):
+        lines.append(f"⚠️ <b>{esc(cl['account_warning'])}</b>")
+    lines += [f"• {esc(x)}" for x in cl["checklist"]]
+    lines.append("<i>Read once before posting for this campaign; sent again only if its rules change.</i>")
+    try:
+        telegram.send(token, chat, "\n".join(lines))
+    except telegram.TelegramError as e:
+        log(f"checklist not sent: {e}")
+        return
+    state.setdefault("checklist_sent", {})[camp["id"]] = key
+    save_json(CAMP_STATE, state)
+
+
 def twitch_audience(vod_url: str, seconds: int) -> dict:
     """For a Twitch VOD: the streamer's size/age, viewers' own clips of it, and live chat recorded
     during the stream. Empty when it isn't a Twitch VOD or the Twitch app isn't set up."""
@@ -358,20 +524,18 @@ def _bare(word: str) -> str:
     return re.sub(r"[^a-z']", "", word.lower())
 
 
-def snap_end(words: list[dict], end: float, limit: float, max_extend: float = 6.0) -> float:
-    """Move the end past the sentence in progress: keep extending while the next word follows
-    within 0.5 s, then add a short tail. Never more than max_extend seconds later.
-    If the clip would still stop on a dangling word ("and", "so", "the"), keep going to the end of
-    that sentence (up to max_extend more); if that isn't possible, cut back to the last word that
-    ends a sentence."""
+def snap_end(words: list[dict], end: float, limit: float, max_extend: float = 2.0) -> float:
+    """Don't stop mid-word or on a dangling word, and otherwise leave the planned end alone (it comes
+    from Claude's last word; streamers rarely pause, so "extend while speech continues" made every clip
+    run 4-5 s past its payoff). A word cut by the end is finished (up to max_extend s). If the clip
+    would stop on a dangling word ("and", "so", "the"), it finishes that sentence (up to max_extend
+    more) or cuts back to the last word that ends a sentence. Then a short tail."""
     stop = min(limit, end + max_extend)
     new_end = end
     for w in words:
-        if w["end"] <= new_end:
-            continue
-        if w["start"] - new_end > 0.5 or w["end"] > stop:
+        if w["start"] < new_end < w["end"] <= stop:
+            new_end = w["end"]  # finish the word in progress
             break
-        new_end = w["end"]
     said = [w for w in words if w["end"] <= new_end + 0.05]
     if said and _bare(said[-1]["word"]) in DANGLING and not re.search(r"[.!?…]$", said[-1]["word"]):
         later = [w for w in words if new_end < w["end"] <= min(limit, new_end + max_extend)]
@@ -383,7 +547,7 @@ def snap_end(words: list[dict], end: float, limit: float, max_extend: float = 6.
                          and w["end"] >= end - 8), None)
             if back:
                 new_end = back["end"]
-    return min(limit, new_end + 0.6)
+    return min(limit, new_end + 0.35)
 
 
 def snap_start(words: list[dict], start: float, max_back: float = 3.0) -> float:
@@ -513,7 +677,7 @@ CFG = {"scan_model": "auto", "subtitle_model": "auto", "claude_model": "sonnet",
        "campaigns_per_run": 3, "vods_per_campaign": 2,
        "refine": True, "fresh_hours": 48, "candidate_pool": 6, "frames_per_candidate": 8,
        "visual_scan": True, "face_reactions": True, "mask_swears": True, "cover": True, "chart": True,
-       "direction": "",
+       "direction": "", "gaming_only": True, "channel": "Clutched Cuts (@ClutchedCuts)",
        "default_hashtags": ["#twitch", "#streamer", "#gaming", "#clips"]}
 
 
@@ -626,8 +790,14 @@ def main() -> int:
         results, tried, reasons = [], [], []
         if a.url:
             camp = campaign_info(a.campaign) if a.campaign else None
-            results, how = process(a.url, camp, a.creator, a.clips, a.max_minutes, not a.no_send, cfg)
+            try:
+                results, how = process(a.url, camp, a.creator, a.clips, a.max_minutes, not a.no_send, cfg)
+            except NotGameplay as e:
+                results, how = [], str(e)
+                log(how)
             tried, reasons = [a.url], [how]
+            if results and camp and not a.no_send:
+                send_checklist(camp, cfg, load_env())
         else:
             # Auto mode walks the finder's ranking and clips up to `campaigns_per_run` campaigns,
             # trying up to `vods_per_campaign` VODs each until one gives clips. A VOD with nothing
@@ -654,6 +824,7 @@ def main() -> int:
                     continue
                 log(f"campaign {done_campaigns + 1}/{want}: {camp['title']} (VODs from {camp['vod_source']})")
                 got, budget = [], cfg["vods_per_campaign"]
+                checked = no_game = 0
                 while budget > 0 and attempts > 0 and not got:
                     vod_url = next_vod([u for u in camp["video_links"] if u not in tried])
                     if not vod_url:
@@ -661,6 +832,7 @@ def main() -> int:
                     tried.append(vod_url)
                     budget -= 1
                     attempts -= 1
+                    checked += 1
                     try:
                         got, how = process(vod_url, camp, a.creator, a.clips, a.max_minutes,
                                            not a.no_send, cfg)
@@ -668,6 +840,12 @@ def main() -> int:
                         msg = str(e)
                         how = f"{source.clean_url(vod_url)} failed: {msg.splitlines()[0][:160]}"
                         log(how)
+                        if isinstance(e, NotGameplay):
+                            no_game += 1
+                            if a.max_minutes:  # a test run only loaded part of the VOD: prove nothing
+                                reasons.append(how)
+                                shutil.rmtree(WORK, ignore_errors=True)
+                                continue
                         if "Sign in to confirm" in msg or "Private video" in msg or "unavailable" in msg.lower():
                             budget += 1  # refused before any real work: doesn't count
                         if "not a bot" in msg:
@@ -688,6 +866,13 @@ def main() -> int:
                 if got:
                     results += got
                     done_campaigns += 1
+                    if not a.no_send:
+                        send_checklist(camp, cfg, load_env())
+                elif checked and no_game == checked and not a.max_minutes:
+                    # Every VOD we tried had no gameplay (e.g. a "Streamer" campaign for someone who
+                    # never games): leave the whole campaign alone for a while.
+                    mark_non_gaming(cid, camp["title"], reasons[-1] if reasons else "no gameplay")
+                    log(f"campaign skipped for {NON_GAMING_DAYS} days: no gameplay in its footage")
                 if a.campaign or fatal:
                     break
             if fatal:

@@ -49,7 +49,20 @@ Twitch API setup for viewer clips: [docs/twitch-app.md](docs/twitch-app.md).
    as a run artifact for 7 days. Clipped moments are remembered in `data/clipped.json`.
 
 Only gaming/streamer campaigns are clipped (and listed by the finder): podcast and lifestyle campaigns
-would hurt the gaming channel's standing with gaming campaigns. The **direction** box in the workflow
+would hurt the gaming channel's standing with gaming campaigns. Clips are gameplay only:
+- If a campaign's reference materials give a time range ("Emiru (5:34:02 - 7:39:02)"), only that part
+  of the VOD is clipped.
+- Otherwise the Twitch chapters decide: Just Chatting parts are skipped.
+- With no chapters, Claude looks at 16 frames to find the gameplay.
+
+A campaign whose creator never shows gameplay (a talk-only "Streamer" campaign) is skipped for
+14 days (`data/campaign_state.json`).
+
+The first time a campaign gets clips, Telegram gets a checklist of its rules, for example "needs
+a new account dedicated to the creator if you have under 100 followers". You get it again only
+when the rules change.
+
+Clips end 0.5–1 s after the payoff. The direction box in the workflow
 takes your own instructions for a run ("only the boss fight", "skip 1:00:00-1:30:00").
 
 Locally: `pip install -r requirements-clipper.txt`, then

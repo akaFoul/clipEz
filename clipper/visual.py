@@ -86,9 +86,39 @@ def motion(url: str, work: Path, seconds: int, log=print, partial: bool = False)
     out = sec.mean(axis=1) + 0.5 * sec.max(axis=1)
     out = out[:seconds] if len(out) >= seconds else np.pad(out, (0, seconds - len(out)))
     np.save(cache, out)
-    if not source.is_drive(url):
-        vid.unlink(missing_ok=True)  # only the curve is needed from here on
     return out
+
+
+def peek(url: str, work: Path, times: list[float], outdir: Path) -> list[tuple[Path, float]]:
+    """Small frames at the given VOD times from the tiny copy (for the "is this gameplay?" check)."""
+    import cv2
+    try:
+        vid = _tiny_video(url, work)
+    except Exception:
+        return []
+    outdir.mkdir(parents=True, exist_ok=True)
+    cap = cv2.VideoCapture(str(vid))
+    out = []
+    for k, t in enumerate(times):
+        cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
+        ok, frame = cap.read()
+        if not ok:
+            continue
+        if frame.shape[0] < 360:  # upscale a little so text and HUDs are easier to read
+            frame = cv2.resize(frame, None, fx=360 / frame.shape[0], fy=360 / frame.shape[0])
+        p = outdir / f"p{k:02d}.jpg"
+        cv2.imwrite(str(p), frame)
+        out.append((p, t))
+    cap.release()
+    return out
+
+
+def cleanup(url: str, work: Path) -> None:
+    """Delete the tiny copy (only the motion curve and peek frames are needed afterwards)."""
+    if source.is_drive(url):
+        return
+    for p in work.glob("tiny.*"):
+        p.unlink(missing_ok=True)
 
 
 # ---------- facecam reactions in a candidate ----------
