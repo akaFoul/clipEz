@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1796117805.2301588,
+  "fetched_at": 1796395036.3746598,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 2.5,
@@ -24,5 +24,7 @@
   },
   "rules_url": null,
   "source_links": [],
+  "video_links": [],
+  "drive_links": [],
   "text": "Tungle is a new Boggled inspired daily word game that can be played solo, or solved with friends in real time."
 }

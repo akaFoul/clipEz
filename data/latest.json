@@ -3,6 +3,57 @@
   "us": [
     {
       "source": "contentrewards",
+      "id": "c21c887c-5a8a-4891-a5b9-c094f7f1a689",
+      "url": "https://contentrewards.com/c/campaigns/c21c887c-5a8a-4891-a5b9-c094f7f1a689",
+      "title": "[NORDICS] Blizzard - World of Warcraft Forever",
+      "brand": "Clipping Culture",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 5,
+      "rate_label": "$5.00",
+      "pool": 0,
+      "budget_total": 8000,
+      "budget_left": 5873.3,
+      "creators": 121,
+      "submissions": 576,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1793736876000,
+      "description": "Post clips of World of Warcraft: Forever.\nUse the trailers, gameplay, panels, and video assets in the content folder.\nShow the visuals, the footage highlights, the gameplay, or the world.\nSome files have no spoken language. You can use those too.\nPost on TikTok and YouTube Shorts.\n",
+      "max_payout": 500.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 0.0,
+          "min_payout": 1.0,
+          "max_payout": 500.0
+        },
+        "instagram": {
+          "rate_per_1k": 0.0,
+          "min_payout": 1.0,
+          "max_payout": 500.0
+        }
+      },
+      "best_rate": 0.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 3.563
+    },
+    {
+      "source": "contentrewards",
       "id": "2cf93185-6bb3-4507-ae54-40c46aac0a33",
       "url": "https://contentrewards.com/c/campaigns/2cf93185-6bb3-4507-ae54-40c46aac0a33",
       "title": "$9,000 Jason Pool Campaign",
@@ -131,60 +182,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "cc01471a-0dd5-471d-95b7-90955b037974",
-      "url": "https://contentrewards.com/c/campaigns/cc01471a-0dd5-471d-95b7-90955b037974",
-      "title": "$20,000+ Social Media Justice Clipping Campaign",
-      "brand": "Reach",
-      "category": "Podcasts",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 3,
-      "rate_label": "$3",
-      "pool": 0,
-      "budget_total": 20833,
-      "budget_left": 14075.92,
-      "creators": 42,
-      "submissions": 78,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1793990853000,
-      "description": "Clip AJ's podcast or anything else. Content from AJ's Social Media Justice podcast is eligible, and so is any footage that clearly shows the impact of social media addiction on young people.\n\nhttps://www.youtube.com/watch?v=6uSskUaDL90\nhttps://socialmediajusticereview.com/",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 3.0,
-          "min_payout": 15.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 3.0,
-          "min_payout": 15.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 3.0,
-      "rules": {
-        "rules_url": "https://socialmediajusticereview.com/",
-        "source_links": [
-          "https://www.youtube.com/watch?v=6uSskUaDL90"
-        ],
-        "video_links": [
-          "https://www.youtube.com/watch?v=6uSskUaDL90"
-        ]
-      },
-      "score": 2.632
-    },
-    {
-      "source": "contentrewards",
       "id": "2886f500-f062-48dd-a9b4-9de5725f8186",
       "url": "https://contentrewards.com/c/campaigns/2886f500-f062-48dd-a9b4-9de5725f8186",
       "title": "$25,000 CORE Pool Campaign",
@@ -240,7 +237,9 @@
           "https://www.instagram.com/createownruneverything",
           "https://www.tiktok.com/@core",
           "https://www.youtube.com/@createownruneverything"
-        ]
+        ],
+        "video_links": [],
+        "drive_links": []
       },
       "score": 2.048
     },
@@ -333,7 +332,9 @@
       "best_rate": 2.5,
       "rules": {
         "rules_url": null,
-        "source_links": []
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
       },
       "score": 1.876
     },
@@ -355,9 +356,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12305.69,
-      "creators": 42,
-      "submissions": 98,
+      "budget_left": 12291.09,
+      "creators": 41,
+      "submissions": 102,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795384259000,
@@ -382,9 +383,11 @@
       "best_rate": 1.5,
       "rules": {
         "rules_url": null,
-        "source_links": []
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
       },
-      "score": 1.711
+      "score": 1.716
     },
     {
       "source": "contentrewards",
@@ -405,7 +408,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4374.63,
+      "budget_left": 4374.51,
       "creators": 16,
       "submissions": 225,
       "requires_application": false,
@@ -432,7 +435,9 @@
       "best_rate": 1.0,
       "rules": {
         "rules_url": null,
-        "source_links": []
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
       },
       "score": 1.519
     },
@@ -454,7 +459,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 8000,
-      "budget_left": 7200.5,
+      "budget_left": 7199.12,
       "creators": 28,
       "submissions": 35,
       "requires_application": false,
@@ -483,9 +488,62 @@
         "rules_url": null,
         "source_links": [
           "https://www.youtube.com/@IShowSpeed"
-        ]
+        ],
+        "video_links": [],
+        "drive_links": []
       },
       "score": 1.463
+    },
+    {
+      "source": "contentrewards",
+      "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
+      "brand": "Freecash.com",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 10000,
+      "budget_left": 8489.380000000001,
+      "creators": 119,
+      "submissions": 267,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1796190225000,
+      "description": "We bought an RV, turned into Santa and are driving 5,000+ miles from New York to LA, livestreaming 24/7 until Christmas.\n\nEvery day: 1 surprise gift for a Freecash community member + 1 crazy challenge (tank crushing a car, shark cage dive, cowboy ranch, spicy food challenges and more).",
+      "max_payout": 400.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 5.0,
+          "max_payout": 400.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 5.0,
+          "max_payout": 400.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 1.432
     },
     {
       "source": "contentrewards",
@@ -503,7 +561,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4321.84,
+      "budget_left": 4321.82,
       "creators": 8,
       "submissions": 10,
       "requires_application": false,
@@ -527,6 +585,8 @@
         "source_links": [
           "https://www.twitch.tv/laurenhamdenn"
         ],
+        "video_links": [],
+        "drive_links": [],
         "min_views": 10000,
         "audience_rule": "50% of your audience must be from native English",
         "no_ai_generated": true,
@@ -575,7 +635,9 @@
       "best_rate": 1.5,
       "rules": {
         "rules_url": null,
-        "source_links": []
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
       },
       "score": 1.225
     },
@@ -597,7 +659,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4990.08,
+      "budget_left": 4989.97,
       "creators": 2,
       "submissions": 4,
       "requires_application": true,
@@ -628,108 +690,6 @@
         "video_links": []
       },
       "score": 1.093
-    },
-    {
-      "source": "contentrewards",
-      "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
-      "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
-      "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
-      "brand": "Freecash.com",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 3000,
-      "budget_left": 1703.15,
-      "creators": 119,
-      "submissions": 267,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1796190225000,
-      "description": "We bought an RV, turned into Santa and are driving 5,000+ miles from New York to LA, livestreaming 24/7 until Christmas.\n\nEvery day: 1 surprise gift for a Freecash community member + 1 crazy challenge (tank crushing a car, shark cage dive, cowboy ranch, spicy food challenges and more).",
-      "max_payout": 400.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 5.0,
-          "max_payout": 400.0
-        },
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 5.0,
-          "max_payout": 400.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.079
-    },
-    {
-      "source": "contentrewards",
-      "id": "0f79433b-d984-4064-9ec0-2bda8c3f22b5",
-      "url": "https://contentrewards.com/c/campaigns/0f79433b-d984-4064-9ec0-2bda8c3f22b5",
-      "title": "Aspire With Emma Grede - IShowSpeed Episode Clips",
-      "brand": "Clipping Culture",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1.00",
-      "pool": 0,
-      "budget_total": 10500,
-      "budget_left": 10500,
-      "creators": 0,
-      "submissions": 0,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796324239000,
-      "description": "Clip standout moments from the IShowSpeed episode of Aspire with Emma Grede.\nPick moments that make new viewers want the full episode.\nPost to TikTok, Instagram Reels, and YouTube Shorts.\n",
-      "max_payout": 600.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 0.0,
-          "min_payout": 0.75,
-          "max_payout": 600.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.0,
-          "min_payout": 1.0,
-          "max_payout": 600.0
-        }
-      },
-      "best_rate": 0.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.0
     },
     {
       "source": "contentrewards",
@@ -776,7 +736,9 @@
       "best_rate": 1.0,
       "rules": {
         "rules_url": null,
-        "source_links": []
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
       },
       "score": 0.904
     },
@@ -797,9 +759,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 1039.4899999999998,
-      "creators": 83,
-      "submissions": 92,
+      "budget_left": 984.1100000000001,
+      "creators": 86,
+      "submissions": 95,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795655848000,
@@ -818,60 +780,11 @@
       "best_rate": 1.5,
       "rules": {
         "rules_url": null,
-        "source_links": []
-      },
-      "score": 0.899
-    },
-    {
-      "source": "contentrewards",
-      "id": "0c887034-ce77-4468-b33c-7592b799847b",
-      "url": "https://contentrewards.com/c/campaigns/0c887034-ce77-4468-b33c-7592b799847b",
-      "title": "FOMO x ClipFarm (Creator Clipping)",
-      "brand": "Clip Farm",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "⁦$0.50–$2⁩",
-      "pool": 0,
-      "budget_total": 14200,
-      "budget_left": 1264.83,
-      "creators": 188,
-      "submissions": 428,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1794250957000,
-      "description": "FOMO's founders and traders are doing podcasts and interviews, and the stories are wild; the trades, the numbers, the takes. Clip the best moments from the approved videos, post them anywhere your audience would watch a founder tell a story. No dedicated page needed",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 4.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.5,
-          "min_payout": 4.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": null,
         "source_links": [],
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.798
+      "score": 0.868
     },
     {
       "source": "contentrewards",
@@ -925,7 +838,9 @@
       "best_rate": 1.0,
       "rules": {
         "rules_url": null,
-        "source_links": []
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
       },
       "score": 0.756
     },
@@ -947,7 +862,7 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1319.0300000000002,
+      "budget_left": 1307.4,
       "creators": 360,
       "submissions": 3303,
       "requires_application": false,
@@ -974,9 +889,11 @@
       "best_rate": 2.5,
       "rules": {
         "rules_url": null,
-        "source_links": []
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
       },
-      "score": 0.754
+      "score": 0.75
     },
     {
       "source": "contentrewards",
@@ -996,7 +913,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 10286.94,
+      "budget_left": 10281.91,
       "creators": 117,
       "submissions": 989,
       "requires_application": false,
@@ -1023,9 +940,101 @@
       "best_rate": 1.0,
       "rules": {
         "rules_url": null,
-        "source_links": []
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
       },
       "score": 0.719
+    },
+    {
+      "source": "contentrewards",
+      "id": "3b812086-de29-45e7-9cff-1120b96dd35b",
+      "url": "https://contentrewards.com/c/campaigns/3b812086-de29-45e7-9cff-1120b96dd35b",
+      "title": "Marathon - Bungie",
+      "brand": "Clouted",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 543.14,
+      "creators": 90,
+      "submissions": 183,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1796173333000,
+      "description": "Promote Marathon's Symbiosis update launching December 8, highlighting new gameplay features, improvements, and the opportunity to experience the full game for free.\n\nThe goal is to show players what has changed, why Marathon is worth trying, and encourage new and returning players to jump in.\n",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 250.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.638
+    },
+    {
+      "source": "contentrewards",
+      "id": "bb11120c-865b-4d12-911f-aec4e701767c",
+      "url": "https://contentrewards.com/c/campaigns/bb11120c-865b-4d12-911f-aec4e701767c",
+      "title": "G2G Channel Clipping Campaign",
+      "brand": "G2G Clippers",
+      "category": "Sports",
+      "type": "cpm",
+      "platforms": [
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 682.0899999999999,
+      "creators": 77,
+      "submissions": 542,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1786029023000,
+      "description": "We are looking for experienced, creative video editors to join the G2G Channel team! Help us transform our best live stream moments, highlights, and reactions into engaging, high-performing short clips.\n\nWhat We're Looking For:\n\nProven experience in video editing and clipping stream highlights.\n\nA strong eye for pacing, storytelling, and viral-ready content.\n\nFamiliarity with our content, community, and dynamic live stream style",
+      "max_payout": 15.0,
+      "usable_platforms": [
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 2.5,
+          "max_payout": 15.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.569
     },
     {
       "source": "contentrewards",
@@ -1045,7 +1054,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 2609.91,
+      "budget_left": 2577.8,
       "creators": 21,
       "submissions": 50,
       "requires_application": true,
@@ -1075,7 +1084,7 @@
         "source_links": [],
         "video_links": []
       },
-      "score": 0.479
+      "score": 0.476
     },
     {
       "source": "contentrewards",
@@ -1095,9 +1104,9 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 598.52,
+      "budget_left": 589.9200000000001,
       "creators": 32,
-      "submissions": 183,
+      "submissions": 184,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1794514052000,
@@ -1122,9 +1131,11 @@
       "best_rate": 1.0,
       "rules": {
         "rules_url": null,
-        "source_links": []
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
       },
-      "score": 0.404
+      "score": 0.401
     },
     {
       "source": "contentrewards",
@@ -1174,6 +1185,8 @@
       "rules": {
         "rules_url": "https://reachclipping.com/Lacy",
         "source_links": [],
+        "video_links": [],
+        "drive_links": [],
         "min_views": 1000000,
         "audience_rule": "50% native English",
         "no_ai_generated": true,
@@ -1202,9 +1215,9 @@
       "rate_label": "⁦$0.50–$2⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 717.28,
-      "creators": 64,
-      "submissions": 117,
+      "budget_left": 715.04,
+      "creators": 65,
+      "submissions": 118,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1792618486000,
@@ -1229,7 +1242,9 @@
       "best_rate": 0.5,
       "rules": {
         "rules_url": null,
-        "source_links": []
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
       },
       "score": 0.201
     }

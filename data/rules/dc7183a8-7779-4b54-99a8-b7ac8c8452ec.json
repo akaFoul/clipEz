@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1796117798.1704931,
+  "fetched_at": 1796395033.5237725,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 0.0,
@@ -19,6 +19,8 @@
   },
   "rules_url": "https://reachclipping.com/Lacy",
   "source_links": [],
+  "video_links": [],
+  "drive_links": [],
   "min_views": 1000000,
   "audience_rule": "50% native English",
   "no_ai_generated": true,

@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1796117817.365371,
+  "fetched_at": 1796395041.6377032,
   "platform_rates": {
     "instagram": {
       "rate_per_1k": 1.5,
@@ -11,6 +11,8 @@
   "source_links": [
     "https://www.twitch.tv/laurenhamdenn"
   ],
+  "video_links": [],
+  "drive_links": [],
   "min_views": 10000,
   "audience_rule": "50% of your audience must be from native English",
   "no_ai_generated": true,

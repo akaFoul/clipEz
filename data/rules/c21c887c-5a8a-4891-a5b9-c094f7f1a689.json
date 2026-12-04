@@ -1,0 +1,25 @@
+{
+  "fetched_at": 1796395032.1414316,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 0.0,
+      "min_payout": 1.0,
+      "max_payout": 500.0
+    },
+    "youtube": {
+      "rate_per_1k": 0.0,
+      "min_payout": 1.0,
+      "max_payout": 500.0
+    },
+    "instagram": {
+      "rate_per_1k": 0.0,
+      "min_payout": 1.0,
+      "max_payout": 500.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "text": "Post clips of World of Warcraft: Forever.\nUse the trailers, gameplay, panels, and video assets in the content folder.\nShow the visuals, the footage highlights, the gameplay, or the world.\nSome files have no spoken language. You can use those too.\nPost on TikTok and YouTube Shorts.\n"
+}
