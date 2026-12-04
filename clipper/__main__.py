@@ -20,9 +20,9 @@ from pathlib import Path
 
 from finder import rules as rules_mod
 from finder import telegram
-from finder.__main__ import load_env, load_json, save_json
+from finder.__main__ import gaming_related, load_env, load_json, save_json
 
-from . import chatrec, pick, render, signals, source, transcribe, twitch
+from . import chart, chatrec, pick, render, signals, source, transcribe, twitch, visual
 from .tools import ffmpeg, hms, run
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -98,8 +98,11 @@ def auto_campaign(skip: set[str] | None = None) -> str:
     """Highest-ranked campaign in today's report that still has a VOD worth clipping."""
     latest = load_json(DATA / "latest.json", {})
     done = load_json(CLIPPED, {})
+    us_cfg = load_json(ROOT / "config.json", {})["tracks"]["us"]
     for c in latest.get("us", []):
         if skip and c["id"] in skip:
+            continue
+        if not gaming_related(c, us_cfg):  # e.g. podcasts: they'd hurt the gaming channel
             continue
         vods, how = campaign_vods(_rules_cache(c))
         if any(usable(u, done) for u in vods):
@@ -162,11 +165,19 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
         chat = aud["chat"]  # recorded live by the chat recorder
     clip_curve = twitch.clip_curve(aud["clips"], len(loud)) if len(aud.get("clips") or []) >= 3 else None
     weight = {"big": 0.5, "mid": 0.4, "small": 0.25}.get((aud.get("streamer") or {}).get("tier"), 0.4)
-    peaks = signals.peaks(loud, chat, replay=replay, clips=clip_curve, audience_weight=weight)
+    motion = None
+    if cfg["visual_scan"]:
+        t1 = time.time()
+        motion = visual.motion(vod_url, work, len(loud), log=log, partial=bool(max_minutes))
+        if motion is not None:
+            log(f"motion scan: {len(motion)} s in {int(time.time() - t1)} s")
+    peaks = signals.peaks(loud, chat, replay=replay, clips=clip_curve, audience_weight=weight, motion=motion)
     st = aud.get("streamer")
     log(f"signals: {len(loud)} s audio, chat: {'live recording' if aud.get('chat') is not None and chat is aud.get('chat') else len(msgs)}, "
         f"most-replayed graph: {'yes' if replay is not None else 'no'}, viewer clips: {len(aud.get('clips') or [])}, "
-        f"{len(peaks)} peaks" + (f"; streamer {st['login']} {st['tier']} ({st['followers']:,} followers)" if st else ""))
+        f"motion: {'yes' if motion is not None else 'no'}, {len(peaks)} peaks, "
+        f"{sum(1 for p in peaks if p['agree'] >= 2)} with 2+ signals agreeing"
+        + (f"; streamer {st['login']} {st['tier']} ({st['followers']:,} followers)" if st else ""))
 
     age_h = (time.time() - vod["timestamp"]) / 3600 if vod.get("timestamp") else None
     listed = bool(camp) and any(x in (camp.get("vod_source") or "") for x in ("listed VODs", "Drive files"))
@@ -181,7 +192,7 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
                              creators=creator, n=pool, min_len=cfg["min_len"], max_len=cfg["max_len"],
                              model=cfg["claude_model"], loud_z=signals._z(loud, 3),
                              min_score=(cfg["maybe_score"] - 1) if use_refine else cfg["min_score"],
-                             strategy_text=strat, audience=aud)
+                             strategy_text=strat, audience=aud, direction=cfg["direction"])
     how = f"{strat_label}; {how}"
     clips = [c for c in clips if not any(c["start"] < d["end"] and c["end"] > d["start"] for d in done)]
     log(f"first pass: {len(clips)} candidates ({how})")
@@ -198,15 +209,23 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
         sec = source.section(vod_url, a, b, work / f"sec_{vod['id']}_{int(a)}")
         words = transcribe.words(sec, cfg["subtitle_model"], hint=hint)
         length = b - a
+        reacts = []
+        if cfg["face_reactions"]:
+            try:
+                reacts = visual.reactions(sec)
+            except Exception as e:  # a hint only: never lose the candidate over it
+                log(f"  face reactions skipped: {str(e)[:120]}")
         fr_dir = work / f"frames_{i}"
-        times = frame_times(length, loud[int(a):int(b) + 1], cfg["frames_per_candidate"]) if use_refine else []
+        times = frame_times(length, loud[int(a):int(b) + 1], cfg["frames_per_candidate"],
+                            extra=[r["t"] for r in reacts[:1]]) if use_refine else []
         fr = render.frames(sec, times, fr_dir) if times else []
         near = [(round(v["t"] - a, 1), v["title"][:80]) for v in sorted(aud.get("clips") or [], key=lambda v: v["t"])
                 if a - 20 <= v["t"] <= b and v.get("title")][:8]
         cands.append({**c, "id": i, "sec": sec, "abs_start": a, "length": length, "words": words,
-                      "viewer_titles": near,
+                      "viewer_titles": near, "reactions": reacts,
                       "frames": list(zip(fr, times)), "rel_start": c["start"] - a, "rel_end": c["end"] - a})
-        log(f"candidate {i}: {hms(c['start'])}-{hms(c['end'])} score {c.get('score')} {c['hook']!r}")
+        log(f"candidate {i}: {hms(c['start'])}-{hms(c['end'])} score {c.get('score')} {c['hook']!r}"
+            + (f"; face: {', '.join(r['label'] + ' @' + str(r['t']) + 's' for r in reacts)}" if reacts else ""))
 
     if use_refine and cands:
         try:
@@ -214,7 +233,8 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
                                             cfg["refine_model"], cfg["min_score"], n,
                                             maybe_score=cfg["maybe_score"], max_maybe=cfg["max_maybe"],
                                             max_len=cfg["max_len"], stream=f"\"{vod['title']}\" by {vod['uploader']}",
-                                            rerank_model=cfg["refine_model"] if cfg["rerank"] else "")
+                                            rerank_model=cfg["refine_model"] if cfg["rerank"] else "",
+                                            direction=cfg["direction"])
             how = f"{how}; {how2}"
         except Exception as e:  # keep the first-pass picks if the second pass fails
             log(f"second pass failed: {e}")
@@ -259,16 +279,26 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
                 src, cut = c["sec"], 0.0
                 words = [{**w, "start": w["start"] - s, "end": w["end"] - s} for w in c["words"]
                          if w["end"] > s and w["start"] < e]
+        clip_len = (e - s) - cut
+        at = cover_time(c, s, e, loud) if cfg["cover"] else None
         lay = render.render(src, words, c["hook"], final, ss=ss, to=to, pop=cfg["sub_pop"],
-                            style=cfg["sub_style"], punch=c.get("punch") or [])
+                            style=cfg["sub_style"], punch=c.get("punch") or [], mask=cfg["mask_swears"],
+                            cover_at=min(at, max(clip_len - 0.5, 0)) if at is not None else None)
+        if lay.get("cover_error"):
+            log(f"  cover failed: {lay['cover_error']}")
         if src != c["sec"]:
             src.unlink(missing_ok=True)
+        m = render.mask_swears if cfg["mask_swears"] else (lambda t: t)
         hashtags = " ".join((camp or {}).get("hashtags", []) or cfg["default_hashtags"])
-        caption = f"{c['caption']}\n\n{hashtags}".strip()
+        caption = f"{m(c['caption'])}\n\n{hashtags}".strip()
         rec = {k: v for k, v in c.items() if k in ("score", "hook", "hook_evidence", "caption", "why", "type",
                                                    "speaker", "maybe")}
         rec.update({"start": round(start_abs, 1), "end": round(end_abs, 1), "file": str(final.relative_to(ROOT)),
                     "layout": lay["kind"], "layout_note": lay.get("why"), "pauses_cut_s": cut, "caption_full": caption,
+                    "hook": m(c["hook"]), "alt_hooks": [m(h) for h in c.get("alt_hooks") or []],
+                    "yt_title": m(c.get("yt_title") or ""), "x_text": m(c.get("x_text") or ""),
+                    "hashtags": hashtags, "reactions": c.get("reactions") or [],
+                    "cover": str(Path(lay["cover"]).relative_to(ROOT)) if lay.get("cover") else None,
                     "vod": source.clean_url(vod_url), "campaign": (camp or {}).get("id"), "how": how,
                     "size_mb": round(final.stat().st_size / 2**20, 1)})
         results.append(rec)
@@ -276,6 +306,17 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
             deliver(rec, i, len(final_clips), camp, env)
     for c in cands:
         c["sec"].unlink(missing_ok=True)
+    if cfg["chart"] and results:
+        try:
+            png = chart.draw(signals.curves(loud, chat, replay, clip_curve, motion), results,
+                             f"{vod['title']} ({vod['uploader']}): why these clips", day / f"{vod['id']}_signals.png")
+            if png and send and env.get("TELEGRAM_BOT_TOKEN") and env.get("TELEGRAM_CHAT_ID"):
+                telegram.send_photo(env["TELEGRAM_BOT_TOKEN"], env["TELEGRAM_CHAT_ID"], png,
+                                    "📈 Signals over the whole stream; shaded #N = clip N above. "
+                                    "Grey loudness, blue chat, orange viewer clips, "
+                                    "purple most-replayed, green on-screen motion.")
+        except Exception as e:  # the chart is a bonus
+            log(f"chart failed: {e}")
 
     state = load_json(CLIPPED, {})
     entry = state.setdefault(source.clean_url(vod_url), {"title": vod["title"], "clips": []})
@@ -382,17 +423,32 @@ def vocab_hint(vod: dict, camp: dict | None, clips: list[dict]) -> str:
     return " ".join(words)[:600]
 
 
-def frame_times(length: float, loud, n: int) -> list[float]:
+def frame_times(length: float, loud, n: int, extra: list[float] = ()) -> list[float]:
     """Times (s into the candidate footage) of the frames Claude looks at: half spread evenly, half
-    packed around the loudest second, where the moment most likely happens."""
+    packed around the loudest second, where the moment most likely happens, plus `extra` times (the
+    streamer's biggest facial reaction)."""
     import numpy as np
     lo, hi = 0.5, max(length - 0.5, 1.0)
     spread = [lo + (hi - lo) * (k + 0.5) / max(n - n // 2, 1) for k in range(n - n // 2)]
     loud = np.asarray(loud, dtype=float)
     key = float(np.argmax(loud)) if len(loud) else length / 2
     near = [key + d for d in (-3, -1, 1, 3, -5, 5)[:n // 2]]
-    out = sorted({round(min(max(t, lo), hi), 1) for t in spread + near})
+    out = sorted({round(min(max(t, lo), hi), 1) for t in spread + near + list(extra)})
     return out
+
+
+def cover_time(c: dict, s: float, e: float, loud) -> float:
+    """When (s from the clip start) the cover frame is taken: the streamer's biggest facial reaction
+    inside the clip, else its loudest second, else a third of the way in."""
+    inside = [r for r in c.get("reactions") or [] if s + 1 <= r["t"] <= e - 1]
+    if inside:
+        return max(inside, key=lambda r: r["score"])["t"] - s
+    a, b = int(c["abs_start"] + s), int(c["abs_start"] + e)
+    seg = loud[a:b] if b > a else []
+    if len(seg) > 2:
+        import numpy as np
+        return float(np.argmax(seg)) + 0.3
+    return (e - s) / 3
 
 
 def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
@@ -419,16 +475,36 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
              f"Why: {esc(rec.get('why', ''))}" if rec.get("why") else "",
              f"Key line from: {esc(SPEAKERS.get(rec.get('speaker') or '', rec.get('speaker') or ''))}"
              if rec.get("speaker") and rec.get("speaker") != "streamer" else "",
-             f"Title proof: <i>{esc(rec['hook_evidence'][:300])}</i>" if rec.get("hook_evidence") else "",
-             "", "<b>Caption to post:</b>", f"<code>{esc(rec['caption_full'])}</code>"]
+             f"Title proof: <i>{esc(rec['hook_evidence'][:300])}</i>" if rec.get("hook_evidence") else ""]
+    if rec.get("reactions"):
+        lines.append("Face: " + ", ".join(esc(r["label"]) for r in rec["reactions"][:2]))
+    head = "\n".join(l for l in lines if l is not None)
+    # The copy-paste texts go in their own message: a video caption is capped at 1024 characters.
+    tags = rec.get("hashtags") or ""
+    copy = []
+    if rec.get("yt_title"):
+        copy += ["<b>▶️ YouTube title:</b>", f"<code>{esc(rec['yt_title'])}</code>"]
+    copy += ["<b>📸 Instagram caption" + (" / YouTube description" if rec.get("yt_title") else "") + ":</b>",
+             f"<code>{esc(rec['caption_full'])}</code>"]
+    if rec.get("x_text"):
+        copy += ["<b>𝕏 post:</b>", f"<code>{esc((rec['x_text'] + ' ' + tags).strip())}</code>"]
+    if rec.get("alt_hooks"):
+        copy += ["<b>Other titles</b> (for another platform, so each post is a little different):"]
+        copy += [f"• <code>{esc(h)}</code>" for h in rec["alt_hooks"]]
     if camp:
-        lines += ["", f"⏱ Post, then submit the link on Content Rewards within "
-                      f"{camp.get('submit_within') or '30 minutes'}."]
+        copy += ["", f"⏱ Post, then submit the link on Content Rewards within "
+                     f"{camp.get('submit_within') or '30 minutes'}."]
     if rec["size_mb"] > 49:
-        telegram.send(token, chat, "\n".join(lines) + f"\n\n⚠️ File is {rec['size_mb']} MB, too big for Telegram; "
+        telegram.send(token, chat, head + f"\n\n⚠️ File is {rec['size_mb']} MB, too big for Telegram; "
                       "download it from the GitHub Actions run (Artifacts).")
     else:
-        telegram.send_video(token, chat, ROOT / rec["file"], "\n".join(lines))
+        telegram.send_video(token, chat, ROOT / rec["file"], head)
+    if rec.get("cover"):
+        try:
+            telegram.send_photo(token, chat, ROOT / rec["cover"], f"🖼 Cover for clip {i}/{n} (Reels cover / Shorts thumbnail)")
+        except telegram.TelegramError as e:
+            log(f"cover not sent: {e}")
+    telegram.send(token, chat, "\n".join(copy))
 
 
 # "auto" Whisper models: large-v3-turbo when an NVIDIA GPU works (home PC), else base.en / small.en.
@@ -436,6 +512,8 @@ CFG = {"scan_model": "auto", "subtitle_model": "auto", "claude_model": "sonnet",
        "sub_pop": True, "sub_style": "classic", "rerank": True, "min_len": 15, "max_len": 180, "min_score": 6, "maybe_score": 5, "max_maybe": 2,
        "campaigns_per_run": 3, "vods_per_campaign": 2,
        "refine": True, "fresh_hours": 48, "candidate_pool": 6, "frames_per_candidate": 8,
+       "visual_scan": True, "face_reactions": True, "mask_swears": True, "cover": True, "chart": True,
+       "direction": "",
        "default_hashtags": ["#twitch", "#streamer", "#gaming", "#clips"]}
 
 
@@ -481,7 +559,8 @@ def recut(a, cfg: dict) -> int:
     day.mkdir(parents=True, exist_ok=True)
     final = day / f"{vod['id']}_{int(start)}_recut.mp4"
     lay = render.render(sec, words, a.title, final, ss=s, to=e, pop=cfg["sub_pop"],
-                        style=a.style or cfg["sub_style"], punch=[p.strip() for p in a.punch.split(",") if p.strip()])
+                        style=a.style or cfg["sub_style"], punch=[p.strip() for p in a.punch.split(",") if p.strip()],
+                        mask=cfg["mask_swears"])
     hashtags = " ".join((camp or {}).get("hashtags", []) or cfg["default_hashtags"])
     rec = {"recut": True, "score": None, "hook": a.title, "start": round(start, 1), "end": round(end, 1),
            "file": str(final.relative_to(ROOT)), "layout": lay["kind"], "caption": a.caption,
@@ -509,6 +588,9 @@ def main() -> int:
     r.add_argument("--no-send", action="store_true")
     r.add_argument("--keep-work", action="store_true")
     r.add_argument("--style", default="", choices=["", *render.SUB_STYLES], help="subtitle look")
+    r.add_argument("--direction", default="", help='your instructions for this run, e.g. "only the boss '
+                   'fight" or "skip 1:00:00-1:30:00"; they outrank the default rules')
+    r.add_argument("--no-swear-mask", action="store_true", help="show swear words in the subtitles")
     rc = sub.add_parser("recut", help="re-render one clip with your own times, title and spelling fixes")
     rc.add_argument("--url", required=True, help="VOD link")
     rc.add_argument("--start", required=True, help="start in the VOD: seconds or h:mm:ss")
@@ -526,6 +608,10 @@ def main() -> int:
     cfg = {**CFG, **load_json(ROOT / "config.json", {}).get("clipper", {})}
     if getattr(a, "style", ""):
         cfg["sub_style"] = a.style
+    if getattr(a, "direction", ""):
+        cfg["direction"] = a.direction
+    if getattr(a, "no_swear_mask", False):
+        cfg["mask_swears"] = False
     if a.cmd == "recut":
         try:
             return recut(a, cfg)

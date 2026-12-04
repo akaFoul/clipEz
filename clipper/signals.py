@@ -69,15 +69,31 @@ def _fit(x: np.ndarray, n: int) -> np.ndarray:
     return x[:n] if len(x) >= n else np.pad(x, (0, n - len(x)))
 
 
+def _near_max(x: np.ndarray, half: int) -> np.ndarray:
+    """Highest value within +-half seconds of each second."""
+    if len(x) == 0:
+        return x
+    p = np.pad(x, half, mode="edge")
+    return np.lib.stride_tricks.sliding_window_view(p, 2 * half + 1).max(axis=1)
+
+
+# A signal "fires" at a second when its z-score is this high within +-5 s. High on purpose: with an
+# 11-second window, a lower bar fires on noise about half the time.
+AGREE_Z = 2.5
+
+
 def peaks(loud: np.ndarray, chat: np.ndarray | None, top: int = 25, gap: int = 90,
           replay: np.ndarray | None = None, clips: np.ndarray | None = None,
-          audience_weight: float = 0.5) -> list[dict]:
-    """Top moments by combined loudness / chat / most-replayed / viewer-clips z-score, at least `gap`
-    seconds apart. `audience_weight` is how much the audience signals (chat, replays, viewer clips) count
-    against loudness: higher for big streamers, whose audience signals are reliable."""
+          audience_weight: float = 0.5, motion: np.ndarray | None = None) -> list[dict]:
+    """Top moments by combined loudness / chat / most-replayed / viewer-clips / on-screen motion z-score,
+    at least `gap` seconds apart. `audience_weight` is how much the audience signals (chat, replays,
+    viewer clips) count against loudness: higher for big streamers, whose audience signals are reliable.
+    Moments where several signals fire together get a bonus: loud alone may be music or an ad, chat
+    alone may be spam, loud + chat + viewer clips together is a real moment."""
     n = len(loud)
-    score = _z(loud, 5)
-    cz = rz = kz = None
+    lz = _z(loud, 5)
+    score = lz.copy()
+    cz = rz = kz = mz = None
     if clips is not None and clips.any():
         # Viewers clipped this part themselves: the audience pointing at the moment.
         kz = _z(_fit(clips, n), 3)
@@ -92,6 +108,14 @@ def peaks(loud: np.ndarray, chat: np.ndarray | None, top: int = 25, gap: int = 9
         # coarse (100 bars per video), so loudness/chat still pick the exact second inside a bar.
         rz = _z(replay[:n] if len(replay) >= n else np.pad(replay, (0, n - len(replay))), 1)
         score = 0.55 * score + 0.45 * rz
+    if motion is not None and len(motion) and motion.any():
+        # On-screen action (scene changes, death/kill screens, sudden movement): a small nudge only,
+        # since gameplay moves all the time; it mostly helps quiet streamers' plays surface.
+        mz = _z(_fit(motion, n), 3)
+        score = 0.85 * score + 0.15 * mz
+    fired = [_near_max(x, 5) >= AGREE_Z for x in (lz, cz, rz, kz, mz) if x is not None]
+    agree = np.sum(fired, axis=0) if fired else np.zeros(n)
+    score = score + 0.25 * np.maximum(agree - 1, 0)
     order = np.argsort(score)[::-1]
     chosen: list[int] = []
     for i in order:
@@ -100,7 +124,20 @@ def peaks(loud: np.ndarray, chat: np.ndarray | None, top: int = 25, gap: int = 9
         if all(abs(int(i) - c) >= gap for c in chosen):
             chosen.append(int(i))
     return [{"t": c, "score": round(float(score[c]), 2),
-             "loud_z": round(float(_z(loud, 5)[c]), 2),
+             "loud_z": round(float(lz[c]), 2),
              "chat_z": round(float(cz[c]), 2) if cz is not None else None,
              "replay_z": round(float(rz[c]), 2) if rz is not None else None,
-             "clips_z": round(float(kz[c]), 2) if kz is not None else None} for c in sorted(chosen)]
+             "clips_z": round(float(kz[c]), 2) if kz is not None else None,
+             "motion_z": round(float(mz[c]), 2) if mz is not None else None,
+             "agree": int(agree[c])} for c in sorted(chosen)]
+
+
+def curves(loud: np.ndarray, chat=None, replay=None, clips=None, motion=None) -> dict[str, np.ndarray]:
+    """Each available signal as a z-score curve the length of the VOD (for the run chart)."""
+    n = len(loud)
+    out = {"loudness": _z(loud, 5)}
+    for name, x, win in (("chat", chat, 10), ("viewer clips", clips, 3), ("most replayed", replay, 1),
+                         ("motion", motion, 3)):
+        if x is not None and len(x) and np.asarray(x).any():
+            out[name] = _z(_fit(np.asarray(x, dtype=np.float32), n), win)
+    return out

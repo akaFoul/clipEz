@@ -69,6 +69,19 @@ def send_video(token: str, chat_id: str, path, caption: str) -> None:
         raise TelegramError(f"sendVideo: HTTP {r.status_code}: {r.json().get('description', '')[:200]}")
 
 
+def send_photo(token: str, chat_id: str, path, caption: str = "") -> None:
+    """Upload an image (a run chart, a clip cover)."""
+    try:
+        with open(path, "rb") as f:
+            r = requests.post(API.format(token=token.strip(), method="sendPhoto"),
+                              data={"chat_id": chat_id.strip(), "caption": caption[:1024], "parse_mode": "HTML"},
+                              files={"photo": f}, timeout=120)
+    except requests.RequestException as e:
+        raise TelegramError(f"sendPhoto: can't reach Telegram ({type(e).__name__})") from None
+    if not r.ok:
+        raise TelegramError(f"sendPhoto: HTTP {r.status_code}: {r.json().get('description', '')[:200]}")
+
+
 def find_chats(token: str, private_only: bool = False) -> dict:
     """Chats that messaged the bot recently (Telegram keeps updates ~24h)."""
     chats = {}

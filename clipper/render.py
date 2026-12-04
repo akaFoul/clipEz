@@ -28,6 +28,20 @@ TITLE_FONTS = ["C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/segoeuib.ttf",
 ROOT = Path(__file__).resolve().parent.parent
 YUNET_URL = ("https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/"
              "face_detection_yunet_2023mar.onnx")
+# Shorts/Reels play everything at about this loudness; quiet streams get turned up, loud ones down.
+LOUDNORM = "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000"
+
+# Swear words are masked in the burned-in text (f***), so platforms don't limit the clip's reach.
+# The audio is not changed.
+import re as _re
+_SWEAR = _re.compile(r"\b(motherf\w*|f+u+c+k\w*|fk|fck\w*|sh+i+t\w*|bullshit\w*|b+i+t+c+h\w*|cunt\w*|"
+                     r"puss(?:y|ies)|dick(?:s|head\w*)?|ass(?:hole|holes)|n+i+g+g+\w*|fag\w*|retard\w*|"
+                     r"whore\w*|slut\w*)\b", _re.I)
+
+
+def mask_swears(text: str) -> str:
+    """"fucking hell" -> "f******* hell" (first letter kept so it still reads)."""
+    return _SWEAR.sub(lambda m: m.group(0)[0] + "*" * (len(m.group(0)) - 1), text or "")
 
 
 # ---------- face detection ----------
@@ -181,9 +195,10 @@ def _x_expr(track: list[tuple[float, int]]) -> str:
     return expr
 
 
-def _filter(lay: dict) -> tuple[str, int]:
+def _filter(lay: dict, at: float | None = None) -> tuple[str, int]:
     """ffmpeg filtergraph producing [base]; returns (graph, subtitle_y). The hook title goes on the
-    seam between the bands in split layout (so it doesn't cover the face), at the top otherwise."""
+    seam between the bands in split layout (so it doesn't cover the face), at the top otherwise.
+    `at`: build it for a single frame at that time (s from the clip start), for the cover image."""
     if lay["kind"] == "split":
         bw, bh, bx, by = lay["cam"]
         gw, gh, gx, gy = lay["game"]
@@ -194,7 +209,10 @@ def _filter(lay: dict) -> tuple[str, int]:
         return g, TOP_H + 280 + SUB_DROP
     if lay["kind"] == "crop":
         cw, ch, cx, cy = lay["crop"]
-        x = _x_expr(lay["track"]) if lay.get("track") else cx
+        if lay.get("track") and at is not None:  # one frame: the crop of the shot showing then
+            x = next((left for t, left in reversed(lay["track"]) if t <= at), lay["track"][0][1])
+        else:
+            x = _x_expr(lay["track"]) if lay.get("track") else cx
         return f"[0:v]crop={cw}:{ch}:{x}:{cy},scale={W}:{H}[base]", 1380 + SUB_DROP
     # No usable face cam: fill the whole phone screen with a 9:16 crop of the gameplay
     # (centred, where the action and crosshair usually are).
@@ -314,9 +332,12 @@ def _punch_index(words: list[dict], punch) -> set[int]:
 
 
 def write_ass(words: list[dict], hook: str, sub_y: int, path: Path, hook_y: int | None = None,
-              duration: float = 0, pop: bool = True, style: str = "classic", punch=()) -> None:
+              duration: float = 0, pop: bool = True, style: str = "classic", punch=(), mask: bool = False) -> None:
     st = SUB_STYLES.get(style) or SUB_STYLES["classic"]
-    hot = _punch_index(words, punch)
+    hot = _punch_index(words, punch)  # before masking, so punch words still match
+    if mask:
+        words = [{**w, "word": mask_swears(w["word"])} for w in words]
+        hook = mask_swears(hook)
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -390,17 +411,21 @@ def _encode(args_before: list[str], quality: int, speed: str, args_after: list[s
 
 
 def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to: float | None = None,
-           pop: bool = True, style: str = "classic", punch=()) -> dict:
+           pop: bool = True, style: str = "classic", punch=(), mask: bool = True,
+           cover_at: float | None = None) -> dict:
     """Render [ss, to] of src. `words` must already be relative to ss. `style`: a SUB_STYLES name;
-    `punch`: words/phrases to highlight in the subtitles."""
+    `punch`: words/phrases to highlight in the subtitles; `mask`: hide swear words in the text.
+    `cover_at` (s from ss): also save a cover image (that frame + the title) as <out>.jpg."""
     lay = layout(src, ss, to)
     graph, sub_y = _filter(lay)
     ass = out.with_suffix(".ass")
     png = out.with_name(out.stem + "_title.png")
+    if mask:
+        hook = mask_swears(hook)
     size = title_png(hook, png)
     hook_y = TOP_H if lay["kind"] == "split" else None
     write_ass(words, "" if size else hook, sub_y, ass, hook_y=hook_y,
-              duration=(to - ss) if to else _duration(src) - ss, pop=pop, style=style, punch=punch)
+              duration=(to - ss) if to else _duration(src) - ss, pop=pop, style=style, punch=punch, mask=mask)
     # Run from the clip's folder so the ass= path needs no Windows drive-letter escaping.
     graph += f";[base]ass={ass.name}"
     extra_in: list[str] = []
@@ -415,10 +440,49 @@ def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to
     trim = ["-ss", f"{ss:.2f}"] + (["-to", f"{to:.2f}"] if to else [])
     _encode([ffmpeg(), "-y", "-v", "error", *trim, "-i", str(src.resolve()), *extra_in, "-filter_complex", graph,
              "-map", "[v]", "-map", "0:a:0?"], 21, "medium",
-            ["-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", out.name],
+            ["-r", "30", "-af", LOUDNORM, "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+             "-movflags", "+faststart", out.name],
             cwd=str(out.parent))
+    info = {k: v for k, v in lay.items() if k in ("kind", "cam", "game", "crop", "track", "why")}
+    if cover_at is not None:
+        try:
+            info["cover"] = str(cover(src, lay, ss + cover_at, cover_at, png if size else None,
+                                      out.with_suffix(".jpg")))
+        except Exception as e:  # a cover is a bonus: never lose the clip over it
+            info["cover_error"] = str(e)[:200]
     png.unlink(missing_ok=True)
-    return {k: v for k, v in lay.items() if k in ("kind", "cam", "game", "crop", "track", "why")}
+    return info
+
+
+def _sharpness(path: Path) -> float:
+    img = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
+    return float(cv2.Laplacian(img, cv2.CV_64F).var()) if img is not None else -1.0
+
+
+def cover(src: Path, lay: dict, t_src: float, t_clip: float, title: Path | None, out: Path) -> Path:
+    """A 1080x1920 cover: the sharpest of a few frames around t (same framing as the clip), with the
+    title box in the upper third. For the Reels grid / Shorts thumbnail."""
+    best, best_s = None, -1.0
+    tmp = []
+    for k, d in enumerate((-0.6, -0.3, 0.0, 0.3, 0.6)):
+        t = max(t_src + d, 0.0)
+        p = out.with_name(f"{out.stem}_c{k}.jpg")
+        graph, _ = _filter(lay, at=max(t_clip + d, 0.0))
+        run([ffmpeg(), "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", str(src.resolve()), "-frames:v", "1",
+             "-filter_complex", graph, "-map", "[base]", "-q:v", "3", str(p.resolve())])
+        tmp.append(p)
+        s = _sharpness(p)
+        if s > best_s:
+            best, best_s = p, s
+    if title is not None:
+        run([ffmpeg(), "-y", "-v", "error", "-i", str(best.resolve()), "-i", str(title.resolve()),
+             "-filter_complex", f"[0:v][1:v]overlay=x=(W-w)/2:y={H // 4}-h/2", "-q:v", "2",
+             str(out.resolve())])
+    else:
+        best.replace(out)
+    for p in tmp:
+        p.unlink(missing_ok=True)
+    return out
 
 
 TALK_TYPES = ("hot_take", "advice", "story", "rant")

@@ -141,14 +141,20 @@ _MSG = re.compile(r"^(?:@(?P<tags>\S+) )?:\S+ PRIVMSG #(?P<ch>\w+) :(?P<text>.*)
 
 
 def parse(line: str):
+    """(channel, unix time, text, user id) of a chat message, or None."""
     m = _MSG.match(line)
     if not m:
         return None
-    ts = time.time()
+    ts, user = time.time(), ""
     for kv in (m.group("tags") or "").split(";"):
         if kv.startswith("tmi-sent-ts="):
             ts = int(kv[12:]) / 1000
-    return m.group("ch").lower(), ts, m.group("text")
+        elif kv.startswith("user-id="):
+            user = kv[8:]
+    return m.group("ch").lower(), ts, m.group("text"), user
+
+
+VOICE_COOLDOWN = 3  # one chatter counts at most once per 3 s, so a spammer can't fake a spike
 
 
 # ---------- recording ----------
@@ -158,17 +164,26 @@ class Recording:
         self.login, self.user_id, self.stream_id, self.started = login, user_id, stream_id, started
         self.counts: dict[int, int] = defaultdict(int)
         self.hype: dict[int, int] = defaultdict(int)
+        # "voices": chatters per second, each person counted at most once per VOICE_COOLDOWN s;
+        # "hype" counts only those voices too.
+        self.voices: dict[int, int] = defaultdict(int)
+        self.last_voice: dict[str, int] = {}
         self.msgs: dict[int, list[str]] = defaultdict(list)
         self.n = 0
         self.last_live = time.time()
 
-    def add(self, ts: float, text: str):
+    def add(self, ts: float, text: str, user: str = ""):
         sec = int(ts - self.started)
         if sec < 0:
             return
         self.counts[sec] += 1
-        if HYPE.search(text):
-            self.hype[sec] += 1
+        fresh = not user or sec - self.last_voice.get(user, -10**9) >= VOICE_COOLDOWN
+        if fresh:
+            if user:
+                self.last_voice[user] = sec
+            self.voices[sec] += 1
+            if HYPE.search(text):
+                self.hype[sec] += 1
         if len(self.msgs[sec]) < 6:  # keep a few per second for samples
             self.msgs[sec].append(text[:100])
         self.n += 1
@@ -184,12 +199,15 @@ class Recording:
         if p.exists():  # an earlier job recorded the start of this stream
             old = json.loads(gzip.decompress(p.read_bytes()))
         size = max(max(self.counts) + 1, len(old.get("counts", [])))
-        counts = (old.get("counts") or []) + [0] * (size - len(old.get("counts") or []))
-        hype = (old.get("hype") or []) + [0] * (size - len(old.get("hype") or []))
-        for s, c in self.counts.items():
-            counts[s] = max(counts[s], c)  # same second recorded twice: keep one, don't add
-        for s, c in self.hype.items():
-            hype[s] = max(hype[s], c)
+
+        def grow(key):
+            return (old.get(key) or []) + [0] * (size - len(old.get(key) or []))
+        counts, hype = grow("counts"), grow("hype")
+        # Recordings from before voices existed have none: fill those seconds from counts.
+        voices = grow("voices") if "voices" in old else (old.get("counts") or []) + [0] * (size - len(old.get("counts") or []))
+        for arr, new in ((counts, self.counts), (hype, self.hype), (voices, self.voices)):
+            for s, c in new.items():
+                arr[s] = max(arr[s], c)  # same second recorded twice: keep one, don't add
         # Sample messages around the 40 busiest 20-second windows (for Claude to read).
         win = [sum(counts[i:i + 20]) for i in range(0, size, 10)]
         top = sorted(range(len(win)), key=lambda k: win[k], reverse=True)[:40]
@@ -200,7 +218,7 @@ class Recording:
             if got:
                 samples[str(a)] = got
         rec = {"login": self.login, "user_id": self.user_id, "stream_id": self.stream_id,
-               "started": self.started, "counts": counts, "hype": hype, "samples": samples,
+               "started": self.started, "counts": counts, "voices": voices, "hype": hype, "samples": samples,
                "messages": old.get("messages", 0) + self.n, "updated": time.time()}
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(gzip.compress(json.dumps(rec, separators=(",", ":")).encode()))
@@ -268,7 +286,7 @@ def watch(max_minutes: float, poll: int = 300, stay: bool = False) -> int:
             for line in chat.lines():
                 p = parse(line)
                 if p and p[0] in recs:
-                    recs[p[0]].add(p[1], p[2])
+                    recs[p[0]].add(p[1], p[2], p[3])
         except (ConnectionError, OSError) as e:
             log(f"chat connection dropped ({e}); reconnecting")
             time.sleep(3)
@@ -294,9 +312,10 @@ def for_vod(v: dict, seconds: int):
         return None, {}
     rec = json.loads(gzip.decompress(p.read_bytes()))
     shift = int(round(v["created"] - rec["started"]))  # VOD second 0 = stream second `shift`
-    counts = np.asarray(rec["counts"], dtype=np.float32)
+    # Chatters (spam-capped) when recorded, else raw message counts (older recordings).
+    counts = np.asarray(rec.get("voices") or rec["counts"], dtype=np.float32)
     hype = np.asarray(rec["hype"], dtype=np.float32)
-    w = counts + hype  # hype messages count double
+    w = counts + hype[:len(counts)]  # hype messages count double
     out = np.zeros(max(seconds, 1), dtype=np.float32)
     a = max(shift, 0)
     seg = w[a:a + seconds]

@@ -66,10 +66,20 @@ def clean(s: str) -> str:
 
 # ---------- scoring ----------
 
+def gaming_related(c: dict, cfg: dict) -> bool:
+    """Our channel is gaming-only: posting a podcast or lifestyle clip there makes gaming campaigns
+    turn our clips down. Gaming/streamer categories count; other categories (Entertainment, Podcasts...)
+    only when the campaign is about a stream or a game (Twitch/Kick links, game names)."""
+    if c.get("category") in cfg["core_categories"]:
+        return True
+    kw = [k.lower() for k in cfg["streamer_keywords"]]
+    text = f"{c.get('title', '')} {c.get('category', '')} {c.get('description', '')}".lower()
+    return c.get("category") in cfg["other_categories_if_keyword"] and any(k in text for k in kw)
+
+
 def us_candidates(campaigns: list[dict], cfg: dict) -> list[dict]:
     ours = set(cfg["our_platforms"])
     excl = [k.lower() for k in cfg["exclude_keywords"]]
-    kw = [k.lower() for k in cfg["streamer_keywords"]]
     out = []
     for c in campaigns:
         plats = set(c["platforms"]) & ours
@@ -80,11 +90,7 @@ def us_candidates(campaigns: list[dict], cfg: dict) -> list[dict]:
             continue
         if cfg.get("skip_requires_application") and c["requires_application"]:
             continue
-        has_kw = any(k in f"{title_cat} {c['description']}".lower() for k in kw)
-        relevant = c["category"] in cfg["core_categories"] or (
-            c["category"] in cfg["other_categories_if_keyword"] and has_kw
-        )
-        if not relevant:
+        if not gaming_related(c, cfg):
             continue
         if c["type"] == "pool":
             if c["pool"] < cfg["min_budget_left_usd"]:

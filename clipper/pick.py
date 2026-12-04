@@ -105,11 +105,15 @@ CAMPAIGN RULES (excerpt):
 {rules}
 
 VOD: "{title}" by {uploader}, {duration}
-{strategy}
-HYPE SIGNALS (time, combined z-score, loudness z, chat z, most-replayed z, viewer-clips z; TOP = one of
-the 3 biggest peaks). Chat z is how hard chat reacted: a high chat z with low loudness is often a quiet
-streamer making a great play. Most-replayed z is from YouTube viewers rewatching that part, and
-viewer-clips z is where Twitch viewers made their own clips: both are very strong evidence.
+{strategy}{direction}
+HYPE SIGNALS (time, combined z-score, loudness z, chat z, most-replayed z, viewer-clips z, motion z,
+agree; TOP = one of the 3 biggest peaks). Chat z is how hard chat reacted (each chatter counted once
+every few seconds, so spam doesn't count): a high chat z with low loudness is often a quiet streamer
+making a great play. Most-replayed z is from YouTube viewers rewatching that part, and viewer-clips z is
+where Twitch viewers made their own clips: both are very strong evidence. Motion z is on-screen action
+(scene changes, death/kill screens, sudden movement): a gameplay hint, weak on its own. "agree" is how
+many signals fired together around that second: 3+ is a real moment far more often than 1 (loud alone
+can be music or an ad).
 {signals}
 {audience}
 
@@ -271,9 +275,19 @@ def _part_audience(aud: dict | None, a: float, b: float) -> str:
                          {t: m for t, m in (aud.get("chat_samples") or {}).items() if a <= t < b})
 
 
+def direction_text(direction: str) -> str:
+    """The user's own instructions for this run, which outrank the default rules."""
+    d = (direction or "").strip()
+    if not d:
+        return ""
+    return (f"\nEDITOR'S DIRECTION FOR THIS RUN (from the channel owner; it OUTRANKS the default rules above, "
+            f"except the proof rules: still never invent anything). An exact time range given here is used "
+            f"as asked:\n{d[:800]}\n")
+
+
 def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_len, model,
            loud_z=None, min_score: float = 7, strategy_text: str = "",
-           audience: dict | None = None) -> tuple[list[dict], str]:
+           audience: dict | None = None, direction: str = "") -> tuple[list[dict], str]:
     """Ask Claude for the best moments. A long stream (6+ hours) is too big to read at once, so it is
     split into equal time parts; each part is read on its own and the best moments of all parts win."""
     top = {p["t"] for p in sorted(peaks, key=lambda p: p["score"], reverse=True)[:3]}
@@ -288,7 +302,7 @@ def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_
             continue
         part_peaks = [p for p in peaks if a <= p["t"] < b]
         sig = "\n".join(f"{hms(p['t'])}  {p['score']}  {p['loud_z']}  {p['chat_z']}  {p.get('replay_z')}  {p.get('clips_z')}"
-                        f"{'  TOP' if p['t'] in top else ''}"
+                        f"  {p.get('motion_z')}  {p.get('agree', '')}{'  TOP' if p['t'] in top else ''}"
                         for p in part_peaks) or "(none)"
         note = (f"\nPART {k + 1} OF {parts}: this stream is long, so you only get {hms(a)}-{hms(b)}. "
                 "Find the best moments in this part.\n") if parts > 1 else ""
@@ -297,6 +311,7 @@ def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_
                                campaign=campaign or "(none)", creators=creators or vod.get("uploader", ""),
                                rules=(rules_text or "(none)")[:6000], title=vod["title"], uploader=vod["uploader"],
                                duration=hms(vod["duration"]), strategy=strategy_text + note, signals=sig,
+                               direction=direction_text(direction),
                                audience=_part_audience(audience, a, b),
                                transcript=_transcript_text(part_segs, loud_z, max_chars=PART_CHARS + 20_000))
         try:
@@ -317,7 +332,9 @@ def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_
 REFINE = """You are the final editor for vertical clips (YouTube Shorts / Reels / X) cut from a stream by
 {creators}. Below are {k} candidate clips. For each one you get the exact words heard (seconds from the
 start of that candidate's footage) and frame images you MUST open with the Read tool before judging,
-so you know what is actually on screen. Frames are denser around the loudest moment.
+so you know what is actually on screen. Frames are denser around the loudest moment and the streamer's
+biggest facial reaction. Each word in WORDS is written as number|word. FACECAM lines (when given) say
+where a face-emotion model saw the streamer laugh, look shocked or rage: a hint, check it in the frames.
 
 Candidates are either reaction moments (fails, clutches, screams, laughs) or talking moments (hot takes,
 advice, rants, stories, roasts, quotable lines). Talking moments are judged on the words: is the take
@@ -337,6 +354,10 @@ For every candidate decide:
   a play or joke with setup 30-60 s, a story, rant or long fight longer only when every second earns its
   place. No dead air at the start. For a hot take, start on the bold claim and end once it is fully
   argued. If there is no real arc, set "keep": false.
+- "start_word" / "end_word": the numbers of the first and last word that belong in the clip. The cut is
+  made on these words (they never get chopped mid-word), so get them exactly right; "start"/"end" seconds
+  only add a short silent lead-in or tail (the play before the first word, the reaction after the last),
+  at most 5 s. For a moment with no speech at all, leave them null and use the seconds.
 - Never end in the middle of a sentence, an action or a reaction: let the laugh/scream/punchline
   finish, then end 0.5-1 s later. The footage runs well past the first-pass idea on purpose, so extend
   "end" when the moment continues. Ending too early is worse than ending 2 s late.
@@ -369,7 +390,13 @@ For every candidate decide:
   the channel is gaming-first.
 - "caption": 1-2 short sentences that match exactly what is said and shown in THIS clip, naming the
   creator(s). May use 1 emoji. No hashtags. For hot takes, end with a short question for the comments.
-  Same proof rule as the hook: nothing in it that the words or frames don't show.
+  Same proof rule as the hook: nothing in it that the words or frames don't show. This is the Instagram
+  caption.
+- "yt_title": the YouTube Shorts title, 40-60 characters (it gets cut off on phones after that): the hook
+  idea plus the creator's name, searchable words (game name) when they fit. No hashtags (added later).
+- "x_text": the post for X, at most 200 characters, punchy, names the creator, may use 1 emoji, no hashtags.
+- "alt_hooks": 2 more on-screen titles for this clip, each on a DIFFERENT pattern from the list than
+  "hook" (for posting the same clip with another title elsewhere). Same proof rule; numbers only if said.
 - "why": one short sentence.
 - "spelling": the words are from speech recognition, which mishears names. Names of games, items,
   characters, creatures, places and people can be checked against on-screen text in the frames, the
@@ -377,9 +404,9 @@ For every candidate decide:
   shows "Crocodon"). Return the corrections as {{"heard words": "correct spelling"}} (empty when none),
   and use the correct spelling in the hook and caption too. Only fix what you can see proof of.
 Never invent things that are not in the words or frames. Follow the campaign rules: {rules}
-
+{direction}
 Reply with ONLY a JSON object:
-{{"clips": [{{"id": 1, "keep": true, "type": "", "speaker": "", "score": 0, "start": 0, "end": 0, "hook": "", "hook_evidence": "", "punch_words": [], "payoff": true, "needs_context": false, "caption": "", "why": "", "spelling": {{}}}}]}}
+{{"clips": [{{"id": 1, "keep": true, "type": "", "speaker": "", "score": 0, "start_word": 0, "end_word": 0, "start": 0, "end": 0, "hook": "", "hook_evidence": "", "alt_hooks": [], "punch_words": [], "payoff": true, "needs_context": false, "caption": "", "yt_title": "", "x_text": "", "why": "", "spelling": {{}}}}]}}
 
 STREAM: {stream}
 
@@ -388,12 +415,13 @@ CANDIDATES:
 """
 
 
-def _words_text(words: list[dict]) -> str:
+def _words_text(words: list[dict], numbered: bool = False) -> str:
+    """Words in ~2.5 s lines with their start time; numbered: each word as index|word."""
     lines, cur, t0 = [], [], None
-    for w in words:
+    for k, w in enumerate(words):
         if t0 is None:
             t0 = w["start"]
-        cur.append(w["word"])
+        cur.append(f"{k}|{w['word']}" if numbered else w["word"])
         if w["end"] - t0 >= 2.5:
             lines.append(f"  [{t0:5.1f}s] {' '.join(cur)}")
             cur, t0 = [], None
@@ -444,7 +472,8 @@ def _quotes_found(evidence: str, words: list[dict]) -> bool:
 
 def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, min_score: float,
            n: int, maybe_score: float | None = None, max_maybe: int = 0,
-           max_len: int = 90, stream: str = "", rerank_model: str = "") -> tuple[list[dict], str]:
+           max_len: int = 90, stream: str = "", rerank_model: str = "",
+           direction: str = "") -> tuple[list[dict], str]:
     """Second pass with real footage. Each cand: id, words (relative), frames [(path, t)], length,
     and the first-pass hook/caption/score. Returns the kept clips with relative start/end, ordered
     by a head-to-head ranking when `rerank_model` is given.
@@ -457,13 +486,15 @@ def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, mi
         fr = "\n".join(f"  frame at {t:4.1f}s: {p.relative_to(workdir).as_posix()}"
                        for p, t in c["frames"])
         near = "".join(f"\n  {t:5.1f}s: {title}" for t, title in c.get("viewer_titles", []))
+        faces = "; ".join(f"{r['label']} at {r['t']:.1f}s" for r in c.get("reactions") or [])
         blocks.append(f"### Candidate {c['id']} (footage length {c['length']:.0f}s; first-pass idea: "
                       f"\"{c.get('hook', '')}\" - {c.get('why', '')})\nFRAMES:\n{fr}\n"
+                      + (f"FACECAM: {faces}\n" if faces else "")
                       + (f"VIEWER CLIP TITLES NEAR HERE (time in this footage: title):{near}\n" if near else "")
-                      + f"WORDS:\n{_words_text(c['words'])}")
+                      + f"WORDS:\n{_words_text(c['words'], numbered=True)}")
     prompt = REFINE.format(creators=creators or "the streamer", k=len(cands), max_len=max_len, hook_rules=HOOK_RULES,
                            rules=(rules or "(none)")[:1500], blocks="\n\n".join(blocks),
-                           stream=stream or "(unknown)")
+                           stream=stream or "(unknown)", direction=direction_text(direction))
     out = _parse(_claude(prompt, model, cwd=str(workdir), read_files=True))
     by_id = {c["id"]: c for c in cands}
     kept = []
@@ -472,15 +503,23 @@ def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, mi
         if not c or not r.get("keep", True):
             continue
         try:
-            s, e, score = float(r["start"]), float(r["end"]), float(r.get("score") or 0)
-        except (KeyError, TypeError, ValueError):
+            score = float(r.get("score") or 0)
+            # Missing seconds are fine when word numbers are given: the words then decide alone.
+            s = float(r["start"]) if r.get("start") is not None else float("inf")
+            e = float(r["end"]) if r.get("end") is not None else float("-inf")
+        except (TypeError, ValueError):
             continue
+        s, e = word_bounds(c["words"], r.get("start_word"), r.get("end_word"), s, e)
+        if s == float("inf") or e == float("-inf"):
+            continue  # neither words nor seconds given for one end
         s, e = max(0.0, s), min(c["length"], e)
         if score < floor or e - s < 12:
             continue
         hook, ev = str(r.get("hook", ""))[:60], str(r.get("hook_evidence", ""))[:400]
         in_clip = [w for w in c["words"] if w["end"] > s and w["start"] < e + 2]
         fixes = r.get("spelling") if isinstance(r.get("spelling"), dict) else {}
+        alts = [str(h)[:60] for h in (r.get("alt_hooks") if isinstance(r.get("alt_hooks"), list) else [])
+                if str(h).strip() and _numbers_said(str(h), fix_spelling(in_clip, fixes))][:2]
         fixes = {str(k).strip(): str(v).strip() for k, v in fixes.items()
                  if str(k).strip() and str(v).strip() and len(str(k)) <= 40 and len(str(v)) <= 40}
         # Checks that make a clip "maybe" (the user decides), each with the reason shown in Telegram.
@@ -498,6 +537,8 @@ def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, mi
                      "type": str(r.get("type") or c.get("type") or "")[:20],
                      "speaker": str(r.get("speaker") or c.get("speaker") or "")[:20],
                      "hook": hook, "hook_evidence": ev, "caption": str(r.get("caption", ""))[:300],
+                     "alt_hooks": alts, "yt_title": str(r.get("yt_title") or "")[:100],
+                     "x_text": str(r.get("x_text") or "")[:240],
                      "punch": punch_words(r.get("punch_words"), fix_spelling(in_clip, fixes)),
                      "why": str(r.get("why", ""))[:200] + "".join(f" ({p})" for p in problems)})
     kept.sort(key=lambda c: c["score"], reverse=True)
@@ -508,6 +549,29 @@ def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, mi
     maybes = [c for c in kept if c["maybe"]][:max(0, min(max_maybe, n - len(ready)))]
     note = f"refined with frames: {len(ready)} ready" + (f" + {len(maybes)} maybe" if maybes else "")
     return ready + maybes, f"{note} (of {len(cands)}){'; ' + ranked if ranked else ''}"
+
+
+def word_bounds(words: list[dict], start_word, end_word, start: float, end: float,
+                most: float = 5.0) -> tuple[float, float]:
+    """Clip start/end from Claude's word numbers (models copy numbers well and do arithmetic badly, so
+    the words decide the cut). Its seconds may only add a silent lead-in/tail of up to `most` s; a
+    second that would cut into the first/last word is ignored."""
+    def idx(v):
+        try:
+            k = int(v)
+        except (TypeError, ValueError):
+            return None
+        return k if 0 <= k < len(words) else None
+    i, j = idx(start_word), idx(end_word)
+    if i is not None and j is not None and j < i:
+        i, j = j, i
+    if i is not None:
+        ws = words[i]["start"] - 0.25
+        start = ws if start > ws else max(start, ws - most)
+    if j is not None:
+        we = words[j]["end"] + 0.4
+        end = we if end < we else min(end, we + most)
+    return start, end
 
 
 RERANK = """You pick which vertical clips (YouTube Shorts / Reels / X) to post from a stream by {creators}.

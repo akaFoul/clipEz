@@ -28,6 +28,9 @@ on:
         type: choice
         options: [classic, hormozi, bold]
         default: classic
+      direction:
+        description: 'Your instructions for this run (optional), e.g. "only the boss fight" or "skip 1:00:00-1:30:00"'
+        required: false
 
 permissions:
   contents: write
@@ -93,7 +96,7 @@ jobs:
           path: |
             ~/.cache/huggingface
             .models
-          key: whisper-base.en-small.en-yunet
+          key: whisper-base.en-small.en-yunet-ferplus
 
       - name: Make clips
         env:
@@ -108,8 +111,10 @@ jobs:
           IN_CLIPS: ${{ inputs.clips }}
           IN_CAMPAIGNS: ${{ inputs.campaigns }}
           IN_STYLE: ${{ inputs.style }}
+          IN_DIRECTION: ${{ inputs.direction }}
         run: |
           ARGS=()
+          [ -n "$IN_DIRECTION" ] && ARGS+=(--direction "$IN_DIRECTION")
           [ -n "$IN_URL" ] && ARGS+=(--url "$IN_URL")
           [ -n "$IN_CREATOR" ] && ARGS+=(--creator "$IN_CREATOR")
           [ -n "$IN_CAMPAIGN" ] && ARGS+=(--campaign "$IN_CAMPAIGN")
