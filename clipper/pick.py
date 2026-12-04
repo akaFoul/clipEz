@@ -15,6 +15,17 @@ import subprocess
 
 from .tools import hms
 
+# Title patterns that stop the scroll. Each must still be true to the clip (no invented facts).
+HOOK_RULES = """  - curiosity gap, no spoiler of the payoff: "He did NOT expect this", "Wait for her reaction"
+  - shocked reaction: "Chat couldn't believe what she said"
+  - the hot take itself, sharpened: "Most streamers quit for this reason"
+  - mistake / warning: "Never trust this NPC"
+  - challenge or question to the viewer: "Would you have made this jump?"
+  - before / after or stakes: "One HP left and he does THIS"
+  Banned (bland, gets scrolled past): "Funny moment", "Crazy moment", "Insane clip", "You won't believe",
+  "Epic", "Hilarious", "Must watch", the streamer's name alone, a plain description of the game."""
+
+
 PROMPT = """You are an expert short-form video editor who clips Twitch/Kick/YouTube streams into viral
 YouTube Shorts, Instagram Reels and X videos for an English-speaking (US/UK/CA/AU) audience.
 
@@ -77,10 +88,10 @@ For each candidate return:
 - "score": 1-10, would a stranger scrolling Shorts stop and watch this to the end? 7+ only for
   moments you would bet on; 5-6 = clearly interesting but not a sure hit; 1-4 = filler. Small or new
   streamers have quieter streams: score the moment itself, not how big the streamer is.
-- "hook": title shown on screen for the whole clip, max 7 words, about what THIS clip shows. Reactions: curiosity gap ("He did NOT expect this").
-  Talking moments: the take itself, sharpened ("Most streamers quit for this reason"). Lines the streamer
-  didn't write are credited to their source ("The game just roasted her", "Chat said WHAT?"). Only claim
-  what the transcript shows. No hashtags, no emojis.
+- "hook": title shown on screen, max 7 words, about what THIS clip shows, built on one of these patterns:
+{hook_rules}
+  Lines the streamer didn't write are credited to their source ("The game just roasted her", "Chat said
+  WHAT?"). Only claim what the transcript shows; numbers only if they are said. No hashtags, no emojis.
 - "caption": post caption, 1-2 short sentences, must name the creator(s), may use 1 emoji, no hashtags.
   For hot takes, end with a short question that invites people to argue in the comments.
 - "why": one short sentence.
@@ -282,6 +293,7 @@ def choose(*, segs, peaks, vod, campaign, rules_text, creators, n, min_len, max_
         note = (f"\nPART {k + 1} OF {parts}: this stream is long, so you only get {hms(a)}-{hms(b)}. "
                 "Find the best moments in this part.\n") if parts > 1 else ""
         prompt = PROMPT.format(k=max(12, n * 4) if parts == 1 else max(8, n * 3), min_len=min_len, max_len=max_len,
+                               hook_rules=HOOK_RULES,
                                campaign=campaign or "(none)", creators=creators or vod.get("uploader", ""),
                                rules=(rules_text or "(none)")[:6000], title=vod["title"], uploader=vod["uploader"],
                                duration=hms(vod["duration"]), strategy=strategy_text + note, signals=sig,
@@ -337,11 +349,19 @@ For every candidate decide:
   hit; 1-4 = filler. Score the moment itself, not how famous the streamer is.
 - "type": one of "reaction", "funny", "hot_take", "advice", "story", "rant", "skill".
 - "speaker": who says the key line: "streamer", "game", "chat" (chat/donation/superchat) or "other".
-- "hook": title shown on screen for the whole clip, max 7 words (reactions: curiosity gap, no spoilers
-  of the payoff; talking moments: the take itself, sharpened). No emojis, no hashtags. The first-pass
-  idea is only a guess: if what really happens is different, write a new hook that fits the clip
-  better, never keep a wrong one. Every fact in it (objects, numbers, names, actions, who said it) must
-  be exactly what is said or shown: if she says "heat-seeking binoculars", never write "drone".
+- "hook": title shown on screen for the first seconds, max 7 words. No emojis, no hashtags. The
+  first-pass idea is only a guess: if what really happens is different, write a new hook that fits the
+  clip better, never keep a wrong one. Every fact in it (objects, numbers, names, actions, who said it)
+  must be exactly what is said or shown: if she says "heat-seeking binoculars", never write "drone".
+  Any number in the hook must be said in the clip. Build it on ONE of these proven patterns:
+{hook_rules}
+- "punch_words": 2-5 words or short phrases SAID in the clip (exactly as in WORDS) that carry the
+  moment: the punchline, the shocking number, the insult, the name of the thing that goes wrong. They
+  are highlighted in the subtitles, so pick words that land, never filler ("like", "the", "so").
+- "payoff": true only if the clip contains its payoff (the joke lands, the play resolves, the take is
+  fully stated). "needs_context": true if a stranger needs something said before the clip starts to
+  understand it (who "he" is, what "that" was). Be strict: a clip with no payoff or that needs context
+  should usually be trimmed differently or dropped.
 - "hook_evidence": proof for every fact in the hook: the exact words quoted from WORDS with their time
   ([12.5s] "..."), and/or "frame at Xs: <what is visible>". If you can't prove a detail, change the hook
   to something you can prove (more general, but still punchy) and quote that proof.
@@ -359,7 +379,7 @@ For every candidate decide:
 Never invent things that are not in the words or frames. Follow the campaign rules: {rules}
 
 Reply with ONLY a JSON object:
-{{"clips": [{{"id": 1, "keep": true, "type": "", "speaker": "", "score": 0, "start": 0, "end": 0, "hook": "", "hook_evidence": "", "caption": "", "why": "", "spelling": {{}}}}]}}
+{{"clips": [{{"id": 1, "keep": true, "type": "", "speaker": "", "score": 0, "start": 0, "end": 0, "hook": "", "hook_evidence": "", "punch_words": [], "payoff": true, "needs_context": false, "caption": "", "why": "", "spelling": {{}}}}]}}
 
 STREAM: {stream}
 
@@ -424,9 +444,10 @@ def _quotes_found(evidence: str, words: list[dict]) -> bool:
 
 def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, min_score: float,
            n: int, maybe_score: float | None = None, max_maybe: int = 0,
-           max_len: int = 90, stream: str = "") -> tuple[list[dict], str]:
+           max_len: int = 90, stream: str = "", rerank_model: str = "") -> tuple[list[dict], str]:
     """Second pass with real footage. Each cand: id, words (relative), frames [(path, t)], length,
-    and the first-pass hook/caption/score. Returns the kept clips with relative start/end.
+    and the first-pass hook/caption/score. Returns the kept clips with relative start/end, ordered
+    by a head-to-head ranking when `rerank_model` is given.
 
     Clips scoring >= min_score are ready to post. If there are fewer than n of those, up to
     max_maybe clips scoring >= maybe_score are added with "maybe": True for the user to judge."""
@@ -440,7 +461,7 @@ def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, mi
                       f"\"{c.get('hook', '')}\" - {c.get('why', '')})\nFRAMES:\n{fr}\n"
                       + (f"VIEWER CLIP TITLES NEAR HERE (time in this footage: title):{near}\n" if near else "")
                       + f"WORDS:\n{_words_text(c['words'])}")
-    prompt = REFINE.format(creators=creators or "the streamer", k=len(cands), max_len=max_len,
+    prompt = REFINE.format(creators=creators or "the streamer", k=len(cands), max_len=max_len, hook_rules=HOOK_RULES,
                            rules=(rules or "(none)")[:1500], blocks="\n\n".join(blocks),
                            stream=stream or "(unknown)")
     out = _parse(_claude(prompt, model, cwd=str(workdir), read_files=True))
@@ -458,19 +479,146 @@ def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, mi
         if score < floor or e - s < 12:
             continue
         hook, ev = str(r.get("hook", ""))[:60], str(r.get("hook_evidence", ""))[:400]
-        proven = _quotes_found(ev, c["words"])
+        in_clip = [w for w in c["words"] if w["end"] > s and w["start"] < e + 2]
         fixes = r.get("spelling") if isinstance(r.get("spelling"), dict) else {}
         fixes = {str(k).strip(): str(v).strip() for k, v in fixes.items()
                  if str(k).strip() and str(v).strip() and len(str(k)) <= 40 and len(str(v)) <= 40}
+        # Checks that make a clip "maybe" (the user decides), each with the reason shown in Telegram.
+        problems = []
+        if not _quotes_found(ev, c["words"]):
+            problems.append("the title's quoted proof isn't in what was said: check the title")
+        if not _numbers_said(hook, fix_spelling(in_clip, fixes)):
+            problems.append("a number in the title isn't said in the clip")
+        if r.get("payoff") is False:
+            problems.append("the payoff may be missing")
+        if r.get("needs_context") is True:
+            problems.append("may need context from before the clip")
         kept.append({**c, "rel_start": s, "rel_end": e, "score": score, "spelling": fixes,
-                     "maybe": score < min_score or not proven,
+                     "maybe": score < min_score or bool(problems),
                      "type": str(r.get("type") or c.get("type") or "")[:20],
                      "speaker": str(r.get("speaker") or c.get("speaker") or "")[:20],
                      "hook": hook, "hook_evidence": ev, "caption": str(r.get("caption", ""))[:300],
-                     "why": str(r.get("why", ""))[:200] + ("" if proven else
-                            " (the title's quoted proof isn't in what was said: check the title)")})
+                     "punch": punch_words(r.get("punch_words"), fix_spelling(in_clip, fixes)),
+                     "why": str(r.get("why", ""))[:200] + "".join(f" ({p})" for p in problems)})
     kept.sort(key=lambda c: c["score"], reverse=True)
+    ranked = ""
+    if rerank_model and len(kept) >= 2:
+        kept, ranked = rerank(kept, creators, rerank_model)
     ready = [c for c in kept if not c["maybe"]][:n]
     maybes = [c for c in kept if c["maybe"]][:max(0, min(max_maybe, n - len(ready)))]
     note = f"refined with frames: {len(ready)} ready" + (f" + {len(maybes)} maybe" if maybes else "")
-    return ready + maybes, f"{note} (of {len(cands)})"
+    return ready + maybes, f"{note} (of {len(cands)}){'; ' + ranked if ranked else ''}"
+
+
+RERANK = """You pick which vertical clips (YouTube Shorts / Reels / X) to post from a stream by {creators}.
+Our channel is gaming-first and the audience is English-speaking strangers who have never seen this
+streamer. Compare ALL the clips below with each other and rank every one, best first: which would a
+stranger scrolling Shorts most likely stop for, watch to the end and share? Judge the moment itself,
+how fast it hooks, whether it pays off, and whether it makes sense with zero context. The order the
+clips are listed in means nothing. When two are equally good, the gameplay moment goes first.
+
+Reply with ONLY a JSON object: {{"order": [ids, best first], "why": "one short sentence on the top pick"}}
+
+{blocks}
+"""
+
+
+def rerank(clips: list[dict], creators: str, model: str) -> tuple[list[dict], str]:
+    """Head-to-head ranking: Claude sees all finalists together and orders them, twice, the second
+    time listed in reverse (to cancel its bias toward what it read first). Final order blends the
+    per-clip score order (60%) and the average head-to-head place (40%)."""
+    def block(c):
+        s, e = c["rel_start"], c["rel_end"]
+        words = [{**w, "start": w["start"] - s, "end": w["end"] - s} for w in c["words"]
+                 if w["end"] > s and w["start"] < e]
+        return (f"### Clip {c['id']} ({e - s:.0f} s, {c.get('type') or '?'}, key line from "
+                f"{c.get('speaker') or '?'}; title: \"{c.get('hook', '')}\")\n{_words_text(words)}")
+
+    places: dict = {c["id"]: [] for c in clips}
+    for seq in (clips, clips[::-1]):
+        try:
+            text = _claude(RERANK.format(creators=creators or "the streamer",
+                                         blocks="\n\n".join(block(c) for c in seq)), model)
+            m = re.search(r"\{.*\}", text, re.S)
+            order = [int(x) for x in json.loads(m.group(0)).get("order", [])] if m else []
+        except Exception:  # ranking is a bonus: never lose the clips over it
+            continue
+        pos = {cid: i for i, cid in enumerate(dict.fromkeys(x for x in order if x in places))}
+        for cid in places:
+            places[cid].append(pos.get(cid, len(clips)))
+    if not any(places.values()):
+        return clips, "head-to-head ranking failed"
+    by_score = {c["id"]: i for i, c in enumerate(clips)}  # clips arrive sorted by score
+    final = {cid: 0.6 * by_score[cid] + 0.4 * sum(p) / len(p) for cid, p in places.items() if p}
+    out = sorted(clips, key=lambda c: (final.get(c["id"], by_score[c["id"]]), by_score[c["id"]]))
+    for c in out:
+        c["h2h"] = places[c["id"]]
+    return out, f"ranked head-to-head ({len(next(iter(places.values())))} passes)"
+
+
+_NUM_WORDS = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+    "sixteen seventeen eighteen nineteen twenty".split())}
+_NUM_WORDS.update({w: 10 * i for i, w in enumerate("thirty forty fifty sixty seventy eighty ninety".split(), 3)})
+_SCALE = {"hundred": 100, "thousand": 1e3, "grand": 1e3, "million": 1e6, "mil": 1e6, "billion": 1e9,
+          "trillion": 1e12}
+_SUFFIX = {"": 1, "k": 1e3, "m": 1e6, "b": 1e9, "bn": 1e9}
+
+
+def _values(text: str) -> set[float]:
+    """Numbers in a text, as values: "25 billion", "25B", "twenty five", "10k", "10,000"."""
+    vals: set[float] = set()
+    cur = None
+    for t in re.findall(r"\d[\d,]*(?:\.\d+)?(?:bn|[kmb])?\b|[a-z]+", text.lower()):
+        m = re.fullmatch(r"(\d[\d,]*(?:\.\d+)?)(bn|[kmb])?", t)
+        if m:
+            if cur is not None:
+                vals.add(cur)
+            try:
+                cur = float(m.group(1).replace(",", "")) * _SUFFIX[m.group(2) or ""]
+            except ValueError:
+                cur = None
+        elif t in _NUM_WORDS:
+            n = _NUM_WORDS[t]
+            if cur is not None and cur >= 20 and cur % 10 == 0 and cur < 100 and n < 10:
+                cur += n  # "twenty five"
+            else:
+                if cur is not None:
+                    vals.add(cur)
+                cur = float(n)
+        elif t in _SCALE and cur is not None:
+            vals.add(cur)  # "25 billion" also counts as 25
+            cur *= _SCALE[t]
+        elif cur is not None:
+            vals.add(cur)
+            cur = None
+    if cur is not None:
+        vals.add(cur)
+    return vals
+
+
+def _numbers_said(hook: str, words: list[dict]) -> bool:
+    """False when the title has a number that isn't said in the clip (a classic invented detail).
+    "One" is skipped: it's mostly a word ("this one"), not a claim."""
+    wanted = {v for v in _values(re.sub(r"\bone\b", "", hook.lower())) if v != 1}
+    if not wanted:
+        return True
+    said = _values(" ".join(w["word"] for w in words))
+    return all(any(abs(v - s) <= 0.01 * max(v, 1) for s in said) for v in wanted)
+
+
+_FILLER = set("a an the and but so or to of in on it is was i you he she we they like just um uh "
+               "yeah ok okay oh this that my your".split())
+
+
+def punch_words(raw, words: list[dict], most: int = 5) -> list[str]:
+    """Claude's punch words, kept only if they are really said in the clip (normalized tokens)."""
+    said = " " + " ".join(t for w in words for t in _norm(w["word"])) + " "
+    out = []
+    for p in raw if isinstance(raw, list) else []:
+        toks = _norm(str(p))
+        if len(toks) == 1 and toks[0] in _FILLER:
+            continue
+        if toks and len(toks) <= 4 and f" {' '.join(toks)} " in said and " ".join(toks) not in out:
+            out.append(" ".join(toks))
+    return out[:most]

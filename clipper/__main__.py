@@ -213,7 +213,8 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
             final_clips, how2 = pick.refine(cands, work, creator or vod["uploader"], (camp or {}).get("rules_text", ""),
                                             cfg["refine_model"], cfg["min_score"], n,
                                             maybe_score=cfg["maybe_score"], max_maybe=cfg["max_maybe"],
-                                            max_len=cfg["max_len"], stream=f"\"{vod['title']}\" by {vod['uploader']}")
+                                            max_len=cfg["max_len"], stream=f"\"{vod['title']}\" by {vod['uploader']}",
+                                            rerank_model=cfg["refine_model"] if cfg["rerank"] else "")
             how = f"{how}; {how2}"
         except Exception as e:  # keep the first-pass picks if the second pass fails
             log(f"second pass failed: {e}")
@@ -231,13 +232,18 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
         if c.get("spelling"):
             c["words"] = pick.fix_spelling(c["words"], c["spelling"])
             log(f"  spelling fixed: {c['spelling']}")
-        s, e = c["rel_start"], snap_end(c["words"], c["rel_end"], c["length"])
+        s = snap_start(c["words"], c["rel_start"])
+        e = snap_end(c["words"], c["rel_end"], c["length"])
         start_abs, end_abs = c["abs_start"] + s, c["abs_start"] + e
         tag = f"{vod['id']}_{int(start_abs)}"
         log(f"clip {i}/{len(final_clips)}: {hms(start_abs)}-{hms(end_abs)} ({e - s:.0f} s) score {c.get('score')} "
             f"{c['hook']!r} [speaker: {c.get('speaker') or '?'}]")
         if c.get("hook_evidence"):
             log(f"  title proof: {c['hook_evidence'][:300]}")
+        if c.get("punch"):
+            log(f"  punch words: {c['punch']}")
+        if c.get("h2h"):
+            log(f"  head-to-head places: {c['h2h']}")
         words = [{**w, "start": w["start"] - s, "end": w["end"] - s} for w in c["words"]
                  if w["end"] > s and w["start"] < e]
         final = day / f"{tag}.mp4"
@@ -253,7 +259,8 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
                 src, cut = c["sec"], 0.0
                 words = [{**w, "start": w["start"] - s, "end": w["end"] - s} for w in c["words"]
                          if w["end"] > s and w["start"] < e]
-        lay = render.render(src, words, c["hook"], final, ss=ss, to=to, pop=cfg["sub_pop"])
+        lay = render.render(src, words, c["hook"], final, ss=ss, to=to, pop=cfg["sub_pop"],
+                            style=cfg["sub_style"], punch=c.get("punch") or [])
         if src != c["sec"]:
             src.unlink(missing_ok=True)
         hashtags = " ".join((camp or {}).get("hashtags", []) or cfg["default_hashtags"])
@@ -300,9 +307,22 @@ def twitch_audience(vod_url: str, seconds: int) -> dict:
         return {}
 
 
+# A clip that stops on one of these sounds cut off ("...and", "so the"), even after a pause.
+DANGLING = {"and", "but", "so", "or", "because", "cause", "cuz", "like", "then", "if", "when", "the", "a",
+            "an", "to", "of", "with", "for", "is", "was", "that", "my", "your", "his", "her", "their",
+            "i", "we", "you", "he", "she", "they", "it's", "i'm", "gonna", "about", "just", "um", "uh"}
+
+
+def _bare(word: str) -> str:
+    return re.sub(r"[^a-z']", "", word.lower())
+
+
 def snap_end(words: list[dict], end: float, limit: float, max_extend: float = 6.0) -> float:
     """Move the end past the sentence in progress: keep extending while the next word follows
-    within 0.5 s, then add a short tail. Never more than max_extend seconds later."""
+    within 0.5 s, then add a short tail. Never more than max_extend seconds later.
+    If the clip would still stop on a dangling word ("and", "so", "the"), keep going to the end of
+    that sentence (up to max_extend more); if that isn't possible, cut back to the last word that
+    ends a sentence."""
     stop = min(limit, end + max_extend)
     new_end = end
     for w in words:
@@ -311,7 +331,37 @@ def snap_end(words: list[dict], end: float, limit: float, max_extend: float = 6.
         if w["start"] - new_end > 0.5 or w["end"] > stop:
             break
         new_end = w["end"]
+    said = [w for w in words if w["end"] <= new_end + 0.05]
+    if said and _bare(said[-1]["word"]) in DANGLING and not re.search(r"[.!?…]$", said[-1]["word"]):
+        later = [w for w in words if new_end < w["end"] <= min(limit, new_end + max_extend)]
+        done = next((w for w in later if re.search(r"[.!?…]$", w["word"])), None)
+        if done:
+            new_end = done["end"]
+        else:
+            back = next((w for w in reversed(said) if re.search(r"[.!?…]$", w["word"])
+                         and w["end"] >= end - 8), None)
+            if back:
+                new_end = back["end"]
     return min(limit, new_end + 0.6)
+
+
+def snap_start(words: list[dict], start: float, max_back: float = 3.0) -> float:
+    """Don't open mid-sentence: if a word is cut by the start, or the words run straight into the
+    start with no pause, move back to where that run of speech begins (at most max_back s), then
+    0.2 s before the first word. If the run is longer than that, keep the planned start."""
+    before = [w for w in words if w["start"] < start]
+    if not before or start - before[-1]["end"] > 0.35 or re.search(r"[.!?…]$", before[-1]["word"]):
+        return start  # already a natural pause or a sentence end before the start
+    k = len(before) - 1
+    while k > 0 and before[k]["start"] - before[k - 1]["end"] <= 0.35:
+        k -= 1
+        if re.search(r"[.!?…]$", before[k]["word"]):  # the previous sentence ended here
+            k += 1
+            break
+    first = before[k]["start"]
+    if start - first > max_back:
+        return start
+    return max(0.0, first - 0.2)
 
 
 SPEAKERS = {"game": "the game (dialogue / character)", "chat": "chat / donation / superchat",
@@ -383,7 +433,7 @@ def deliver(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
 
 # "auto" Whisper models: large-v3-turbo when an NVIDIA GPU works (home PC), else base.en / small.en.
 CFG = {"scan_model": "auto", "subtitle_model": "auto", "claude_model": "sonnet", "refine_model": "opus",
-       "sub_pop": True, "min_len": 15, "max_len": 180, "min_score": 6, "maybe_score": 5, "max_maybe": 2,
+       "sub_pop": True, "sub_style": "classic", "rerank": True, "min_len": 15, "max_len": 180, "min_score": 6, "maybe_score": 5, "max_maybe": 2,
        "campaigns_per_run": 3, "vods_per_campaign": 2,
        "refine": True, "fresh_hours": 48, "candidate_pool": 6, "frames_per_candidate": 8,
        "default_hashtags": ["#twitch", "#streamer", "#gaming", "#clips"]}
@@ -430,7 +480,8 @@ def recut(a, cfg: dict) -> int:
     day = OUT / dt.date.today().isoformat()
     day.mkdir(parents=True, exist_ok=True)
     final = day / f"{vod['id']}_{int(start)}_recut.mp4"
-    lay = render.render(sec, words, a.title, final, ss=s, to=e, pop=cfg["sub_pop"])
+    lay = render.render(sec, words, a.title, final, ss=s, to=e, pop=cfg["sub_pop"],
+                        style=a.style or cfg["sub_style"], punch=[p.strip() for p in a.punch.split(",") if p.strip()])
     hashtags = " ".join((camp or {}).get("hashtags", []) or cfg["default_hashtags"])
     rec = {"recut": True, "score": None, "hook": a.title, "start": round(start, 1), "end": round(end, 1),
            "file": str(final.relative_to(ROOT)), "layout": lay["kind"], "caption": a.caption,
@@ -457,6 +508,7 @@ def main() -> int:
     r.add_argument("--max-minutes", type=int, default=None)
     r.add_argument("--no-send", action="store_true")
     r.add_argument("--keep-work", action="store_true")
+    r.add_argument("--style", default="", choices=["", *render.SUB_STYLES], help="subtitle look")
     rc = sub.add_parser("recut", help="re-render one clip with your own times, title and spelling fixes")
     rc.add_argument("--url", required=True, help="VOD link")
     rc.add_argument("--start", required=True, help="start in the VOD: seconds or h:mm:ss")
@@ -465,11 +517,15 @@ def main() -> int:
     rc.add_argument("--caption", default="", help="post caption (hashtags are added)")
     rc.add_argument("--spelling", default="", help='fixes for the subtitles: "crocodile=Crocodon; bob=Bobb"')
     rc.add_argument("--campaign", default="", help="campaign id (for hashtags and the Telegram link)")
+    rc.add_argument("--punch", default="", help='words to highlight in the subtitles: "crocodon, no way"')
+    rc.add_argument("--style", default="", choices=["", *render.SUB_STYLES], help="subtitle look")
     rc.add_argument("--no-send", action="store_true")
     rc.add_argument("--keep-work", action="store_true")
     a = ap.parse_args()
 
     cfg = {**CFG, **load_json(ROOT / "config.json", {}).get("clipper", {})}
+    if getattr(a, "style", ""):
+        cfg["sub_style"] = a.style
     if a.cmd == "recut":
         try:
             return recut(a, cfg)

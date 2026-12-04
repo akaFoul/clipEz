@@ -23,6 +23,11 @@ on:
       campaigns:
         description: "How many campaigns per run (auto mode)"
         default: "3"
+      style:
+        description: "Subtitle look: classic (3 words, yellow), hormozi (2 big words), bold (1 huge word)"
+        type: choice
+        options: [classic, hormozi, bold]
+        default: classic
 
 permissions:
   contents: write
@@ -102,13 +107,14 @@ jobs:
           IN_CREATOR: ${{ inputs.creator }}
           IN_CLIPS: ${{ inputs.clips }}
           IN_CAMPAIGNS: ${{ inputs.campaigns }}
+          IN_STYLE: ${{ inputs.style }}
         run: |
           ARGS=()
           [ -n "$IN_URL" ] && ARGS+=(--url "$IN_URL")
           [ -n "$IN_CREATOR" ] && ARGS+=(--creator "$IN_CREATOR")
           [ -n "$IN_CAMPAIGN" ] && ARGS+=(--campaign "$IN_CAMPAIGN")
           [ -z "$IN_URL$IN_CAMPAIGN" ] && ARGS+=(--auto --campaigns "${IN_CAMPAIGNS:-3}")
-          python -m clipper run "${ARGS[@]}" --clips "${IN_CLIPS:-3}"
+          python -m clipper run "${ARGS[@]}" --clips "${IN_CLIPS:-3}" --style "${IN_STYLE:-classic}"
 
       - name: Upload clips
         if: always()

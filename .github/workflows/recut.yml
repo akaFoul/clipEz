@@ -32,6 +32,14 @@ on:
       campaign:
         description: "Campaign id (for its hashtags)"
         required: false
+      punch:
+        description: "Words to highlight in the subtitles, comma-separated (e.g. crocodon, no way)"
+        required: false
+      style:
+        description: "Subtitle look"
+        type: choice
+        options: [classic, hormozi, bold]
+        default: classic
 
 permissions:
   contents: read
@@ -93,9 +101,12 @@ jobs:
           IN_CAPTION: ${{ inputs.caption }}
           IN_SPELLING: ${{ inputs.spelling }}
           IN_CAMPAIGN: ${{ inputs.campaign }}
+          IN_PUNCH: ${{ inputs.punch }}
+          IN_STYLE: ${{ inputs.style }}
         run: |
           python -m clipper recut --url "$IN_URL" --start "$IN_START" --end "$IN_END" \
-            --title "$IN_TITLE" --caption "$IN_CAPTION" --spelling "$IN_SPELLING" --campaign "$IN_CAMPAIGN"
+            --title "$IN_TITLE" --caption "$IN_CAPTION" --spelling "$IN_SPELLING" --campaign "$IN_CAMPAIGN" \
+            --punch "$IN_PUNCH" --style "${IN_STYLE:-classic}"
 
       - name: Upload clip
         if: always()

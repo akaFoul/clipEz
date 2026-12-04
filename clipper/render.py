@@ -283,8 +283,40 @@ def title_png(hook: str, path: Path) -> tuple[int, int] | None:
     return img.size
 
 
+# Subtitle looks. Colours are ASS &HBBGGRR (blue-green-red). The word being said is "active"; punch
+# words (the 2-5 words that carry the moment, picked by Claude) are coloured all the time and grow more.
+YELLOW, GREEN, RED, WHITE = "&H00E5FF&", "&H5AFF2E&", "&H3B3BFF&", "&HFFFFFF&"
+SUB_STYLES = {
+    # the original look: 3 words, yellow active word; punch words green
+    "classic": {"size": 86, "outline": 7, "per": 3, "chars": 16, "active": YELLOW, "punch": GREEN,
+                "grow": 112, "punch_grow": 125},
+    # 2 words at a time, bigger; white text, yellow active word, punch words green and much bigger
+    "hormozi": {"size": 96, "outline": 8, "per": 2, "chars": 14, "active": YELLOW, "punch": GREEN,
+                "grow": 115, "punch_grow": 135},
+    # one big word at a time; punch words red and bigger
+    "bold": {"size": 124, "outline": 10, "per": 1, "chars": 99, "active": WHITE, "punch": RED,
+             "grow": 118, "punch_grow": 140},
+}
+
+
+def _punch_index(words: list[dict], punch) -> set[int]:
+    """Indexes of the words that are part of a punch word/phrase."""
+    import re
+    norm = [" ".join(re.findall(r"[a-z0-9']+", w["word"].lower())) for w in words]
+    hot: set[int] = set()
+    for p in punch or []:
+        toks = re.findall(r"[a-z0-9']+", str(p).lower())
+        n = len(toks)
+        for i in range(len(words) - n + 1):
+            if n and norm[i:i + n] == toks:
+                hot.update(range(i, i + n))
+    return hot
+
+
 def write_ass(words: list[dict], hook: str, sub_y: int, path: Path, hook_y: int | None = None,
-              duration: float = 0, pop: bool = True) -> None:
+              duration: float = 0, pop: bool = True, style: str = "classic", punch=()) -> None:
+    st = SUB_STYLES.get(style) or SUB_STYLES["classic"]
+    hot = _punch_index(words, punch)
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -293,7 +325,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,{FONT},86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,5,60,60,0,1
+Style: Sub,{FONT},{st['size']},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,{st['outline']},2,5,60,60,0,1
 Style: Hook,{FONT},64,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,18,0,8,70,70,90,1
 
 [Events]
@@ -305,27 +337,34 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         text, size = wrap_hook(hook)
         end = max(duration, max((w["end"] for w in words), default=0) + 0.5, 3.2)
         ev.append(f"Dialogue: 1,{_ts(0)},{_ts(end)},Hook,,0,0,0,,{{{pos}\\fs{size}}}{text}")
-    # Group words into short chunks (max 3 words / 16 chars); highlight the word being said.
+    # Group words into short chunks (style's max words / chars); highlight the word being said.
     chunks, cur = [], []
-    for w in words:
-        if cur and (len(cur) >= 3 or len(" ".join(x["word"] for x in cur + [w])) > 16
-                    or w["start"] - cur[-1]["end"] > 0.6):
+    for k, w in enumerate(words):
+        if cur and (len(cur) >= st["per"] or len(" ".join(words[x]["word"] for x in cur + [k])) > st["chars"]
+                    or w["start"] - words[cur[-1]]["end"] > 0.6):
             chunks.append(cur)
             cur = []
-        cur.append(w)
+        cur.append(k)
     if cur:
         chunks.append(cur)
+
+    def active(k: int) -> str:
+        colour, grow = (st["punch"], st["punch_grow"]) if k in hot else (st["active"], st["grow"])
+        if pop:
+            return f"{{\\c{colour}\\fscx85\\fscy85\\t(0,90,\\fscx{grow}\\fscy{grow})}}"
+        return f"{{\\c{colour}\\fscx{grow}\\fscy{grow}}}"
+
     # One event per spoken word; every event ends exactly when the next one starts, so two
     # subtitle lines are never on screen together (no lingering previous sentence).
     subs = []
     for ch in chunks:
-        for i, w in enumerate(ch):
-            on = ("{\\c&H00E5FF&\\fscx85\\fscy85\\t(0,90,\\fscx112\\fscy112)}" if pop
-                  else "{\\c&H00E5FF&\\fscx108\\fscy108}")
+        for i, k in enumerate(ch):
+            w = words[k]
             text = " ".join(
-                (on + _esc(x["word"].upper()) + "{\\r}") if j == i
-                else _esc(x["word"].upper()) for j, x in enumerate(ch))
-            end = ch[i + 1]["start"] if i + 1 < len(ch) else w["end"] + 0.12
+                (active(x) + _esc(words[x]["word"].upper()) + "{\\r}") if j == i
+                else (f"{{\\c{st['punch']}}}" + _esc(words[x]["word"].upper()) + "{\\r}") if x in hot
+                else _esc(words[x]["word"].upper()) for j, x in enumerate(ch))
+            end = words[ch[i + 1]]["start"] if i + 1 < len(ch) else w["end"] + 0.12
             subs.append([w["start"], end, text])
     for k in range(len(subs) - 1):
         subs[k][1] = min(subs[k][1], subs[k + 1][0])
@@ -351,8 +390,9 @@ def _encode(args_before: list[str], quality: int, speed: str, args_after: list[s
 
 
 def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to: float | None = None,
-           pop: bool = True) -> dict:
-    """Render [ss, to] of src. `words` must already be relative to ss."""
+           pop: bool = True, style: str = "classic", punch=()) -> dict:
+    """Render [ss, to] of src. `words` must already be relative to ss. `style`: a SUB_STYLES name;
+    `punch`: words/phrases to highlight in the subtitles."""
     lay = layout(src, ss, to)
     graph, sub_y = _filter(lay)
     ass = out.with_suffix(".ass")
@@ -360,7 +400,7 @@ def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to
     size = title_png(hook, png)
     hook_y = TOP_H if lay["kind"] == "split" else None
     write_ass(words, "" if size else hook, sub_y, ass, hook_y=hook_y,
-              duration=(to - ss) if to else _duration(src) - ss, pop=pop)
+              duration=(to - ss) if to else _duration(src) - ss, pop=pop, style=style, punch=punch)
     # Run from the clip's folder so the ass= path needs no Windows drive-letter escaping.
     graph += f";[base]ass={ass.name}"
     extra_in: list[str] = []
