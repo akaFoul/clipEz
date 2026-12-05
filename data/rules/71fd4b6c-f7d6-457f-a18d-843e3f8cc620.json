@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1796186491.0579174,
+  "fetched_at": 1796474946.1211326,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 2.0,
@@ -28,6 +28,7 @@
     "https://www.twitch.tv/videos/2944650569?t=5h34m2s",
     "https://www.twitch.tv/videos/2944718982?t=4h12m9s"
   ],
+  "drive_links": [],
   "min_views": 10000,
   "audience_rule": "50% native English",
   "no_ai_generated": true,

@@ -1,57 +1,6 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "us": [
-    {
-      "source": "contentrewards",
-      "id": "c21c887c-5a8a-4891-a5b9-c094f7f1a689",
-      "url": "https://contentrewards.com/c/campaigns/c21c887c-5a8a-4891-a5b9-c094f7f1a689",
-      "title": "[NORDICS] Blizzard - World of Warcraft Forever",
-      "brand": "Clipping Culture",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 5,
-      "rate_label": "$5.00",
-      "pool": 0,
-      "budget_total": 8000,
-      "budget_left": 5858.1,
-      "creators": 121,
-      "submissions": 576,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1793736876000,
-      "description": "Post clips of World of Warcraft: Forever.\nUse the trailers, gameplay, panels, and video assets in the content folder.\nShow the visuals, the footage highlights, the gameplay, or the world.\nSome files have no spoken language. You can use those too.\nPost on TikTok and YouTube Shorts.\n",
-      "max_payout": 500.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 0.0,
-          "min_payout": 1.0,
-          "max_payout": 500.0
-        },
-        "instagram": {
-          "rate_per_1k": 0.0,
-          "min_payout": 1.0,
-          "max_payout": 500.0
-        }
-      },
-      "best_rate": 0.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 3.563
-    },
     {
       "source": "contentrewards",
       "id": "2cf93185-6bb3-4507-ae54-40c46aac0a33",
@@ -72,8 +21,8 @@
       "pool": 9000.0,
       "budget_total": 9000,
       "budget_left": 9000,
-      "creators": 2,
-      "submissions": 4,
+      "creators": 19,
+      "submissions": 28,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796137115000,
@@ -107,7 +56,8 @@
         "source_links": [
           "https://www.youtube.com/@JasonTheWeenie"
         ],
-        "video_links": []
+        "video_links": [],
+        "drive_links": []
       },
       "score": 3.0
     },
@@ -130,9 +80,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 7500,
-      "budget_left": 7500,
-      "creators": 0,
-      "submissions": 0,
+      "budget_left": 7404.09,
+      "creators": 2,
+      "submissions": 2,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796169666000,
@@ -168,6 +118,7 @@
           "https://www.twitch.tv/videos/2944650569?t=5h34m2s",
           "https://www.twitch.tv/videos/2944718982?t=4h12m9s"
         ],
+        "drive_links": [],
         "min_views": 10000,
         "audience_rule": "50% native English",
         "no_ai_generated": true,
@@ -178,7 +129,7 @@
         ],
         "english_only": true
       },
-      "score": 2.909
+      "score": 2.89
     },
     {
       "source": "contentrewards",
@@ -198,9 +149,9 @@
       "rate_label": "$1.80",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4922.59,
-      "creators": 3,
-      "submissions": 8,
+      "budget_left": 4869.16,
+      "creators": 4,
+      "submissions": 22,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796268271000,
@@ -229,7 +180,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 2.317
+      "score": 2.309
     },
     {
       "source": "contentrewards",
@@ -251,8 +202,8 @@
       "pool": 25000.0,
       "budget_total": 25000,
       "budget_left": 25000,
-      "creators": 1933,
-      "submissions": 12906,
+      "creators": 1934,
+      "submissions": 12913,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794341417000,
@@ -292,7 +243,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 2.048
+      "score": 2.047
     },
     {
       "source": "contentrewards",
@@ -310,9 +261,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 3000,
-      "creators": 0,
-      "submissions": 0,
+      "budget_left": 2950.12,
+      "creators": 1,
+      "submissions": 1,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1796342457000,
@@ -335,59 +286,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.95
-    },
-    {
-      "source": "contentrewards",
-      "id": "88d8a25a-aa32-4bf1-a7c5-9ff413dc4500",
-      "url": "https://contentrewards.com/c/campaigns/88d8a25a-aa32-4bf1-a7c5-9ff413dc4500",
-      "title": "Tungle Launch Campaign",
-      "brand": "Tungle",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "facebook",
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2.5,
-      "rate_label": "$2.50",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 1000,
-      "creators": 0,
-      "submissions": 0,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1795439660000,
-      "description": "Tungle is a new Boggled inspired daily word game that can be played solo, or solved with friends in real time.",
-      "max_payout": 250.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 2.5,
-          "min_payout": 5.0,
-          "max_payout": 250.0
-        },
-        "instagram": {
-          "rate_per_1k": 2.5,
-          "min_payout": 5.0,
-          "max_payout": 250.0
-        }
-      },
-      "best_rate": 2.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.876
+      "score": 1.927
     },
     {
       "source": "contentrewards",
@@ -407,9 +306,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12282.84,
-      "creators": 41,
-      "submissions": 103,
+      "budget_left": 12231.78,
+      "creators": 44,
+      "submissions": 113,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1795384259000,
@@ -438,7 +337,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.716
+      "score": 1.701
     },
     {
       "source": "contentrewards",
@@ -459,9 +358,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4374.47,
+      "budget_left": 4371.77,
       "creators": 16,
-      "submissions": 225,
+      "submissions": 226,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1790894296000,
@@ -510,7 +409,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 8000,
-      "budget_left": 7198.8099999999995,
+      "budget_left": 7193.74,
       "creators": 28,
       "submissions": 35,
       "requires_application": false,
@@ -547,11 +446,11 @@
     },
     {
       "source": "contentrewards",
-      "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
-      "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
-      "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
-      "brand": "Freecash.com",
-      "category": "Entertainment",
+      "id": "f54dd017-cca5-4bf9-abc3-6b69545f814b",
+      "url": "https://contentrewards.com/c/campaigns/f54dd017-cca5-4bf9-abc3-6b69545f814b",
+      "title": "Bucket Golf [Clipping Campaign] [YT Content]",
+      "brand": "ClipHouse",
+      "category": "Sports",
       "type": "cpm",
       "platforms": [
         "instagram",
@@ -559,42 +458,42 @@
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
+      "rate_per_1k": 1.65,
+      "rate_label": "$1.65",
       "pool": 0,
-      "budget_total": 10000,
-      "budget_left": 8436.380000000001,
-      "creators": 119,
-      "submissions": 267,
+      "budget_total": 4250,
+      "budget_left": 3350.87,
+      "creators": 61,
+      "submissions": 237,
       "requires_application": false,
-      "verified": false,
-      "launched_ms": 1796190225000,
-      "description": "We bought an RV, turned into Santa and are driving 5,000+ miles from New York to LA, livestreaming 24/7 until Christmas.\n\nEvery day: 1 surprise gift for a Freecash community member + 1 crazy challenge (tank crushing a car, shark cage dive, cowboy ranch, spicy food challenges and more).",
-      "max_payout": 400.0,
+      "verified": true,
+      "launched_ms": 1795648954000,
+      "description": "Create engaging short-form clips using approved Bucket Golf YouTube content on dedicated fan pages. Showcase gameplay, entertaining moments, and reactions to build brand awareness, drive traffic to the Bucket Golf website, and encourage viewers to follow the official accounts. Earn $1.75 per 1,000 v",
+      "max_payout": 100.0,
       "usable_platforms": [
         "instagram",
         "youtube"
       ],
       "platform_rates": {
         "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 5.0,
-          "max_payout": 400.0
+          "rate_per_1k": 1.65,
+          "min_payout": 1.65,
+          "max_payout": 100.0
         },
         "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 5.0,
-          "max_payout": 400.0
+          "rate_per_1k": 1.65,
+          "min_payout": 1.65,
+          "max_payout": 100.0
         }
       },
-      "best_rate": 2.0,
+      "best_rate": 1.65,
       "rules": {
         "rules_url": null,
         "source_links": [],
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.432
+      "score": 1.371
     },
     {
       "source": "contentrewards",
@@ -612,7 +511,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4321.8099999999995,
+      "budget_left": 4319.48,
       "creators": 8,
       "submissions": 10,
       "requires_application": false,
@@ -710,9 +609,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4989.96,
+      "budget_left": 4988.36,
       "creators": 2,
-      "submissions": 4,
+      "submissions": 5,
       "requires_application": true,
       "verified": true,
       "launched_ms": 1795661424000,
@@ -738,9 +637,61 @@
       "rules": {
         "rules_url": null,
         "source_links": [],
-        "video_links": []
+        "video_links": [],
+        "drive_links": []
       },
       "score": 1.093
+    },
+    {
+      "source": "contentrewards",
+      "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
+      "brand": "Freecash.com",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 10000,
+      "budget_left": 9191.62,
+      "creators": 326,
+      "submissions": 1044,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1796190225000,
+      "description": "We bought an RV, turned into Santa and are driving 5,000+ miles from New York to LA, livestreaming 24/7 until Christmas.\n\nEvery day: 1 surprise gift for a Freecash community member + 1 crazy challenge (tank crushing a car, shark cage dive, cowboy ranch, spicy food challenges and more).",
+      "max_payout": 400.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 5.0,
+          "max_payout": 400.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 5.0,
+          "max_payout": 400.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.958
     },
     {
       "source": "contentrewards",
@@ -760,7 +711,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 1463,
-      "budget_left": 1460.79,
+      "budget_left": 1460.78,
       "creators": 1,
       "submissions": 1,
       "requires_application": false,
@@ -792,50 +743,6 @@
         "drive_links": []
       },
       "score": 0.904
-    },
-    {
-      "source": "contentrewards",
-      "id": "ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
-      "url": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
-      "title": "GTA 6 x Foltyn",
-      "brand": "Clipping Hall of Fame",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 979.2800000000002,
-      "creators": 86,
-      "submissions": 95,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1795655848000,
-      "description": "Clip Foltyn Playing GTA 6 ",
-      "max_payout": 400.0,
-      "usable_platforms": [
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 20.0,
-          "max_payout": 350.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.866
     },
     {
       "source": "contentrewards",
@@ -913,9 +820,9 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1306.9,
-      "creators": 360,
-      "submissions": 3303,
+      "budget_left": 1281.5100000000002,
+      "creators": 366,
+      "submissions": 3437,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1791245014000,
@@ -944,7 +851,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.75
+      "score": 0.736
     },
     {
       "source": "contentrewards",
@@ -964,9 +871,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 10278.94,
-      "creators": 117,
-      "submissions": 989,
+      "budget_left": 10204,
+      "creators": 119,
+      "submissions": 1006,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1790060852000,
@@ -995,18 +902,17 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.719
+      "score": 0.716
     },
     {
       "source": "contentrewards",
-      "id": "3b812086-de29-45e7-9cff-1120b96dd35b",
-      "url": "https://contentrewards.com/c/campaigns/3b812086-de29-45e7-9cff-1120b96dd35b",
-      "title": "Marathon - Bungie",
-      "brand": "Clouted",
+      "id": "ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
+      "url": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
+      "title": "GTA 6 x Foltyn",
+      "brand": "Clipping Hall of Fame",
       "category": "Gaming",
       "type": "cpm",
       "platforms": [
-        "instagram",
         "tiktok",
         "youtube"
       ],
@@ -1014,24 +920,23 @@
       "rate_per_1k": 1.5,
       "rate_label": "$1.50",
       "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 540.01,
-      "creators": 90,
-      "submissions": 183,
+      "budget_total": 5000,
+      "budget_left": 629.8999999999996,
+      "creators": 96,
+      "submissions": 112,
       "requires_application": false,
       "verified": false,
-      "launched_ms": 1796173333000,
-      "description": "Promote Marathon's Symbiosis update launching December 8, highlighting new gameplay features, improvements, and the opportunity to experience the full game for free.\n\nThe goal is to show players what has changed, why Marathon is worth trying, and encourage new and returning players to jump in.\n",
-      "max_payout": 250.0,
+      "launched_ms": 1795655848000,
+      "description": "Clip Foltyn Playing GTA 6 ",
+      "max_payout": 400.0,
       "usable_platforms": [
-        "instagram",
         "youtube"
       ],
       "platform_rates": {
         "youtube": {
           "rate_per_1k": 1.5,
-          "min_payout": 1.5,
-          "max_payout": 250.0
+          "min_payout": 20.0,
+          "max_payout": 350.0
         }
       },
       "best_rate": 1.5,
@@ -1041,7 +946,146 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.636
+      "score": 0.677
+    },
+    {
+      "source": "contentrewards",
+      "id": "bb11120c-865b-4d12-911f-aec4e701767c",
+      "url": "https://contentrewards.com/c/campaigns/bb11120c-865b-4d12-911f-aec4e701767c",
+      "title": "G2G Channel Clipping Campaign",
+      "brand": "G2G Clippers",
+      "category": "Sports",
+      "type": "cpm",
+      "platforms": [
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 681.4200000000001,
+      "creators": 77,
+      "submissions": 542,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1786029023000,
+      "description": "We are looking for experienced, creative video editors to join the G2G Channel team! Help us transform our best live stream moments, highlights, and reactions into engaging, high-performing short clips.\n\nWhat We're Looking For:\n\nProven experience in video editing and clipping stream highlights.\n\nA strong eye for pacing, storytelling, and viral-ready content.\n\nFamiliarity with our content, community, and dynamic live stream style",
+      "max_payout": 15.0,
+      "usable_platforms": [
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 2.5,
+          "max_payout": 15.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.569
+    },
+    {
+      "source": "contentrewards",
+      "id": "de2b2ee3-bb22-453e-ae1a-c07bf89c5ef4",
+      "url": "https://contentrewards.com/c/campaigns/de2b2ee3-bb22-453e-ae1a-c07bf89c5ef4",
+      "title": "GTA 6 x GTA Clipper Tool Campaign",
+      "brand": "GTA Clipper",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 0.7,
+      "rate_label": "$0.70",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 1000,
+      "creators": 15,
+      "submissions": 23,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795378561000,
+      "description": "Make your own short video about GTA Clipper from our footage and get paid $0.70 per 1,000 views. Join our Discord, post on TikTok or YouTube Shorts with gtaclipper.com in the description and submit right after posting.",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 0.7,
+          "min_payout": 3.5,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 0.7,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.5
+    },
+    {
+      "source": "contentrewards",
+      "id": "c8a1a319-b1c9-4196-a6b4-e906df70f531",
+      "url": "https://contentrewards.com/c/campaigns/c8a1a319-b1c9-4196-a6b4-e906df70f531",
+      "title": "AutoFeed GTA 6 Clipping Campaign",
+      "brand": "AutoFeed",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 448.66999999999996,
+      "creators": 4,
+      "submissions": 39,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795886634000,
+      "description": "Create engaging GTA 6 content using gameplay or streamer clips, add our official AutoFeed watermark throughout, and attach the provided product demonstration and branding video at the end. Add the AutoFeed campaign link to your bio and help us reach more users!",
+      "max_payout": 150.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 2.0,
+          "max_payout": 150.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 2.0,
+          "max_payout": 150.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.496
     },
     {
       "source": "contentrewards",
@@ -1061,10 +1105,10 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 2573.31,
-      "creators": 21,
-      "submissions": 50,
-      "requires_application": true,
+      "budget_left": 2325.5299999999997,
+      "creators": 24,
+      "submissions": 63,
+      "requires_application": false,
       "verified": true,
       "launched_ms": 1795897691000,
       "description": "Make short videos about Toy Store, an upcoming Roblox horror game, and get viewers to join its Discord.",
@@ -1089,9 +1133,10 @@
       "rules": {
         "rules_url": null,
         "source_links": [],
-        "video_links": []
+        "video_links": [],
+        "drive_links": []
       },
-      "score": 0.476
+      "score": 0.448
     },
     {
       "source": "contentrewards",
@@ -1111,9 +1156,9 @@
       "rate_label": "⁦$1–$2⁩",
       "pool": 0,
       "budget_total": 2300,
-      "budget_left": 589.6300000000001,
-      "creators": 32,
-      "submissions": 184,
+      "budget_left": 607.0699999999999,
+      "creators": 33,
+      "submissions": 196,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1794514052000,
@@ -1142,7 +1187,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.401
+      "score": 0.405
     },
     {
       "source": "contentrewards",
@@ -1164,8 +1209,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 1935,
-      "submissions": 11068,
+      "creators": 2018,
+      "submissions": 11687,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1202,58 +1247,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.223
-    },
-    {
-      "source": "contentrewards",
-      "id": "954cf1f2-1a69-4f0f-b46c-18a9dfddb219",
-      "url": "https://contentrewards.com/c/campaigns/954cf1f2-1a69-4f0f-b46c-18a9dfddb219",
-      "title": "BrettLiftsXP GTA VI Clipping Campaign- $2 CPM",
-      "brand": "Funnel Clips Community",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "⁦$0.50–$2⁩",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 714.8399999999999,
-      "creators": 65,
-      "submissions": 118,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1792618486000,
-      "description": "Clip Bretts Content from recent streams only! Old clips from old streams will not be accepted. Check Requirement Doc for more details",
-      "max_payout": 100.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 0.5,
-          "min_payout": 1.0,
-          "max_payout": 100.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.5,
-          "min_payout": 1.0,
-          "max_payout": 100.0
-        }
-      },
-      "best_rate": 0.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.201
+      "score": 0.214
     }
   ],
   "india": [],
