@@ -1,0 +1,30 @@
+{
+  "fetched_at": 1796561156.5965695,
+  "platform_rates": {
+    "youtube": {
+      "rate_per_1k": 0.75,
+      "min_payout": 10.0,
+      "max_payout": 100.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 10.0,
+      "max_payout": 100.0
+    },
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 10.0,
+      "max_payout": 100.0
+    },
+    "x": {
+      "rate_per_1k": 0.5,
+      "min_payout": 2.5,
+      "max_payout": 20.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "text": "Clip Boethiah's BONELAB videos!"
+}

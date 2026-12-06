@@ -1,66 +1,6 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "us": [
-    {
-      "source": "contentrewards",
-      "id": "2cf93185-6bb3-4507-ae54-40c46aac0a33",
-      "url": "https://contentrewards.com/c/campaigns/2cf93185-6bb3-4507-ae54-40c46aac0a33",
-      "title": "$9,000 Jason Pool Campaign",
-      "brand": "Reach",
-      "category": "Entertainment",
-      "type": "pool",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 0,
-      "rate_label": "",
-      "pool": 9000.0,
-      "budget_total": 9000,
-      "budget_left": 9000,
-      "creators": 19,
-      "submissions": 28,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796137115000,
-      "description": "Get paid to clip JasonTheWeen's content!\n\nhttps://www.youtube.com/@JasonTheWeenie\ntwitch.tv/jasontheween\ntiktok.com/@jasontheween\ninstagram.com/jasontheween",
-      "max_payout": 0.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 0.0,
-          "min_payout": 0.0,
-          "max_payout": 0.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.0,
-          "min_payout": 0.0,
-          "max_payout": 0.0
-        },
-        "x": {
-          "rate_per_1k": 0.0,
-          "min_payout": 0.0,
-          "max_payout": 0.0
-        }
-      },
-      "best_rate": 0.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [
-          "https://www.youtube.com/@JasonTheWeenie"
-        ],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 3.0
-    },
     {
       "source": "contentrewards",
       "id": "71fd4b6c-f7d6-457f-a18d-843e3f8cc620",
@@ -80,7 +20,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 7500,
-      "budget_left": 7404.09,
+      "budget_left": 7402.34,
       "creators": 2,
       "submissions": 2,
       "requires_application": false,
@@ -133,6 +73,66 @@
     },
     {
       "source": "contentrewards",
+      "id": "2cf93185-6bb3-4507-ae54-40c46aac0a33",
+      "url": "https://contentrewards.com/c/campaigns/2cf93185-6bb3-4507-ae54-40c46aac0a33",
+      "title": "$9,000 Jason Pool Campaign",
+      "brand": "Reach",
+      "category": "Entertainment",
+      "type": "pool",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 0,
+      "rate_label": "",
+      "pool": 9000.0,
+      "budget_total": 9000,
+      "budget_left": 9000,
+      "creators": 358,
+      "submissions": 1007,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796137115000,
+      "description": "Get paid to clip JasonTheWeen's content!\n\nhttps://www.youtube.com/@JasonTheWeenie\ntwitch.tv/jasontheween\ntiktok.com/@jasontheween\ninstagram.com/jasontheween",
+      "max_payout": 0.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        },
+        "x": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        }
+      },
+      "best_rate": 0.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [
+          "https://www.youtube.com/@JasonTheWeenie"
+        ],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 2.381
+    },
+    {
+      "source": "contentrewards",
       "id": "d53f84bb-44b2-4f34-97ae-cb8e58dc2bfe",
       "url": "https://contentrewards.com/c/campaigns/d53f84bb-44b2-4f34-97ae-cb8e58dc2bfe",
       "title": "Marathon Symbiosis Game Clipping",
@@ -149,9 +149,9 @@
       "rate_label": "$1.80",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4869.16,
-      "creators": 4,
-      "submissions": 22,
+      "budget_left": 4695.79,
+      "creators": 5,
+      "submissions": 39,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796268271000,
@@ -180,7 +180,58 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 2.309
+      "score": 2.302
+    },
+    {
+      "source": "contentrewards",
+      "id": "e2b071b6-96a0-4fa8-8f9a-23df436d9016",
+      "url": "https://contentrewards.com/c/campaigns/e2b071b6-96a0-4fa8-8f9a-23df436d9016",
+      "title": "Marathon: Symbiosis [Phase 1 · Pre-launch]",
+      "brand": "Acrune",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 2500,
+      "budget_left": 2445.95,
+      "creators": 8,
+      "submissions": 14,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796404272000,
+      "description": "Clip official Marathon footage from Bungie's Symbiosis update into your own short videos and earn $2 per 1,000 views. Footage and approved music are linked below. Read the rules before you post.",
+      "max_payout": 350.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 350.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 350.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 2.287
     },
     {
       "source": "contentrewards",
@@ -202,8 +253,8 @@
       "pool": 25000.0,
       "budget_total": 25000,
       "budget_left": 25000,
-      "creators": 1934,
-      "submissions": 12913,
+      "creators": 1956,
+      "submissions": 13081,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794341417000,
@@ -243,7 +294,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 2.047
+      "score": 2.024
     },
     {
       "source": "contentrewards",
@@ -261,9 +312,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 2950.12,
-      "creators": 1,
-      "submissions": 1,
+      "budget_left": 2851.94,
+      "creators": 3,
+      "submissions": 3,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1796342457000,
@@ -286,7 +337,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.927
+      "score": 1.882
     },
     {
       "source": "contentrewards",
@@ -306,11 +357,11 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12231.78,
-      "creators": 44,
-      "submissions": 113,
+      "budget_left": 12148.95,
+      "creators": 46,
+      "submissions": 129,
       "requires_application": false,
-      "verified": false,
+      "verified": true,
       "launched_ms": 1795384259000,
       "description": "Ride the GTA 6 Lucia hype. Make short videos about Lucia and show people they can create their own AI girl like her on creatorinseconds.com. 5 proven formats, AI Lucia clips and end card provided. TikTok + IG Reels, $1.50 per 1K views, up to $200 per post. Read the Notion before posting.",
       "max_payout": 200.0,
@@ -337,7 +388,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.701
+      "score": 1.691
     },
     {
       "source": "contentrewards",
@@ -358,7 +409,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4371.77,
+      "budget_left": 4371.6900000000005,
       "creators": 16,
       "submissions": 226,
       "requires_application": false,
@@ -409,7 +460,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 8000,
-      "budget_left": 7193.74,
+      "budget_left": 7191.48,
       "creators": 28,
       "submissions": 35,
       "requires_application": false,
@@ -462,9 +513,9 @@
       "rate_label": "$1.65",
       "pool": 0,
       "budget_total": 4250,
-      "budget_left": 3350.87,
-      "creators": 61,
-      "submissions": 237,
+      "budget_left": 3247.39,
+      "creators": 66,
+      "submissions": 274,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795648954000,
@@ -493,7 +544,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.371
+      "score": 1.352
     },
     {
       "source": "contentrewards",
@@ -511,7 +562,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4319.48,
+      "budget_left": 4316.89,
       "creators": 8,
       "submissions": 10,
       "requires_application": false,
@@ -593,105 +644,47 @@
     },
     {
       "source": "contentrewards",
-      "id": "bec622f6-681c-4243-a60d-d3463c7c746d",
-      "url": "https://contentrewards.com/c/campaigns/bec622f6-681c-4243-a60d-d3463c7c746d",
-      "title": "Gameful",
-      "brand": "BloxClips",
-      "category": "Roblox",
+      "id": "0d341d7d-e390-4807-9149-9b5294dff3e6",
+      "url": "https://contentrewards.com/c/campaigns/0d341d7d-e390-4807-9149-9b5294dff3e6",
+      "title": "UnGodly Mobile RPG | Boss Fights & Clutch Plays",
+      "brand": "Neuvant",
+      "category": "Gaming",
       "type": "cpm",
       "platforms": [
-        "instagram",
         "tiktok",
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
+      "rate_per_1k": 1.75,
+      "rate_label": "$1.75",
       "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 4988.36,
-      "creators": 2,
-      "submissions": 5,
+      "budget_total": 2000,
+      "budget_left": 1420.24,
+      "creators": 169,
+      "submissions": 922,
       "requires_application": true,
-      "verified": true,
-      "launched_ms": 1795661424000,
-      "description": "Make your own videos about Roblox trading, item values and the community around your game, show Gameful in them, and get your viewers to use gameful.com.",
-      "max_payout": 200.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 200.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 200.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.093
-    },
-    {
-      "source": "contentrewards",
-      "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
-      "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
-      "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
-      "brand": "Freecash.com",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 10000,
-      "budget_left": 9191.62,
-      "creators": 326,
-      "submissions": 1044,
-      "requires_application": false,
       "verified": false,
-      "launched_ms": 1796190225000,
-      "description": "We bought an RV, turned into Santa and are driving 5,000+ miles from New York to LA, livestreaming 24/7 until Christmas.\n\nEvery day: 1 surprise gift for a Freecash community member + 1 crazy challenge (tank crushing a car, shark cage dive, cowboy ranch, spicy food challenges and more).",
-      "max_payout": 400.0,
+      "launched_ms": 1795023396000,
+      "description": "UnGodly just launched worldwide. From the creator of Star Wars: Galaxy of Heroes comes a dark fantasy RPG where one hero swap can turn a boss fight. Clip the moment worth replaying. Earn up to $175 per clip, with a chance at a $500 bonus for passing 1M eligible views.",
+      "max_payout": 175.0,
       "usable_platforms": [
-        "instagram",
         "youtube"
       ],
       "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 5.0,
-          "max_payout": 400.0
-        },
         "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 5.0,
-          "max_payout": 400.0
+          "rate_per_1k": 1.75,
+          "min_payout": 1.75,
+          "max_payout": 175.0
         }
       },
-      "best_rate": 2.0,
+      "best_rate": 1.75,
       "rules": {
         "rules_url": null,
         "source_links": [],
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.958
+      "score": 1.001
     },
     {
       "source": "contentrewards",
@@ -746,11 +739,11 @@
     },
     {
       "source": "contentrewards",
-      "id": "d8f10d9f-5207-4268-8069-b6da45a23b67",
-      "url": "https://contentrewards.com/c/campaigns/d8f10d9f-5207-4268-8069-b6da45a23b67",
-      "title": "Irubyana Twitch Clips",
-      "brand": "Irubyanaclips",
-      "category": "Entertainment",
+      "id": "205b530d-27cb-4efb-96c4-9f694283b9b1",
+      "url": "https://contentrewards.com/c/campaigns/205b530d-27cb-4efb-96c4-9f694283b9b1",
+      "title": "Boethiah $1,000 Clipping Campaign",
+      "brand": "Bloxi Studios",
+      "category": "Gaming",
       "type": "cpm",
       "platforms": [
         "instagram",
@@ -760,37 +753,37 @@
       ],
       "currency": "USD",
       "rate_per_1k": 1,
-      "rate_label": "$1",
+      "rate_label": "⁦$0.50–$1⁩",
       "pool": 0,
-      "budget_total": 2000,
-      "budget_left": 1914.58,
-      "creators": 17,
-      "submissions": 71,
+      "budget_total": 1000,
+      "budget_left": 1000,
+      "creators": 10,
+      "submissions": 50,
       "requires_application": false,
       "verified": false,
-      "launched_ms": 1788310205000,
-      "description": "Clip my twitch streams and post on tiktok and instagram reels make short and high energy clips 15-60 second clips make sure to tag @Irubyana and have hastags like irubyana,  twitch, Twitch livestream,  all the vods are availble on twitch @Irubyana",
-      "max_payout": 60.0,
+      "launched_ms": 1796421640000,
+      "description": "Clip Boethiah's BONELAB videos!",
+      "max_payout": 100.0,
       "usable_platforms": [
         "instagram",
         "x",
         "youtube"
       ],
       "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 0.75,
+          "min_payout": 10.0,
+          "max_payout": 100.0
+        },
         "instagram": {
           "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 60.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 60.0
+          "min_payout": 10.0,
+          "max_payout": 100.0
         },
         "x": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 60.0
+          "rate_per_1k": 0.5,
+          "min_payout": 2.5,
+          "max_payout": 20.0
         }
       },
       "best_rate": 1.0,
@@ -800,7 +793,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.756
+      "score": 0.726
     },
     {
       "source": "contentrewards",
@@ -820,9 +813,9 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1281.5100000000002,
-      "creators": 366,
-      "submissions": 3437,
+      "budget_left": 1212.13,
+      "creators": 367,
+      "submissions": 3527,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1791245014000,
@@ -851,7 +844,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.736
+      "score": 0.715
     },
     {
       "source": "contentrewards",
@@ -871,9 +864,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 10204,
-      "creators": 119,
-      "submissions": 1006,
+      "budget_left": 10037.46,
+      "creators": 122,
+      "submissions": 1028,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1790060852000,
@@ -902,17 +895,136 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.716
+      "score": 0.711
     },
     {
       "source": "contentrewards",
-      "id": "ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
-      "url": "https://contentrewards.com/c/campaigns/ec9a0d02-4ff0-4d0d-a85f-9b5bcf699388",
-      "title": "GTA 6 x Foltyn",
-      "brand": "Clipping Hall of Fame",
-      "category": "Gaming",
+      "id": "ac7c919a-7b12-414f-b770-16a4912516ce",
+      "url": "https://contentrewards.com/c/campaigns/ac7c919a-7b12-414f-b770-16a4912516ce",
+      "title": "Fantasy Blacksmith Simulator",
+      "brand": "BloxClips",
+      "category": "Roblox",
       "type": "cpm",
       "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 2000,
+      "budget_left": 1767.59,
+      "creators": 75,
+      "submissions": 107,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796364227000,
+      "description": "Make content for Fantasy Blacksmith Simulator.\nShow forging and enchanting weapons, leveling up your armor and stealing loot from your friends",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 2.0,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.675
+    },
+    {
+      "source": "contentrewards",
+      "id": "938147e3-328b-4700-b53c-a2b327556c0b",
+      "url": "https://contentrewards.com/c/campaigns/938147e3-328b-4700-b53c-a2b327556c0b",
+      "title": "$10,000 TapCaps Clipping Campaign",
+      "brand": "Reach",
+      "category": "Personal Brand",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 0.7,
+      "rate_label": "$0.70",
+      "pool": 0,
+      "budget_total": 10000,
+      "budget_left": 9083.64,
+      "creators": 3,
+      "submissions": 24,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796155146000,
+      "description": "Content may be sourced from any video, stream, or clip featuring the TapCaps × Fortnite drop on 12.3.26, as well as from any streamer participating in the TapCaps Fortnite Tournament.\n\nRules & Requirements: https://reachclipping.com/TapCaps",
+      "max_payout": 500.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.7,
+          "min_payout": 7.0,
+          "max_payout": 500.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.7,
+          "min_payout": 7.0,
+          "max_payout": 500.0
+        },
+        "x": {
+          "rate_per_1k": 0.7,
+          "min_payout": 7.0,
+          "max_payout": 500.0
+        }
+      },
+      "best_rate": 0.7,
+      "rules": {
+        "rules_url": "https://reachclipping.com/TapCaps",
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [
+          "https://drive.google.com/file/d/1XRwTqJR56CmHCY8Bq8htgJhw2E1QhWqB/view?usp=sharing"
+        ],
+        "min_views": 10000,
+        "audience_rule": "50% native English",
+        "no_ai_generated": true,
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#TapCaps"
+        ]
+      },
+      "score": 0.63
+    },
+    {
+      "source": "contentrewards",
+      "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
+      "brand": "Freecash.com",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
         "tiktok",
         "youtube"
       ],
@@ -920,23 +1032,29 @@
       "rate_per_1k": 1.5,
       "rate_label": "$1.50",
       "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 629.8999999999996,
-      "creators": 96,
-      "submissions": 112,
+      "budget_total": 10000,
+      "budget_left": 8731.54,
+      "creators": 421,
+      "submissions": 1482,
       "requires_application": false,
       "verified": false,
-      "launched_ms": 1795655848000,
-      "description": "Clip Foltyn Playing GTA 6 ",
+      "launched_ms": 1796190225000,
+      "description": "We bought an RV, turned into Santa and are driving 5,000+ miles from New York to LA, livestreaming 24/7 until Christmas.\n\nEvery day: 1 surprise gift for a Freecash community member + 1 crazy challenge (tank crushing a car, shark cage dive, cowboy ranch, spicy food challenges and more).",
       "max_payout": 400.0,
       "usable_platforms": [
+        "instagram",
         "youtube"
       ],
       "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 5.0,
+          "max_payout": 400.0
+        },
         "youtube": {
           "rate_per_1k": 1.5,
-          "min_payout": 20.0,
-          "max_payout": 350.0
+          "min_payout": 5.0,
+          "max_payout": 400.0
         }
       },
       "best_rate": 1.5,
@@ -946,7 +1064,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.677
+      "score": 0.624
     },
     {
       "source": "contentrewards",
@@ -965,7 +1083,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 681.4200000000001,
+      "budget_left": 680.5899999999999,
       "creators": 77,
       "submissions": 542,
       "requires_application": false,
@@ -994,50 +1112,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "de2b2ee3-bb22-453e-ae1a-c07bf89c5ef4",
-      "url": "https://contentrewards.com/c/campaigns/de2b2ee3-bb22-453e-ae1a-c07bf89c5ef4",
-      "title": "GTA 6 x GTA Clipper Tool Campaign",
-      "brand": "GTA Clipper",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 0.7,
-      "rate_label": "$0.70",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 1000,
-      "creators": 15,
-      "submissions": 23,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1795378561000,
-      "description": "Make your own short video about GTA Clipper from our footage and get paid $0.70 per 1,000 views. Join our Discord, post on TikTok or YouTube Shorts with gtaclipper.com in the description and submit right after posting.",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 0.7,
-          "min_payout": 3.5,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 0.7,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.5
-    },
-    {
-      "source": "contentrewards",
       "id": "c8a1a319-b1c9-4196-a6b4-e906df70f531",
       "url": "https://contentrewards.com/c/campaigns/c8a1a319-b1c9-4196-a6b4-e906df70f531",
       "title": "AutoFeed GTA 6 Clipping Campaign",
@@ -1054,7 +1128,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 448.66999999999996,
+      "budget_left": 448.59000000000003,
       "creators": 4,
       "submissions": 39,
       "requires_application": false,
@@ -1069,12 +1143,12 @@
       "platform_rates": {
         "instagram": {
           "rate_per_1k": 1.0,
-          "min_payout": 2.0,
+          "min_payout": 10.0,
           "max_payout": 150.0
         },
         "youtube": {
           "rate_per_1k": 1.0,
-          "min_payout": 2.0,
+          "min_payout": 10.0,
           "max_payout": 150.0
         }
       },
@@ -1105,9 +1179,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 2325.5299999999997,
-      "creators": 24,
-      "submissions": 63,
+      "budget_left": 2195.19,
+      "creators": 37,
+      "submissions": 76,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795897691000,
@@ -1136,58 +1210,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.448
-    },
-    {
-      "source": "contentrewards",
-      "id": "fe4d1c34-4ed5-4895-9995-0d63bb5cb5a8",
-      "url": "https://contentrewards.com/c/campaigns/fe4d1c34-4ed5-4895-9995-0d63bb5cb5a8",
-      "title": "Ikee Motola Clipping | $2,300 budget | $2 CPM",
-      "brand": "The Launch Company",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "⁦$1–$2⁩",
-      "pool": 0,
-      "budget_total": 2300,
-      "budget_left": 607.0699999999999,
-      "creators": 33,
-      "submissions": 196,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1794514052000,
-      "description": "Ikee Motola (@notikee) is a streamer and digital creator with 365K+ followers across platforms, known for entertaining content, lifestyle, and fragrance brand. With his own fragrance brand and a growing online presence, he's launching a clipping campaign to expand his reach and connect with a wide",
-      "max_payout": 50.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 2.0,
-          "max_payout": 50.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 3.0,
-          "max_payout": 50.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.405
+      "score": 0.419
     },
     {
       "source": "contentrewards",
@@ -1209,8 +1232,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 2018,
-      "submissions": 11687,
+      "creators": 2165,
+      "submissions": 12944,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1247,7 +1270,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.214
+      "score": 0.2
     }
   ],
   "india": [],
