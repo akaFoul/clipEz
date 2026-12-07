@@ -1,0 +1,25 @@
+{
+  "fetched_at": 1796653710.6294022,
+  "platform_rates": {
+    "youtube": {
+      "rate_per_1k": 0.5,
+      "min_payout": 0.5,
+      "max_payout": 150.0
+    },
+    "tiktok": {
+      "rate_per_1k": 0.5,
+      "min_payout": 0.5,
+      "max_payout": 150.0
+    },
+    "instagram": {
+      "rate_per_1k": 0.5,
+      "min_payout": 0.5,
+      "max_payout": 150.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "text": "Dopeboyoli creates high-energy self-improvement content centered around fitness, confidence, and discipline. Through transformation videos, vlogs, pranks, gym advice, and entertaining interactions, he motivates viewers to invest in themselves and become the best version of who they can be."
+}
