@@ -65,6 +65,17 @@ when the rules change.
 Clips end 0.5–1 s after the payoff. The direction box in the workflow
 takes your own instructions for a run ("only the boss fight", "skip 1:00:00-1:30:00").
 
+**Moments mode** (the workflow's default) makes no clips. It sends the stream's 15 strongest moments
+to Telegram:
+- a link that opens about 25 s before each peak;
+- which signals fired there;
+- what was said;
+- a chart with the moments numbered.
+
+Watch the ones that look good, then run **Recut clip** with the VOD link, your own start and end, and
+a title. Nothing is marked as clipped, so the VOD can still be clipped later.
+`python -m clipper run --url <vod> --moments 15`.
+
 Locally: `pip install -r requirements-clipper.txt`, then
 `python -m clipper run --campaign <id> --clips 2 --max-minutes 15 --no-send`.
 

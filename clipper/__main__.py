@@ -233,7 +233,7 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
 
     # Peaks over the whole VOD, then only those in the allowed seconds (best 25 of them).
     peaks = signals.peaks(loud, chat, replay=replay, clips=clip_curve, audience_weight=weight, motion=motion, top=400)
-    peaks = sorted([p for p in peaks if allowed[p["t"]]], key=lambda p: -p["score"])[:25]
+    peaks = sorted([p for p in peaks if allowed[p["t"]]], key=lambda p: -p["score"])[:max(25, cfg.get("moments") or 0)]
     peaks.sort(key=lambda p: p["t"])
     st = aud.get("streamer")
     log(f"signals: {len(loud)} s audio, chat: {'live recording' if aud.get('chat') is not None and chat is aud.get('chat') else len(msgs)}, "
@@ -241,6 +241,10 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
         f"motion: {'yes' if motion is not None else 'no'}, {len(peaks)} peaks, "
         f"{sum(1 for p in peaks if p['agree'] >= 2)} with 2+ signals agreeing"
         + (f"; streamer {st['login']} {st['tier']} ({st['followers']:,} followers)" if st else ""))
+
+    if cfg.get("moments"):  # review mode: the list of moments, no picking or clips
+        return send_moments(vod, vod_url, camp, peaks, segs, cfg, send,
+                            signals.curves(loud, chat, replay, clip_curve, motion)), "moments list"
 
     age_h = (time.time() - vod["timestamp"]) / 3600 if vod.get("timestamp") else None
     listed = bool(camp) and any(x in (camp.get("vod_source") or "") for x in ("listed VODs", "Drive files"))
@@ -394,6 +398,70 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     save_json(day / f"{vod['id']}.json", results)
     log(f"done in {int(time.time() - t0)} s")
     return results, how
+
+
+MOMENT_BEFORE, MOMENT_AFTER = 25, 10  # what to watch around a peak: build-up before, reaction after
+SIGNAL_NAMES = (("loud_z", "loud"), ("chat_z", "chat"), ("clips_z", "viewer clips"),
+                ("replay_z", "rewatched"), ("motion_z", "motion"))
+
+
+def at_time(url: str, t: float) -> str:
+    """The VOD link opening at second t (Twitch ?t=1h2m3s, YouTube t=123); the plain link elsewhere."""
+    u, t = source.clean_url(url), max(int(t), 0)
+    if "twitch.tv" in u:
+        return f"{u}{'&' if '?' in u else '?'}t={t // 3600}h{t % 3600 // 60}m{t % 60}s"
+    if "youtube.com" in u or "youtu.be" in u:
+        return f"{u}{'&' if '?' in u else '?'}t={t}"
+    return u
+
+
+def send_moments(vod: dict, vod_url: str, camp: dict | None, peaks: list[dict], segs: list[dict],
+                 cfg: dict, send: bool, curves: dict) -> list[dict]:
+    """Review mode: the stream's strongest moments as timestamps with what was said, for you to watch
+    and clip yourself with Recut. Nothing is rendered or marked as clipped."""
+    top = sorted(peaks, key=lambda p: -p["score"])[:cfg["moments"]]
+    best = {p["t"] for p in top[:5]}
+    moments = []
+    for p in sorted(top, key=lambda p: p["t"]):
+        a, b = max(p["t"] - MOMENT_BEFORE, 0), p["t"] + MOMENT_AFTER
+        said = " ".join(s["text"] for s in segs if s["end"] > a and s["start"] < b)
+        fired = [name for key, name in SIGNAL_NAMES if (p.get(key) or 0) >= signals.AGREE_Z]
+        moments.append({"start": float(a), "end": float(b), "peak": p["t"], "score": p["score"],
+                        "signals": fired, "said": said, "link": at_time(vod_url, a), "best": p["t"] in best})
+    day = OUT / dt.date.today().isoformat()
+    day.mkdir(parents=True, exist_ok=True)
+    save_json(day / f"{vod['id']}_moments.json", moments)
+    for i, m in enumerate(moments, 1):
+        log(f"moment {i}: {hms(m['start'])}-{hms(m['end'])} score {m['score']} [{', '.join(m['signals'])}] "
+            f"{m['said'][:120]!r}")
+    env = load_env()
+    if not (send and env.get("TELEGRAM_BOT_TOKEN") and env.get("TELEGRAM_CHAT_ID")):
+        return moments
+    tok, chat_id = env["TELEGRAM_BOT_TOKEN"], env["TELEGRAM_CHAT_ID"]
+    e = telegram.esc
+    head = (f"🔎 <b>{len(moments)} moments to review</b>: {e(vod['title'])} ({e(vod['uploader'])})\n"
+            + (f"Campaign: {e(camp['title'])}\n" if camp else "")
+            + f"VOD: {e(source.clean_url(vod_url))}\n"
+            "Each link opens ~25 s before the peak. ⭐ = 5 strongest. To clip one, run "
+            "<b>Recut clip</b> with this VOD link, your start/end and a title.")
+    lines = [head]
+    for i, m in enumerate(moments, 1):
+        said = m["said"][:220] + ("…" if len(m["said"]) > 220 else "")
+        lines.append(f"\n{'⭐ ' if m['best'] else ''}<b>#{i}</b> <a href=\"{e(m['link'])}\">{hms(m['start'])}</a>"
+                     f" (peak {hms(m['peak'])}) · score {m['score']}"
+                     + (f" · {', '.join(m['signals'])}" if m["signals"] else "")
+                     + (f"\n<i>“{e(said)}”</i>" if said else ""))
+    telegram.send(tok, chat_id, "\n".join(lines))
+    if cfg["chart"]:
+        try:
+            png = chart.draw(curves, moments, f"{vod['title']} ({vod['uploader']}): moments to review",
+                             day / f"{vod['id']}_moments.png")
+            if png:
+                telegram.send_photo(tok, chat_id, png, "📈 Shaded #N = moment N in the list. Grey loudness, "
+                                    "blue chat, orange viewer clips, purple most-replayed, green motion.")
+        except Exception as ex:  # the chart is a bonus
+            log(f"chart failed: {ex}")
+    return moments
 
 
 class NotGameplay(RuntimeError):
@@ -755,6 +823,8 @@ def main() -> int:
     r.add_argument("--direction", default="", help='your instructions for this run, e.g. "only the boss '
                    'fight" or "skip 1:00:00-1:30:00"; they outrank the default rules')
     r.add_argument("--no-swear-mask", action="store_true", help="show swear words in the subtitles")
+    r.add_argument("--moments", type=int, default=0, help="review mode: send the N strongest moments as "
+                   "timestamps (no clips); clip the ones you like with recut")
     rc = sub.add_parser("recut", help="re-render one clip with your own times, title and spelling fixes")
     rc.add_argument("--url", required=True, help="VOD link")
     rc.add_argument("--start", required=True, help="start in the VOD: seconds or h:mm:ss")
@@ -774,6 +844,8 @@ def main() -> int:
         cfg["sub_style"] = a.style
     if getattr(a, "direction", ""):
         cfg["direction"] = a.direction
+    if getattr(a, "moments", 0):
+        cfg["moments"] = a.moments
     if getattr(a, "no_swear_mask", False):
         cfg["mask_swears"] = False
     if a.cmd == "recut":
@@ -882,16 +954,16 @@ def main() -> int:
         if not a.no_send and env.get("TELEGRAM_BOT_TOKEN") and env.get("TELEGRAM_CHAT_ID"):
             if not results:
                 telegram.send(env["TELEGRAM_BOT_TOKEN"], env["TELEGRAM_CHAT_ID"],
-                              f"🤷 No clips this run (checked {len(tried)} VOD(s)): "
+                              f"🤷 Nothing this run (checked {len(tried)} VOD(s)): "
                               f"{telegram.esc('; '.join(reasons))[:700]}. Used-up VODs are skipped next time.")
             elif len(tried) > 1:
                 camps = len({r.get("campaign") for r in results})
                 maybes = sum(1 for r in results if r.get("maybe"))
                 telegram.send(env["TELEGRAM_BOT_TOKEN"], env["TELEGRAM_CHAT_ID"],
-                              f"✅ Run finished: {len(results)} clip(s) from {camps} campaign(s)"
+                              f"✅ Run finished: {len(results)} {'moment' if cfg.get('moments') else 'clip'}(s) from {camps} campaign(s)"
                               + (f", {maybes} marked 🤔 maybe" if maybes else "")
                               + f". Checked {len(tried)} VOD(s).")
-        print(json.dumps([{k: r[k] for k in ("file", "start", "end", "hook", "layout", "size_mb", "how")}
+        print(json.dumps([{k: r.get(k) for k in ("file", "start", "end", "hook", "said", "link", "size_mb")}
                           for r in results], indent=2, ensure_ascii=False))
         # "Nothing worth posting" is a normal outcome, not a failed run.
         return 0 if (results or tried or reasons) else 1

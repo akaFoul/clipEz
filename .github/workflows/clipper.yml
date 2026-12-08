@@ -8,6 +8,11 @@ on:
         type: choice
         options: [cloud, home]
         default: cloud
+      mode:
+        description: "moments = a list of the stream's strongest timestamps to review yourself (then use Recut clip); clips = finished clips"
+        type: choice
+        options: [moments, clips]
+        default: moments
       campaign:
         description: "Content Rewards campaign id (empty = top campaigns from today's report)"
         required: false
@@ -18,7 +23,7 @@ on:
         description: "Creator name(s) to mention (only needed with a link and no campaign)"
         required: false
       clips:
-        description: "Clips per campaign"
+        description: "Clips per campaign (clips mode only; moments mode lists 15 per VOD)"
         default: "3"
       campaigns:
         description: "How many campaigns per run (auto mode)"
@@ -112,8 +117,10 @@ jobs:
           IN_CAMPAIGNS: ${{ inputs.campaigns }}
           IN_STYLE: ${{ inputs.style }}
           IN_DIRECTION: ${{ inputs.direction }}
+          IN_MODE: ${{ inputs.mode }}
         run: |
           ARGS=()
+          if [ "$IN_MODE" = "moments" ]; then ARGS+=(--moments 15); fi
           [ -n "$IN_DIRECTION" ] && ARGS+=(--direction "$IN_DIRECTION")
           [ -n "$IN_URL" ] && ARGS+=(--url "$IN_URL")
           [ -n "$IN_CREATOR" ] && ARGS+=(--creator "$IN_CREATOR")
