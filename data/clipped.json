@@ -199,7 +199,9 @@
   },
   "https://www.youtube.com/watch?v=91c96JtcIFg": {
     "title": "",
-    "clips": []
+    "clips": [],
+    "exhausted": true,
+    "note": "https://www.youtube.com/watch?v=91c96JtcIFg failed: [WinError 32] The process cannot access the file because it is being used by another process: 'D:\\\\Per Pro\\\\actions-runner\\\\_work\\\\clipEz\\\\clipEz\\\\w"
   },
   "https://www.twitch.tv/videos/2934045907": {
     "title": "",
@@ -261,5 +263,17 @@
     "title": "SCARY GAMES",
     "clips": [],
     "exhausted": true
+  },
+  "https://www.youtube.com/watch?v=35S7CRl1y4U": {
+    "title": "",
+    "clips": [],
+    "exhausted": true,
+    "note": "https://www.youtube.com/watch?v=35S7CRl1y4U failed: [WinError 32] The process cannot access the file because it is being used by another process: 'D:\\\\Per Pro\\\\actions-runner\\\\_work\\\\clipEz\\\\clipEz\\\\w"
+  },
+  "https://www.youtube.com/watch?v=FWJVFJXMqPU": {
+    "title": "",
+    "clips": [],
+    "exhausted": true,
+    "note": "https://www.youtube.com/watch?v=FWJVFJXMqPU failed: [WinError 32] The process cannot access the file because it is being used by another process: 'D:\\\\Per Pro\\\\actions-runner\\\\_work\\\\clipEz\\\\clipEz\\\\w"
   }
 }
