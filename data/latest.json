@@ -20,7 +20,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 7500,
-      "budget_left": 6825.1900000000005,
+      "budget_left": 6822.71,
       "creators": 9,
       "submissions": 11,
       "requires_application": false,
@@ -152,7 +152,7 @@
       "budget_total": 25000,
       "budget_left": 25000,
       "creators": 2054,
-      "submissions": 13925,
+      "submissions": 13926,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794341417000,
@@ -196,57 +196,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "e2b071b6-96a0-4fa8-8f9a-23df436d9016",
-      "url": "https://contentrewards.com/c/campaigns/e2b071b6-96a0-4fa8-8f9a-23df436d9016",
-      "title": "Marathon: Symbiosis [Phase 2 · Open Play Week]",
-      "brand": "Acrune",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 2500,
-      "budget_left": 2045.32,
-      "creators": 38,
-      "submissions": 109,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796404272000,
-      "description": "Bungie's Marathon Symbiosis update is live and the game is free Dec 8-15 on Steam, PlayStation and Xbox (Open Play Week). Clip the approved creator library and official gameplay. #BungiePartner in every caption, never #ad. Full rules below.",
-      "max_payout": 350.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 350.0
-        },
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 350.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.905
-    },
-    {
-      "source": "contentrewards",
       "id": "749b47da-47bb-4122-8bb3-1b4a60d8f0d5",
       "url": "https://contentrewards.com/c/campaigns/749b47da-47bb-4122-8bb3-1b4a60d8f0d5",
       "title": "Turning GTA Characters Into Cash",
@@ -263,9 +212,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12600,
-      "budget_left": 12145.92,
-      "creators": 46,
-      "submissions": 144,
+      "budget_left": 12138.91,
+      "creators": 47,
+      "submissions": 146,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795384259000,
@@ -294,7 +243,58 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.691
+      "score": 1.686
+    },
+    {
+      "source": "contentrewards",
+      "id": "e2b071b6-96a0-4fa8-8f9a-23df436d9016",
+      "url": "https://contentrewards.com/c/campaigns/e2b071b6-96a0-4fa8-8f9a-23df436d9016",
+      "title": "Marathon: Symbiosis [Phase 2 · Open Play Week]",
+      "brand": "Acrune",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 2500,
+      "budget_left": 1753.5700000000002,
+      "creators": 54,
+      "submissions": 162,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796404272000,
+      "description": "Bungie's Marathon Symbiosis update is live and the game is free Dec 8-15 on Steam, PlayStation and Xbox (Open Play Week). Clip the approved creator library and official gameplay. #BungiePartner in every caption, never #ad. Full rules below.",
+      "max_payout": 350.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 350.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 350.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 1.685
     },
     {
       "source": "contentrewards",
@@ -312,9 +312,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 2360.5,
+      "budget_left": 2310.17,
       "creators": 12,
-      "submissions": 13,
+      "submissions": 14,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1796342457000,
@@ -337,7 +337,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.663
+      "score": 1.645
     },
     {
       "source": "contentrewards",
@@ -533,7 +533,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 15000,
-      "budget_left": 14224.34,
+      "budget_left": 14205.22,
       "creators": 4,
       "submissions": 6,
       "requires_application": false,
@@ -638,57 +638,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "f54dd017-cca5-4bf9-abc3-6b69545f814b",
-      "url": "https://contentrewards.com/c/campaigns/f54dd017-cca5-4bf9-abc3-6b69545f814b",
-      "title": "Bucket Golf [Clipping Campaign] [YT Content]",
-      "brand": "ClipHouse",
-      "category": "Sports",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.65,
-      "rate_label": "$1.65",
-      "pool": 0,
-      "budget_total": 4250,
-      "budget_left": 2938.02,
-      "creators": 81,
-      "submissions": 329,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1795648954000,
-      "description": "Create engaging short-form clips using approved Bucket Golf YouTube content on dedicated fan pages. Showcase gameplay, entertaining moments, and reactions to build brand awareness, drive traffic to the Bucket Golf website, and encourage viewers to follow the official accounts. Earn $1.75 per 1,000 v",
-      "max_payout": 100.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.65,
-          "min_payout": 1.65,
-          "max_payout": 100.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.65,
-          "min_payout": 1.65,
-          "max_payout": 100.0
-        }
-      },
-      "best_rate": 1.65,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.286
-    },
-    {
-      "source": "contentrewards",
       "id": "9dedcdfc-7e4d-4e56-8036-846bfdbdc676",
       "url": "https://contentrewards.com/c/campaigns/9dedcdfc-7e4d-4e56-8036-846bfdbdc676",
       "title": "Ishowspeed spotted with Rayhaan",
@@ -733,6 +682,57 @@
     },
     {
       "source": "contentrewards",
+      "id": "b001c4a9-3f33-4431-a6af-0faff9062022",
+      "url": "https://contentrewards.com/c/campaigns/b001c4a9-3f33-4431-a6af-0faff9062022",
+      "title": "OneState 1.3 Graphics Update | Clipping",
+      "brand": "UGC ninja",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 1250,
+      "budget_left": 1173.9,
+      "creators": 7,
+      "submissions": 40,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1793945497000,
+      "description": "OneState just dropped its biggest graphics update ever (1.3). Show the new city, cars and outfits in short-form clips and promote the in-game code STATEUX52. Use the ready-made videos from the brief or edit your own from the provided gameplay. English only.",
+      "max_payout": 100.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 100.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 100.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 1.192
+    },
+    {
+      "source": "contentrewards",
       "id": "60e6cbf1-73fb-4c96-b7f8-3b94d5806a31",
       "url": "https://contentrewards.com/c/campaigns/60e6cbf1-73fb-4c96-b7f8-3b94d5806a31",
       "title": "Makeup Store Simulator by e.l.f",
@@ -749,9 +749,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 17500,
-      "budget_left": 16928.03,
-      "creators": 51,
-      "submissions": 260,
+      "budget_left": 16920.79,
+      "creators": 52,
+      "submissions": 262,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796143063000,
@@ -780,7 +780,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.94
+      "score": 0.938
     },
     {
       "source": "contentrewards",
@@ -799,7 +799,7 @@
       "rate_label": "$1.75",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 1242.1599999999999,
+      "budget_left": 1229.44,
       "creators": 172,
       "submissions": 1031,
       "requires_application": true,
@@ -824,58 +824,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.93
-    },
-    {
-      "source": "contentrewards",
-      "id": "6c7baa32-18e4-4901-b14a-cc8eb471f4a7",
-      "url": "https://contentrewards.com/c/campaigns/6c7baa32-18e4-4901-b14a-cc8eb471f4a7",
-      "title": "GTA 6 & Movie Edits | Daniel Donato",
-      "brand": "The Clip Ship",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 1463,
-      "budget_left": 1458.57,
-      "creators": 2,
-      "submissions": 2,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1795457043000,
-      "description": "Cut road trip and runaway scenes to Daniel Donato’s new version of “East Bound and Down”. Most clips come from Smokey and the Bandit, the film the song was written for, with a mix of other famous chase and road scenes.",
-      "max_payout": 200.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 2.0,
-          "max_payout": 200.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 2.0,
-          "max_payout": 200.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.9
+      "score": 0.926
     },
     {
       "source": "contentrewards",
@@ -895,7 +844,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 1100,
-      "budget_left": 1086.98,
+      "budget_left": 1086.27,
       "creators": 1,
       "submissions": 1,
       "requires_application": false,
@@ -930,6 +879,57 @@
     },
     {
       "source": "contentrewards",
+      "id": "6c7baa32-18e4-4901-b14a-cc8eb471f4a7",
+      "url": "https://contentrewards.com/c/campaigns/6c7baa32-18e4-4901-b14a-cc8eb471f4a7",
+      "title": "GTA 6 & Movie Edits | Daniel Donato",
+      "brand": "The Clip Ship",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 1463,
+      "budget_left": 1434.52,
+      "creators": 6,
+      "submissions": 7,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1795457043000,
+      "description": "Cut road trip and runaway scenes to Daniel Donato’s new version of “East Bound and Down”. Most clips come from Smokey and the Bandit, the film the song was written for, with a mix of other famous chase and road scenes.",
+      "max_payout": 200.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 2.0,
+          "max_payout": 200.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 2.0,
+          "max_payout": 200.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.881
+    },
+    {
+      "source": "contentrewards",
       "id": "c62ae0ca-97b7-4038-9c20-d0016add93cc",
       "url": "https://contentrewards.com/c/campaigns/c62ae0ca-97b7-4038-9c20-d0016add93cc",
       "title": "AI Game Making Clipping | Nilo",
@@ -945,7 +945,7 @@
       "rate_label": "⁦$0.85–$1⁩",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 2002.0700000000002,
+      "budget_left": 2001.75,
       "creators": 49,
       "submissions": 452,
       "requires_application": false,
@@ -990,9 +990,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 9908.310000000001,
-      "creators": 121,
-      "submissions": 1016,
+      "budget_left": 9688,
+      "creators": 123,
+      "submissions": 1060,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1790060852000,
@@ -1021,7 +1021,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.713
+      "score": 0.709
     },
     {
       "source": "contentrewards",
@@ -1041,7 +1041,7 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1212.9499999999998,
+      "budget_left": 1206.8899999999999,
       "creators": 372,
       "submissions": 3682,
       "requires_application": false,
@@ -1072,7 +1072,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.71
+      "score": 0.708
     },
     {
       "source": "contentrewards",
@@ -1093,9 +1093,9 @@
       "rate_label": "$0.70",
       "pool": 0,
       "budget_total": 10000,
-      "budget_left": 6535.530000000001,
+      "budget_left": 6505.74,
       "creators": 40,
-      "submissions": 98,
+      "submissions": 99,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796155146000,
@@ -1143,11 +1143,11 @@
     },
     {
       "source": "contentrewards",
-      "id": "c8a1a319-b1c9-4196-a6b4-e906df70f531",
-      "url": "https://contentrewards.com/c/campaigns/c8a1a319-b1c9-4196-a6b4-e906df70f531",
-      "title": "AutoFeed GTA 6 Clipping Campaign",
-      "brand": "AutoFeed",
-      "category": "Gaming",
+      "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
+      "brand": "Freecash.com",
+      "category": "Entertainment",
       "type": "cpm",
       "platforms": [
         "instagram",
@@ -1155,42 +1155,42 @@
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
       "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 448.49,
-      "creators": 4,
-      "submissions": 39,
+      "budget_total": 10000,
+      "budget_left": 6708.29,
+      "creators": 787,
+      "submissions": 3359,
       "requires_application": false,
       "verified": false,
-      "launched_ms": 1795886634000,
-      "description": "Create engaging GTA 6 content using gameplay or streamer clips, add our official AutoFeed watermark throughout, and attach the provided product demonstration and branding video at the end. Add the AutoFeed campaign link to your bio and help us reach more users!",
-      "max_payout": 150.0,
+      "launched_ms": 1796190225000,
+      "description": "We bought an RV, turned into Santa and are driving 5,000+ miles from New York to LA, livestreaming 24/7 until Christmas.\n\nEvery day: 1 surprise gift for a Freecash community member + 1 crazy challenge (tank crushing a car, shark cage dive, cowboy ranch, spicy food challenges and more).",
+      "max_payout": 400.0,
       "usable_platforms": [
         "instagram",
         "youtube"
       ],
       "platform_rates": {
         "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 150.0
+          "rate_per_1k": 1.5,
+          "min_payout": 5.0,
+          "max_payout": 400.0
         },
         "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 150.0
+          "rate_per_1k": 1.5,
+          "min_payout": 5.0,
+          "max_payout": 400.0
         }
       },
-      "best_rate": 1.0,
+      "best_rate": 1.5,
       "rules": {
         "rules_url": null,
         "source_links": [],
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.496
+      "score": 0.414
     },
     {
       "source": "contentrewards",
@@ -1210,9 +1210,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 1523.54,
+      "budget_left": 1494.23,
       "creators": 67,
-      "submissions": 129,
+      "submissions": 130,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795897691000,
@@ -1241,7 +1241,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.32
+      "score": 0.317
     },
     {
       "source": "contentrewards",
@@ -1264,7 +1264,7 @@
       "budget_total": 30000,
       "budget_left": 30000,
       "creators": 2501,
-      "submissions": 16556,
+      "submissions": 16557,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
