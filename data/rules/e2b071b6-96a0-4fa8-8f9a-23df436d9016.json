@@ -1,19 +1,19 @@
 {
-  "fetched_at": 1796561153.908412,
+  "fetched_at": 1796837460.2017205,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 2.0,
-      "min_payout": 2.0,
+      "min_payout": 1.0,
       "max_payout": 350.0
     },
     "instagram": {
       "rate_per_1k": 2.0,
-      "min_payout": 2.0,
+      "min_payout": 1.0,
       "max_payout": 350.0
     },
     "youtube": {
       "rate_per_1k": 2.0,
-      "min_payout": 2.0,
+      "min_payout": 1.0,
       "max_payout": 350.0
     }
   },
@@ -21,5 +21,9 @@
   "source_links": [],
   "video_links": [],
   "drive_links": [],
-  "text": "Clip official Marathon footage from Bungie's Symbiosis update into your own short videos and earn $2 per 1,000 views. Footage and approved music are linked below. Read the rules before you post."
+  "hashtags": [
+    "#BungiePartner",
+    "#ad"
+  ],
+  "text": "Bungie's Marathon Symbiosis update is live and the game is free Dec 8-15 on Steam, PlayStation and Xbox (Open Play Week). Clip the approved creator library and official gameplay. #BungiePartner in every caption, never #ad. Full rules below."
 }
