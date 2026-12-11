@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "us": [
     {
       "source": "contentrewards",
@@ -20,9 +20,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 7500,
-      "budget_left": 4906.16,
-      "creators": 26,
-      "submissions": 35,
+      "budget_left": 2729.8999999999996,
+      "creators": 52,
+      "submissions": 76,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796169666000,
@@ -69,70 +69,109 @@
         ],
         "english_only": true
       },
-      "score": 2.677
+      "score": 2.365
     },
     {
       "source": "contentrewards",
-      "id": "2886f500-f062-48dd-a9b4-9de5725f8186",
-      "url": "https://contentrewards.com/c/campaigns/2886f500-f062-48dd-a9b4-9de5725f8186",
-      "title": "$25,000 CORE Pool Campaign",
-      "brand": "Reach",
-      "category": "Streamer",
-      "type": "pool",
+      "id": "1926b9eb-51bf-4bb3-a3af-4a0799e738fb",
+      "url": "https://contentrewards.com/c/campaigns/1926b9eb-51bf-4bb3-a3af-4a0799e738fb",
+      "title": "VALORANT Clipping",
+      "brand": "Clip Influence",
+      "category": "Gaming",
+      "type": "cpm",
       "platforms": [
         "instagram",
         "tiktok",
-        "x",
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 0,
-      "rate_label": "",
-      "pool": 25000.0,
-      "budget_total": 25000,
-      "budget_left": 25000,
-      "creators": 2090,
-      "submissions": 14245,
+      "rate_per_1k": 1.8,
+      "rate_label": "$1.80",
+      "pool": 0,
+      "budget_total": 7500,
+      "budget_left": 7496.31,
+      "creators": 1,
+      "submissions": 1,
       "requires_application": false,
       "verified": true,
-      "launched_ms": 1794341417000,
-      "description": "Get paid to clip the best/funniest moments from CORE content! ⬇️\n\nhttps://x.com/thecoreboys\nhttps://www.instagram.com/createownruneverything\nhttps://www.tiktok.com/@core\nhttps://www.youtube.com/@createownruneverything",
-      "max_payout": 0.0,
+      "launched_ms": 1796993989000,
+      "description": "Create viral clips for VALORANT and earn $1.80 per 1,000 views! Build hype around the upcoming OPERATION NIGHTFALL short film through Fade’s new look, mysterious past, lore theories, cinematic edits, and creator reactions.",
+      "max_payout": 500.0,
       "usable_platforms": [
         "instagram",
-        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.8,
+          "min_payout": 1.8,
+          "max_payout": 500.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.8,
+          "min_payout": 1.8,
+          "max_payout": 500.0
+        }
+      },
+      "best_rate": 1.8,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 2.332
+    },
+    {
+      "source": "contentrewards",
+      "id": "c984f91a-b831-4be3-a2f6-fb50def82e1c",
+      "url": "https://contentrewards.com/c/campaigns/c984f91a-b831-4be3-a2f6-fb50def82e1c",
+      "title": "Spyro A Realm Beyond - Reveal Clipping",
+      "brand": "Clipping Culture",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2.00",
+      "pool": 0,
+      "budget_total": 41000,
+      "budget_left": 40992.85,
+      "creators": 2,
+      "submissions": 3,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796961541000,
+      "description": "Clip the official reveal footage of Spyro: A Realm Beyond.\nShow how good the gameplay looks.\nShow how beautiful Emestria, the new world, looks.\nUse footage of the new game only.\nPost to TikTok, Instagram Reels, and YouTube Shorts.\n",
+      "max_payout": 1000.0,
+      "usable_platforms": [
+        "instagram",
         "youtube"
       ],
       "platform_rates": {
         "instagram": {
           "rate_per_1k": 0.0,
-          "min_payout": 0.0,
-          "max_payout": 0.0
-        },
-        "x": {
-          "rate_per_1k": 0.0,
-          "min_payout": 0.0,
-          "max_payout": 0.0
+          "min_payout": 1.5,
+          "max_payout": 1000.0
         },
         "youtube": {
           "rate_per_1k": 0.0,
-          "min_payout": 0.0,
-          "max_payout": 0.0
+          "min_payout": 2.0,
+          "max_payout": 1000.0
         }
       },
       "best_rate": 0.0,
       "rules": {
         "rules_url": null,
-        "source_links": [
-          "https://x.com/thecoreboys",
-          "https://www.instagram.com/createownruneverything",
-          "https://www.tiktok.com/@core",
-          "https://www.youtube.com/@createownruneverything"
-        ],
+        "source_links": [],
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.896
+      "score": 1.987
     },
     {
       "source": "contentrewards",
@@ -152,9 +191,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 3409.56,
-      "creators": 113,
-      "submissions": 418,
+      "budget_left": 3122.48,
+      "creators": 123,
+      "submissions": 480,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796404272000,
@@ -187,7 +226,7 @@
           "#ad"
         ]
       },
-      "score": 1.889
+      "score": 1.844
     },
     {
       "source": "contentrewards",
@@ -207,9 +246,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 6000,
-      "budget_left": 5220.61,
-      "creators": 113,
-      "submissions": 202,
+      "budget_left": 5003.33,
+      "creators": 152,
+      "submissions": 309,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796486533000,
@@ -238,118 +277,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.889
-    },
-    {
-      "source": "contentrewards",
-      "id": "2cf93185-6bb3-4507-ae54-40c46aac0a33",
-      "url": "https://contentrewards.com/c/campaigns/2cf93185-6bb3-4507-ae54-40c46aac0a33",
-      "title": "$9,000 Jason Pool Campaign",
-      "brand": "Reach",
-      "category": "Entertainment",
-      "type": "pool",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 0,
-      "rate_label": "",
-      "pool": 9000.0,
-      "budget_total": 9000,
-      "budget_left": 9000,
-      "creators": 509,
-      "submissions": 2105,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796137115000,
-      "description": "Get paid to clip JasonTheWeen's content!\n\nhttps://www.youtube.com/@JasonTheWeenie\ntwitch.tv/jasontheween\ntiktok.com/@jasontheween\ninstagram.com/jasontheween",
-      "max_payout": 0.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 0.0,
-          "min_payout": 0.0,
-          "max_payout": 0.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.0,
-          "min_payout": 0.0,
-          "max_payout": 0.0
-        },
-        "x": {
-          "rate_per_1k": 0.0,
-          "min_payout": 0.0,
-          "max_payout": 0.0
-        }
-      },
-      "best_rate": 0.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [
-          "https://www.youtube.com/@JasonTheWeenie"
-        ],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.701
-    },
-    {
-      "source": "contentrewards",
-      "id": "9fda5bc0-df73-41e0-a6e6-b46ca36b4fcc",
-      "url": "https://contentrewards.com/c/campaigns/9fda5bc0-df73-41e0-a6e6-b46ca36b4fcc",
-      "title": "Blizzard - Overwatch Season 6 and Hudson Clipping",
-      "brand": "Clipping Culture",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2.00",
-      "pool": 0,
-      "budget_total": 20000,
-      "budget_left": 16609.05,
-      "creators": 87,
-      "submissions": 411,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796684866000,
-      "description": "Clip the official Hudson hero trailer and Season 6 launch trailer.\nBuild hype for Season 6 and the new hero, Hudson.\nPost to TikTok, Instagram Reels, or YouTube Shorts.\n",
-      "max_payout": 800.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 0.0,
-          "min_payout": 1.5,
-          "max_payout": 800.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.0,
-          "min_payout": 2.0,
-          "max_payout": 800.0
-        }
-      },
-      "best_rate": 0.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.55
+      "score": 1.726
     },
     {
       "source": "contentrewards",
@@ -421,7 +349,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 8000,
-      "budget_left": 7188.11,
+      "budget_left": 7187.24,
       "creators": 27,
       "submissions": 34,
       "requires_application": false,
@@ -475,9 +403,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 5000,
-      "creators": 0,
-      "submissions": 0,
+      "budget_left": 4979.82,
+      "creators": 1,
+      "submissions": 1,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796853340000,
@@ -525,7 +453,7 @@
           "#bwwpartner"
         ]
       },
-      "score": 1.455
+      "score": 1.45
     },
     {
       "source": "contentrewards",
@@ -546,9 +474,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 19408.98,
-      "budget_left": 19290.02,
-      "creators": 2,
-      "submissions": 3,
+      "budget_left": 16846.19,
+      "creators": 75,
+      "submissions": 99,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796607133000,
@@ -597,7 +525,203 @@
           "#Silky"
         ]
       },
-      "score": 1.445
+      "score": 1.164
+    },
+    {
+      "source": "contentrewards",
+      "id": "9fda5bc0-df73-41e0-a6e6-b46ca36b4fcc",
+      "url": "https://contentrewards.com/c/campaigns/9fda5bc0-df73-41e0-a6e6-b46ca36b4fcc",
+      "title": "Blizzard - Overwatch Season 6 and Hudson Clipping",
+      "brand": "Clipping Culture",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2.00",
+      "pool": 0,
+      "budget_total": 20000,
+      "budget_left": 11931.01,
+      "creators": 246,
+      "submissions": 883,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796684866000,
+      "description": "Clip the official Hudson hero trailer and Season 6 launch trailer.\nBuild hype for Season 6 and the new hero, Hudson.\nPost to TikTok, Instagram Reels, or YouTube Shorts.\n",
+      "max_payout": 800.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.0,
+          "min_payout": 1.5,
+          "max_payout": 800.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.0,
+          "min_payout": 2.0,
+          "max_payout": 800.0
+        }
+      },
+      "best_rate": 0.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 1.099
+    },
+    {
+      "source": "contentrewards",
+      "id": "fca02c06-f8ae-411b-90b3-62ef6d2a6c1b",
+      "url": "https://contentrewards.com/c/campaigns/fca02c06-f8ae-411b-90b3-62ef6d2a6c1b",
+      "title": "Foltyn GTA 6 (YouTube)",
+      "brand": "Clipping Hall of Fame",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 3000,
+      "budget_left": 941.8899999999999,
+      "creators": 30,
+      "submissions": 44,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1796342457000,
+      "description": "Clip any Foltyn GTA 6 video and get paid!",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 30.0,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.993
+    },
+    {
+      "source": "contentrewards",
+      "id": "86aa6dee-9da1-415d-aac2-ef31c8146995",
+      "url": "https://contentrewards.com/c/campaigns/86aa6dee-9da1-415d-aac2-ef31c8146995",
+      "title": "VALORANT - Clipping - Phase 1",
+      "brand": "Clouted",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.15,
+      "rate_label": "$1.15",
+      "pool": 0,
+      "budget_total": 1300,
+      "budget_left": 1300,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1796956333000,
+      "description": "Build hype around VALORANT's upcoming OPERATION NIGHTFALL\nfilm by focusing on Fade, her mysterious past, and her new look.\n",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.15,
+          "min_payout": 1.15,
+          "max_payout": 250.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.15,
+          "min_payout": 1.15,
+          "max_payout": 250.0
+        }
+      },
+      "best_rate": 1.15,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.984
+    },
+    {
+      "source": "contentrewards",
+      "id": "bec622f6-681c-4243-a60d-d3463c7c746d",
+      "url": "https://contentrewards.com/c/campaigns/bec622f6-681c-4243-a60d-d3463c7c746d",
+      "title": "Gameful [ROBLOX]",
+      "brand": "BloxClips",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 4685.97,
+      "creators": 39,
+      "submissions": 172,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1795661424000,
+      "description": "Make your own videos about Roblox trading, item values and the community around your game, show Gameful in them, and get your viewers to use gameful.com.",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 250.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 250.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.973
     },
     {
       "source": "contentrewards",
@@ -618,9 +742,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 19408.98,
-      "budget_left": 16943.57,
-      "creators": 15,
-      "submissions": 25,
+      "budget_left": 7511.699999999999,
+      "creators": 161,
+      "submissions": 278,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796592733000,
@@ -667,101 +791,7 @@
           "#Stableronaldo"
         ]
       },
-      "score": 1.385
-    },
-    {
-      "source": "contentrewards",
-      "id": "fca02c06-f8ae-411b-90b3-62ef6d2a6c1b",
-      "url": "https://contentrewards.com/c/campaigns/fca02c06-f8ae-411b-90b3-62ef6d2a6c1b",
-      "title": "Foltyn GTA 6 (YouTube)",
-      "brand": "Clipping Hall of Fame",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 3000,
-      "budget_left": 1156.92,
-      "creators": 27,
-      "submissions": 39,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1796342457000,
-      "description": "Clip any Foltyn GTA 6 video and get paid!",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 30.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.111
-    },
-    {
-      "source": "contentrewards",
-      "id": "bec622f6-681c-4243-a60d-d3463c7c746d",
-      "url": "https://contentrewards.com/c/campaigns/bec622f6-681c-4243-a60d-d3463c7c746d",
-      "title": "Gameful",
-      "brand": "BloxClips",
-      "category": "Roblox",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 4753.92,
-      "creators": 33,
-      "submissions": 134,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1795661424000,
-      "description": "Make your own videos about Roblox trading, item values and the community around your game, show Gameful in them, and get your viewers to use gameful.com.",
-      "max_payout": 250.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 250.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 250.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.991
+      "score": 0.947
     },
     {
       "source": "contentrewards",
@@ -781,9 +811,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 17500,
-      "budget_left": 16386.26,
-      "creators": 65,
-      "submissions": 516,
+      "budget_left": 15849.57,
+      "creators": 70,
+      "submissions": 681,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796143063000,
@@ -812,17 +842,18 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.904
+      "score": 0.892
     },
     {
       "source": "contentrewards",
-      "id": "0d341d7d-e390-4807-9149-9b5294dff3e6",
-      "url": "https://contentrewards.com/c/campaigns/0d341d7d-e390-4807-9149-9b5294dff3e6",
-      "title": "UnGodly Mobile RPG | Boss Fights & Clutch Plays",
-      "brand": "Neuvant",
+      "id": "3210e627-5066-4796-bbc8-95404b13038b",
+      "url": "https://contentrewards.com/c/campaigns/3210e627-5066-4796-bbc8-95404b13038b",
+      "title": "Worldie! By Chanter",
+      "brand": "Chanter",
       "category": "Gaming",
       "type": "cpm",
       "platforms": [
+        "instagram",
         "tiktok",
         "youtube"
       ],
@@ -830,23 +861,29 @@
       "rate_per_1k": 1.75,
       "rate_label": "$1.75",
       "pool": 0,
-      "budget_total": 2000,
-      "budget_left": 1059.19,
-      "creators": 176,
-      "submissions": 1151,
-      "requires_application": true,
+      "budget_total": 1500,
+      "budget_left": 843.53,
+      "creators": 119,
+      "submissions": 300,
+      "requires_application": false,
       "verified": false,
-      "launched_ms": 1795023396000,
-      "description": "UnGodly just launched worldwide. From the creator of Star Wars: Galaxy of Heroes comes a dark fantasy RPG where one hero swap can turn a boss fight. Clip the moment worth replaying. Earn up to $175 per clip, with a chance at a $500 bonus for passing 1M eligible views.",
-      "max_payout": 175.0,
+      "launched_ms": 1796987626000,
+      "description": "We are Chanter, a new football social community app! We have just launched our new daily football trivia game - Worldie, which we are looking to promote! Clips have already been made, and are set for distribution.",
+      "max_payout": 125.0,
       "usable_platforms": [
+        "instagram",
         "youtube"
       ],
       "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.75,
+          "min_payout": 5.25,
+          "max_payout": 125.0
+        },
         "youtube": {
           "rate_per_1k": 1.75,
-          "min_payout": 1.75,
-          "max_payout": 175.0
+          "min_payout": 5.25,
+          "max_payout": 125.0
         }
       },
       "best_rate": 1.75,
@@ -856,7 +893,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.852
+      "score": 0.864
     },
     {
       "source": "contentrewards",
@@ -876,7 +913,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1773.25,
+      "budget_left": 1689.92,
       "creators": 153,
       "submissions": 588,
       "requires_application": false,
@@ -907,53 +944,51 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.84
+      "score": 0.82
     },
     {
       "source": "contentrewards",
-      "id": "c62ae0ca-97b7-4038-9c20-d0016add93cc",
-      "url": "https://contentrewards.com/c/campaigns/c62ae0ca-97b7-4038-9c20-d0016add93cc",
-      "title": "AI Game Making Clipping | Nilo",
-      "brand": "ClipScales",
+      "id": "0d341d7d-e390-4807-9149-9b5294dff3e6",
+      "url": "https://contentrewards.com/c/campaigns/0d341d7d-e390-4807-9149-9b5294dff3e6",
+      "title": "UnGodly Mobile RPG | Boss Fights & Clutch Plays",
+      "brand": "Neuvant",
       "category": "Gaming",
       "type": "cpm",
       "platforms": [
-        "instagram",
         "tiktok",
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "⁦$0.70–$1⁩",
+      "rate_per_1k": 1.75,
+      "rate_label": "$1.75",
       "pool": 0,
-      "budget_total": 3000,
-      "budget_left": 1962.08,
-      "creators": 53,
-      "submissions": 483,
-      "requires_application": false,
+      "budget_total": 2000,
+      "budget_left": 917.69,
+      "creators": 175,
+      "submissions": 1124,
+      "requires_application": true,
       "verified": false,
-      "launched_ms": 1794771225000,
-      "description": "Create original, engaging short-form videos clipping Nilo, an AI that makes games. Easy Virality. Earn Big.\n\n",
-      "max_payout": 300.0,
+      "launched_ms": 1795023396000,
+      "description": "UnGodly just launched worldwide. From the creator of Star Wars: Galaxy of Heroes comes a dark fantasy RPG where one hero swap can turn a boss fight. Clip the moment worth replaying. Earn up to $175 per clip, with a chance at a $500 bonus for passing 1M eligible views.",
+      "max_payout": 175.0,
       "usable_platforms": [
-        "instagram",
         "youtube"
       ],
       "platform_rates": {
         "youtube": {
-          "rate_per_1k": 0.85,
-          "min_payout": 0.85,
-          "max_payout": 300.0
+          "rate_per_1k": 1.75,
+          "min_payout": 1.75,
+          "max_payout": 175.0
         }
       },
-      "best_rate": 0.85,
+      "best_rate": 1.75,
       "rules": {
         "rules_url": null,
         "source_links": [],
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.759
+      "score": 0.795
     },
     {
       "source": "contentrewards",
@@ -1015,6 +1050,57 @@
     },
     {
       "source": "contentrewards",
+      "id": "c62ae0ca-97b7-4038-9c20-d0016add93cc",
+      "url": "https://contentrewards.com/c/campaigns/c62ae0ca-97b7-4038-9c20-d0016add93cc",
+      "title": "AI Game Making Clipping | Nilo",
+      "brand": "ClipScales",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.25,
+      "rate_label": "⁦$0.80–$1.25⁩",
+      "pool": 0,
+      "budget_total": 3000,
+      "budget_left": 1920.41,
+      "creators": 56,
+      "submissions": 520,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1794771225000,
+      "description": "Create original, engaging short-form videos clipping Nilo, an AI that makes games. Easy Virality. Earn Big.\n\n",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 0.85,
+          "min_payout": 0.85,
+          "max_payout": 300.0
+        },
+        "instagram": {
+          "rate_per_1k": 0.8,
+          "min_payout": 0.8,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 0.85,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.745
+    },
+    {
+      "source": "contentrewards",
       "id": "0afd04db-e183-4411-9957-0b890ef272b5",
       "url": "https://contentrewards.com/c/campaigns/0afd04db-e183-4411-9957-0b890ef272b5",
       "title": "Call of Duty MW4 عربي V2",
@@ -1031,7 +1117,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 9529.75,
+      "budget_left": 9495.77,
       "creators": 124,
       "submissions": 1080,
       "requires_application": false,
@@ -1066,6 +1152,58 @@
     },
     {
       "source": "contentrewards",
+      "id": "3e619c6c-60c4-43de-bda8-7131d0390c60",
+      "url": "https://contentrewards.com/c/campaigns/3e619c6c-60c4-43de-bda8-7131d0390c60",
+      "title": "Grass League [Clipping Campaign]",
+      "brand": "ClipHouse",
+      "category": "Sports",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.25,
+      "rate_label": "$1.25",
+      "pool": 0,
+      "budget_total": 4250,
+      "budget_left": 1551.3600000000001,
+      "creators": 102,
+      "submissions": 819,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1795482378000,
+      "description": "Clip the best shots, clutch putts, and electric moments from Grass League's par-3 golf tournaments under the lights! Create exciting golf highlights that drive livestream viewership, tournament awareness, and ticket sales. No boring clips. Minimum 50% U.S. audience required.",
+      "max_payout": 150.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.25,
+          "min_payout": 1.25,
+          "max_payout": 150.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.25,
+          "min_payout": 1.25,
+          "max_payout": 150.0
+        }
+      },
+      "best_rate": 1.25,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "audience_rule": "50% U.S."
+      },
+      "score": 0.671
+    },
+    {
+      "source": "contentrewards",
       "id": "5f6b6ac5-9878-4ad6-b90f-c2f2a3392e91",
       "url": "https://contentrewards.com/c/campaigns/5f6b6ac5-9878-4ad6-b90f-c2f2a3392e91",
       "title": "Stream House LA Clipping| $4k Budget",
@@ -1082,9 +1220,9 @@
       "rate_label": "⁦$0.50–$2.50⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 1139.06,
-      "creators": 412,
-      "submissions": 3906,
+      "budget_left": 1040.6,
+      "creators": 437,
+      "submissions": 4033,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1791245014000,
@@ -1113,146 +1251,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.649
-    },
-    {
-      "source": "contentrewards",
-      "id": "bb11120c-865b-4d12-911f-aec4e701767c",
-      "url": "https://contentrewards.com/c/campaigns/bb11120c-865b-4d12-911f-aec4e701767c",
-      "title": "G2G Channel Clipping Campaign",
-      "brand": "G2G Clippers",
-      "category": "Sports",
-      "type": "cpm",
-      "platforms": [
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 673.77,
-      "creators": 149,
-      "submissions": 993,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1786029023000,
-      "description": "We are looking for experienced, creative video editors to join the G2G Channel team! Help us transform our best live stream moments, highlights, and reactions into engaging, high-performing short clips.\n\nWhat We're Looking For:\n\nProven experience in video editing and clipping stream highlights.\n\nA strong eye for pacing, storytelling, and viral-ready content.\n\nFamiliarity with our content, community, and dynamic live stream style",
-      "max_payout": 15.0,
-      "usable_platforms": [
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 2.5,
-          "max_payout": 15.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.475
-    },
-    {
-      "source": "contentrewards",
-      "id": "45508e74-e67d-4922-b89d-53dafe4cf70d",
-      "url": "https://contentrewards.com/c/campaigns/45508e74-e67d-4922-b89d-53dafe4cf70d",
-      "title": "Austin Millz Clips",
-      "brand": "Austin Millz",
-      "category": "Streamer",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 1500,
-      "budget_left": 303.5,
-      "creators": 28,
-      "submissions": 45,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1794420211000,
-      "description": "Get paid to create viral clips from Austin Millz livestreams!\n\nEarn $1 per 1,000 views clipping Austin Millz streams\n\n🚨 TOP PRIORITY: AUSTIN MILLZ × DJ SODA STREAM 🚨\nThe Austin Millz and DJ Soda livestream is the #1 priority for this campaign. \n\nLook at reference document for clipping content.\n\n\n",
-      "max_payout": 100.0,
-      "usable_platforms": [
-        "instagram"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 5.0,
-          "max_payout": 100.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.465
-    },
-    {
-      "source": "contentrewards",
-      "id": "ac7c919a-7b12-414f-b770-16a4912516ce",
-      "url": "https://contentrewards.com/c/campaigns/ac7c919a-7b12-414f-b770-16a4912516ce",
-      "title": "Fantasy Blacksmith Simulator",
-      "brand": "BloxClips",
-      "category": "Roblox",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 2000,
-      "budget_left": 1125.6599999999999,
-      "creators": 145,
-      "submissions": 359,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796364227000,
-      "description": "Make content for Fantasy Blacksmith Simulator.\nShow forging and enchanting weapons, leveling up your armor and stealing loot from your friends",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 2.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.454
+      "score": 0.599
     },
     {
       "source": "contentrewards",
@@ -1274,8 +1273,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 2814,
-      "submissions": 20163,
+      "creators": 3091,
+      "submissions": 23278,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1312,7 +1311,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.154
+      "score": 0.14
     }
   ],
   "india": [],

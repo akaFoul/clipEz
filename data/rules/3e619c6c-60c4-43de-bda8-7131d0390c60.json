@@ -1,0 +1,26 @@
+{
+  "fetched_at": 1797020360.583473,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.25,
+      "min_payout": 1.25,
+      "max_payout": 150.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.25,
+      "min_payout": 1.25,
+      "max_payout": 150.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.25,
+      "min_payout": 1.25,
+      "max_payout": 150.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "audience_rule": "50% U.S.",
+  "text": "Clip the best shots, clutch putts, and electric moments from Grass League's par-3 golf tournaments under the lights! Create exciting golf highlights that drive livestream viewership, tournament awareness, and ticket sales. No boring clips. Minimum 50% U.S. audience required."
+}
