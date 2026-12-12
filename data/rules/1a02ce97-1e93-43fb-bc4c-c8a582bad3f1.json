@@ -1,0 +1,25 @@
+{
+  "fetched_at": 1797102438.8124506,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.5,
+      "min_payout": 3.0,
+      "max_payout": 300.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.5,
+      "min_payout": 3.0,
+      "max_payout": 300.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.5,
+      "min_payout": 3.0,
+      "max_payout": 300.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "text": "Create engaging VALORANT clips using approved gameplay, character moments and existing content. Focus on entertaining edits, interesting details, and moments that get viewers to react and discuss."
+}
