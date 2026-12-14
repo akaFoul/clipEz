@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "us": [
     {
       "source": "contentrewards",
@@ -21,8 +21,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 151,
-      "submissions": 267,
+      "creators": 365,
+      "submissions": 1144,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797004741000,
@@ -82,9 +82,9 @@
       "rate_label": "$1.80",
       "pool": 0,
       "budget_total": 7500,
-      "budget_left": 7444.75,
-      "creators": 4,
-      "submissions": 19,
+      "budget_left": 5992.53,
+      "creators": 11,
+      "submissions": 49,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796993989000,
@@ -113,7 +113,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 2.309
+      "score": 2.257
     },
     {
       "source": "contentrewards",
@@ -168,108 +168,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "c984f91a-b831-4be3-a2f6-fb50def82e1c",
-      "url": "https://contentrewards.com/c/campaigns/c984f91a-b831-4be3-a2f6-fb50def82e1c",
-      "title": "Spyro A Realm Beyond - Reveal Clipping",
-      "brand": "Clipping Culture",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2.00",
-      "pool": 0,
-      "budget_total": 41000,
-      "budget_left": 40929.97,
-      "creators": 8,
-      "submissions": 18,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796961541000,
-      "description": "Clip the official reveal footage of Spyro: A Realm Beyond.\nShow how good the gameplay looks.\nShow how beautiful Emestria, the new world, looks.\nUse footage of the new game only.\nPost to TikTok, Instagram Reels, and YouTube Shorts.\n",
-      "max_payout": 1000.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 0.0,
-          "min_payout": 1.5,
-          "max_payout": 1000.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.0,
-          "min_payout": 2.0,
-          "max_payout": 1000.0
-        }
-      },
-      "best_rate": 0.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.948
-    },
-    {
-      "source": "contentrewards",
-      "id": "a6a8334d-0430-4f01-bf53-cc6abef7068d",
-      "url": "https://contentrewards.com/c/campaigns/a6a8334d-0430-4f01-bf53-cc6abef7068d",
-      "title": "Marvel Contest of Champions [GAMING]",
-      "brand": "BloxClips",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 6000,
-      "budget_left": 4784.26,
-      "creators": 181,
-      "submissions": 381,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796486533000,
-      "description": "Make short videos about Marvel Contest of Champions (MCOC), Kabam's Marvel fighting game, using only the approved clips. Post memes, MCOC fun facts and stream highlights that get new people interested in the game.",
-      "max_payout": 500.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 500.0
-        },
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 500.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.622
-    },
-    {
-      "source": "contentrewards",
       "id": "60e19a6d-066c-4090-8728-02eb6bd789ef",
       "url": "https://contentrewards.com/c/campaigns/60e19a6d-066c-4090-8728-02eb6bd789ef",
       "title": "Hoodrich Clipping | $1.00 CPM",
@@ -287,9 +185,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4363.3099999999995,
-      "creators": 17,
-      "submissions": 229,
+      "budget_left": 4171.21,
+      "creators": 20,
+      "submissions": 301,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1790894296000,
@@ -318,7 +216,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.514
+      "score": 1.5
     },
     {
       "source": "contentrewards",
@@ -338,7 +236,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 8000,
-      "budget_left": 7158.41,
+      "budget_left": 7158.08,
       "creators": 28,
       "submissions": 36,
       "requires_application": false,
@@ -435,6 +333,57 @@
     },
     {
       "source": "contentrewards",
+      "id": "a6a8334d-0430-4f01-bf53-cc6abef7068d",
+      "url": "https://contentrewards.com/c/campaigns/a6a8334d-0430-4f01-bf53-cc6abef7068d",
+      "title": "Marvel Contest of Champions [GAMING]",
+      "brand": "BloxClips",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 6000,
+      "budget_left": 3880.34,
+      "creators": 239,
+      "submissions": 529,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796486533000,
+      "description": "Make short videos about Marvel Contest of Champions (MCOC), Kabam's Marvel fighting game, using only the approved clips. Post memes, MCOC fun facts and stream highlights that get new people interested in the game.",
+      "max_payout": 500.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 500.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 500.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 1.447
+    },
+    {
+      "source": "contentrewards",
       "id": "1a79f7f8-161e-4c65-8d14-c49183c81ef6",
       "url": "https://contentrewards.com/c/campaigns/1a79f7f8-161e-4c65-8d14-c49183c81ef6",
       "title": "$15,000 Jynxzi Gaming Campaign",
@@ -452,9 +401,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 15000,
-      "budget_left": 11854.35,
-      "creators": 53,
-      "submissions": 68,
+      "budget_left": 8158.2,
+      "creators": 111,
+      "submissions": 177,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797030030000,
@@ -500,62 +449,7 @@
           "#PostMalone"
         ]
       },
-      "score": 1.236
-    },
-    {
-      "source": "contentrewards",
-      "id": "e2b071b6-96a0-4fa8-8f9a-23df436d9016",
-      "url": "https://contentrewards.com/c/campaigns/e2b071b6-96a0-4fa8-8f9a-23df436d9016",
-      "title": "Marathon: Symbiosis [Phase 2 · Open Play Week]",
-      "brand": "Acrune",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 1983.0100000000002,
-      "creators": 244,
-      "submissions": 986,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796404272000,
-      "description": "Bungie's Marathon Symbiosis update is live and the game is free Dec 8-15 on Steam, PlayStation and Xbox (Open Play Week). Clip the approved creator library and official gameplay. #BungiePartner in every caption, never #ad. Full rules below.",
-      "max_payout": 350.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 1.0,
-          "max_payout": 350.0
-        },
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 1.0,
-          "max_payout": 350.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "hashtags": [
-          "#BungiePartner",
-          "#ad"
-        ]
-      },
-      "score": 1.166
+      "score": 1.062
     },
     {
       "source": "contentrewards",
@@ -576,9 +470,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 19408.98,
-      "budget_left": 15043.169999999998,
-      "creators": 109,
-      "submissions": 163,
+      "budget_left": 12974.46,
+      "creators": 147,
+      "submissions": 241,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796607133000,
@@ -627,15 +521,15 @@
           "#Silky"
         ]
       },
-      "score": 1.067
+      "score": 0.976
     },
     {
       "source": "contentrewards",
-      "id": "9fda5bc0-df73-41e0-a6e6-b46ca36b4fcc",
-      "url": "https://contentrewards.com/c/campaigns/9fda5bc0-df73-41e0-a6e6-b46ca36b4fcc",
-      "title": "Blizzard - Overwatch Season 6 and Hudson Clipping",
-      "brand": "Clipping Culture",
-      "category": "Entertainment",
+      "id": "e2b071b6-96a0-4fa8-8f9a-23df436d9016",
+      "url": "https://contentrewards.com/c/campaigns/e2b071b6-96a0-4fa8-8f9a-23df436d9016",
+      "title": "Marathon: Symbiosis [Phase 2 · Open Play Week]",
+      "brand": "Acrune",
+      "category": "Gaming",
       "type": "cpm",
       "platforms": [
         "instagram",
@@ -644,41 +538,89 @@
       ],
       "currency": "USD",
       "rate_per_1k": 2,
-      "rate_label": "$2.00",
+      "rate_label": "$2",
       "pool": 0,
-      "budget_total": 20000,
-      "budget_left": 6626.610000000001,
-      "creators": 271,
-      "submissions": 1563,
+      "budget_total": 5000,
+      "budget_left": 1602.08,
+      "creators": 287,
+      "submissions": 1147,
       "requires_application": false,
       "verified": true,
-      "launched_ms": 1796684866000,
-      "description": "Clip the official Hudson hero trailer and Season 6 launch trailer.\nBuild hype for Season 6 and the new hero, Hudson.\nPost to TikTok, Instagram Reels, or YouTube Shorts.\n",
-      "max_payout": 800.0,
+      "launched_ms": 1796404272000,
+      "description": "Bungie's Marathon Symbiosis update is live and the game is free Dec 8-15 on Steam, PlayStation and Xbox (Open Play Week). Clip the approved creator library and official gameplay. #BungiePartner in every caption, never #ad. Full rules below.",
+      "max_payout": 350.0,
       "usable_platforms": [
         "instagram",
         "youtube"
       ],
       "platform_rates": {
         "instagram": {
-          "rate_per_1k": 0.0,
-          "min_payout": 1.5,
-          "max_payout": 800.0
+          "rate_per_1k": 2.0,
+          "min_payout": 1.0,
+          "max_payout": 350.0
         },
         "youtube": {
-          "rate_per_1k": 0.0,
-          "min_payout": 2.0,
-          "max_payout": 800.0
+          "rate_per_1k": 2.0,
+          "min_payout": 1.0,
+          "max_payout": 350.0
         }
       },
-      "best_rate": 0.0,
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "hashtags": [
+          "#BungiePartner",
+          "#ad"
+        ]
+      },
+      "score": 0.971
+    },
+    {
+      "source": "contentrewards",
+      "id": "0d341d7d-e390-4807-9149-9b5294dff3e6",
+      "url": "https://contentrewards.com/c/campaigns/0d341d7d-e390-4807-9149-9b5294dff3e6",
+      "title": "UnGodly Mobile RPG | Boss Fights & Clutch Plays",
+      "brand": "Neuvant",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.75,
+      "rate_label": "$1.75",
+      "pool": 0,
+      "budget_total": 2000,
+      "budget_left": 1136.77,
+      "creators": 193,
+      "submissions": 1179,
+      "requires_application": true,
+      "verified": false,
+      "launched_ms": 1795023396000,
+      "description": "UnGodly just launched worldwide. From the creator of Star Wars: Galaxy of Heroes comes a dark fantasy RPG where one hero swap can turn a boss fight. Clip the moment worth replaying. Earn up to $175 per clip, with a chance at a $500 bonus for passing 1M eligible views.",
+      "max_payout": 175.0,
+      "usable_platforms": [
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.75,
+          "min_payout": 1.75,
+          "max_payout": 175.0
+        }
+      },
+      "best_rate": 1.75,
       "rules": {
         "rules_url": null,
         "source_links": [],
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.051
+      "score": 0.852
     },
     {
       "source": "contentrewards",
@@ -698,9 +640,9 @@
       "rate_label": "$1.65",
       "pool": 0,
       "budget_total": 4250,
-      "budget_left": 1758.4099999999999,
-      "creators": 106,
-      "submissions": 500,
+      "budget_left": 1422.8899999999999,
+      "creators": 113,
+      "submissions": 567,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795648954000,
@@ -729,48 +671,55 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.933
+      "score": 0.825
     },
     {
       "source": "contentrewards",
-      "id": "60e6cbf1-73fb-4c96-b7f8-3b94d5806a31",
-      "url": "https://contentrewards.com/c/campaigns/60e6cbf1-73fb-4c96-b7f8-3b94d5806a31",
-      "title": "Makeup Store Simulator by e.l.f",
-      "brand": "BloxClips",
-      "category": "Roblox",
+      "id": "d8f10d9f-5207-4268-8069-b6da45a23b67",
+      "url": "https://contentrewards.com/c/campaigns/d8f10d9f-5207-4268-8069-b6da45a23b67",
+      "title": "Irubyana Twitch Clips",
+      "brand": "Irubyanaclips",
+      "category": "Entertainment",
       "type": "cpm",
       "platforms": [
         "instagram",
         "tiktok",
+        "x",
         "youtube"
       ],
       "currency": "USD",
       "rate_per_1k": 1,
       "rate_label": "$1",
       "pool": 0,
-      "budget_total": 17500,
-      "budget_left": 15854.56,
-      "creators": 75,
-      "submissions": 867,
+      "budget_total": 2000,
+      "budget_left": 1914.58,
+      "creators": 17,
+      "submissions": 71,
       "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796143063000,
-      "description": "Make Roblox videos for girls about Makeup Store Simulator e.l.f. UP! on a new girl-branded account, and get viewers to play it",
-      "max_payout": 300.0,
+      "verified": false,
+      "launched_ms": 1788310205000,
+      "description": "Clip my twitch streams and post on tiktok and instagram reels make short and high energy clips 15-60 second clips make sure to tag @Irubyana and have hastags like irubyana,  twitch, Twitch livestream,  all the vods are availble on twitch @Irubyana",
+      "max_payout": 60.0,
       "usable_platforms": [
         "instagram",
+        "x",
         "youtube"
       ],
       "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 5.0,
-          "max_payout": 300.0
-        },
         "instagram": {
           "rate_per_1k": 1.0,
           "min_payout": 1.0,
-          "max_payout": 300.0
+          "max_payout": 60.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 60.0
+        },
+        "x": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 60.0
         }
       },
       "best_rate": 1.0,
@@ -780,51 +729,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.88
-    },
-    {
-      "source": "contentrewards",
-      "id": "0d341d7d-e390-4807-9149-9b5294dff3e6",
-      "url": "https://contentrewards.com/c/campaigns/0d341d7d-e390-4807-9149-9b5294dff3e6",
-      "title": "UnGodly Mobile RPG | Boss Fights & Clutch Plays",
-      "brand": "Neuvant",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.75,
-      "rate_label": "$1.75",
-      "pool": 0,
-      "budget_total": 2000,
-      "budget_left": 1173.53,
-      "creators": 193,
-      "submissions": 1179,
-      "requires_application": true,
-      "verified": false,
-      "launched_ms": 1795023396000,
-      "description": "UnGodly just launched worldwide. From the creator of Star Wars: Galaxy of Heroes comes a dark fantasy RPG where one hero swap can turn a boss fight. Clip the moment worth replaying. Earn up to $175 per clip, with a chance at a $500 bonus for passing 1M eligible views.",
-      "max_payout": 175.0,
-      "usable_platforms": [
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.75,
-          "min_payout": 1.75,
-          "max_payout": 175.0
-        }
-      },
-      "best_rate": 1.75,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.866
+      "score": 0.756
     },
     {
       "source": "contentrewards",
@@ -844,9 +749,9 @@
       "rate_label": "⁦$0.80–$1.25⁩",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1874.16,
-      "creators": 58,
-      "submissions": 551,
+      "budget_left": 1817.24,
+      "creators": 60,
+      "submissions": 599,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1794771225000,
@@ -875,7 +780,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.732
+      "score": 0.717
     },
     {
       "source": "contentrewards",
@@ -895,9 +800,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 9443.490000000002,
-      "creators": 125,
-      "submissions": 1084,
+      "budget_left": 9268.349999999999,
+      "creators": 128,
+      "submissions": 1098,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1790060852000,
@@ -926,50 +831,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.706
-    },
-    {
-      "source": "contentrewards",
-      "id": "fca02c06-f8ae-411b-90b3-62ef6d2a6c1b",
-      "url": "https://contentrewards.com/c/campaigns/fca02c06-f8ae-411b-90b3-62ef6d2a6c1b",
-      "title": "Foltyn GTA 6 (YouTube)",
-      "brand": "Clipping Hall of Fame",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 3000,
-      "budget_left": 426.55999999999995,
-      "creators": 39,
-      "submissions": 55,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1796342457000,
-      "description": "Clip any Foltyn GTA 6 video and get paid!",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 30.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.651
+      "score": 0.701
     },
     {
       "source": "contentrewards",
@@ -989,8 +851,8 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 12500,
-      "budget_left": 10908.01,
-      "creators": 789,
+      "budget_left": 10523.16,
+      "creators": 788,
       "submissions": 3617,
       "requires_application": false,
       "verified": false,
@@ -1039,7 +901,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 673.61,
+      "budget_left": 672.9200000000001,
       "creators": 149,
       "submissions": 993,
       "requires_application": false,
@@ -1068,10 +930,61 @@
     },
     {
       "source": "contentrewards",
-      "id": "ac7c919a-7b12-414f-b770-16a4912516ce",
-      "url": "https://contentrewards.com/c/campaigns/ac7c919a-7b12-414f-b770-16a4912516ce",
-      "title": "Fantasy Blacksmith Simulator",
-      "brand": "BloxClips",
+      "id": "5f6b6ac5-9878-4ad6-b90f-c2f2a3392e91",
+      "url": "https://contentrewards.com/c/campaigns/5f6b6ac5-9878-4ad6-b90f-c2f2a3392e91",
+      "title": "Stream House LA Clipping| $4k Budget",
+      "brand": "Motion Clipping",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "⁦$0.50–$1⁩",
+      "pool": 0,
+      "budget_total": 4000,
+      "budget_left": 523.23,
+      "creators": 489,
+      "submissions": 4361,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1791245014000,
+      "description": "Clip for Stream House LA and post viral moments across Tiktok, Instagram and YT shorts and get paid ",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.5,
+          "min_payout": 3.5,
+          "max_payout": 250.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.5,
+          "min_payout": 1.2,
+          "max_payout": 175.0
+        }
+      },
+      "best_rate": 2.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.397
+    },
+    {
+      "source": "contentrewards",
+      "id": "2dc42029-44e3-462d-a551-09019560934f",
+      "url": "https://contentrewards.com/c/campaigns/2dc42029-44e3-462d-a551-09019560934f",
+      "title": "MMA Rise To Champion",
+      "brand": "MMA Rise To Champion",
       "category": "Roblox",
       "type": "cpm",
       "platforms": [
@@ -1083,15 +996,15 @@
       "rate_per_1k": 1,
       "rate_label": "$1",
       "pool": 0,
-      "budget_total": 2000,
-      "budget_left": 1038.1599999999999,
-      "creators": 152,
-      "submissions": 384,
+      "budget_total": 1000,
+      "budget_left": 496.36,
+      "creators": 76,
+      "submissions": 158,
       "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796364227000,
-      "description": "Make content for Fantasy Blacksmith Simulator.\nShow forging and enchanting weapons, leveling up your armor and stealing loot from your friends",
-      "max_payout": 300.0,
+      "verified": false,
+      "launched_ms": 1797093696000,
+      "description": "We're inviting creators to post entertaining clips of our Roblox MMA game across TikTok, YouTube Shorts and Instagram Reels. Showcase epic knockouts, intense fights, funny moments and creative edits to help grow the game and its community. MUST POST ORIGINAL GAMEPLAY CLIPS. D",
+      "max_payout": 250.0,
       "usable_platforms": [
         "instagram",
         "youtube"
@@ -1100,12 +1013,12 @@
         "instagram": {
           "rate_per_1k": 1.0,
           "min_payout": 1.0,
-          "max_payout": 300.0
+          "max_payout": 250.0
         },
         "youtube": {
           "rate_per_1k": 1.0,
-          "min_payout": 2.0,
-          "max_payout": 300.0
+          "min_payout": 1.0,
+          "max_payout": 250.0
         }
       },
       "best_rate": 1.0,
@@ -1115,58 +1028,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.429
-    },
-    {
-      "source": "contentrewards",
-      "id": "86aa6dee-9da1-415d-aac2-ef31c8146995",
-      "url": "https://contentrewards.com/c/campaigns/86aa6dee-9da1-415d-aac2-ef31c8146995",
-      "title": "VALORANT - Clipping - Phase 1",
-      "brand": "Clouted",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.15,
-      "rate_label": "$1.15",
-      "pool": 0,
-      "budget_total": 1300,
-      "budget_left": 410.72,
-      "creators": 164,
-      "submissions": 278,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1796956333000,
-      "description": "Build hype around VALORANT's upcoming OPERATION NIGHTFALL\nfilm by focusing on Fade, her mysterious past, and her new look.\n",
-      "max_payout": 250.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.15,
-          "min_payout": 1.15,
-          "max_payout": 250.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.15,
-          "min_payout": 1.15,
-          "max_payout": 250.0
-        }
-      },
-      "best_rate": 1.15,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.358
+      "score": 0.357
     },
     {
       "source": "contentrewards",
@@ -1186,7 +1048,7 @@
       "rate_label": "$0.50",
       "pool": 0,
       "budget_total": 1350,
-      "budget_left": 326.04999999999995,
+      "budget_left": 326.03,
       "creators": 32,
       "submissions": 181,
       "requires_application": false,
@@ -1239,8 +1101,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 3241,
-      "submissions": 25488,
+      "creators": 3320,
+      "submissions": 26669,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1277,7 +1139,50 @@
           "#Lacy"
         ]
       },
-      "score": 0.134
+      "score": 0.131
+    },
+    {
+      "source": "contentrewards",
+      "id": "5e5be7d5-2a2e-4bf1-b017-5e5d956ec269",
+      "url": "https://contentrewards.com/c/campaigns/5e5be7d5-2a2e-4bf1-b017-5e5d956ec269",
+      "title": "Roblox Content Repost– Make Shorts, Get Paid Fast!",
+      "brand": "GSN Clips",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 2000,
+      "budget_left": 392.8499999999999,
+      "creators": 977,
+      "submissions": 2087,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1780533718000,
+      "description": "Create Roblox Content by Merging 3 Provided Clips and Voila! You're Ready to Go Viral $Super Easy$",
+      "max_payout": 100.0,
+      "usable_platforms": [
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 100.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.111
     }
   ],
   "india": [],

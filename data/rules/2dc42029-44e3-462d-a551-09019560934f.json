@@ -1,0 +1,25 @@
+{
+  "fetched_at": 1797279281.1340873,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 250.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 250.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 250.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "text": "We're inviting creators to post entertaining clips of our Roblox MMA game across TikTok, YouTube Shorts and Instagram Reels. Showcase epic knockouts, intense fights, funny moments and creative edits to help grow the game and its community. MUST POST ORIGINAL GAMEPLAY CLIPS. D"
+}
