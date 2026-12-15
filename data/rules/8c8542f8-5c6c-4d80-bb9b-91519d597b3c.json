@@ -1,0 +1,28 @@
+{
+  "fetched_at": 1797379100.6864343,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 2.5,
+      "min_payout": 5.0,
+      "max_payout": 500.0
+    },
+    "instagram": {
+      "rate_per_1k": 2.5,
+      "min_payout": 5.0,
+      "max_payout": 500.0
+    },
+    "youtube": {
+      "rate_per_1k": 2.5,
+      "min_payout": 5.0,
+      "max_payout": 500.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "hashtags": [
+    "#Ad"
+  ],
+  "text": "Make original short-form videos that send gamers to ne.ba/clip. Use code CLIP for 5% off games, gift cars and PSN/Xbox top-ups on Eneba. Post on TikTok, Reels or Shorts. Include #Ad. Read the full brief and rues before posting."
+}

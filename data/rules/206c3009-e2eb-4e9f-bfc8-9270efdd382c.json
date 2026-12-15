@@ -1,0 +1,25 @@
+{
+  "fetched_at": 1797379103.692011,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 2.0,
+      "min_payout": 2.0,
+      "max_payout": 300.0
+    },
+    "instagram": {
+      "rate_per_1k": 2.0,
+      "min_payout": 2.0,
+      "max_payout": 300.0
+    },
+    "youtube": {
+      "rate_per_1k": 2.0,
+      "min_payout": 2.0,
+      "max_payout": 300.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "text": "Clip Tyr, the multiplayer tank shooter from Stoke Games where positioning, teamwork, and tank abilities can turn a fight around. Turn the best gameplay moments into short videos that introduce people to Tyr and get them interested in checking it out on Steam."
+}
