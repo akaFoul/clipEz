@@ -1,0 +1,25 @@
+{
+  "fetched_at": 1797433133.537036,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.5,
+      "min_payout": 1.0,
+      "max_payout": 250.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.5,
+      "min_payout": 1.0,
+      "max_payout": 250.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.5,
+      "min_payout": 1.0,
+      "max_payout": 250.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "text": "Promote Marathon's Symbiosis update through creator-led gameplay, authentic reactions, and entertaining multiplayer moments.\nThe goal is to showcase the new Symbiosis experience, highlight what makes Marathon worth playing, and encourage new and returning players to try the update through relatable "
+}

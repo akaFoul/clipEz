@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "us": [
     {
       "source": "contentrewards",
@@ -21,8 +21,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 560,
-      "submissions": 2366,
+      "creators": 619,
+      "submissions": 2813,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797004741000,
@@ -82,7 +82,7 @@
       "rate_label": "$2.50",
       "pool": 0,
       "budget_total": 10100.77,
-      "budget_left": 4124.950000000001,
+      "budget_left": 4053.1500000000005,
       "creators": 60,
       "submissions": 262,
       "requires_application": false,
@@ -136,7 +136,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 2100,
-      "budget_left": 1963.1399999999999,
+      "budget_left": 1963,
       "creators": 35,
       "submissions": 82,
       "requires_application": false,
@@ -171,57 +171,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "1a02ce97-1e93-43fb-bc4c-c8a582bad3f1",
-      "url": "https://contentrewards.com/c/campaigns/1a02ce97-1e93-43fb-bc4c-c8a582bad3f1",
-      "title": "VALORANT  ·  Multi Angle Content",
-      "brand": "The Clip Ship",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 3266,
-      "budget_left": 2670.23,
-      "creators": 1,
-      "submissions": 15,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797018975000,
-      "description": "Create engaging VALORANT clips using approved gameplay, character moments and existing content. Focus on entertaining edits, interesting details, and moments that get viewers to react and discuss.",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.5,
-          "min_payout": 3.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 3.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.834
-    },
-    {
-      "source": "contentrewards",
       "id": "78632a7e-a207-495a-aeae-aecaad4fa3c3",
       "url": "https://contentrewards.com/c/campaigns/78632a7e-a207-495a-aeae-aecaad4fa3c3",
       "title": "$5,000 Clixmas x Buffalo Wild Wings Campaign",
@@ -239,7 +188,7 @@
       "rate_label": "$1.25",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4499,
+      "budget_left": 4497.11,
       "creators": 8,
       "submissions": 9,
       "requires_application": false,
@@ -311,7 +260,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4166.02,
+      "budget_left": 4165.95,
       "creators": 21,
       "submissions": 303,
       "requires_application": false,
@@ -362,9 +311,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 6000,
-      "budget_left": 3654.17,
-      "creators": 262,
-      "submissions": 593,
+      "budget_left": 3638.39,
+      "creators": 263,
+      "submissions": 591,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796486533000,
@@ -393,7 +342,58 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.388
+      "score": 1.385
+    },
+    {
+      "source": "contentrewards",
+      "id": "1a02ce97-1e93-43fb-bc4c-c8a582bad3f1",
+      "url": "https://contentrewards.com/c/campaigns/1a02ce97-1e93-43fb-bc4c-c8a582bad3f1",
+      "title": "VALORANT  ·  Multi Angle Content",
+      "brand": "The Clip Ship",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.8,
+      "rate_label": "$1.80",
+      "pool": 0,
+      "budget_total": 3266,
+      "budget_left": 1493.21,
+      "creators": 3,
+      "submissions": 36,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1797018975000,
+      "description": "Create engaging VALORANT clips using approved gameplay, character moments and existing content. Focus on entertaining edits, interesting details, and moments that get viewers to react and discuss.",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 3.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 3.0,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 1.362
     },
     {
       "source": "contentrewards",
@@ -413,9 +413,9 @@
       "rate_label": "$2.00",
       "pool": 0,
       "budget_total": 41000,
-      "budget_left": 34829.79,
-      "creators": 165,
-      "submissions": 625,
+      "budget_left": 31610.17,
+      "creators": 221,
+      "submissions": 1288,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796961541000,
@@ -444,7 +444,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.29
+      "score": 1.152
     },
     {
       "source": "contentrewards",
@@ -465,7 +465,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 19408.98,
-      "budget_left": 12922.88,
+      "budget_left": 12918.63,
       "creators": 148,
       "submissions": 242,
       "requires_application": false,
@@ -536,7 +536,7 @@
       "rate_label": "$2.50",
       "pool": 0,
       "budget_total": 2218.77,
-      "budget_left": 489.6299999999999,
+      "budget_left": 460.5799999999999,
       "creators": 26,
       "submissions": 46,
       "requires_application": false,
@@ -567,7 +567,58 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.929
+      "score": 0.901
+    },
+    {
+      "source": "contentrewards",
+      "id": "0c68d1ab-3112-4454-8dbf-1e8d58893451",
+      "url": "https://contentrewards.com/c/campaigns/0c68d1ab-3112-4454-8dbf-1e8d58893451",
+      "title": "Marathon Clipping Campaign 2",
+      "brand": "Clouted",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 1543.29,
+      "budget_left": 1196.4099999999999,
+      "creators": 164,
+      "submissions": 359,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1796880303000,
+      "description": "Promote Marathon's Symbiosis update through creator-led gameplay, authentic reactions, and entertaining multiplayer moments.\nThe goal is to showcase the new Symbiosis experience, highlight what makes Marathon worth playing, and encourage new and returning players to try the update through relatable ",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.0,
+          "max_payout": 250.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.0,
+          "max_payout": 250.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.796
     },
     {
       "source": "contentrewards",
@@ -586,7 +637,7 @@
       "rate_label": "$1.75",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 1108.28,
+      "budget_left": 1027.44,
       "creators": 203,
       "submissions": 1403,
       "requires_application": true,
@@ -611,58 +662,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.825
-    },
-    {
-      "source": "contentrewards",
-      "id": "fb653d6c-ab53-4f6f-8c0f-4052709f625b",
-      "url": "https://contentrewards.com/c/campaigns/fb653d6c-ab53-4f6f-8c0f-4052709f625b",
-      "title": "LOADOUT [ROBLOX]",
-      "brand": "BloxClips",
-      "category": "Roblox",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "⁦$0.50–$1⁩",
-      "pool": 0,
-      "budget_total": 2000,
-      "budget_left": 1840.37,
-      "creators": 39,
-      "submissions": 49,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797021042000,
-      "description": "Make short videos about LOADOUT, a new Roblox FPS game from the developer of Volleyball Legends, launching Saturday, December 12. Show 1v1 and team rounds, and get viewers to join the LOADOUT Discord.",
-      "max_payout": 250.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.5,
-          "max_payout": 250.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.5,
-          "min_payout": 1.5,
-          "max_payout": 250.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.762
+      "score": 0.794
     },
     {
       "source": "contentrewards",
@@ -682,9 +682,9 @@
       "rate_label": "⁦$0.85–$1.50⁩",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1779.93,
+      "budget_left": 1777.01,
       "creators": 64,
-      "submissions": 630,
+      "submissions": 631,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1794771225000,
@@ -713,7 +713,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.743
+      "score": 0.742
     },
     {
       "source": "contentrewards",
@@ -733,9 +733,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 9069.14,
+      "budget_left": 9014.470000000001,
       "creators": 132,
-      "submissions": 1129,
+      "submissions": 1128,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1790060852000,
@@ -780,13 +780,13 @@
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 2.5,
-      "rate_label": "$2.50",
+      "rate_per_1k": 3,
+      "rate_label": "$3",
       "pool": 0,
       "budget_total": 12500,
-      "budget_left": 10193.130000000001,
-      "creators": 790,
-      "submissions": 3630,
+      "budget_left": 10295.57,
+      "creators": 791,
+      "submissions": 3632,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1796190225000,
@@ -815,7 +815,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.688
+      "score": 0.687
     },
     {
       "source": "contentrewards",
@@ -835,9 +835,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 882.6499999999996,
-      "creators": 328,
-      "submissions": 1417,
+      "budget_left": 589.4899999999998,
+      "creators": 389,
+      "submissions": 1666,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796404272000,
@@ -870,7 +870,7 @@
           "#ad"
         ]
       },
-      "score": 0.674
+      "score": 0.502
     },
     {
       "source": "contentrewards",
@@ -934,9 +934,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 1059.42,
+      "budget_left": 1000.71,
       "creators": 158,
-      "submissions": 389,
+      "submissions": 391,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796364227000,
@@ -965,7 +965,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.428
+      "score": 0.416
     },
     {
       "source": "contentrewards",
@@ -985,7 +985,7 @@
       "rate_label": "$0.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 1137.3200000000002,
+      "budget_left": 1112.2399999999998,
       "creators": 21,
       "submissions": 85,
       "requires_application": false,
@@ -1016,7 +1016,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.374
+      "score": 0.37
     },
     {
       "source": "contentrewards",
@@ -1087,9 +1087,9 @@
       "rate_label": "⁦$0.50–$1⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 445.67999999999984,
-      "creators": 502,
-      "submissions": 4554,
+      "budget_left": 445.3000000000002,
+      "creators": 501,
+      "submissions": 4560,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1791245014000,
@@ -1140,8 +1140,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 3419,
-      "submissions": 27804,
+      "creators": 3450,
+      "submissions": 28304,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1178,7 +1178,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.127
+      "score": 0.126
     },
     {
       "source": "contentrewards",
@@ -1196,7 +1196,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 391.03999999999996,
+      "budget_left": 390.78999999999996,
       "creators": 978,
       "submissions": 2088,
       "requires_application": false,
