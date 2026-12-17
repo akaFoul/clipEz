@@ -1,0 +1,30 @@
+{
+  "fetched_at": 1797504175.689144,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 5.0,
+      "max_payout": 50.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 5.0,
+      "max_payout": 50.0
+    },
+    "youtube": {
+      "rate_per_1k": 0.75,
+      "min_payout": 5.0,
+      "max_payout": 50.0
+    },
+    "x": {
+      "rate_per_1k": 0.5,
+      "min_payout": 2.5,
+      "max_payout": 25.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "text": "Clip SSundee’s videos!"
+}

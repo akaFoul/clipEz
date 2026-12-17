@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "us": [
     {
       "source": "contentrewards",
@@ -21,8 +21,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 619,
-      "submissions": 2813,
+      "creators": 741,
+      "submissions": 3818,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797004741000,
@@ -82,7 +82,7 @@
       "rate_label": "$2.50",
       "pool": 0,
       "budget_total": 10100.77,
-      "budget_left": 4053.1500000000005,
+      "budget_left": 3962.5200000000004,
       "creators": 60,
       "submissions": 262,
       "requires_application": false,
@@ -120,6 +120,64 @@
     },
     {
       "source": "contentrewards",
+      "id": "3d795017-57d5-41b6-9bec-d848f38697c6",
+      "url": "https://contentrewards.com/c/campaigns/3d795017-57d5-41b6-9bec-d848f38697c6",
+      "title": "Star Wars: Knights of the Old Republic – Remake",
+      "brand": "Reach",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.75,
+      "rate_label": "$1.75",
+      "pool": 0,
+      "budget_total": 6000,
+      "budget_left": 5414.33,
+      "creators": 15,
+      "submissions": 17,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1797099711000,
+      "description": "Watch & react/clip from any streamers VOD's from the approved livestream list who watched The Game Awards and reacted in a positive light\n\n",
+      "max_payout": 750.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.75,
+          "min_payout": 5.0,
+          "max_payout": 750.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.75,
+          "min_payout": 5.0,
+          "max_payout": 750.0
+        },
+        "x": {
+          "rate_per_1k": 1.75,
+          "min_payout": 5.0,
+          "max_payout": 750.0
+        }
+      },
+      "best_rate": 1.75,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 2.167
+    },
+    {
+      "source": "contentrewards",
       "id": "206c3009-e2eb-4e9f-bfc8-9270efdd382c",
       "url": "https://contentrewards.com/c/campaigns/206c3009-e2eb-4e9f-bfc8-9270efdd382c",
       "title": "Tyr Gameplay Clipping",
@@ -136,9 +194,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 2100,
-      "budget_left": 1963,
-      "creators": 35,
-      "submissions": 82,
+      "budget_left": 1894.56,
+      "creators": 39,
+      "submissions": 106,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796068855000,
@@ -167,79 +225,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.883
-    },
-    {
-      "source": "contentrewards",
-      "id": "78632a7e-a207-495a-aeae-aecaad4fa3c3",
-      "url": "https://contentrewards.com/c/campaigns/78632a7e-a207-495a-aeae-aecaad4fa3c3",
-      "title": "$5,000 Clixmas x Buffalo Wild Wings Campaign",
-      "brand": "Reach",
-      "category": "Streamer",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.25,
-      "rate_label": "$1.25",
-      "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 4497.11,
-      "creators": 8,
-      "submissions": 9,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796853340000,
-      "description": "Get paid to clip Clix's Buffalo Wild Wings stream, from when it goes live on Dec 9th onwards.\n\nhttps://www.twitch.tv/clix/\n\nRules & Requirements: https://reachclipping.com/ClixBWW",
-      "max_payout": 500.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.25,
-          "min_payout": 10.0,
-          "max_payout": 500.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.25,
-          "min_payout": 10.0,
-          "max_payout": 500.0
-        },
-        "x": {
-          "rate_per_1k": 1.25,
-          "min_payout": 10.0,
-          "max_payout": 500.0
-        }
-      },
-      "best_rate": 1.25,
-      "rules": {
-        "rules_url": "https://reachclipping.com/ClixBWW",
-        "source_links": [
-          "https://www.twitch.tv/clix/"
-        ],
-        "video_links": [
-          "https://www.twitch.tv/videos/2954163191"
-        ],
-        "drive_links": [
-          "https://drive.google.com/drive/folders/1oQ7H39AIgpAl3GMepHQuu0AIdIWU63gT?usp=sharing",
-          "https://drive.google.com/drive/folders/1UNrd5Pad4neiC--G0DkNCkA-kp1FRUto"
-        ],
-        "min_views": 10000,
-        "audience_rule": "50% native English",
-        "no_ai_generated": true,
-        "submit_within": "30 minutes",
-        "hashtags": [
-          "#bwwpartner"
-        ]
-      },
-      "score": 1.771
+      "score": 1.828
     },
     {
       "source": "contentrewards",
@@ -260,9 +246,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4165.95,
+      "budget_left": 4163.98,
       "creators": 21,
-      "submissions": 303,
+      "submissions": 304,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1790894296000,
@@ -295,6 +281,131 @@
     },
     {
       "source": "contentrewards",
+      "id": "4f0a64cd-3751-45cd-bb68-5e6fa74b07d6",
+      "url": "https://contentrewards.com/c/campaigns/4f0a64cd-3751-45cd-bb68-5e6fa74b07d6",
+      "title": "$8,500 Absorber Fortnite Campaign",
+      "brand": "Reach",
+      "category": "Streamer",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 8500,
+      "budget_left": 8500,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1797085036000,
+      "description": "Content must be sourced from Absorber's YouTube livestreams featuring Fortnite gameplay.\n\nhttps://www.youtube.com/@absorber/streams\n\nRules & Requirements: https://reachclipping.com/Absorber",
+      "max_payout": 500.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 500.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 500.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": "https://reachclipping.com/Absorber",
+        "source_links": [
+          "https://www.youtube.com/@absorber/streams"
+        ],
+        "video_links": [],
+        "drive_links": [],
+        "min_views": 10000,
+        "audience_rule": "50% native English",
+        "no_ai_generated": true,
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#absorberfortnite"
+        ]
+      },
+      "score": 1.455
+    },
+    {
+      "source": "contentrewards",
+      "id": "c738ec68-3846-448c-8042-de5cae33cc4a",
+      "url": "https://contentrewards.com/c/campaigns/c738ec68-3846-448c-8042-de5cae33cc4a",
+      "title": "$10,000 Girlies Cup Clipping Campaign",
+      "brand": "Reach",
+      "category": "Streamer",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "⁦$0.75–$1⁩",
+      "pool": 0,
+      "budget_total": 10000,
+      "budget_left": 9115.04,
+      "creators": 4,
+      "submissions": 22,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1797429479000,
+      "description": "Footage must come from the approved Girlies Cup streamers or the official Fortnite broadcast only.\n\nRules & Requirements: https://reachclipping.com/GirliesCup\n",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 300.0
+        },
+        "x": {
+          "rate_per_1k": 0.75,
+          "min_payout": 7.5,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": "https://reachclipping.com/GirliesCup",
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "min_views": 10000,
+        "audience_rule": "50% native English",
+        "no_ai_generated": true,
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#GirliesCup"
+        ]
+      },
+      "score": 1.435
+    },
+    {
+      "source": "contentrewards",
       "id": "a6a8334d-0430-4f01-bf53-cc6abef7068d",
       "url": "https://contentrewards.com/c/campaigns/a6a8334d-0430-4f01-bf53-cc6abef7068d",
       "title": "Marvel Contest of Champions [GAMING]",
@@ -311,9 +422,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 6000,
-      "budget_left": 3638.39,
-      "creators": 263,
-      "submissions": 591,
+      "budget_left": 3626.23,
+      "creators": 264,
+      "submissions": 592,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796486533000,
@@ -342,58 +453,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.385
-    },
-    {
-      "source": "contentrewards",
-      "id": "1a02ce97-1e93-43fb-bc4c-c8a582bad3f1",
-      "url": "https://contentrewards.com/c/campaigns/1a02ce97-1e93-43fb-bc4c-c8a582bad3f1",
-      "title": "VALORANT  ·  Multi Angle Content",
-      "brand": "The Clip Ship",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.8,
-      "rate_label": "$1.80",
-      "pool": 0,
-      "budget_total": 3266,
-      "budget_left": 1493.21,
-      "creators": 3,
-      "submissions": 36,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797018975000,
-      "description": "Create engaging VALORANT clips using approved gameplay, character moments and existing content. Focus on entertaining edits, interesting details, and moments that get viewers to react and discuss.",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.5,
-          "min_payout": 3.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 3.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.362
+      "score": 1.383
     },
     {
       "source": "contentrewards",
@@ -413,9 +473,9 @@
       "rate_label": "$2.00",
       "pool": 0,
       "budget_total": 41000,
-      "budget_left": 31610.17,
-      "creators": 221,
-      "submissions": 1288,
+      "budget_left": 31010.629999999997,
+      "creators": 224,
+      "submissions": 1337,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796961541000,
@@ -444,7 +504,58 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.152
+      "score": 1.145
+    },
+    {
+      "source": "contentrewards",
+      "id": "d425dd80-81d0-41ca-8d1e-b9a91660fd62",
+      "url": "https://contentrewards.com/c/campaigns/d425dd80-81d0-41ca-8d1e-b9a91660fd62",
+      "title": "MoorHouse Media Network - $2.50 CPM",
+      "brand": "MoorHouse",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2.5,
+      "rate_label": "$2.50",
+      "pool": 0,
+      "budget_total": 2218.77,
+      "budget_left": 438.77,
+      "creators": 26,
+      "submissions": 46,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1782769529000,
+      "description": "Clip official August Moor reaction streams and podcast moments to earn automated payouts at $2.50 CPM. Review our official guidelines doc for mandatory watermark placement, approved assets, and editing rules.",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 2.5,
+          "min_payout": 7.5,
+          "max_payout": 250.0
+        },
+        "instagram": {
+          "rate_per_1k": 2.5,
+          "min_payout": 7.5,
+          "max_payout": 250.0
+        }
+      },
+      "best_rate": 2.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.88
     },
     {
       "source": "contentrewards",
@@ -465,9 +576,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 19408.98,
-      "budget_left": 12918.63,
-      "creators": 148,
-      "submissions": 242,
+      "budget_left": 9913.51,
+      "creators": 198,
+      "submissions": 372,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796607133000,
@@ -516,15 +627,15 @@
           "#Silky"
         ]
       },
-      "score": 0.974
+      "score": 0.876
     },
     {
       "source": "contentrewards",
-      "id": "d425dd80-81d0-41ca-8d1e-b9a91660fd62",
-      "url": "https://contentrewards.com/c/campaigns/d425dd80-81d0-41ca-8d1e-b9a91660fd62",
-      "title": "MoorHouse Media Network - $2.50 CPM",
-      "brand": "MoorHouse",
-      "category": "Entertainment",
+      "id": "60e6cbf1-73fb-4c96-b7f8-3b94d5806a31",
+      "url": "https://contentrewards.com/c/campaigns/60e6cbf1-73fb-4c96-b7f8-3b94d5806a31",
+      "title": "Makeup Store Simulator by e.l.f",
+      "brand": "BloxClips",
+      "category": "Roblox",
       "type": "cpm",
       "platforms": [
         "instagram",
@@ -532,93 +643,100 @@
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 2.5,
-      "rate_label": "$2.50",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
       "pool": 0,
-      "budget_total": 2218.77,
-      "budget_left": 460.5799999999999,
-      "creators": 26,
-      "submissions": 46,
+      "budget_total": 17500,
+      "budget_left": 15398.42,
+      "creators": 80,
+      "submissions": 1117,
       "requires_application": false,
-      "verified": false,
-      "launched_ms": 1782769529000,
-      "description": "Clip official August Moor reaction streams and podcast moments to earn automated payouts at $2.50 CPM. Review our official guidelines doc for mandatory watermark placement, approved assets, and editing rules.",
-      "max_payout": 250.0,
+      "verified": true,
+      "launched_ms": 1796143063000,
+      "description": "Make Roblox videos for girls about Makeup Store Simulator e.l.f. UP! on a new girl-branded account, and get viewers to play it",
+      "max_payout": 300.0,
       "usable_platforms": [
         "instagram",
         "youtube"
       ],
       "platform_rates": {
         "youtube": {
-          "rate_per_1k": 2.5,
-          "min_payout": 7.5,
-          "max_payout": 250.0
+          "rate_per_1k": 1.0,
+          "min_payout": 5.0,
+          "max_payout": 300.0
         },
         "instagram": {
-          "rate_per_1k": 2.5,
-          "min_payout": 7.5,
-          "max_payout": 250.0
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 300.0
         }
       },
-      "best_rate": 2.5,
+      "best_rate": 1.0,
       "rules": {
         "rules_url": null,
         "source_links": [],
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.901
+      "score": 0.868
     },
     {
       "source": "contentrewards",
-      "id": "0c68d1ab-3112-4454-8dbf-1e8d58893451",
-      "url": "https://contentrewards.com/c/campaigns/0c68d1ab-3112-4454-8dbf-1e8d58893451",
-      "title": "Marathon Clipping Campaign 2",
-      "brand": "Clouted",
+      "id": "210d2118-75aa-42e9-ac43-a5610d2f4dd4",
+      "url": "https://contentrewards.com/c/campaigns/210d2118-75aa-42e9-ac43-a5610d2f4dd4",
+      "title": "SSundee $1,000 Clipping Campaign",
+      "brand": "Bloxi Studios",
       "category": "Gaming",
       "type": "cpm",
       "platforms": [
         "instagram",
         "tiktok",
+        "x",
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
+      "rate_per_1k": 1,
+      "rate_label": "⁦$0.50–$1⁩",
       "pool": 0,
-      "budget_total": 1543.29,
-      "budget_left": 1196.4099999999999,
-      "creators": 164,
-      "submissions": 359,
+      "budget_total": 1000,
+      "budget_left": 1000,
+      "creators": 0,
+      "submissions": 0,
       "requires_application": false,
       "verified": false,
-      "launched_ms": 1796880303000,
-      "description": "Promote Marathon's Symbiosis update through creator-led gameplay, authentic reactions, and entertaining multiplayer moments.\nThe goal is to showcase the new Symbiosis experience, highlight what makes Marathon worth playing, and encourage new and returning players to try the update through relatable ",
-      "max_payout": 250.0,
+      "launched_ms": 1797445153000,
+      "description": "Clip SSundee’s videos!",
+      "max_payout": 50.0,
       "usable_platforms": [
         "instagram",
+        "x",
         "youtube"
       ],
       "platform_rates": {
         "instagram": {
-          "rate_per_1k": 1.5,
-          "min_payout": 1.0,
-          "max_payout": 250.0
+          "rate_per_1k": 1.0,
+          "min_payout": 5.0,
+          "max_payout": 50.0
         },
         "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 1.0,
-          "max_payout": 250.0
+          "rate_per_1k": 0.75,
+          "min_payout": 5.0,
+          "max_payout": 50.0
+        },
+        "x": {
+          "rate_per_1k": 0.5,
+          "min_payout": 2.5,
+          "max_payout": 25.0
         }
       },
-      "best_rate": 1.5,
+      "best_rate": 1.0,
       "rules": {
         "rules_url": null,
         "source_links": [],
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.796
+      "score": 0.751
     },
     {
       "source": "contentrewards",
@@ -637,7 +755,7 @@
       "rate_label": "$1.75",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 1027.44,
+      "budget_left": 905.46,
       "creators": 203,
       "submissions": 1403,
       "requires_application": true,
@@ -662,7 +780,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.794
+      "score": 0.745
     },
     {
       "source": "contentrewards",
@@ -682,9 +800,9 @@
       "rate_label": "⁦$0.85–$1.50⁩",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1777.01,
-      "creators": 64,
-      "submissions": 631,
+      "budget_left": 1734.23,
+      "creators": 65,
+      "submissions": 666,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1794771225000,
@@ -713,7 +831,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.742
+      "score": 0.731
     },
     {
       "source": "contentrewards",
@@ -729,11 +847,11 @@
         "x"
       ],
       "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
+      "rate_per_1k": 0.8,
+      "rate_label": "$0.80",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 9014.470000000001,
+      "budget_left": 8984.71,
       "creators": 132,
       "submissions": 1128,
       "requires_application": false,
@@ -784,9 +902,9 @@
       "rate_label": "$3",
       "pool": 0,
       "budget_total": 12500,
-      "budget_left": 10295.57,
-      "creators": 791,
-      "submissions": 3632,
+      "budget_left": 9183.27,
+      "creators": 808,
+      "submissions": 3671,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1796190225000,
@@ -815,14 +933,14 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.687
+      "score": 0.677
     },
     {
       "source": "contentrewards",
-      "id": "e2b071b6-96a0-4fa8-8f9a-23df436d9016",
-      "url": "https://contentrewards.com/c/campaigns/e2b071b6-96a0-4fa8-8f9a-23df436d9016",
-      "title": "Marathon: Symbiosis [Phase 2 · Open Play Week]",
-      "brand": "Acrune",
+      "id": "0c68d1ab-3112-4454-8dbf-1e8d58893451",
+      "url": "https://contentrewards.com/c/campaigns/0c68d1ab-3112-4454-8dbf-1e8d58893451",
+      "title": "Marathon Clipping Campaign 2",
+      "brand": "Clouted",
       "category": "Gaming",
       "type": "cpm",
       "platforms": [
@@ -831,46 +949,109 @@
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
       "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 589.4899999999998,
-      "creators": 389,
-      "submissions": 1666,
+      "budget_total": 1543.29,
+      "budget_left": 901.3,
+      "creators": 180,
+      "submissions": 402,
       "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796404272000,
-      "description": "Bungie's Marathon Symbiosis update is live and the game is free Dec 8-15 on Steam, PlayStation and Xbox (Open Play Week). Clip the approved creator library and official gameplay. #BungiePartner in every caption, never #ad. Full rules below.",
-      "max_payout": 350.0,
+      "verified": false,
+      "launched_ms": 1796880303000,
+      "description": "Promote Marathon's Symbiosis update through creator-led gameplay, authentic reactions, and entertaining multiplayer moments.\nThe goal is to showcase the new Symbiosis experience, highlight what makes Marathon worth playing, and encourage new and returning players to try the update through relatable ",
+      "max_payout": 250.0,
       "usable_platforms": [
         "instagram",
         "youtube"
       ],
       "platform_rates": {
         "instagram": {
-          "rate_per_1k": 2.0,
+          "rate_per_1k": 1.5,
           "min_payout": 1.0,
-          "max_payout": 350.0
+          "max_payout": 250.0
         },
         "youtube": {
-          "rate_per_1k": 2.0,
+          "rate_per_1k": 1.5,
           "min_payout": 1.0,
-          "max_payout": 350.0
+          "max_payout": 250.0
         }
       },
-      "best_rate": 2.0,
+      "best_rate": 1.5,
       "rules": {
         "rules_url": null,
         "source_links": [],
         "video_links": [],
-        "drive_links": [],
+        "drive_links": []
+      },
+      "score": 0.668
+    },
+    {
+      "source": "contentrewards",
+      "id": "938147e3-328b-4700-b53c-a2b327556c0b",
+      "url": "https://contentrewards.com/c/campaigns/938147e3-328b-4700-b53c-a2b327556c0b",
+      "title": "$10,000 TapCaps Clipping Campaign",
+      "brand": "Reach",
+      "category": "Personal Brand",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 0.7,
+      "rate_label": "$0.70",
+      "pool": 0,
+      "budget_total": 10000,
+      "budget_left": 6154.73,
+      "creators": 44,
+      "submissions": 118,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796155146000,
+      "description": "Content may be sourced from any video, stream, or clip featuring the TapCaps × Fortnite drop on 12.3.26, as well as from any streamer participating in the TapCaps Fortnite Tournament.\n\nRules & Requirements: https://reachclipping.com/TapCaps",
+      "max_payout": 500.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.7,
+          "min_payout": 7.0,
+          "max_payout": 500.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.7,
+          "min_payout": 7.0,
+          "max_payout": 500.0
+        },
+        "x": {
+          "rate_per_1k": 0.7,
+          "min_payout": 7.0,
+          "max_payout": 500.0
+        }
+      },
+      "best_rate": 0.7,
+      "rules": {
+        "rules_url": "https://reachclipping.com/TapCaps",
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [
+          "https://drive.google.com/file/d/1XRwTqJR56CmHCY8Bq8htgJhw2E1QhWqB/view?usp=sharing"
+        ],
+        "min_views": 10000,
+        "audience_rule": "50% native English",
+        "no_ai_generated": true,
+        "submit_within": "30 minutes",
         "hashtags": [
-          "#BungiePartner",
-          "#ad"
+          "#TapCaps"
         ]
       },
-      "score": 0.502
+      "score": 0.555
     },
     {
       "source": "contentrewards",
@@ -918,57 +1099,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "ac7c919a-7b12-414f-b770-16a4912516ce",
-      "url": "https://contentrewards.com/c/campaigns/ac7c919a-7b12-414f-b770-16a4912516ce",
-      "title": "Fantasy Blacksmith Simulator",
-      "brand": "BloxClips",
-      "category": "Roblox",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 2000,
-      "budget_left": 1000.71,
-      "creators": 158,
-      "submissions": 391,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796364227000,
-      "description": "Make content for Fantasy Blacksmith Simulator.\nShow forging and enchanting weapons, leveling up your armor and stealing loot from your friends",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 2.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.416
-    },
-    {
-      "source": "contentrewards",
       "id": "519ae3d1-8e01-4781-94e9-720838ab48ac",
       "url": "https://contentrewards.com/c/campaigns/519ae3d1-8e01-4781-94e9-720838ab48ac",
       "title": "Bloody Bastards Clipping",
@@ -985,9 +1115,9 @@
       "rate_label": "$0.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 1112.2399999999998,
-      "creators": 21,
-      "submissions": 85,
+      "budget_left": 936.46,
+      "creators": 27,
+      "submissions": 98,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797028879000,
@@ -1016,7 +1146,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.37
+      "score": 0.333
     },
     {
       "source": "contentrewards",
@@ -1071,57 +1201,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "5f6b6ac5-9878-4ad6-b90f-c2f2a3392e91",
-      "url": "https://contentrewards.com/c/campaigns/5f6b6ac5-9878-4ad6-b90f-c2f2a3392e91",
-      "title": "Stream House LA Clipping| $4k Budget",
-      "brand": "Motion Clipping",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "⁦$0.50–$1⁩",
-      "pool": 0,
-      "budget_total": 4000,
-      "budget_left": 445.3000000000002,
-      "creators": 501,
-      "submissions": 4560,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1791245014000,
-      "description": "Clip for Stream House LA and post viral moments across Tiktok, Instagram and YT shorts and get paid ",
-      "max_payout": 250.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.5,
-          "max_payout": 250.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.5,
-          "min_payout": 1.2,
-          "max_payout": 175.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.144
-    },
-    {
-      "source": "contentrewards",
       "id": "dc7183a8-7779-4b54-99a8-b7ac8c8452ec",
       "url": "https://contentrewards.com/c/campaigns/dc7183a8-7779-4b54-99a8-b7ac8c8452ec",
       "title": "$30,000 LACY CLIPPING CAMPAIGN",
@@ -1140,8 +1219,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 3450,
-      "submissions": 28304,
+      "creators": 3532,
+      "submissions": 29413,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1178,7 +1257,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.126
+      "score": 0.123
     },
     {
       "source": "contentrewards",
@@ -1196,7 +1275,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 390.78999999999996,
+      "budget_left": 390.5799999999999,
       "creators": 978,
       "submissions": 2088,
       "requires_application": false,
