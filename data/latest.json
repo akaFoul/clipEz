@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "us": [
     {
       "source": "contentrewards",
@@ -21,8 +21,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 741,
-      "submissions": 3818,
+      "creators": 837,
+      "submissions": 4692,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797004741000,
@@ -82,9 +82,9 @@
       "rate_label": "$2.50",
       "pool": 0,
       "budget_total": 10100.77,
-      "budget_left": 3962.5200000000004,
+      "budget_left": 4767.43,
       "creators": 60,
-      "submissions": 262,
+      "submissions": 260,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1793219199000,
@@ -137,9 +137,9 @@
       "rate_label": "$1.75",
       "pool": 0,
       "budget_total": 6000,
-      "budget_left": 5414.33,
-      "creators": 15,
-      "submissions": 17,
+      "budget_left": 3710.38,
+      "creators": 54,
+      "submissions": 90,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797099711000,
@@ -174,58 +174,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 2.167
-    },
-    {
-      "source": "contentrewards",
-      "id": "206c3009-e2eb-4e9f-bfc8-9270efdd382c",
-      "url": "https://contentrewards.com/c/campaigns/206c3009-e2eb-4e9f-bfc8-9270efdd382c",
-      "title": "Tyr Gameplay Clipping",
-      "brand": "ClipLaunch",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 2100,
-      "budget_left": 1894.56,
-      "creators": 39,
-      "submissions": 106,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796068855000,
-      "description": "Clip Tyr, the multiplayer tank shooter from Stoke Games where positioning, teamwork, and tank abilities can turn a fight around. Turn the best gameplay moments into short videos that introduce people to Tyr and get them interested in checking it out on Steam.",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.828
+      "score": 1.928
     },
     {
       "source": "contentrewards",
@@ -246,7 +195,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4163.98,
+      "budget_left": 4163.48,
       "creators": 21,
       "submissions": 304,
       "requires_application": false,
@@ -281,66 +230,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "4f0a64cd-3751-45cd-bb68-5e6fa74b07d6",
-      "url": "https://contentrewards.com/c/campaigns/4f0a64cd-3751-45cd-bb68-5e6fa74b07d6",
-      "title": "$8,500 Absorber Fortnite Campaign",
-      "brand": "Reach",
-      "category": "Streamer",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 8500,
-      "budget_left": 8500,
-      "creators": 0,
-      "submissions": 0,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797085036000,
-      "description": "Content must be sourced from Absorber's YouTube livestreams featuring Fortnite gameplay.\n\nhttps://www.youtube.com/@absorber/streams\n\nRules & Requirements: https://reachclipping.com/Absorber",
-      "max_payout": 500.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 500.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 500.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": "https://reachclipping.com/Absorber",
-        "source_links": [
-          "https://www.youtube.com/@absorber/streams"
-        ],
-        "video_links": [],
-        "drive_links": [],
-        "min_views": 10000,
-        "audience_rule": "50% native English",
-        "no_ai_generated": true,
-        "submit_within": "30 minutes",
-        "hashtags": [
-          "#absorberfortnite"
-        ]
-      },
-      "score": 1.455
-    },
-    {
-      "source": "contentrewards",
       "id": "c738ec68-3846-448c-8042-de5cae33cc4a",
       "url": "https://contentrewards.com/c/campaigns/c738ec68-3846-448c-8042-de5cae33cc4a",
       "title": "$10,000 Girlies Cup Clipping Campaign",
@@ -358,9 +247,9 @@
       "rate_label": "⁦$0.75–$1⁩",
       "pool": 0,
       "budget_total": 10000,
-      "budget_left": 9115.04,
-      "creators": 4,
-      "submissions": 22,
+      "budget_left": 7992.17,
+      "creators": 6,
+      "submissions": 33,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797429479000,
@@ -402,7 +291,7 @@
           "#GirliesCup"
         ]
       },
-      "score": 1.435
+      "score": 1.426
     },
     {
       "source": "contentrewards",
@@ -422,9 +311,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 6000,
-      "budget_left": 3626.23,
-      "creators": 264,
-      "submissions": 592,
+      "budget_left": 3121.18,
+      "creators": 320,
+      "submissions": 767,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796486533000,
@@ -453,7 +342,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.383
+      "score": 1.258
     },
     {
       "source": "contentrewards",
@@ -473,9 +362,9 @@
       "rate_label": "$2.00",
       "pool": 0,
       "budget_total": 41000,
-      "budget_left": 31010.629999999997,
-      "creators": 224,
-      "submissions": 1337,
+      "budget_left": 20774.02,
+      "creators": 292,
+      "submissions": 2623,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796961541000,
@@ -504,58 +393,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.145
-    },
-    {
-      "source": "contentrewards",
-      "id": "d425dd80-81d0-41ca-8d1e-b9a91660fd62",
-      "url": "https://contentrewards.com/c/campaigns/d425dd80-81d0-41ca-8d1e-b9a91660fd62",
-      "title": "MoorHouse Media Network - $2.50 CPM",
-      "brand": "MoorHouse",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2.5,
-      "rate_label": "$2.50",
-      "pool": 0,
-      "budget_total": 2218.77,
-      "budget_left": 438.77,
-      "creators": 26,
-      "submissions": 46,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1782769529000,
-      "description": "Clip official August Moor reaction streams and podcast moments to earn automated payouts at $2.50 CPM. Review our official guidelines doc for mandatory watermark placement, approved assets, and editing rules.",
-      "max_payout": 250.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 2.5,
-          "min_payout": 7.5,
-          "max_payout": 250.0
-        },
-        "instagram": {
-          "rate_per_1k": 2.5,
-          "min_payout": 7.5,
-          "max_payout": 250.0
-        }
-      },
-      "best_rate": 2.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.88
+      "score": 1.014
     },
     {
       "source": "contentrewards",
@@ -576,9 +414,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 19408.98,
-      "budget_left": 9913.51,
-      "creators": 198,
-      "submissions": 372,
+      "budget_left": 5762.199999999999,
+      "creators": 253,
+      "submissions": 538,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796607133000,
@@ -627,116 +465,7 @@
           "#Silky"
         ]
       },
-      "score": 0.876
-    },
-    {
-      "source": "contentrewards",
-      "id": "60e6cbf1-73fb-4c96-b7f8-3b94d5806a31",
-      "url": "https://contentrewards.com/c/campaigns/60e6cbf1-73fb-4c96-b7f8-3b94d5806a31",
-      "title": "Makeup Store Simulator by e.l.f",
-      "brand": "BloxClips",
-      "category": "Roblox",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 17500,
-      "budget_left": 15398.42,
-      "creators": 80,
-      "submissions": 1117,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796143063000,
-      "description": "Make Roblox videos for girls about Makeup Store Simulator e.l.f. UP! on a new girl-branded account, and get viewers to play it",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 5.0,
-          "max_payout": 300.0
-        },
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.868
-    },
-    {
-      "source": "contentrewards",
-      "id": "210d2118-75aa-42e9-ac43-a5610d2f4dd4",
-      "url": "https://contentrewards.com/c/campaigns/210d2118-75aa-42e9-ac43-a5610d2f4dd4",
-      "title": "SSundee $1,000 Clipping Campaign",
-      "brand": "Bloxi Studios",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "⁦$0.50–$1⁩",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 1000,
-      "creators": 0,
-      "submissions": 0,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1797445153000,
-      "description": "Clip SSundee’s videos!",
-      "max_payout": 50.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 5.0,
-          "max_payout": 50.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.75,
-          "min_payout": 5.0,
-          "max_payout": 50.0
-        },
-        "x": {
-          "rate_per_1k": 0.5,
-          "min_payout": 2.5,
-          "max_payout": 25.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.751
+      "score": 0.789
     },
     {
       "source": "contentrewards",
@@ -755,9 +484,9 @@
       "rate_label": "$1.75",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 905.46,
-      "creators": 203,
-      "submissions": 1403,
+      "budget_left": 822.5,
+      "creators": 205,
+      "submissions": 1441,
       "requires_application": true,
       "verified": false,
       "launched_ms": 1795023396000,
@@ -780,7 +509,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.745
+      "score": 0.708
     },
     {
       "source": "contentrewards",
@@ -800,9 +529,9 @@
       "rate_label": "⁦$0.85–$1.50⁩",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1734.23,
-      "creators": 65,
-      "submissions": 666,
+      "budget_left": 1611.94,
+      "creators": 66,
+      "submissions": 695,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1794771225000,
@@ -831,7 +560,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.731
+      "score": 0.703
     },
     {
       "source": "contentrewards",
@@ -851,14 +580,14 @@
       "rate_label": "$0.80",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 8984.71,
-      "creators": 132,
-      "submissions": 1128,
+      "budget_left": 8529.939999999999,
+      "creators": 139,
+      "submissions": 1185,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1790060852000,
       "description": "🔥 Call of Duty MW4 انضم إلى حملة كليبينغ   \nانشر مقاطع قصيرة عن اللعبة على حساباتك، واحصل على أرباح حسب عدد المشاهدات \nالمحتوى  جاهز عليك ان تقص و تنزل فقط ",
-      "max_payout": 300.0,
+      "max_payout": 100.0,
       "usable_platforms": [
         "instagram",
         "x"
@@ -882,7 +611,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.694
+      "score": 0.683
     },
     {
       "source": "contentrewards",
@@ -902,9 +631,9 @@
       "rate_label": "$3",
       "pool": 0,
       "budget_total": 12500,
-      "budget_left": 9183.27,
+      "budget_left": 8526.95,
       "creators": 808,
-      "submissions": 3671,
+      "submissions": 3674,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1796190225000,
@@ -937,6 +666,50 @@
     },
     {
       "source": "contentrewards",
+      "id": "1bfe7263-5e58-47a3-a552-5e9aa0058776",
+      "url": "https://contentrewards.com/c/campaigns/1bfe7263-5e58-47a3-a552-5e9aa0058776",
+      "title": "RUN IT UP",
+      "brand": "Distributed",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 4000,
+      "budget_left": 1543.1399999999999,
+      "creators": 140,
+      "submissions": 513,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1797434352000,
+      "description": "Post GTA 6 montages with the RUN IT UP song and earn a $1 CPM on your videos",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.636
+    },
+    {
+      "source": "contentrewards",
       "id": "0c68d1ab-3112-4454-8dbf-1e8d58893451",
       "url": "https://contentrewards.com/c/campaigns/0c68d1ab-3112-4454-8dbf-1e8d58893451",
       "title": "Marathon Clipping Campaign 2",
@@ -953,9 +726,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 1543.29,
-      "budget_left": 901.3,
-      "creators": 180,
-      "submissions": 402,
+      "budget_left": 725.0699999999999,
+      "creators": 204,
+      "submissions": 455,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1796880303000,
@@ -984,7 +757,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.668
+      "score": 0.571
     },
     {
       "source": "contentrewards",
@@ -1005,7 +778,7 @@
       "rate_label": "$0.70",
       "pool": 0,
       "budget_total": 10000,
-      "budget_left": 6154.73,
+      "budget_left": 6146.51,
       "creators": 44,
       "submissions": 118,
       "requires_application": false,
@@ -1099,108 +872,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "519ae3d1-8e01-4781-94e9-720838ab48ac",
-      "url": "https://contentrewards.com/c/campaigns/519ae3d1-8e01-4781-94e9-720838ab48ac",
-      "title": "Bloody Bastards Clipping",
-      "brand": "ClipLaunch",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 0.5,
-      "rate_label": "$0.50",
-      "pool": 0,
-      "budget_total": 3500,
-      "budget_left": 936.46,
-      "creators": 27,
-      "submissions": 98,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797028879000,
-      "description": "Clip Bloody Bastards, a medieval fighting game where unpredictable physics make every fight worth watching. Turn funny moments, close wins, wild weapons, and character reactions into short videos that get viewers interested in playing.",
-      "max_payout": 200.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 0.5,
-          "min_payout": 2.5,
-          "max_payout": 200.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.5,
-          "min_payout": 2.5,
-          "max_payout": 200.0
-        }
-      },
-      "best_rate": 0.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.333
-    },
-    {
-      "source": "contentrewards",
-      "id": "b4eb73f4-8fcf-48ef-a80c-f35472764f14",
-      "url": "https://contentrewards.com/c/campaigns/b4eb73f4-8fcf-48ef-a80c-f35472764f14",
-      "title": "DopeBoyOli Kick - Clipping Campaign",
-      "brand": "ViewMaxer",
-      "category": "Streamer",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 0.5,
-      "rate_label": "$0.50",
-      "pool": 0,
-      "budget_total": 1350,
-      "budget_left": 326.03,
-      "creators": 32,
-      "submissions": 181,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1783990045000,
-      "description": "Dopeboyoli creates high-energy self-improvement content centered around fitness, confidence, and discipline. Through transformation videos, vlogs, pranks, gym advice, and entertaining interactions, he motivates viewers to invest in themselves and become the best version of who they can be.",
-      "max_payout": 150.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 0.5,
-          "min_payout": 0.5,
-          "max_payout": 150.0
-        },
-        "instagram": {
-          "rate_per_1k": 0.5,
-          "min_payout": 0.5,
-          "max_payout": 150.0
-        }
-      },
-      "best_rate": 0.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 0.238
-    },
-    {
-      "source": "contentrewards",
       "id": "dc7183a8-7779-4b54-99a8-b7ac8c8452ec",
       "url": "https://contentrewards.com/c/campaigns/dc7183a8-7779-4b54-99a8-b7ac8c8452ec",
       "title": "$30,000 LACY CLIPPING CAMPAIGN",
@@ -1219,8 +890,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 3532,
-      "submissions": 29413,
+      "creators": 3599,
+      "submissions": 30425,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1257,7 +928,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.123
+      "score": 0.121
     },
     {
       "source": "contentrewards",
@@ -1275,7 +946,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 390.5799999999999,
+      "budget_left": 390.49,
       "creators": 978,
       "submissions": 2088,
       "requires_application": false,
