@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "us": [
     {
       "source": "contentrewards",
@@ -21,8 +21,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 923,
-      "submissions": 5704,
+      "creators": 1016,
+      "submissions": 6686,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797004741000,
@@ -62,7 +62,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 4.8
+      "score": 4.633
     },
     {
       "source": "contentrewards",
@@ -82,7 +82,7 @@
       "rate_label": "$2.50",
       "pool": 0,
       "budget_total": 10100.77,
-      "budget_left": 4684.43,
+      "budget_left": 4613.96,
       "creators": 60,
       "submissions": 260,
       "requires_application": false,
@@ -132,18 +132,18 @@
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
+      "rate_per_1k": 1.4,
+      "rate_label": "$1.40",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 3905.49,
-      "creators": 4,
-      "submissions": 17,
+      "budget_left": 2510.44,
+      "creators": 5,
+      "submissions": 55,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797357540000,
       "description": "¡Crea clips virales en español para XSHOT México x LATAM y gana $1.50 por cada 1,000 vistas! Comparte batallas, retos, trucos, bromas y momentos de Roblox Blitz FPS para convertir a XSHOT en la marca de blasters que todos conocen.",
-      "max_payout": 500.0,
+      "max_payout": 600.0,
       "usable_platforms": [
         "instagram",
         "youtube"
@@ -167,7 +167,58 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.974
+      "score": 1.8
+    },
+    {
+      "source": "contentrewards",
+      "id": "bec622f6-681c-4243-a60d-d3463c7c746d",
+      "url": "https://contentrewards.com/c/campaigns/bec622f6-681c-4243-a60d-d3463c7c746d",
+      "title": "Gameful [ROBLOX]",
+      "brand": "BloxClips",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 3436.79,
+      "creators": 102,
+      "submissions": 640,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1795661424000,
+      "description": "Make your own videos about Roblox trading, item values and the community around your game, show Gameful in them, and get your viewers to use gameful.com.",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 250.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 250.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 1.642
     },
     {
       "source": "contentrewards",
@@ -188,7 +239,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 4163.29,
+      "budget_left": 4163.21,
       "creators": 21,
       "submissions": 304,
       "requires_application": false,
@@ -240,9 +291,9 @@
       "rate_label": "⁦$0.75–$1⁩",
       "pool": 0,
       "budget_total": 10000,
-      "budget_left": 7816.4,
-      "creators": 7,
-      "submissions": 34,
+      "budget_left": 7603.88,
+      "creators": 9,
+      "submissions": 36,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797429479000,
@@ -284,7 +335,7 @@
           "#GirliesCup"
         ]
       },
-      "score": 1.421
+      "score": 1.412
     },
     {
       "source": "contentrewards",
@@ -356,57 +407,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "a6a8334d-0430-4f01-bf53-cc6abef7068d",
-      "url": "https://contentrewards.com/c/campaigns/a6a8334d-0430-4f01-bf53-cc6abef7068d",
-      "title": "Marvel Contest of Champions [GAMING]",
-      "brand": "BloxClips",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 6000,
-      "budget_left": 2792.54,
-      "creators": 344,
-      "submissions": 847,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796486533000,
-      "description": "Make short videos about Marvel Contest of Champions (MCOC), Kabam's Marvel fighting game, using only the approved clips. Post memes, MCOC fun facts and stream highlights that get new people interested in the game.",
-      "max_payout": 500.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 500.0
-        },
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 500.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": []
-      },
-      "score": 1.169
-    },
-    {
-      "source": "contentrewards",
       "id": "c984f91a-b831-4be3-a2f6-fb50def82e1c",
       "url": "https://contentrewards.com/c/campaigns/c984f91a-b831-4be3-a2f6-fb50def82e1c",
       "title": "Spyro A Realm Beyond - Reveal Clipping",
@@ -423,9 +423,9 @@
       "rate_label": "$2.40",
       "pool": 0,
       "budget_total": 41000,
-      "budget_left": 10725.169999999998,
-      "creators": 333,
-      "submissions": 3298,
+      "budget_left": 3989.3600000000006,
+      "creators": 391,
+      "submissions": 3886,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796961541000,
@@ -454,7 +454,58 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 1.137
+      "score": 1.042
+    },
+    {
+      "source": "contentrewards",
+      "id": "a6a8334d-0430-4f01-bf53-cc6abef7068d",
+      "url": "https://contentrewards.com/c/campaigns/a6a8334d-0430-4f01-bf53-cc6abef7068d",
+      "title": "Marvel Contest of Champions [GAMING]",
+      "brand": "BloxClips",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 6000,
+      "budget_left": 2331.22,
+      "creators": 378,
+      "submissions": 978,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796486533000,
+      "description": "Make short videos about Marvel Contest of Champions (MCOC), Kabam's Marvel fighting game, using only the approved clips. Post memes, MCOC fun facts and stream highlights that get new people interested in the game.",
+      "max_payout": 500.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 500.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 500.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 1.014
     },
     {
       "source": "contentrewards",
@@ -474,9 +525,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 996.85,
-      "creators": 18,
-      "submissions": 37,
+      "budget_left": 991.57,
+      "creators": 28,
+      "submissions": 58,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1797356276000,
@@ -505,7 +556,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.897
+      "score": 0.868
     },
     {
       "source": "contentrewards",
@@ -525,7 +576,7 @@
       "rate_label": "$3",
       "pool": 0,
       "budget_total": 12500,
-      "budget_left": 9983.45,
+      "budget_left": 9812.06,
       "creators": 781,
       "submissions": 3588,
       "requires_application": false,
@@ -560,6 +611,64 @@
     },
     {
       "source": "contentrewards",
+      "id": "d8f10d9f-5207-4268-8069-b6da45a23b67",
+      "url": "https://contentrewards.com/c/campaigns/d8f10d9f-5207-4268-8069-b6da45a23b67",
+      "title": "Irubyana Twitch Clips",
+      "brand": "Irubyanaclips",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 2000,
+      "budget_left": 1914.58,
+      "creators": 17,
+      "submissions": 71,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1788310205000,
+      "description": "Clip my twitch streams and post on tiktok and instagram reels make short and high energy clips 15-60 second clips make sure to tag @Irubyana and have hastags like irubyana,  twitch, Twitch livestream,  all the vods are availble on twitch @Irubyana",
+      "max_payout": 60.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 60.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 60.0
+        },
+        "x": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 60.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.756
+    },
+    {
+      "source": "contentrewards",
       "id": "b0614c84-a926-4237-bf28-6ba7f768d436",
       "url": "https://contentrewards.com/c/campaigns/b0614c84-a926-4237-bf28-6ba7f768d436",
       "title": "$15,000 CORE GAMING Campaign",
@@ -577,9 +686,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 19408.98,
-      "budget_left": 5399.93,
-      "creators": 255,
-      "submissions": 549,
+      "budget_left": 3020.880000000001,
+      "creators": 287,
+      "submissions": 643,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796607133000,
@@ -628,7 +737,7 @@
           "#Silky"
         ]
       },
-      "score": 0.786
+      "score": 0.743
     },
     {
       "source": "contentrewards",
@@ -648,9 +757,9 @@
       "rate_label": "⁦$0.50–$1⁩",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 1666.32,
-      "creators": 49,
-      "submissions": 71,
+      "budget_left": 1582.77,
+      "creators": 55,
+      "submissions": 83,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797021042000,
@@ -679,7 +788,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.705
+      "score": 0.675
     },
     {
       "source": "contentrewards",
@@ -699,9 +808,9 @@
       "rate_label": "⁦$0.85–$1.50⁩",
       "pool": 0,
       "budget_total": 3000,
-      "budget_left": 1390.58,
-      "creators": 68,
-      "submissions": 732,
+      "budget_left": 1227.66,
+      "creators": 70,
+      "submissions": 785,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1794771225000,
@@ -730,7 +839,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.649
+      "score": 0.607
     },
     {
       "source": "contentrewards",
@@ -749,9 +858,9 @@
       "rate_label": "$1.75",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 658.49,
+      "budget_left": 527.1400000000001,
       "creators": 205,
-      "submissions": 1450,
+      "submissions": 1449,
       "requires_application": true,
       "verified": false,
       "launched_ms": 1795023396000,
@@ -774,7 +883,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.633
+      "score": 0.567
     },
     {
       "source": "contentrewards",
@@ -795,9 +904,9 @@
       "rate_label": "$0.70",
       "pool": 0,
       "budget_total": 10000,
-      "budget_left": 6142.05,
+      "budget_left": 6126.01,
       "creators": 44,
-      "submissions": 118,
+      "submissions": 119,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796155146000,
@@ -861,9 +970,9 @@
       "rate_label": "$0.80",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 8389.599999999999,
+      "budget_left": 8200.490000000002,
       "creators": 140,
-      "submissions": 1201,
+      "submissions": 1213,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1790060852000,
@@ -911,7 +1020,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 669.85,
+      "budget_left": 669.8399999999999,
       "creators": 149,
       "submissions": 993,
       "requires_application": false,
@@ -940,6 +1049,64 @@
     },
     {
       "source": "contentrewards",
+      "id": "58c0235c-b238-4117-9ead-6b1a7b6bb6d8",
+      "url": "https://contentrewards.com/c/campaigns/58c0235c-b238-4117-9ead-6b1a7b6bb6d8",
+      "title": "Brenduh Kick Stream Clipping",
+      "brand": "Clipping Nest",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 0.5,
+      "rate_label": "⁦$0.40–$0.50⁩",
+      "pool": 0,
+      "budget_total": 1500,
+      "budget_left": 1071.13,
+      "creators": 21,
+      "submissions": 48,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1797403862000,
+      "description": "Clip viral stream moments for Вrenduh and Get paid.",
+      "max_payout": 120.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.4,
+          "min_payout": 1.0,
+          "max_payout": 120.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.4,
+          "min_payout": 1.0,
+          "max_payout": 120.0
+        },
+        "x": {
+          "rate_per_1k": 0.4,
+          "min_payout": 1.0,
+          "max_payout": 120.0
+        }
+      },
+      "best_rate": 0.4,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": []
+      },
+      "score": 0.223
+    },
+    {
+      "source": "contentrewards",
       "id": "5f6b6ac5-9878-4ad6-b90f-c2f2a3392e91",
       "url": "https://contentrewards.com/c/campaigns/5f6b6ac5-9878-4ad6-b90f-c2f2a3392e91",
       "title": "Stream House LA Clipping| $4k Budget",
@@ -956,9 +1123,9 @@
       "rate_label": "⁦$0.50–$1⁩",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 411.73,
-      "creators": 500,
-      "submissions": 4559,
+      "budget_left": 368.1999999999998,
+      "creators": 501,
+      "submissions": 4565,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1791245014000,
@@ -987,7 +1154,7 @@
         "video_links": [],
         "drive_links": []
       },
-      "score": 0.139
+      "score": 0.131
     },
     {
       "source": "contentrewards",
@@ -1009,8 +1176,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 3659,
-      "submissions": 31146,
+      "creators": 3748,
+      "submissions": 32092,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795296564000,
@@ -1047,7 +1214,7 @@
           "#Lacy"
         ]
       },
-      "score": 0.119
+      "score": 0.116
     },
     {
       "source": "contentrewards",
@@ -1065,7 +1232,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 390.48,
+      "budget_left": 390.46000000000004,
       "creators": 978,
       "submissions": 2088,
       "requires_application": false,
