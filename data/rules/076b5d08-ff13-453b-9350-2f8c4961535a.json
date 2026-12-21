@@ -1,0 +1,25 @@
+{
+  "fetched_at": 1797852206.5667052,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 100.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 100.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 100.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "text": "MMA Rise to Champion is a free-to-play mixed martial arts fighting and progression game on Roblox where you train your fighter, unlock strikes and abilities, and climb the rank."
+}

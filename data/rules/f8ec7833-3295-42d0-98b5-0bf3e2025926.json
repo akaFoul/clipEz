@@ -1,0 +1,25 @@
+{
+  "fetched_at": 1797852203.7914884,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 150.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 150.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 150.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "text": "Create viral short-form videos showcasing and promoting Roll a Dice on Roblox! Use gameplay clips, funny moments, or reactions to show off and promote the game."
+}
