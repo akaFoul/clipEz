@@ -9,8 +9,10 @@ streams, post them, and get paid per view.
 
 ## Clipper
 
-Starts by itself every morning at about 05:50 IST on GitHub's servers; the clips arrive around an hour
-later. No PC needs to be on. If nothing was good enough, or something broke, it says so on Telegram.
+Starts by itself every morning at 05:50 IST on GitHub's servers; the clips arrive within the hour. No PC
+needs to be on. If nothing was good enough, or something broke, it says so on Telegram. When the Claude plan's
+usage limit is reached, it waits up to 4 hours for the reset. (The chat recorder is its alarm clock, so keep that
+workflow on: GitHub's own schedule runs 5-20 hours late here and is only the backup.)
 
 **What you do with a clip:** download it, post it on YouTube Shorts, Instagram Reels and X with the title and
 description from the message (tap to copy), tick "paid promotion", and submit each link on the campaign
@@ -43,7 +45,8 @@ Settings (how many clips, how strict) are at the top of `clipper/daily.py`; a `"
 ### By hand
 
 - **Actions → Clipper → Run workflow**: the same as every morning, or for one campaign id or one VOD link. The
-  direction box takes your own instructions ("only the boss fight").
+  direction box takes your own instructions ("only the boss fight"). Pushing a change to `data/clip_now.txt`
+  starts the same run.
 - **Moments mode** (`mode = moments`): no clips, but a list of a stream's 15 strongest moments with links, to
   watch and choose yourself.
 - **Actions → Recut clip**: VOD link, your own start, end and title. Makes that clip in the same look.
@@ -64,12 +67,12 @@ Only clip VODs from campaigns that pay for clips, or creators who allow clipping
 
 ## Chat recorder
 
-`.github/workflows/chat-recorder.yml` starts every 20 minutes. It finds the Twitch streamers behind
-today's campaigns, checks who is live, and records their chat through Twitch's official read-only
-chat (anonymous login) until they stop, for up to 5.5 h per run. If nobody is live it exits within
-seconds. Each stream is saved as a small file in `data/chat/<streamer>/<stream id>.json.gz`:
+`.github/workflows/chat-recorder.yml` runs non-stop, 5.5 hours at a time, each run starting the next. It
+finds the Twitch streamers behind today's campaigns, checks who is live every 5 minutes, and records their
+chat through Twitch's official read-only chat (anonymous login). It also starts the clipper every morning
+(`.github/alarm.sh`). Each stream is saved as a small file in `data/chat/<streamer>/<stream id>.json.gz`:
 messages per second, "hype" messages per second (KEKW, "no way", W...), and sample messages
-around the biggest spikes. The clipper lines it up with the VOD afterwards.
+around the biggest spikes. The morning clips don't use it yet: viewers' own clips point better.
 **Actions → Twitch check** tests the Twitch app, the campaigns' Twitch VODs and the chat login.
 
 ## Campaign finder

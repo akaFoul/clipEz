@@ -3,8 +3,13 @@ name: Clipper
 # Every morning by itself: finds today's campaigns, makes the best few clips, sends them to Telegram.
 # By hand (Run workflow): the same, or one campaign, or one VOD.
 on:
+  # The chat recorder starts this at 00:20 UTC = 05:50 in India (.github/alarm.sh). GitHub's own schedule runs
+  # 5-20 hours late here, so it is only the backup: it does nothing when today's clips were already made.
   schedule:
-    - cron: "20 0 * * *"   # 00:20 UTC = 05:50 in India; the clips arrive about an hour later
+    - cron: "20 0 * * *"
+  push:                    # changing this file starts a run right away, like "Run workflow" with nothing filled in
+    branches: [main]
+    paths: [data/clip_now.txt]
   workflow_dispatch:
     inputs:
       where:
@@ -43,13 +48,33 @@ on:
 
 permissions:
   contents: write
+  actions: read            # to see whether today's run is already there
 
 concurrency:
   group: clipper
   cancel-in-progress: false
 
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.look.outputs.go }}
+    steps:
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          others=0
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            others=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow clipper.yml --created ">=$(date -u +%F)" --json databaseId,conclusion \
+              --jq "[.[] | select(.databaseId != $GITHUB_RUN_ID and .conclusion != \"failure\" and .conclusion != \"cancelled\")] | length" || echo 0)
+          fi
+          echo "other runs today: $others"
+          echo "go=$([ "$others" = 0 ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+
   clip:
+    needs: due
+    if: needs.due.outputs.go == 'yes'
     runs-on: ${{ inputs.where == 'home' && fromJSON('["self-hosted", "home"]') || 'ubuntu-latest' }}
     timeout-minutes: 330
     defaults:

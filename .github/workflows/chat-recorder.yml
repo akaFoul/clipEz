@@ -5,6 +5,7 @@ name: Chat recorder
 # live every 5 minutes and recording whoever is), then starts the next run itself.
 # GitHub's schedule never fired for this workflow at */20 or 7,27,47, so it is only a backup that
 # restarts the chain if it ever breaks; while a run is going, an extra start just waits or is dropped.
+# Keep this one on: because it is always running, it also starts the clipper on time (see .github/alarm.sh).
 on:
   schedule:
     - cron: "17 */6 * * *"
@@ -20,7 +21,7 @@ on:
 
 permissions:
   contents: write
-  actions: write   # to start the next run
+  actions: write   # to start the next run, and the clipper in the morning
 
 concurrency:
   group: chat-recorder
@@ -42,6 +43,11 @@ jobs:
       - name: Install
         run: pip install -q requests numpy
 
+      - name: Set the alarm for the morning clips
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: nohup bash .github/alarm.sh > alarm.log 2>&1 &
+
       - name: Record live chat
         env:
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
@@ -62,6 +68,10 @@ jobs:
             sleep $((i * 5))
           done
           exit 1
+
+      - name: What the alarm did
+        if: always()
+        run: cat alarm.log || true
 
       # Hand over to the next run. Skipped when this run was cancelled (that's how you stop the chain)
       # or started by hand with keep_going off.
