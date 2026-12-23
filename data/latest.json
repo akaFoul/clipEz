@@ -84,7 +84,7 @@
       "rate_label": "$2.50",
       "pool": 0,
       "budget_total": 10100.77,
-      "budget_left": 4329.280000000001,
+      "budget_left": 4328.860000000001,
       "creators": 60,
       "submissions": 260,
       "requires_application": false,
@@ -140,9 +140,9 @@
       "rate_label": "$3",
       "pool": 0,
       "budget_total": 10000,
-      "budget_left": 6833.57,
+      "budget_left": 6646.62,
       "creators": 46,
-      "submissions": 506,
+      "submissions": 508,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797218987000,
@@ -300,7 +300,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 6000,
-      "budget_left": 3923.99,
+      "budget_left": 3916.42,
       "creators": 50,
       "submissions": 79,
       "requires_application": false,
@@ -556,7 +556,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 3879,
+      "budget_left": 3878.67,
       "creators": 2,
       "submissions": 3,
       "requires_application": false,
@@ -644,9 +644,9 @@
       "rate_label": "$2.00",
       "pool": 0,
       "budget_total": 17000,
-      "budget_left": 8802.83,
-      "creators": 71,
-      "submissions": 343,
+      "budget_left": 8694.71,
+      "creators": 72,
+      "submissions": 353,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797621686000,
@@ -671,7 +671,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 2.102
+      "score": 2.097
     },
     {
       "source": "contentrewards",
@@ -737,7 +737,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 2100,
-      "budget_left": 1818.24,
+      "budget_left": 1818.03,
       "creators": 44,
       "submissions": 127,
       "requires_application": false,
@@ -827,6 +827,56 @@
     },
     {
       "source": "contentrewards",
+      "id": "16e8fdb7-d383-4f28-af8d-5ac9f3aa75bb",
+      "url": "https://contentrewards.com/c/campaigns/16e8fdb7-d383-4f28-af8d-5ac9f3aa75bb",
+      "title": "$5,000 Ultimate Fighting Bots Campaign",
+      "brand": "ClippedIn",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 1823.35,
+      "creators": 53,
+      "submissions": 253,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1794611095000,
+      "description": "Ultimate Bots live at TwitchCon, Nov 13 to 15.\nClip the robot boxing, kickboxing and dancing from twitch.tv/ufb0ts.\n\"Follow @ufbots on Instagram #UltimateBots\" in every caption.\nCall it boxing, kickboxing or dancing only.\n$2 CPM, up to $150 per clip.\nFull rules in the guidelines.",
+      "max_payout": 150.0,
+      "usable_platforms": [
+        "instagram"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 150.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": [],
+        "footage_date": "2026-11-13",
+        "hashtags": [
+          "#UltimateBots"
+        ]
+      },
+      "score": 1.325
+    },
+    {
+      "source": "contentrewards",
       "id": "c738ec68-3846-448c-8042-de5cae33cc4a",
       "url": "https://contentrewards.com/c/campaigns/c738ec68-3846-448c-8042-de5cae33cc4a",
       "title": "$10,000 Girlies Cup Clipping Campaign",
@@ -844,7 +894,7 @@
       "rate_label": "⁦$0.75–$1⁩",
       "pool": 0,
       "budget_total": 10000,
-      "budget_left": 6099.66,
+      "budget_left": 6097.52,
       "creators": 38,
       "submissions": 99,
       "requires_application": false,
@@ -966,9 +1016,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 1985.8600000000001,
-      "creators": 143,
-      "submissions": 1007,
+      "budget_left": 1945.8400000000001,
+      "creators": 144,
+      "submissions": 1014,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1795661424000,
@@ -999,7 +1049,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 1.212
+      "score": 1.197
     },
     {
       "source": "contentrewards",
@@ -1019,9 +1069,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12000,
-      "budget_left": 7216.6,
-      "creators": 84,
-      "submissions": 298,
+      "budget_left": 6688.28,
+      "creators": 88,
+      "submissions": 328,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797604894000,
@@ -1052,7 +1102,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 1.172
+      "score": 1.16
     },
     {
       "source": "contentrewards",
@@ -1126,7 +1176,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 7500,
-      "budget_left": 409.6099999999997,
+      "budget_left": 409.5799999999999,
       "creators": 44,
       "submissions": 134,
       "requires_application": false,
@@ -1170,56 +1220,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "16e8fdb7-d383-4f28-af8d-5ac9f3aa75bb",
-      "url": "https://contentrewards.com/c/campaigns/16e8fdb7-d383-4f28-af8d-5ac9f3aa75bb",
-      "title": "$5,000 Ultimate Fighting Bots Campaign",
-      "brand": "ClippedIn",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 1058.13,
-      "creators": 54,
-      "submissions": 253,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1794611095000,
-      "description": "Ultimate Bots live at TwitchCon, Nov 13 to 15.\nClip the robot boxing, kickboxing and dancing from twitch.tv/ufb0ts.\n\"Follow @ufbots on Instagram #UltimateBots\" in every caption.\nCall it boxing, kickboxing or dancing only.\n$2 CPM, up to $150 per clip.\nFull rules in the guidelines.",
-      "max_payout": 150.0,
-      "usable_platforms": [
-        "instagram"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 150.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": [],
-        "footage_date": "2026-11-13",
-        "hashtags": [
-          "#UltimateBots"
-        ]
-      },
-      "score": 1.007
-    },
-    {
-      "source": "contentrewards",
       "id": "ed5c5035-1ef5-4999-9ef9-b232db6751ab",
       "url": "https://contentrewards.com/c/campaigns/ed5c5035-1ef5-4999-9ef9-b232db6751ab",
       "title": "BLOXG x Roblox Campaign",
@@ -1236,7 +1236,7 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 711.03,
+      "budget_left": 705.28,
       "creators": 19,
       "submissions": 28,
       "requires_application": false,
@@ -1269,7 +1269,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 1.007
+      "score": 1.003
     },
     {
       "source": "contentrewards",
@@ -1289,9 +1289,9 @@
       "rate_label": "$1.40",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 1342.58,
+      "budget_left": 1257.54,
       "creators": 8,
-      "submissions": 105,
+      "submissions": 111,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797357540000,
@@ -1322,7 +1322,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 0.912
+      "score": 0.883
     },
     {
       "source": "contentrewards",
@@ -1342,9 +1342,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 17500,
-      "budget_left": 14408.67,
-      "creators": 92,
-      "submissions": 1650,
+      "budget_left": 14348.1,
+      "creators": 95,
+      "submissions": 1678,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796143063000,
@@ -1375,7 +1375,60 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 0.842
+      "score": 0.835
+    },
+    {
+      "source": "contentrewards",
+      "id": "927a5164-d7cd-48c9-9e0f-4c01d336877a",
+      "url": "https://contentrewards.com/c/campaigns/927a5164-d7cd-48c9-9e0f-4c01d336877a",
+      "title": "ExoticLoot (Roblox)",
+      "brand": "ClipMatrix",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 970.75,
+      "creators": 43,
+      "submissions": 115,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1797356276000,
+      "description": "Earn $1.50 per 1,000 views promoting ExoticLoot, a Roblox marketplace for MM2, Adopt Me! and Blox Fruits items. Create entertaining promotional videos showcasing rare items, affordable prices and exclusive discounts. ",
+      "max_payout": 100.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 100.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 100.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.821
     },
     {
       "source": "contentrewards",
@@ -1397,8 +1450,8 @@
       "pool": 9000.0,
       "budget_total": 9000,
       "budget_left": 9000,
-      "creators": 1053,
-      "submissions": 7510,
+      "creators": 1076,
+      "submissions": 7743,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796137115000,
@@ -1432,59 +1485,6 @@
         "source_links": [
           "https://www.youtube.com/@JasonTheWeenie"
         ],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.839
-    },
-    {
-      "source": "contentrewards",
-      "id": "927a5164-d7cd-48c9-9e0f-4c01d336877a",
-      "url": "https://contentrewards.com/c/campaigns/927a5164-d7cd-48c9-9e0f-4c01d336877a",
-      "title": "ExoticLoot (Roblox)",
-      "brand": "ClipMatrix",
-      "category": "Roblox",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 970.79,
-      "creators": 43,
-      "submissions": 115,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1797356276000,
-      "description": "Earn $1.50 per 1,000 views promoting ExoticLoot, a Roblox marketplace for MM2, Adopt Me! and Blox Fruits items. Create entertaining promotional videos showcasing rare items, affordable prices and exclusive discounts. ",
-      "max_payout": 100.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.5,
-          "min_payout": 1.5,
-          "max_payout": 100.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 1.5,
-          "max_payout": 100.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
         "video_links": [],
         "drive_links": [],
         "footage": [],
@@ -1570,7 +1570,7 @@
       "rate_label": "⁦$0.85–$1.50⁩",
       "pool": 0,
       "budget_total": 5300,
-      "budget_left": 2139.12,
+      "budget_left": 2112.12,
       "creators": 80,
       "submissions": 1085,
       "requires_application": false,
@@ -1603,7 +1603,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 0.78
+      "score": 0.775
     },
     {
       "source": "contentrewards",
@@ -1921,7 +1921,7 @@
       "rate_label": "$1.25",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 2404.37,
+      "budget_left": 2403.73,
       "creators": 42,
       "submissions": 70,
       "requires_application": false,
@@ -2039,52 +2039,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "c4581ef5-74d0-4370-8d12-57e52c4ca352",
-      "url": "https://contentrewards.com/c/campaigns/c4581ef5-74d0-4370-8d12-57e52c4ca352",
-      "title": "Revix Roblox AI Clipping",
-      "brand": "Revix",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 506.22,
-      "creators": 79,
-      "submissions": 241,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1797435638000,
-      "description": "Edit & post viral Roblox AI build videos for Revix — zero Roblox Studio needed!\n\nWe provide EVERYTHING for you:\n• Raw Roblox AI build footage, time-lapses & reveals\n• Official animated Revix Prompt Bar Maker (1-click Green Screen video or Transparent PNG for CapCut/Premiere)\n• 160+ bonus ready-to-ed",
-      "max_payout": 250.0,
-      "usable_platforms": [
-        "instagram"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.5,
-          "min_payout": 2.5,
-          "max_payout": 250.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.634
-    },
-    {
-      "source": "contentrewards",
       "id": "a849c31f-e39d-449b-898a-4b9aa0f5fed4",
       "url": "https://contentrewards.com/c/campaigns/a849c31f-e39d-449b-898a-4b9aa0f5fed4",
       "title": "Elliot $1,000 Clipping Campaign",
@@ -2102,7 +2056,7 @@
       "rate_label": "⁦$0.50–$1⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 790.37,
+      "budget_left": 790.36,
       "creators": 19,
       "submissions": 38,
       "requires_application": false,
@@ -2162,7 +2116,7 @@
       "rate_label": "⁦$0.50–$1⁩",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 890.83,
+      "budget_left": 890.74,
       "creators": 44,
       "submissions": 109,
       "requires_application": false,
@@ -2205,6 +2159,52 @@
     },
     {
       "source": "contentrewards",
+      "id": "c4581ef5-74d0-4370-8d12-57e52c4ca352",
+      "url": "https://contentrewards.com/c/campaigns/c4581ef5-74d0-4370-8d12-57e52c4ca352",
+      "title": "Revix Roblox AI Clipping",
+      "brand": "Revix",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 477.45000000000005,
+      "creators": 79,
+      "submissions": 241,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1797435638000,
+      "description": "Edit & post viral Roblox AI build videos for Revix — zero Roblox Studio needed!\n\nWe provide EVERYTHING for you:\n• Raw Roblox AI build footage, time-lapses & reveals\n• Official animated Revix Prompt Bar Maker (1-click Green Screen video or Transparent PNG for CapCut/Premiere)\n• 160+ bonus ready-to-ed",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 2.5,
+          "max_payout": 250.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.616
+    },
+    {
+      "source": "contentrewards",
       "id": "fb653d6c-ab53-4f6f-8c0f-4052709f625b",
       "url": "https://contentrewards.com/c/campaigns/fb653d6c-ab53-4f6f-8c0f-4052709f625b",
       "title": "LOADOUT [ROBLOX]",
@@ -2221,9 +2221,9 @@
       "rate_label": "⁦$0.50–$1⁩",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 1345.38,
+      "budget_left": 1333.53,
       "creators": 71,
-      "submissions": 114,
+      "submissions": 115,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797021042000,
@@ -2254,60 +2254,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 0.596
-    },
-    {
-      "source": "contentrewards",
-      "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
-      "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
-      "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
-      "brand": "Freecash.com",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 3,
-      "rate_label": "$3",
-      "pool": 0,
-      "budget_total": 12500,
-      "budget_left": 1486.2900000000009,
-      "creators": 789,
-      "submissions": 3659,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1796190225000,
-      "description": "We bought an RV, turned into Santa and are driving 5,000+ miles from New York to LA, livestreaming 24/7 until Christmas.\n\nEvery day: 1 surprise gift for a Freecash community member + 1 crazy challenge (tank crushing a car, shark cage dive, cowboy ranch, spicy food challenges and more).",
-      "max_payout": 400.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 3.0,
-          "min_payout": 9.0,
-          "max_payout": 400.0
-        },
-        "youtube": {
-          "rate_per_1k": 3.0,
-          "min_payout": 9.0,
-          "max_payout": 400.0
-        }
-      },
-      "best_rate": 3.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.582
+      "score": 0.593
     },
     {
       "source": "contentrewards",
@@ -2327,9 +2274,9 @@
       "rate_label": "⁦$0.50–$1⁩",
       "pool": 0,
       "budget_total": 1500,
-      "budget_left": 1195.8899999999999,
+      "budget_left": 1188.99,
       "creators": 68,
-      "submissions": 137,
+      "submissions": 140,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797094933000,
@@ -2360,7 +2307,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 0.566
+      "score": 0.565
     },
     {
       "source": "contentrewards",
@@ -2380,7 +2327,7 @@
       "rate_label": "$0.80",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 7695.290000000001,
+      "budget_left": 7689.389999999999,
       "creators": 147,
       "submissions": 1769,
       "requires_application": false,
@@ -2414,6 +2361,59 @@
         "approved_channels": []
       },
       "score": 0.537
+    },
+    {
+      "source": "contentrewards",
+      "id": "cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "url": "https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae",
+      "title": "Freecash Christmas Road Trip – Clip the Chaos 🎅🚐",
+      "brand": "Freecash.com",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 3,
+      "rate_label": "$3",
+      "pool": 0,
+      "budget_total": 12500,
+      "budget_left": 1250.0599999999995,
+      "creators": 789,
+      "submissions": 3659,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1796190225000,
+      "description": "We bought an RV, turned into Santa and are driving 5,000+ miles from New York to LA, livestreaming 24/7 until Christmas.\n\nEvery day: 1 surprise gift for a Freecash community member + 1 crazy challenge (tank crushing a car, shark cage dive, cowboy ranch, spicy food challenges and more).",
+      "max_payout": 400.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 3.0,
+          "min_payout": 9.0,
+          "max_payout": 400.0
+        },
+        "youtube": {
+          "rate_per_1k": 3.0,
+          "min_payout": 9.0,
+          "max_payout": 400.0
+        }
+      },
+      "best_rate": 3.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.533
     },
     {
       "source": "contentrewards",
@@ -2605,7 +2605,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 15000,
-      "budget_left": 14975.54,
+      "budget_left": 14975.18,
       "creators": 1,
       "submissions": 1,
       "requires_application": false,
@@ -2701,7 +2701,7 @@
       "rate_label": "$0.70",
       "pool": 0,
       "budget_total": 10000,
-      "budget_left": 4585,
+      "budget_left": 4495.82,
       "creators": 56,
       "submissions": 164,
       "requires_application": false,
@@ -2770,9 +2770,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 20000,
-      "budget_left": 1108.869999999999,
-      "creators": 149,
-      "submissions": 286,
+      "budget_left": 947.9300000000003,
+      "creators": 150,
+      "submissions": 287,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797784809000,
@@ -2870,7 +2870,7 @@
         ],
         "english_only": true
       },
-      "score": 0.059
+      "score": 0.055
     },
     {
       "source": "contentrewards",
@@ -2891,9 +2891,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 10000,
-      "budget_left": 7918.38,
-      "creators": 51,
-      "submissions": 83,
+      "budget_left": 7888.52,
+      "creators": 52,
+      "submissions": 84,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797611502000,
