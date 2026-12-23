@@ -33,8 +33,10 @@ page within 30 minutes.
 5. **Look** (`clipper/render.py`). Only those seconds are downloaded in 1080p. Webcam on top, game below, the
    title on the line between them for the whole clip, 1-3 word subtitles under it, "#ad" in the first seconds,
    long silences cut when people are only talking, sound levelled to -14 LUFS, swear words masked in the text.
+   With several webcams on screen, the streamer's own is the biggest one; when that isn't clear, the clip shows
+   the whole picture.
 6. **Last check.** Claude looks at the finished clip like a viewer: is the title true, does it start and end in
-   the right place, is the picture fine? It may ask for one better cut or title; a clip with a real problem
+   the right place, is the picture fine? It may ask for a better cut or title; a clip with a real problem
    isn't sent.
 7. **Telegram.** The best 3 of all campaigns, strongest first. What was sent or turned down is remembered in
    `data/clipped.json`.
