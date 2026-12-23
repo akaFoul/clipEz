@@ -1,0 +1,2 @@
+Change this file and push it to start a clipper run right away (the same as Actions -> Clipper -> Run workflow).
+Last started this way: 2026-12-23, first real delivery of the new clipper
