@@ -1,0 +1,256 @@
+"""Offline checks of the daily run: no network, no Claude, no Whisper (all three are faked).
+
+    python tests/test_daily.py                 the logic only (seconds)
+    python tests/test_daily.py footage.mp4     also renders a real clip from that 16:9 stream footage
+"""
+import contextlib
+import json
+import os
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from clipper import campaigns, crowd, daily, judge, pick, transcribe, twitch  # noqa: E402
+
+
+@contextlib.contextmanager
+def swapped(*items):
+    """Replace attributes (object, name, value) for the length of a with-block."""
+    old = [(o, n, getattr(o, n)) for o, n, _ in items]
+    try:
+        for o, n, v in items:
+            setattr(o, n, v)
+        yield
+    finally:
+        for o, n, v in reversed(old):
+            setattr(o, n, v)
+
+
+def clip(t, end, views=1, by=None, title="x"):
+    return {"t": t, "end": end, "len": end - t, "views": views, "by": by, "title": title}
+
+
+def test_scenes():
+    c = [clip(100, 130, 5, "a"), clip(105, 135, 9, "b"), clip(110, 128, 1, "c"), clip(500, 530, 900, "d"),
+         clip(20, 50, 3, "e"), clip(1000, 1060, 1, "a"), clip(1065, 1100, 1, "a")]
+    s = crowd.scenes(c, 60, 1090)
+    assert [(g["a"], g["b"], g["n"]) for g in s] == [(100, 135, 3), (1000, 1090, 2), (500, 530, 1)] or \
+        [(g["a"], g["n"]) for g in s][0] == (100, 3), s
+    assert all(g["a"] >= 60 and g["b"] <= 1090 for g in s)
+    assert s[0]["core"][0] >= 100 and s[0]["core"][1] <= 135
+    # Nothing may grow past SPAN, however many clips chain together.
+    chain = [clip(k * 20, k * 20 + 30) for k in range(40)]
+    assert all(g["b"] - g["a"] <= crowd.SPAN for g in crowd.scenes(chain))
+
+
+def test_same_moment_from_two_players():
+    a = {**crowd.scenes([clip(100, 130, 5, "a")])[0], "clock": 1000, "vod": "1", "key": "1_100"}
+    b = {**crowd.scenes([clip(50, 85, 5, "b"), clip(52, 84, 5, "c")])[0], "clock": 1048, "vod": "2", "key": "2_50"}
+    far = {**crowd.scenes([clip(900, 930, 5, "b")])[0], "clock": 1048, "vod": "2", "key": "2_900"}
+    found = [a, b, far]
+    crowd.link_views(found)
+    assert a["same_as"] == ["2_50"] and a["elsewhere"] == 2 and b["same_as"] == ["1_100"] and not far["same_as"]
+    p = [{"clock": g["clock"], "at": 0, "start": g["a"], "end": g["b"], "n": k} for k, g in enumerate(found)]
+    assert [x["n"] for x in daily._one_view(p)] == [0, 2]
+
+
+def test_settle():
+    w = [{"start": 1.0, "end": 1.4, "word": "a"}, {"start": 2.0, "end": 3.0, "word": "b"}, {"start": 5.0, "end": 6.0, "word": "c"}]
+    assert daily.settle(w, 2.2, 5.8) == (1.9, 6.25)   # mostly inside: both words kept whole
+    assert daily.settle(w, 2.8, 5.2) == (3.02, 4.97)  # mostly outside: both left out
+    assert daily.settle(w, 1.6, 4.0) == (1.6, 4.0)    # already between words
+
+
+def words(text, start=0.0, step=0.4):
+    return [{"start": round(start + k * step, 2), "end": round(start + k * step + 0.3, 2), "word": t}
+            for k, t in enumerate(text.split())]
+
+
+SAID = "bro what is your real name wait what is it Nicholas no way your name is Nicholas dude who even are you I am leaving this lobby right now " * 3
+
+
+def fake_claude(answers):
+    def call(prompt, model, cwd=None, read_files=False):
+        for f in re.findall(r"^(?:PICTURE: |- )(\S+\.jpg)", prompt, re.M):
+            assert (Path(cwd) / f).exists(), f
+        a = answers.pop(0)
+        return "Here you go:\n" + json.dumps(a) if isinstance(a, dict) else a
+    return call
+
+
+def test_edit():
+    s = {"id": 1, "who": "Jynxzi", "length": 60.0, "words": words(SAID), "sheet": Path("s.jpg"), "n": 3, "people": 3,
+         "core": (5, 20), "clips": [clip(5, 20)]}
+    base = {"scene": 1, "start_word": 5, "end_word": 40, "lead": 1, "tail": 9, "score": 8, "gameplay": True, "allowed": True,
+            "title": "Jynxzi gets roasted 😭 #jynxzi.", "about": "Jynxzi meets a rude teammate", "spelling": {"Nicholas": "Nick"}}
+    ans = [{"clips": [base, {**base, "title": "“totally made up words here”", "title_2": "“dude who even are you”"},
+                      {**base, "gameplay": False}, {**base, "end_word": 6}, {**base, "scene": 7},
+                      {**base, "start_word": None, "end_word": None, "start": 10, "end": 30}]}]
+    with swapped((pick, "_claude", fake_claude(ans))), tempfile.TemporaryDirectory() as d:
+        (Path(d) / "s.jpg").write_bytes(b"x")
+        good, bad, _ = judge.edit([s], Path(d), "test", "no rules", 4, "opus")
+    assert len(good) == 3 and len(bad) == 2, (good, bad)
+    assert good[0]["title"] == "Jynxzi gets roasted", good[0]["title"]
+    # 1 s of lead; the 2 s tail is given up because the next word follows right away.
+    assert abs(good[0]["start"] - (5 * 0.4 - 1.15)) < 1e-6 and abs(good[0]["end"] - (40 * 0.4 + 0.3 + 0.12)) < 1e-6
+    gap = words("a b c") + words("d", 9.0)
+    assert judge._end_on(gap, 2, 2) == gap[2]["end"] + 2 and judge._end_on(gap, 3, 0.5) == gap[3]["end"] + 0.5
+    assert good[1]["title"] == "“dude who even are you”"
+    assert (good[2]["start"], good[2]["end"]) == (10, 30)
+    assert {b["problem"] for b in bad} == {"not gameplay", "no usable start or end"}
+
+
+def test_post_text():
+    camp = {"hashtags": ["#fortnitecreative", "#uefn"], "must_name": ["Sydeon", "Masayoshi"]}
+    cfg = {"ad_label": "#ad", "default_hashtags": ["#gaming"]}
+    t, d = daily.post_text({"title": "Sydeon loses it", "about": "The fucking worst round ever", "who": "Sydeon"}, camp, cfg)
+    assert t == "Sydeon loses it" and d == "#ad The f****** worst round ever #fortnitecreative #uefn"
+    t, d = daily.post_text({"title": "“no way”", "about": "Worst round", "who": "Sydeon"}, None, cfg)
+    assert d == "#ad Sydeon: Worst round #gaming"
+
+
+def test_words_retry():
+    """faster-whisper fails on some clips with hardly any speech: other settings are tried."""
+    seen = []
+    def flaky(media, model, hint="", **settings):
+        seen.append(settings)
+        if len(seen) < 3:
+            raise IndexError("boolean index did not match")
+        return ["ok"]
+    with swapped((transcribe, "_word_list", flaky)):
+        assert transcribe.words(Path("x")) == ["ok"] and seen[0] == {} and len(seen) == 3
+
+
+V = {"id": "111", "user_id": "1", "login": "jynxzi", "name": "Jynxzi", "title": "FORTNITE", "language": "en",
+     "created": 1_700_000_000, "duration": 9000, "stream_id": "9", "views": 1, "type": "archive"}
+URL = "https://www.twitch.tv/videos/111"
+
+
+def test_trouble():
+    """A campaign, a clip and a Telegram message that fail don't cost the rest, and nothing good is lost."""
+    from clipper.__main__ import CFG
+    scene = lambda k: {"key": f"111_{k}", "url": URL, "a": k, "b": k + 50, "hint": ""}
+    def info(cid, vods=True):
+        if cid == "a":
+            raise RuntimeError("site down")
+        return {"id": cid, "title": f"Campaign {cid}", "url": "https://x", "rules_text": ""}
+    def picks_of(camp, *_):
+        if camp["id"] == "b":
+            raise ValueError("odd stream")
+        return [scene(100), scene(200)], [scene(100), scene(200), scene(300)], {"miss": "", "before_posting": "tag them"}
+    def finish(p, *_):
+        if p["key"] == "111_100":
+            raise RuntimeError("download broke")
+        return {"key": p["key"], "url": URL, "who": "Jynxzi", "title": "He did it", "about": "x", "start": 210.0, "end": 230.0,
+                "score": 8, "review": 7, "rank": 9, "place": 1, "size_mb": 1, "layout": "split", "file": "x.mp4"}
+    sent, down = [], [True]
+    def video(tok, chat, path, cap):
+        if down[0]:
+            raise daily.telegram.TelegramError("HTTP 502")
+        sent.append(cap)
+    with tempfile.TemporaryDirectory() as d, swapped(
+            (pick, "available", lambda: True), (twitch, "configured", lambda: True), (campaigns, "info", info),
+            (campaigns, "ranked", lambda cfg: [{"id": c, "title": c} for c in "abc"]),
+            (campaigns, "streams", lambda camp: [{"url": URL, "v": V, "start": 0, "end": None}]),
+            (daily, "picks_of", picks_of), (daily, "finish", finish), (daily, "CLIPPED", Path(d) / "clipped.json"),
+            (daily, "OUT", Path(d) / "out"), (daily, "WORK", Path(d) / "work"), (daily, "ROOT", Path(d)),
+            (daily, "load_env", lambda: {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "c"}),
+            (daily.telegram, "send_video", video), (daily.telegram, "send", lambda tok, chat, text: sent.append(text))):
+        cfg = {**CFG, **daily.CFG}
+        state = lambda: json.loads((Path(d) / "clipped.json").read_text(encoding="utf8"))[URL]
+        assert daily.run(cfg, 3, True) == [] and "HTTP 502" in sent[0], sent
+        assert state()["judged"] == [[300, 350]] and not state()["clips"], state()  # both good ones stay open
+        down[0] = False
+        sent.clear()
+        assert len(daily.run(cfg, 3, True)) == 1 and "He did it" in sent[0] and "⚠️ tag them" in sent[0], sent
+        assert len(state()["clips"]) == 1 and [200, 250] in state()["judged"] and [100, 150] not in state()["judged"], state()
+
+
+def test_finish():
+    """What happens with the last check's answers: another version, a small trim, a corrected title, or no clip."""
+    from clipper.__main__ import CFG
+    cfg = {**CFG, **daily.CFG}
+    w = words(SAID)  # a word every 0.4 s
+    p = {"at": 100.0, "start": 20.0, "end": 40.0, "limits": (0, 9000), "url": URL, "key": "111_100", "vod": "111", "title": "First title",
+         "spelling": {}, "cut_silence": False, "who": "Jynxzi", "what": "", "about": "", "game": "", "score": 7, "title_2": "",
+         "people": 5, "place": 1, "bonus": 2}
+    yes = {"ok": True, "score": 6, "publish": True, "gameplay": True, "safe": True, "picture_ok": True, "fix": {}}
+    def go(*verdicts):
+        left, made = list(verdicts), []
+        with tempfile.TemporaryDirectory() as d:
+            def make(src, ws, s, e, title, out, *_):
+                out.write_bytes(b"x")
+                made.append((round(s, 2), round(e, 2), title))
+                return {"kind": "split"}, ws, 0.0
+            def piece(url, a, b, out, height=1080):
+                out.write_bytes(b"x")
+                return out, a
+            with swapped((daily.hls, "piece", piece), (daily.transcribe, "words", lambda *a, **k: w), (daily, "ROOT", Path(d)),
+                         (daily, "_make", make), (judge, "review", lambda *a, **k: left.pop(0))):
+                rec = daily.finish(p, Path(d), Path(d), cfg, "")
+                files = list(Path(d).glob("*.mp4"))
+        assert not left and len(files) == (1 if rec else 0), (left, files)
+        return rec, made
+    rec, made = go(yes)
+    assert len(made) == 1 and rec["title"] == "First title" and rec["rank"] == 10.2, (rec, made)
+    # A new title and a later start: another version, checked again; then only a small trim, not checked again.
+    rec, made = go({**yes, "ok": False, "fix": {"start": 18.05, "title": "Second"}}, {**yes, "fix": {"end": 33.9}})
+    assert [m[2] for m in made] == ["First title", "Second", "Second"] and made[2][1] < made[1][1] - 0.5, made
+    # The second check only disputes the title and gives the true one: keep the clip with it.
+    rec, made = go({**yes, "ok": False, "fix": {"title": "Second"}}, {**yes, "ok": False, "fix": {"title": "Third"}})
+    assert rec["title"] == "Third" and len(made) == 3, made
+    # A real problem, or a clip nobody would watch: no clip.
+    assert go({**yes, "ok": False, "publish": False})[0] is None
+    assert go({**yes, "score": 3})[0] is None
+
+
+def test_run(footage: Path):
+    """The whole run on one stream: two scenes, one good pick, a re-cut asked by the last check."""
+    import shutil
+    from clipper.__main__ import CFG
+    verdict = {"happens": "x", "clear": True, "score": 6, "title_true": True, "picture_ok": True, "gameplay": True,
+               "fix": {"start_word": 3, "end_word": 24, "title": "Teammate roasts Jynxzi's real name"}, "publish": True, "reason": "slow start"}
+    answers = [{"clips": [{"scene": 1, "start_word": 1, "end_word": 26, "score": 8, "gameplay": True, "allowed": True,
+                           "title": "Jynxzi gets roasted by his teammate", "what": "roast", "about": "A teammate roasts Jynxzi"}]},
+               verdict, {**verdict, "score": 8, "fix": {}}]
+    sent = []
+    def piece(url, start, end, out, height=1080):
+        out = out.with_suffix(".mp4")
+        shutil.copy(footage, out)
+        return out, max(start - 2.5, 0)
+    viewer = [clip(1010, 1020, 5, "a"), clip(1012, 1022, 9, "b"), clip(4000, 4010, 1, "c")]
+    with tempfile.TemporaryDirectory() as d, swapped(
+            (pick, "_claude", fake_claude(answers)), (pick, "available", lambda: True),
+            (twitch, "configured", lambda: True), (twitch, "video", lambda vid: V), (twitch, "viewer_clips", lambda v: viewer),
+            (daily.source, "info", lambda u: {"chapters": [{"start": 3900, "end": 4200, "title": "Just Chatting"}]}),
+            (daily.hls, "piece", piece), (daily.transcribe, "words", lambda *a, **k: words(SAID, 0.5, 0.35)),
+            (daily, "CLIPPED", Path(d) / "clipped.json"), (daily, "OUT", Path(d) / "out"), (daily, "ROOT", Path(d)),
+            (daily, "WORK", Path(d) / "work"), (daily, "load_env", lambda: {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "c"}),
+            (daily.telegram, "send_video", lambda tok, chat, path, cap: sent.append((Path(path).exists(), cap))),
+            (daily.telegram, "send", lambda tok, chat, text: sent.append(("text", text)))):
+        cfg = {**CFG, **daily.CFG}
+        got = daily.run(cfg, 3, True, vod={"url": URL, "start": 0, "end": 8000})
+        assert len(got) == 1 and got[0]["title"] == "Teammate roasts Jynxzi's real name", got
+        assert sent and sent[0][0] is True and len(re.sub("<[^>]+>", "", sent[0][1])) < 1024, sent
+        state = json.loads((Path(d) / "clipped.json").read_text(encoding="utf8"))[URL]
+        assert len(state["clips"]) == 1 and state["judged"] == [[1010, 1022]], state
+        print(re.sub("<[^>]+>", "", sent[0][1]))
+        if os.environ.get("KEEP_CLIP"):
+            shutil.copy(Path(d) / got[0]["file"], os.environ["KEEP_CLIP"])
+        # Next day: that moment is used and the other scene isn't gaming, so there is nothing left.
+        sent.clear()
+        assert daily.run(cfg, 3, True, vod={"url": URL, "start": 0, "end": 8000}) == []
+        assert sent[0][0] == "text" and "No clips today" in sent[0][1], sent
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    for name, fn in list(globals().items()):
+        if name.startswith("test_") and name != "test_run":
+            fn()
+            print("ok  ", name)
+    if len(sys.argv) > 1:
+        test_run(Path(sys.argv[1]))
+        print("ok   test_run")

@@ -81,7 +81,8 @@ Hard rules:
 - Everything you write is in English.
 
 For each candidate return:
-- "start", "end": seconds from the start of the VOD (numbers).
+- "start", "end": the time in the VOD as "h:mm:ss", taken from the transcript's own line times (add a few
+  seconds when the moment starts or ends inside a line). Never convert them to plain seconds.
 - "type": one of "reaction", "funny", "hot_take", "advice", "story", "rant", "skill".
 - "speaker": who says the key line: "streamer", "game" (dialogue/NPC/subtitles read or played),
   "chat" (chat, donation or superchat), or "other" (a guest, teammate, friend).
@@ -97,7 +98,7 @@ For each candidate return:
 - "why": one short sentence.
 
 Reply with ONLY a JSON object, best first:
-{{"clips": [{{"start": 0, "end": 0, "type": "", "speaker": "", "score": 0, "hook": "", "caption": "", "why": ""}}]}}
+{{"clips": [{{"start": "0:00:00", "end": "0:00:00", "type": "", "speaker": "", "score": 0, "hook": "", "caption": "", "why": ""}}]}}
 
 CAMPAIGN: {campaign}
 CREATOR(S): {creators}
@@ -176,6 +177,14 @@ def _parse(text: str) -> list[dict]:
     return json.loads(m.group(0)).get("clips", [])
 
 
+def _seconds(v) -> float:
+    """"1:02:03", "62:03" or 3723 -> seconds."""
+    out = 0.0
+    for part in str(v).strip().split(":"):
+        out = out * 60 + float(part)
+    return out
+
+
 def _validate(clips: list[dict], duration: float, min_len: int, max_len: int, n: int,
               min_score: float | None = None) -> list[dict]:
     out: list[dict] = []
@@ -184,7 +193,7 @@ def _validate(clips: list[dict], duration: float, min_len: int, max_len: int, n:
                        key=lambda c: float(c.get("score") or 0), reverse=True)
     for c in clips:
         try:
-            s, e = float(c["start"]), float(c["end"])
+            s, e = _seconds(c["start"]), _seconds(c["end"])
         except (KeyError, TypeError, ValueError):
             continue
         if e - s < min_len:
@@ -535,7 +544,7 @@ def refine(cands: list[dict], workdir, creators: str, rules: str, model: str, mi
         if s == float("inf") or e == float("-inf"):
             continue  # neither words nor seconds given for one end
         s, e = max(0.0, s), min(c["length"], e)
-        if score < floor or e - s < 12:
+        if score < floor or e - s < 8:
             continue
         hook, ev = str(r.get("hook", ""))[:60], str(r.get("hook_evidence", ""))[:400]
         in_clip = [w for w in c["words"] if w["end"] > s and w["start"] < e + 2]

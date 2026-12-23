@@ -1,6 +1,7 @@
 """Shared helpers: ffmpeg location, subprocess, time formatting."""
 from __future__ import annotations
 
+import datetime as dt
 import os
 import shutil
 import subprocess
@@ -59,3 +60,7 @@ def run(cmd: list[str], cwd: str | None = None) -> None:
 def hms(sec: float) -> str:
     sec = int(sec)
     return f"{sec // 3600:d}:{sec % 3600 // 60:02d}:{sec % 60:02d}"
+
+
+def log(msg: str) -> None:
+    print(f"[{dt.datetime.now():%H:%M:%S}] {msg}", flush=True)

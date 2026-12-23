@@ -58,6 +58,7 @@ def channels() -> dict[str, str]:
             for m in re.finditer(r"twitch\.tv/([A-Za-z0-9_]{3,25})(?![\w/])", u or ""):
                 if m.group(1).lower() not in ("videos", "directory"):
                     logins.append(m.group(1).lower())
+        logins += (cache.get("approved_channels") or [])[:12]
         for u in cache.get("video_links") or []:
             v = twitch.video_id(u)
             if v:

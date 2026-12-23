@@ -13,6 +13,7 @@ import os
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import requests
 
@@ -96,21 +97,43 @@ def video(vid: str) -> dict | None:
     if not d:
         return None
     v = d[0]
+    return _video(v)
+
+
+def _video(v: dict) -> dict:
     return {"id": v["id"], "user_id": v["user_id"], "login": v["user_login"], "name": v["user_name"],
+            "title": v.get("title") or "", "language": v.get("language") or "",
             "created": _ts(v["created_at"]), "duration": _dur(v["duration"]), "stream_id": v.get("stream_id"),
             "views": v.get("view_count", 0), "type": v.get("type")}
 
 
+def past_streams(user_id: str, n: int = 10) -> list[dict]:
+    """A channel's latest finished streams (newest first), like video()."""
+    return [_video(v) for v in pages("videos", limit=n, user_id=user_id, type="archive")]
+
+
 def viewer_clips(v: dict, limit: int = 500) -> list[dict]:
-    """Clips viewers made of this VOD: where they are in the VOD and how many views they got."""
-    start = v["created"] - 60
-    end = min(time.time(), v["created"] + v["duration"] + 14 * 86400)  # clips made up to 2 weeks later
+    """Clips viewers made of this VOD: where they are in the VOD ("t" to "end"), their views, title and
+    who made them. Twitch's `vod_offset` is the *end* of the clip, whatever its docs say: checked in
+    December 2026 by matching the sound of 34 clips to their VODs.
+    Asked for in steps of an hour: Twitch gives the most-viewed clips of a time span first and only so
+    many of them, and what matters is how many people clipped a moment, not the views of their clips."""
+    begin, live = v["created"] - 60, v["created"] + v["duration"]
+    later = min(time.time(), live + 14 * 86400)  # clips made up to 2 weeks later
+    edges = [begin + k * 3600 for k in range(int((live - begin) // 3600) + 1)] + [live + 3600, later]
+    spans = [(x, min(y, later)) for x, y in zip(edges, edges[1:]) if min(y, later) - x > 1]
+    def fetch(span):
+        return list(pages("clips", limit=limit, broadcaster_id=v["user_id"], started_at=_iso(span[0]), ended_at=_iso(span[1])))
+    _token()  # once, before the threads need it
+    with ThreadPoolExecutor(4) as ex:
+        found = {c["id"]: c for part in ex.map(fetch, spans) for c in part}
     out = []
-    for c in pages("clips", limit=limit, broadcaster_id=v["user_id"], started_at=_iso(start), ended_at=_iso(end)):
+    for c in found.values():
         if c.get("video_id") != v["id"] or c.get("vod_offset") is None:
             continue
-        out.append({"t": int(c["vod_offset"]), "len": float(c.get("duration") or 30), "views": int(c.get("view_count") or 0),
-                    "title": (c.get("title") or "").strip()[:80]})
+        length, stop = float(c.get("duration") or 30), float(c["vod_offset"])
+        out.append({"t": max(stop - length, 0.0), "end": stop, "len": length, "views": int(c.get("view_count") or 0),
+                    "title": (c.get("title") or "").strip()[:80], "by": c.get("creator_id")})
     return sorted(out, key=lambda c: c["views"], reverse=True)
 
 
@@ -153,7 +176,7 @@ def clip_curve(clips: list[dict], seconds: int):
     import numpy as np
     r = np.zeros(max(seconds, 1), dtype=np.float32)
     for c in clips:
-        a = max(0, c["t"])
+        a = int(max(0, c["t"]))
         b = min(seconds, int(a + max(c["len"], 5)))
         if a < seconds:
             r[a:b] += 1 + math.log1p(c["views"])
@@ -179,7 +202,8 @@ def _check(urls: list[str]) -> int:
         print(f"  streamer: {s['type']}, {s['followers']:,} followers, account {s['account_years']} y -> {s['tier']}")
         print(f"  viewer clips on this VOD: {len(clips)}")
         for c in clips[:5]:
-            print(f"    {c['t'] // 3600}:{c['t'] % 3600 // 60:02d}:{c['t'] % 60:02d}  {c['views']:>6} views  {c['title']}")
+            t = int(c["t"])
+            print(f"    {t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}  {c['views']:>6} views  {c['title']}")
     return 0
 
 

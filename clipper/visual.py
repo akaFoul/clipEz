@@ -118,7 +118,10 @@ def cleanup(url: str, work: Path) -> None:
     if source.is_drive(url):
         return
     for p in work.glob("tiny.*"):
-        p.unlink(missing_ok=True)
+        try:
+            p.unlink(missing_ok=True)
+        except OSError:  # Windows keeps a file that is still open; the work folder is deleted later anyway
+            pass
 
 
 # ---------- facecam reactions in a candidate ----------

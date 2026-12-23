@@ -1,27 +1,38 @@
 """Turn a 16:9 stream section into a 1080x1920 clip with burned-in subtitles.
 
+The look copies what the best-paid clips of these campaigns have in common (55 of them measured,
+December 2026): the streamer's camera fills the top 40%, the game the rest, a title sits on the seam
+for the whole clip, and the subtitles run just under it.
+
 Layouts (picked automatically from face detection on sampled frames):
-- split:  a face cam that stays in one place -> face cam on top (1080x576), gameplay below (1080x1344)
+- split:  a face cam that stays in one place -> the camera on top, gameplay below
 - crop:   a big, steady face (just-chatting / IRL) -> 9:16 crop centred on it
 - fill:   no reliable face cam (e.g. a VTuber avatar) -> 9:16 crop of the gameplay that fills
           the whole phone screen
+- fit:    only on request (plain=True), when a check found the picture badly cropped -> most of the
+          original frame in the middle, over a blurred copy of itself
 """
 from __future__ import annotations
 
+import shutil
+import subprocess
 import urllib.request
+from functools import lru_cache
 from pathlib import Path
 
 import cv2
 import numpy as np
 
-from . import tools
+from . import cam, tools
 from .tools import ffmpeg, h264, run
 
-W, H = 1080, 1920
-TOP_H = 576  # face cam band in split layout (10% smaller than the first version)
-FONT = "DejaVu Sans"
-SUB_DROP = 100     # subtitles sit this much lower than the first version (user, 2026-12-03)
-TITLE_SECONDS = 7  # the title shows for the first 7 s, then fades out
+W, H, FPS = 1080, 1920, 30
+TOP_H = 768        # face cam band in split layout: 40% of the screen, like the clips that win
+SUB_GAP = 105      # from the title's lower edge to the middle of the subtitles (split layout)
+SUB_LOW = 1430     # middle of the subtitles in the other layouts: above the app's own buttons and text
+TITLE_TOP = 230    # top of the title in the other layouts: below the app's search bar
+AD_SECONDS = 4     # how long the "#ad" label shows
+FIT_H, FIT_Y = 800, 440  # "fit" layout: height and top of the picture
 TITLE_FONTS = ["C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/segoeuib.ttf",
                "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
                "/System/Library/Fonts/Supplemental/Arial Bold.ttf"]
@@ -39,6 +50,24 @@ _SWEAR = _re.compile(r"\b(motherf\w*|f+u+c+k\w*|fk|fck\w*|sh+i+t\w*|bullshit\w*|
                      r"whore\w*|slut\w*)\b", _re.I)
 
 
+@lru_cache(maxsize=1)
+def _font() -> tuple[str, str | None]:
+    """(family name for the subtitles, font file for the title). Montserrat where it is installed (the
+    cloud workflows install it), else a bold font every machine has."""
+    exe = shutil.which("fc-match")
+    if exe:
+        try:
+            out = subprocess.run([exe, "-f", "%{family}|%{file}", "Montserrat:weight=205"], capture_output=True,
+                                 text=True, timeout=30).stdout
+            family, _, file = out.partition("|")
+            if "montserrat" in family.lower() and Path(file).exists():
+                return "Montserrat", file
+        except (OSError, subprocess.SubprocessError):
+            pass
+    file = next((f for f in TITLE_FONTS if Path(f).exists()), None)
+    return ("DejaVu Sans" if file and "DejaVu" in file else "Arial"), file
+
+
 def mask_swears(text: str) -> str:
     """"fucking hell" -> "f******* hell" (first letter kept so it still reads)."""
     return _SWEAR.sub(lambda m: m.group(0)[0] + "*" * (len(m.group(0)) - 1), text or "")
@@ -54,32 +83,61 @@ def _yunet():
     return cv2.FaceDetectorYN.create(str(model), "", (320, 320), score_threshold=0.75, nms_threshold=0.3)
 
 
+GRAY = (960, 540)   # size of the frames the camera-box search looks at
+FACE_W = 640        # faces are looked for on a copy this wide: fast, and plenty for face cams
+SMALL_FPS = 2
+BOX_AROUND = 15.0   # look this many seconds beyond the clip for the camera box: more game movement
+
+
+@lru_cache(maxsize=2)
+def _small(video: str, stamp: float) -> tuple[list[np.ndarray], list[np.ndarray], int, int]:
+    """The whole footage at 2 frames a second, small: (colour, grey, real width, real height). Read in one
+    go, because jumping to single frames of 1080p60 video takes about a second each."""
+    cap = cv2.VideoCapture(video)
+    fw, fh = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    cap.release()
+    if not fw or not fh:
+        raise RuntimeError("could not read video")
+    w, h = GRAY
+    p = subprocess.Popen([ffmpeg(), "-v", "error", "-i", video, "-an", "-vf", f"fps={SMALL_FPS},scale={w}:{h}",
+                          "-pix_fmt", "bgr24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    colour, grey = [], []
+    size = (FACE_W, int(fh * FACE_W / fw))
+    while True:
+        buf = p.stdout.read(w * h * 3)
+        if len(buf) < w * h * 3:
+            break
+        frame = np.frombuffer(buf, np.uint8).reshape(h, w, 3)
+        colour.append(cv2.resize(frame, size, interpolation=cv2.INTER_AREA))
+        grey.append(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY))
+    p.stdout.close()
+    p.wait()
+    if not colour:
+        raise RuntimeError("could not read video")
+    return colour, grey, fw, fh
+
+
+def _frames_at(video: Path, times: list[float], grey: bool = False) -> tuple[list[np.ndarray], int, int]:
+    """The small frames nearest to these times (s into the footage), and the footage's real size."""
+    colour, gray, fw, fh = _small(str(video), video.stat().st_mtime)
+    pool = gray if grey else colour
+    return [pool[min(max(int(t * SMALL_FPS), 0), len(pool) - 1)] for t in times], fw, fh
+
+
 def _faces(video: Path, ss: float, to: float | None, samples: int = 24):
     """Best real-face box per sampled frame (None where no face)."""
-    cap = cv2.VideoCapture(str(video))
-    fps = cap.get(cv2.CAP_PROP_FPS) or 30
-    n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 1
-    fw, fh = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-    a = int(ss * fps)
-    b = min(n, int(to * fps)) if to else n
+    end = to or _duration(video)
+    frames, fw, fh = _frames_at(video, [ss + (end - ss) * (k + 0.5) / samples for k in range(samples)])
     det = _yunet()
-    scale = 640 / max(fw, 1)  # detect on a 640-wide copy: fast and plenty for face cams
-    sw, sh = int(fw * scale), int(fh * scale)
-    det.setInputSize((sw, sh))
-    boxes = []
-    for k in range(samples):
-        cap.set(cv2.CAP_PROP_POS_FRAMES, a + int((b - a) * (k + 0.5) / samples))
-        ok, frame = cap.read()
-        if not ok:
-            boxes.append(None)
-            continue
-        _, faces = det.detect(cv2.resize(frame, (sw, sh)))
-        if faces is None or not len(faces):
-            boxes.append(None)
-            continue
-        x, y, w, h = (faces[np.argmax(faces[:, 2] * faces[:, 3])][:4] / scale).tolist()
-        boxes.append((x, y, w, h))
-    cap.release()
+    scale = FACE_W / fw
+    det.setInputSize((frames[0].shape[1], frames[0].shape[0]))
+    boxes, seen = [], {}
+    for frame in frames:
+        if id(frame) not in seen:  # a short clip asks for some frames twice
+            _, faces = det.detect(frame)
+            seen[id(frame)] = None if faces is None or not len(faces) else \
+                tuple((faces[np.argmax(faces[:, 2] * faces[:, 3])][:4] / scale).tolist())
+        boxes.append(seen[id(frame)])
     return boxes, fw, fh
 
 
@@ -87,13 +145,11 @@ def _duration(video: Path) -> float:
     cap = cv2.VideoCapture(str(video))
     n, fps = cap.get(cv2.CAP_PROP_FRAME_COUNT), cap.get(cv2.CAP_PROP_FPS) or 30
     cap.release()
-    return float(n / fps) if n > 0 else 0.0
+    return n / fps if n > 0 else 0.0
 
 
 def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
     boxes, fw, fh = _faces(video, ss, to)
-    if not fw or not fh:
-        raise RuntimeError("could not read video")
     found = np.array([b for b in boxes if b is not None])
     if len(found) < len(boxes) * 0.5:
         return {"kind": "fill", "fw": fw, "fh": fh, "cx": fw / 2, "why": f"face in {len(found)}/{len(boxes)} frames"}
@@ -102,9 +158,20 @@ def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
     mx, my = np.median(cx_all), np.median(cy_all)
     # Full-screen camera (just chatting / IRL): a big face, or one near the middle of the frame.
     # Measured: full camera ~11% of frame width at x=0.50; face cam overlay ~8% in a corner.
+    # A big face can also be a close-up camera overlay, so look for its box first.
     w_med = np.median(found[:, 2])
+    face = tuple(float(np.median(found[:, k])) for k in range(4))
+    kx, ky = fw / GRAY[0], fh / GRAY[1]
+    length = _duration(video)
+    a, b = max(0.0, ss - BOX_AROUND), min(length, (to or length) + BOX_AROUND)
+    grays = _frames_at(video, [a + (b - a) * (k + 0.5) / 24 for k in range(24)], grey=True)[0]
+    got = cam.find(np.stack(grays), (face[0] / kx, face[1] / ky, face[2] / kx, face[3] / ky)) if len(grays) >= 6 else None
+    share = (got[0][2] - got[0][0]) * (got[0][3] - got[0][1]) / (GRAY[0] * GRAY[1]) if got else 0
     centred = 0.3 < mx / fw < 0.7 and 0.15 < my / fh < 0.75
-    if w_med >= fw * 0.095 or centred:
+    # Mid-screen, only a clear and small box counts: shelves and screens in the room make boxes too.
+    if share > 0.3 or (centred and got and (got[1] < 0.85 or share > 0.12)):
+        got = None
+    if (centred or w_med >= fw * 0.16 or (w_med >= fw * 0.095 and 0.25 < mx / fw < 0.75)) and not got:
         cw = int(fh * W / H) // 2 * 2
         left = int(min(max(mx - cw / 2, 0), fw - cw))
         inside = ((cx_all > left + cw * 0.12) & (cx_all < left + cw * 0.88)).mean()
@@ -119,17 +186,22 @@ def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
     steady = (np.abs(cx_all - mx) < fw * 0.06) & (np.abs(cy_all - my) < fh * 0.08)
     if steady.sum() < len(boxes) * 0.5:
         return {"kind": "fill", "fw": fw, "fh": fh, "cx": fw / 2, "why": "face moves around (not a face cam)"}
-    w, h = np.median(found[steady, 2]), np.median(found[steady, 3])
-    # Small steady face = face cam overlay. Box it at the top band's aspect.
-    # Leave room around the head: the box is at least 1.6x the face height (and 3x its width).
-    bh = max(h * 1.6, w * 3.0 * TOP_H / W)
-    bw = int(min(fw, bh * W / TOP_H)) // 2 * 2
-    bh = int(min(fh, bw * TOP_H / W)) // 2 * 2
-    bx = int(min(max(mx - bw / 2, 0), fw - bw))
-    by = int(min(max(my - bh * 0.45, 0), fh - bh))
+    face = tuple(float(np.median(found[steady, k])) for k in range(4))
+    if got:
+        (x0, y0, x1, y1), score = got
+        box = (x0 * kx, y0 * ky, x1 * kx, y1 * ky)
+        band, why = cam.crop(box, face, W / TOP_H), f"camera box found ({score:.2f})"
+    else:  # cut out over the game with a green screen, or no clear border
+        band, why = cam.around(face, W / TOP_H, fw, fh), "no camera box: framed around the face"
+        box = (band[2], band[3], band[2] + band[0], band[3] + band[1])
     gw = min(int(fh * W / (H - TOP_H)) // 2 * 2, fw)  # gameplay crop for the bottom band
-    gx = (fw - gw) // 2
-    return {"kind": "split", "fw": fw, "fh": fh, "cam": (bw, bh, bx, by), "game": (gw, fh, gx, 0)}
+    gx = (fw - gw) / 2
+    # Slide the game crop off the camera when a small move does it, so the face isn't on screen twice.
+    if box[0] < fw / 2 and gx < box[2] <= gx + fw * 0.1:
+        gx = min(box[2], fw - gw)
+    elif box[0] >= fw / 2 and gx + gw - fw * 0.1 <= box[0] < gx + gw:
+        gx = max(box[0] - gw, 0)
+    return {"kind": "split", "fw": fw, "fh": fh, "cam": band, "game": (gw, fh, int(gx), 0), "why": why}
 
 
 def _cut_time(video: Path, t0: float, t1: float) -> float:
@@ -196,30 +268,38 @@ def _x_expr(track: list[tuple[float, int]]) -> str:
 
 
 def _filter(lay: dict, at: float | None = None) -> tuple[str, int]:
-    """ffmpeg filtergraph producing [base]; returns (graph, subtitle_y). The hook title goes on the
-    seam between the bands in split layout (so it doesn't cover the face), at the top otherwise.
+    """ffmpeg filtergraph producing [base]; returns (graph, subtitle_y). The title goes on the seam
+    between the bands in split layout (so it doesn't cover the face), near the top otherwise.
     `at`: build it for a single frame at that time (s from the clip start), for the cover image."""
     if lay["kind"] == "split":
         bw, bh, bx, by = lay["cam"]
         gw, gh, gx, gy = lay["game"]
-        g = (f"[0:v]crop={bw}:{bh}:{bx}:{by},scale={W}:{TOP_H}:force_original_aspect_ratio=increase,"
-             f"crop={W}:{TOP_H}[top];"
-             f"[0:v]crop={gw}:{gh}:{gx}:{gy},scale={W}:{H - TOP_H}:force_original_aspect_ratio=increase,"
+        if bw / bh < W / TOP_H * 0.95:  # portrait camera: its sides are filled with a blurred copy
+            top = (f"[s0]crop={bw}:{bh}:{bx}:{by},split[c0][c1];"
+                   f"[c0]scale={W}:{TOP_H}:force_original_aspect_ratio=increase,crop={W}:{TOP_H},gblur=sigma=36,"
+                   f"eq=brightness=-0.06[side];[c1]scale=-2:{TOP_H}[face];[side][face]overlay=(W-w)/2:0[top];")
+        else:
+            top = (f"[s0]crop={bw}:{bh}:{bx}:{by},scale={W}:{TOP_H}:force_original_aspect_ratio=increase,"
+                   f"crop={W}:{TOP_H}[top];")
+        g = (f"[0:v]fps={FPS},split[s0][s1];{top}[s1]crop={gw}:{gh}:{gx}:{gy},scale={W}:{H - TOP_H}:force_original_aspect_ratio=increase,"
              f"crop={W}:{H - TOP_H}[bot];[top][bot]vstack=inputs=2[base]")
-        return g, TOP_H + 280 + SUB_DROP
+        return g, TOP_H + 2 * SUB_GAP
     if lay["kind"] == "crop":
         cw, ch, cx, cy = lay["crop"]
         if lay.get("track") and at is not None:  # one frame: the crop of the shot showing then
             x = next((left for t, left in reversed(lay["track"]) if t <= at), lay["track"][0][1])
         else:
             x = _x_expr(lay["track"]) if lay.get("track") else cx
-        return f"[0:v]crop={cw}:{ch}:{x}:{cy},scale={W}:{H}[base]", 1380 + SUB_DROP
+        return f"[0:v]fps={FPS},crop={cw}:{ch}:{x}:{cy},scale={W}:{H}[base]", SUB_LOW
+    if lay["kind"] == "fit":
+        return (f"[0:v]fps={FPS},split[b0][f0];[b0]scale=-2:{H},crop={W}:{H},gblur=sigma=36,eq=brightness=-0.12[bg];"
+                f"[f0]scale=-2:{FIT_H},crop={W}:{FIT_H}:(iw-{W})*{lay['side']}:0[fg];[bg][fg]overlay=0:{FIT_Y}[base]"), SUB_LOW
     # No usable face cam: fill the whole phone screen with a 9:16 crop of the gameplay
     # (centred, where the action and crosshair usually are).
     fw, fh = lay["fw"], lay["fh"]
     cw = min(fw, int(fh * W / H) // 2 * 2)
     left = int(min(max(lay.get("cx", fw / 2) - cw / 2, 0), fw - cw))
-    return f"[0:v]crop={cw}:{fh}:{left}:0,scale={W}:{H}[base]", 1380 + SUB_DROP
+    return f"[0:v]fps={FPS},crop={cw}:{fh}:{left}:0,scale={W}:{H}[base]", SUB_LOW
 
 
 # ---------- subtitles ----------
@@ -234,69 +314,54 @@ def _esc(s: str) -> str:
     return s.replace("\\", "").replace("{", "(").replace("}", ")")
 
 
-def wrap_hook(hook: str) -> tuple[str, int]:
-    """Break the title into lines that fit the frame (WrapStyle 2 never wraps on its own).
-    Returns (text with ASS line breaks, font size); long titles get a smaller font."""
-    words = [_esc(w) for w in hook.upper().split()]
-    for size, per_line in ((64, 20), (56, 23), (50, 26)):
-        lines, cur = [], ""
-        for w in words:
-            if cur and len(cur) + 1 + len(w) > per_line:
-                lines.append(cur)
-                cur = w
-            else:
-                cur = f"{cur} {w}".strip()
-        if cur:
-            lines.append(cur)
-        if len(lines) <= 3:
-            break
-    return r"\N".join(_balance(words, len(lines))), size
+TITLE_WIDTH = W - 200  # widest title line; the app's buttons and the screen edges stay clear
 
 
-def _balance(words: list[str], n: int) -> list[str]:
+def _balance(words: list[str], n: int, measure=len) -> list[str]:
     """Split words into n lines with the longest line as short as possible (no lone last word)."""
     from itertools import combinations
     if n <= 1 or len(words) <= n:
         return [" ".join(words)] if n <= 1 else words
-    best = None
+    best, best_w = [], None
     for cuts in combinations(range(1, len(words)), n - 1):
         b = (0, *cuts, len(words))
         lines = [" ".join(words[b[i]:b[i + 1]]) for i in range(n)]
-        if best is None or max(map(len, lines)) < max(map(len, best)):
-            best = lines
+        w = max(map(measure, lines))
+        if best_w is None or w < best_w:
+            best, best_w = lines, w
     return best
 
 
 def title_png(hook: str, path: Path) -> tuple[int, int] | None:
     """The on-screen title as a PNG: black bold text on white boxes with rounded corners, one box per
-    line hugging it (Instagram/TikTok style). None when Pillow or a bold font isn't available."""
+    line hugging it (the look nearly every winning clip uses). As few lines as fit, then as big as
+    fits. None when Pillow or a bold font isn't available."""
     try:
         from PIL import Image, ImageDraw, ImageFont
     except ImportError:
         return None
-    font_file = next((f for f in TITLE_FONTS if Path(f).exists()), None)
-    if not font_file or not hook.strip():
+    font_file, words = _font()[1], hook.split()
+    if not font_file or not words:
         return None
-    text, size = wrap_hook(hook)
-    lines = text.split(r"\N")
-    size = int(size * 1.05)
-    font = ImageFont.truetype(font_file, size)
-    pad_x, pad_y, radius = 30, 14, 26
+    for n, size in ((1, 66), (2, 66), (2, 60), (2, 54), (3, 60), (3, 54), (3, 48), (4, 44)):
+        font = ImageFont.truetype(font_file, size)
+        lines = _balance(words, n, font.getlength)
+        if max(map(font.getlength, lines)) <= TITLE_WIDTH:
+            break
+    pad_x, pad_y, radius = 30, 13, 26
     asc, desc = font.getmetrics()
     line_h = asc + desc + pad_y * 2
-    widths = [int(font.getlength(ln)) + pad_x * 2 for ln in lines]
-    w, h = min(max(widths), W - 60), line_h * len(lines)
+    widths = [min(int(font.getlength(ln)) + pad_x * 2, W - 60) for ln in lines]
+    w, h = max(widths), line_h * len(lines)
     img = Image.new("RGBA", (w + 8, h + 8), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    for i, (ln, lw) in enumerate(zip(lines, widths)):
-        lw = min(lw, w)
+    for i, lw in enumerate(widths):
         x0, y0 = 4 + (w - lw) // 2, 4 + i * line_h
         # Boxes overlap a little so the lines read as one shape.
         d.rounded_rectangle((x0, y0 - (6 if i else 0), x0 + lw, y0 + line_h + (6 if i < len(lines) - 1 else 0)),
                             radius=radius, fill=(255, 255, 255, 255))
     for i, ln in enumerate(lines):
-        y = 4 + i * line_h + pad_y
-        d.text((4 + w / 2, y), ln, font=font, fill=(0, 0, 0, 255), anchor="ma")
+        d.text((4 + w / 2, 4 + i * line_h + pad_y), ln, font=font, fill=(0, 0, 0, 255), anchor="ma")
     img.save(path)
     return img.size
 
@@ -334,6 +399,7 @@ def _punch_index(words: list[dict], punch) -> set[int]:
 def write_ass(words: list[dict], hook: str, sub_y: int, path: Path, hook_y: int | None = None,
               duration: float = 0, pop: bool = True, style: str = "classic", punch=(), mask: bool = False) -> None:
     st = SUB_STYLES.get(style) or SUB_STYLES["classic"]
+    font = _font()[0]
     hot = _punch_index(words, punch)  # before masking, so punch words still match
     if mask:
         words = [{**w, "word": mask_swears(w["word"])} for w in words]
@@ -346,8 +412,8 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,{FONT},{st['size']},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,{st['outline']},2,5,60,60,0,1
-Style: Hook,{FONT},64,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,18,0,8,70,70,90,1
+Style: Sub,{font},{st['size']},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,{st['outline']},2,5,60,60,0,1
+Style: Hook,{font},64,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,18,0,8,70,70,90,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -355,7 +421,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     ev = []
     if hook:  # title bar for the whole clip, wrapped to fit the frame
         pos = f"\\an5\\pos({W // 2},{hook_y})" if hook_y else ""
-        text, size = wrap_hook(hook)
+        lines = next((ls for n in (1, 2, 3, 4) if max(map(len, ls := _balance(_esc(hook).split(), n))) <= 26), ls)
+        text, size = r"\N".join(lines), 56
         end = max(duration, max((w["end"] for w in words), default=0) + 0.5, 3.2)
         ev.append(f"Dialogue: 1,{_ts(0)},{_ts(end)},Hook,,0,0,0,,{{{pos}\\fs{size}}}{text}")
     # Group words into short chunks (style's max words / chars); highlight the word being said.
@@ -410,37 +477,66 @@ def _encode(args_before: list[str], quality: int, speed: str, args_after: list[s
         run([*args_before, *h264(quality, speed), *args_after], cwd=cwd)
 
 
+def label_png(text: str, path: Path) -> tuple[int, int] | None:
+    """A small label ("#ad") as a PNG: white on a see-through dark pill."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        return None
+    font_file = _font()[1]
+    if not font_file or not text.strip():
+        return None
+    font = ImageFont.truetype(font_file, 34)
+    asc, desc = font.getmetrics()
+    w, h = int(font.getlength(text)) + 36, asc + desc + 14
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), radius=h // 2, fill=(0, 0, 0, 150))
+    d.text((w / 2, 7), text, font=font, fill=(255, 255, 255, 255), anchor="ma")
+    img.save(path)
+    return img.size
+
+
 def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to: float | None = None,
            pop: bool = True, style: str = "classic", punch=(), mask: bool = True,
-           cover_at: float | None = None) -> dict:
-    """Render [ss, to] of src. `words` must already be relative to ss. `style`: a SUB_STYLES name;
-    `punch`: words/phrases to highlight in the subtitles; `mask`: hide swear words in the text.
-    `cover_at` (s from ss): also save a cover image (that frame + the title) as <out>.jpg."""
-    lay = layout(src, ss, to)
+           cover_at: float | None = None, label: str = "", plain: bool = False,
+           max_mb: float = 46, lay: dict | None = None) -> dict:
+    """Render [ss, to] of src. `words` must already be relative to ss. `hook`: the title, on screen for
+    the whole clip. `style`: a SUB_STYLES name; `punch`: words/phrases to highlight in the subtitles;
+    `mask`: hide swear words in the text; `label`: small text in the corner for the first seconds
+    ("#ad"); `plain`: the safe "fit" framing; `max_mb`: Telegram takes 50 MB at most, so long clips get
+    a lower bitrate; `lay`: the layout() when it is already known. `cover_at` (s from ss): also save a cover image (that frame + the title) as <out>.jpg."""
+    lay = lay or layout(src, ss, to)
+    if plain:
+        lay = _plain(lay)
     graph, sub_y = _filter(lay)
     ass = out.with_suffix(".ass")
-    png = out.with_name(out.stem + "_title.png")
+    png, tag = out.with_name(out.stem + "_title.png"), out.with_name(out.stem + "_label.png")
     if mask:
         hook = mask_swears(hook)
     size = title_png(hook, png)
-    hook_y = TOP_H if lay["kind"] == "split" else None
-    write_ass(words, "" if size else hook, sub_y, ass, hook_y=hook_y,
+    split = lay["kind"] == "split"
+    if split and size:
+        sub_y = TOP_H + size[1] // 2 + SUB_GAP
+    write_ass(words, "" if size else hook, sub_y, ass, hook_y=TOP_H if split else None,
               duration=(to - ss) if to else _duration(src) - ss, pop=pop, style=style, punch=punch, mask=mask)
     # Run from the clip's folder so the ass= path needs no Windows drive-letter escaping.
-    graph += f";[base]ass={ass.name}"
-    extra_in: list[str] = []
-    if size:
-        y = (hook_y - size[1] // 2) if hook_y else 90
-        fade = TITLE_SECONDS - 0.4
-        graph += (f"[subbed];[1:v]format=rgba,fade=t=out:st={fade:.1f}:d=0.4:alpha=1[ttl];"
-                  f"[subbed][ttl]overlay=x=(W-w)/2:y={y}:eof_action=pass[v]")
-        extra_in = ["-loop", "1", "-t", str(TITLE_SECONDS), "-i", png.name]
-    else:
-        graph += "[v]"
+    graph += f";[base]ass={ass.name}[v0]"
+    inputs: list[str] = []
+    last = 0
+    for path, dims, x, y, when in (
+            (png, size, "(W-w)/2", TOP_H - size[1] // 2 if split and size else TITLE_TOP, ""),
+            (tag, label_png(label, tag) if label else None, "36", 150, f":enable='lt(t,{AD_SECONDS})'")):
+        if dims:  # a still picture: overlay repeats its only frame to the end of the clip
+            inputs += ["-i", path.name]
+            last += 1
+            graph += f";[v{last - 1}][{last}:v]overlay=x={x}:y={y}{when}[v{last}]"
     trim = ["-ss", f"{ss:.2f}"] + (["-to", f"{to:.2f}"] if to else [])
-    _encode([ffmpeg(), "-y", "-v", "error", *trim, "-i", str(src.resolve()), *extra_in, "-filter_complex", graph,
-             "-map", "[v]", "-map", "0:a:0?"], 21, "medium",
-            ["-r", "30", "-af", LOUDNORM, "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+    seconds = max((to or _duration(src)) - ss, 1)
+    kbps = int(min(max_mb * 8000 / seconds - 200, 14000))
+    _encode([ffmpeg(), "-y", "-v", "error", *trim, "-i", str(src.resolve()), *inputs, "-filter_complex", graph,
+             "-map", f"[v{last}]", "-map", "0:a:0?"], 21, "medium",
+            ["-maxrate", f"{kbps}k", "-bufsize", f"{kbps * 2}k", "-r", str(FPS), "-g", str(2 * FPS), "-af", LOUDNORM, "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
              "-movflags", "+faststart", out.name],
             cwd=str(out.parent))
     info = {k: v for k, v in lay.items() if k in ("kind", "cam", "game", "crop", "track", "why")}
@@ -450,8 +546,18 @@ def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to
                                       out.with_suffix(".jpg")))
         except Exception as e:  # a cover is a bonus: never lose the clip over it
             info["cover_error"] = str(e)[:200]
-    png.unlink(missing_ok=True)
+    for f in (png, tag, ass):
+        f.unlink(missing_ok=True)
     return info
+
+
+def _plain(lay: dict) -> dict:
+    """The "fit" layout for this footage, slid to the side the camera is on."""
+    side = 0.5
+    if lay.get("cam"):
+        w, _, x, _ = lay["cam"]
+        side = 0 if x + w / 2 < lay["fw"] / 2 else 1
+    return {"kind": "fit", "fw": lay["fw"], "fh": lay["fh"], "side": side, "why": "safe framing asked for"}
 
 
 def _sharpness(path: Path) -> float:

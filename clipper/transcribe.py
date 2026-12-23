@@ -152,26 +152,30 @@ def segments(audio: Path, model: str = "auto", duration: float = 0, log=print, b
     return out
 
 
-def _word_list(media: Path, model: str, hint: str = "") -> list[dict]:
+def _word_list(media: Path, model: str, hint: str = "", **settings) -> list[dict]:
     # hotwords: names from the stream title / viewer clip titles, so Whisper spells them right.
-    segs, _ = _model(resolve(model, "subtitle"), _dev()).transcribe(
-        _samples(media), language="en", vad_filter=True, word_timestamps=True, beam_size=5,
-        hotwords=hint or None)
+    segs, _ = _model(resolve(model, "subtitle"), _dev()).transcribe(_samples(media), **{
+        "language": "en", "vad_filter": True, "word_timestamps": True, "beam_size": 5, "hotwords": hint or None, **settings})
     out = []
     for s in segs:
         for w in s.words or []:
             t = w.word.strip()
             if t:
-                out.append({"start": w.start, "end": w.end, "word": t})
+                out.append({"start": round(float(w.start), 2), "end": round(float(w.end), 2), "word": t})
     return out
 
 
 def words(media: Path, model: str = "auto", hint: str = "") -> list[dict]:
     """Word-level timings for one short clip (used for subtitles). `hint`: names to expect."""
-    try:
-        return _word_list(media, model, hint)
-    except Exception as e:
-        if _dev() != "cuda":
-            raise
-        _to_cpu(e)
-        return _word_list(media, model, hint)
+    settings = [{}, {"vad_filter": False}, {"vad_filter": False, "beam_size": 1, "hotwords": None}]
+    while True:
+        try:
+            return _word_list(media, model, hint, **settings[0])
+        except IndexError:  # faster-whisper trips over some clips with hardly any speech; other settings get through
+            settings.pop(0)
+            if not settings:
+                raise
+        except Exception as e:
+            if _dev() != "cuda":
+                raise
+            _to_cpu(e)

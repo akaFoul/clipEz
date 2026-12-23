@@ -1,6 +1,10 @@
 name: Clipper
 
+# Every morning by itself: finds today's campaigns, makes the best few clips, sends them to Telegram.
+# By hand (Run workflow): the same, or one campaign, or one VOD.
 on:
+  schedule:
+    - cron: "20 0 * * *"   # 00:20 UTC = 05:50 in India; the clips arrive about an hour later
   workflow_dispatch:
     inputs:
       where:
@@ -9,10 +13,10 @@ on:
         options: [cloud, home]
         default: cloud
       mode:
-        description: "moments = a list of the stream's strongest timestamps to review yourself (then use Recut clip); clips = finished clips"
+        description: "clips = finished clips, ready to post; moments = a list of timestamps to review yourself (then use Recut clip)"
         type: choice
-        options: [moments, clips]
-        default: moments
+        options: [clips, moments]
+        default: clips
       campaign:
         description: "Content Rewards campaign id (empty = top campaigns from today's report)"
         required: false
@@ -23,10 +27,10 @@ on:
         description: "Creator name(s) to mention (only needed with a link and no campaign)"
         required: false
       clips:
-        description: "Clips per campaign (clips mode only; moments mode lists 15 per VOD)"
+        description: "How many clips at most (moments mode lists 15 per VOD instead)"
         default: "3"
       campaigns:
-        description: "How many campaigns per run (auto mode)"
+        description: "How many campaigns to look through (when no campaign or link is given)"
         default: "3"
       style:
         description: "Subtitle look: classic (3 words, yellow), hormozi (2 big words), bold (1 huge word)"
@@ -80,7 +84,7 @@ jobs:
         if: inputs.where != 'home'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-montserrat > /dev/null
           npm install -g @anthropic-ai/claude-code > /dev/null
           pip install -r requirements.txt -r requirements-clipper.txt
 
@@ -101,7 +105,11 @@ jobs:
           path: |
             ~/.cache/huggingface
             .models
-          key: whisper-base.en-small.en-yunet-ferplus
+          key: whisper-small.en-turbo-yunet-1
+
+      - name: Today's campaigns
+        if: inputs.url == '' || inputs.url == null
+        run: python -m finder run --no-send > /dev/null || echo "finder had problems; using the last saved list"
 
       - name: Make clips
         env:
@@ -142,8 +150,20 @@ jobs:
         run: |
           git config user.name "clipEz bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/clipped.json data/campaign_state.json 2>/dev/null || true
+          git add data reports
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Clipped $(date -u +%F)"
-          git pull --rebase --quiet origin main
-          git push
+          git commit -qm "Clipped $(date -u +%F)"
+          for i in 1 2 3; do
+            if git pull --rebase --quiet origin main && git push; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+
+      - name: Say so on Telegram when it breaks
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python -c "import os; from finder import telegram as t; t.send(os.environ['TELEGRAM_BOT_TOKEN'], os.environ['TELEGRAM_CHAT_ID'], '⚠️ The clipper stopped with an error, so there may be no clips today. <a href=\"' + os.environ['RUN'] + '\">What happened</a>')"

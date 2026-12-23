@@ -1,10 +1,13 @@
 """Clipper: VOD -> best moments -> ready-to-post 9:16 clips on Telegram.
 
-    python -m clipper run --campaign <content-rewards-id>   clip a campaign's VODs
-    python -m clipper run --auto                            best campaign from today's finder report
+    python -m clipper run --auto                            the best few clips of today's campaigns
+    python -m clipper run --campaign <content-rewards-id>   one campaign
     python -m clipper run --url <vod-url> --creator "Name"  any VOD you have permission to clip
 
-Options: --clips 3  --no-send  --max-minutes 30 (only the first N minutes, for testing)
+Twitch streams go through daily.py (the scenes viewers clipped, an editor and a reviewer). YouTube, Kick
+and Drive footage, and --moments (a list of timestamps instead of clips), use the whole-VOD path here.
+
+Options: --clips 3  --no-send  --start/--end (part of a --url VOD)  --max-minutes 30 (testing)
 """
 from __future__ import annotations
 
@@ -20,161 +23,19 @@ from pathlib import Path
 
 import numpy as np
 
-from finder import rules as rules_mod
 from finder import telegram
-from finder.__main__ import gaming_related, load_env, load_json, save_json
+from finder.__main__ import load_env, load_json, save_json
 
-from . import chart, chatrec, pick, render, signals, source, transcribe, twitch, visual
-from .tools import ffmpeg, hms, run
+from . import campaigns, chart, chatrec, daily, hls, pick, render, signals, source, transcribe, twitch, visual
+from .campaigns import CAMP_STATE, CLIPPED, NON_GAMING_DAYS, ROOT, mark_non_gaming, mark_used_up, next_vod
+from .daily import NON_GAMES, vocab_hint
+from .tools import ffmpeg, hms, log, run
 
-ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
 WORK = ROOT / "work"
 OUT = ROOT / "out"
-CLIPPED = DATA / "clipped.json"
-# Per campaign: found to have no gameplay (skipped for NON_GAMING_DAYS), checklist already sent.
-CAMP_STATE = DATA / "campaign_state.json"
-NON_GAMING_DAYS = 14
 # Errors that mean the clipper itself is broken (code bug, wrong library version, missing module),
 # so a VOD that hits one must not be marked used up.
 BROKEN_SETUP = (TypeError, AttributeError, NameError, ImportError, MemoryError)
-
-
-def log(msg: str) -> None:
-    print(f"[{dt.datetime.now():%H:%M:%S}] {msg}", flush=True)
-
-
-# ---------- campaign / VOD selection ----------
-
-MAX_CLIPS_PER_VOD = 6
-_CHANNEL_RE = re.compile(r"https?://(?:www\.)?(?:twitch\.tv/[\w-]+|kick\.com/[\w-]+|"
-                         r"youtube\.com/(?:@[\w.-]+|channel/[\w-]+|c/[\w-]+))/?$", re.I)
-
-
-def _rules_cache(c: dict) -> dict:
-    cache = load_json(DATA / "rules" / f"{c['id']}.json", {})
-    if "drive_links" not in cache:  # cached before VOD/Drive links were collected
-        cache.update(rules_mod.fetch_rules(c.get("description", "")))
-    return cache
-
-
-def campaign_vods(cache: dict) -> tuple[list[str], str]:
-    """Footage to clip for a campaign: the VODs and Google Drive videos it lists, else the latest
-    streams of the channels it links (campaigns that say "clip content from <creator>'s channels")."""
-    drive: list[str] = []
-    for d in (cache.get("drive_links") or [])[:3]:
-        drive += source.drive_videos(d)
-    if cache.get("video_links") or drive:
-        how = " + ".join(x for x, ok in (("listed VODs", cache.get("video_links")), ("Drive files", drive)) if ok)
-        return (cache.get("video_links") or []) + drive, how
-    channels = [u.rstrip(".,") for u in cache.get("source_links") or [] if _CHANNEL_RE.match(u.rstrip(".,"))]
-    vods: list[str] = []
-    for ch in channels[:3]:
-        vods += source.recent_vods(ch, 3)
-    return vods, f"latest streams of {', '.join(channels[:3])}" if channels else "none"
-
-
-_RANGE = re.compile(r"(\d{1,2}:\d{2}:\d{2}|\d{1,3}:\d{2})\s*[-–—]+\s*(\d{1,2}:\d{2}:\d{2}|\d{1,3}:\d{2})")
-
-
-def _link_time(url: str) -> float | None:
-    """The ?t= start of a VOD link ("5h34m2s", "20042", "1:02:03") in seconds."""
-    m = re.search(r"[?&]t=([^&#]+)", url)
-    if not m:
-        return None
-    v = m.group(1)
-    if re.fullmatch(r"[\dhms]+", v) and re.search(r"[hms]", v):
-        return sum(int(n) * {"h": 3600, "m": 60, "s": 1}[u] for n, u in re.findall(r"(\d+)([hms])", v))
-    try:
-        return parse_time(v)
-    except ValueError:
-        return None
-
-
-def resource_ranges(text: str, links: list[str]) -> dict[str, tuple[float, float | None]]:
-    """The part of each listed VOD the campaign points at: {clean url: (start, end or None)}.
-    Campaign pages often list footage as "Emiru (5:34:02 - 7:39:02)" next to a link that starts at
-    ?t=5h34m2s; only that part should be clipped. Ranges are matched to links by start time (within
-    3 min), else by order. A link with only ?t= gives a start and no end."""
-    ranges = [(parse_time(a), parse_time(b)) for a, b in _RANGE.findall(text or "")]
-    ranges = [(a, b) for a, b in ranges if b - a >= 60]
-    out: dict[str, tuple[float, float | None]] = {}
-    unused = list(ranges)
-    for k, u in enumerate(links):
-        t = _link_time(u)
-        match = next((r for r in unused if t is not None and abs(r[0] - t) <= 180), None)
-        if match is None and len(ranges) == len(links) and k < len(ranges) and ranges[k] in unused:
-            match = ranges[k]
-        if match:
-            unused.remove(match)
-            out[source.clean_url(u)] = match
-        elif t:
-            out[source.clean_url(u)] = (t, None)
-    return out
-
-
-def campaign_info(cid: str) -> dict:
-    latest = load_json(DATA / "latest.json", {})
-    camp = next((c for c in latest.get("us", []) if c["id"] == cid), None)
-    if not camp and not (DATA / "rules" / f"{cid}.json").exists():
-        raise SystemExit(f"Campaign {cid} not found in data/latest.json; run the finder first.")
-    camp = camp or {"id": cid, "title": cid, "url": f"https://contentrewards.com/c/campaigns/{cid}"}
-    cache = _rules_cache(camp)
-    vods, how = campaign_vods(cache)
-    return {"id": cid, "title": camp.get("title", cid), "url": camp.get("url"),
-            "rules_text": cache.get("text", ""), "hashtags": cache.get("hashtags", []),
-            "submit_within": cache.get("submit_within"), "video_links": vods, "vod_source": how,
-            "ranges": resource_ranges(cache.get("text", ""), cache.get("video_links") or [])}
-
-
-def usable(url: str, done: dict) -> bool:
-    e = done.get(source.clean_url(url))
-    return not e or (not e.get("exhausted") and len(e.get("clips", [])) < MAX_CLIPS_PER_VOD)
-
-
-def mark_used_up(url: str, reason: str) -> None:
-    state = load_json(CLIPPED, {})
-    e = state.setdefault(source.clean_url(url), {"title": "", "clips": []})
-    e["exhausted"], e["note"] = True, reason[:200]
-    save_json(CLIPPED, state)
-
-
-def auto_campaign(skip: set[str] | None = None) -> str:
-    """Highest-ranked campaign in today's report that still has a VOD worth clipping."""
-    latest = load_json(DATA / "latest.json", {})
-    done = load_json(CLIPPED, {})
-    us_cfg = load_json(ROOT / "config.json", {})["tracks"]["us"]
-    non_gaming = load_json(CAMP_STATE, {}).get("non_gaming", {})
-    for c in latest.get("us", []):
-        if skip and c["id"] in skip:
-            continue
-        if not gaming_related(c, us_cfg):  # e.g. podcasts: they'd hurt the gaming channel
-            continue
-        seen = non_gaming.get(c["id"])
-        if seen and time.time() - seen.get("at", 0) < NON_GAMING_DAYS * 86400:
-            continue  # its footage had no gameplay recently (e.g. a "Streamer" who never games)
-        vods, how = campaign_vods(_rules_cache(c))
-        if any(usable(u, done) for u in vods):
-            log(f"auto: {c['title'][:60]} ({how})")
-            return c["id"]
-    raise SystemExit("No campaign in today's report has a VOD or channel left to clip.")
-
-
-def newest_first(links: list[str], probe: int = 10) -> list[str]:
-    """Sort VODs newest first by their upload date (the first `probe` links are looked up).
-    Links without a date (Drive files, blocked lookups) keep their order, after the dated ones."""
-    dated = [(source.published(u) if k < probe else None, k, u) for k, u in enumerate(links)]
-    return [u for t, k, u in sorted(dated, key=lambda x: (x[0] is None, -(x[0] or 0), x[1]))]
-
-
-def next_vod(links: list[str]) -> str | None:
-    """The newest never-clipped VOD first, then the one with the fewest clips that isn't used up."""
-    done = load_json(CLIPPED, {})
-    fresh = [u for u in links if source.clean_url(u) not in done]
-    if fresh:
-        return newest_first(fresh)[0]
-    left = [u for u in links if usable(u, done)]
-    return min(left, key=lambda u: len(done[source.clean_url(u)].get("clips", []))) if left else None
 
 
 # ---------- pipeline ----------
@@ -468,11 +329,6 @@ class NotGameplay(RuntimeError):
     """The footage (or the campaign's part of it) has no gameplay to clip."""
 
 
-# Twitch categories that aren't a game being played.
-NON_GAMES = {"just chatting", "irl", "talk shows & podcasts", "music", "art", "asmr", "pools, hot tubs, and beaches",
-             "special events", "travel & outdoors", "food & drink", "sports", "makers & crafting",
-             "science & technology", "software and game development", "fitness & health", "politics",
-             "watch party", "chess", "slots", "virtual casino", "co-working & studying", "animals, aquariums, and zoos"}
 PEEK_FRAMES = 16
 
 
@@ -496,7 +352,8 @@ def allowed_seconds(vod: dict, vod_url: str, camp: dict | None, work: Path, n: i
     if not cfg["gaming_only"]:
         return ok, notes
     game = np.zeros(n, dtype=bool)
-    chaps = [c for c in vod.get("chapters") or [] if c.get("title")]
+    # On Twitch a chapter is the game being played; on YouTube it is whatever the uploader typed.
+    chaps = [c for c in vod.get("chapters") or [] if c.get("title")] if twitch.video_id(vod_url) else []
     played = [c for c in chaps if c["title"].strip().lower() not in NON_GAMES]
     if played:
         for c in played:
@@ -524,13 +381,6 @@ def allowed_seconds(vod: dict, vod_url: str, camp: dict | None, work: Path, n: i
         raise NotGameplay(f"no gameplay to clip: {how}")
     notes.append(f"{how}: {int(both.sum()) // 60} min left")
     return both, notes
-
-
-def mark_non_gaming(cid: str, title: str, why: str) -> None:
-    state = load_json(CAMP_STATE, {})
-    state.setdefault("non_gaming", {})[cid] = {"title": title[:80], "at": time.time(),
-                                               "date": dt.date.today().isoformat(), "why": why[:200]}
-    save_json(CAMP_STATE, state)
 
 
 def send_checklist(camp: dict, cfg: dict, env: dict) -> None:
@@ -639,20 +489,6 @@ def snap_start(words: list[dict], start: float, max_back: float = 3.0) -> float:
 
 SPEAKERS = {"game": "the game (dialogue / character)", "chat": "chat / donation / superchat",
             "other": "someone else (guest, teammate)"}
-
-
-def vocab_hint(vod: dict, camp: dict | None, clips: list[dict]) -> str:
-    """Names Whisper should expect (stream title, campaign, viewer clip titles): it spells game items,
-    characters and people better when it has seen them written."""
-    parts = [vod.get("title") or "", vod.get("uploader") or "", (camp or {}).get("title") or ""]
-    parts += [c["title"] for c in clips[:30] if c.get("title")]
-    import re
-    words, seen = [], set()
-    for w in re.findall(r"[A-Za-z][A-Za-z0-9'-]{2,}", " ".join(parts)):
-        if w.lower() not in seen:
-            seen.add(w.lower())
-            words.append(w)
-    return " ".join(words)[:600]
 
 
 def frame_times(length: float, loud, n: int, extra: list[float] = ()) -> list[float]:
@@ -772,7 +608,7 @@ def recut(a, cfg: dict) -> int:
     """One clip exactly as asked: your start/end, title and spelling fixes, then to Telegram.
     For fixing a clip the clipper got almost right without another full run."""
     t0 = time.time()
-    camp = campaign_info(a.campaign) if a.campaign else None
+    camp = campaigns.info(a.campaign, vods=False) if a.campaign else None
     start, end = parse_time(a.start), parse_time(a.end)
     if end - start < 3:
         raise SystemExit("--end must be after --start")
@@ -780,11 +616,14 @@ def recut(a, cfg: dict) -> int:
     vod = source.info(a.url)
     log(f"recut: {vod['title']!r} by {vod['uploader']}, {hms(start)}-{hms(end)} ({end - start:.0f} s)")
     WORK.mkdir(parents=True, exist_ok=True)
-    pad = 2.0
-    sa = max(0.0, start - pad)
-    sec = source.section(a.url, sa, end + pad, WORK / f"recut_{vod['id']}_{int(start)}")
+    pad, name = 15.0, WORK / f"recut_{vod['id']}_{int(start)}"  # the camera box is found more surely with extra footage
+    if hls.supported(a.url):
+        sec, sa = hls.piece(a.url, max(0.0, start - pad), end + pad, name)
+    else:
+        sa = max(0.0, start - pad)
+        sec = source.section(a.url, sa, end + pad, name)
     hint = (vocab_hint(vod, camp, []) + " " + " ".join(fixes.values())).strip()
-    words = pick.fix_spelling(transcribe.words(sec, cfg["subtitle_model"], hint=hint), fixes)
+    words = pick.fix_spelling(transcribe.words(sec, cfg["final_model"], hint=hint), fixes)
     s, e = start - sa, end - sa
     words = [{**w, "start": w["start"] - s, "end": w["end"] - s} for w in words if w["end"] > s and w["start"] < e]
     day = OUT / dt.date.today().isoformat()
@@ -792,21 +631,23 @@ def recut(a, cfg: dict) -> int:
     final = day / f"{vod['id']}_{int(start)}_recut.mp4"
     lay = render.render(sec, words, a.title, final, ss=s, to=e, pop=cfg["sub_pop"],
                         style=a.style or cfg["sub_style"], punch=[p.strip() for p in a.punch.split(",") if p.strip()],
-                        mask=cfg["mask_swears"])
-    hashtags = " ".join((camp or {}).get("hashtags", []) or cfg["default_hashtags"])
-    rec = {"recut": True, "score": None, "hook": a.title, "start": round(start, 1), "end": round(end, 1),
-           "file": str(final.relative_to(ROOT)), "layout": lay["kind"], "caption": a.caption,
-           "caption_full": f"{a.caption}\n\n{hashtags}".strip(), "vod": source.clean_url(a.url),
-           "campaign": (camp or {}).get("id"), "size_mb": round(final.stat().st_size / 2**20, 1),
-           "why": f"spelling fixed: {fixes}" if fixes else ""}
-    if not a.no_send:
-        deliver(rec, 1, 1, camp, load_env())
+                        mask=cfg["mask_swears"], label=cfg["ad_label"])
+    rec = {"who": vod["uploader"], "title": a.title or vod["title"], "about": a.caption, "start": round(start, 1),
+           "end": round(end, 1), "file": str(final.relative_to(ROOT)), "layout": lay["kind"],
+           "url": source.clean_url(a.url), "campaign": (camp or {}).get("id"),
+           "size_mb": round(final.stat().st_size / 2**20, 1)}
+    rec["yt_title"], rec["caption"] = daily.post_text(rec, camp, cfg)
+    env = load_env()
+    if not a.no_send and env.get("TELEGRAM_BOT_TOKEN") and env.get("TELEGRAM_CHAT_ID"):
+        daily.send_clip(rec, 1, 1, camp, env)
     print(json.dumps(rec, indent=2, ensure_ascii=False))
     log(f"done in {int(time.time() - t0)} s")
     return 0
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):  # Windows consoles can't print emoji otherwise
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(prog="python -m clipper")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
@@ -816,6 +657,8 @@ def main() -> int:
     r.add_argument("--creator", default="")
     r.add_argument("--clips", type=int, default=3, help="clips per campaign")
     r.add_argument("--campaigns", type=int, default=None, help="auto mode: how many campaigns per run")
+    r.add_argument("--start", default="", help="with --url: only from here (h:mm:ss)")
+    r.add_argument("--end", default="", help="with --url: only up to here (h:mm:ss)")
     r.add_argument("--max-minutes", type=int, default=None)
     r.add_argument("--no-send", action="store_true")
     r.add_argument("--keep-work", action="store_true")
@@ -848,9 +691,10 @@ def main() -> int:
         cfg["moments"] = a.moments
     if getattr(a, "no_swear_mask", False):
         cfg["mask_swears"] = False
+    conf = {**cfg, **daily.CFG, **load_json(ROOT / "config.json", {}).get("clipper", {})}
     if a.cmd == "recut":
         try:
-            return recut(a, cfg)
+            return recut(a, conf)
         finally:
             if not a.keep_work and WORK.exists():
                 shutil.rmtree(WORK, ignore_errors=True)
@@ -858,10 +702,19 @@ def main() -> int:
         ap.error("give --auto, --campaign or --url")
     if a.auto and a.campaign:
         ap.error("--auto and --campaign can't be combined")
+    if not cfg.get("moments") and not a.max_minutes and (a.auto or not a.url or twitch.video_id(a.url)):
+        conf["keep_work"] = a.keep_work
+        if a.campaigns:
+            conf["campaigns_per_run"] = a.campaigns
+        vod = {"url": a.url, "start": parse_time(a.start) if a.start else None,
+               "end": parse_time(a.end) if a.end else None} if a.url else None
+        if daily.run(conf, a.clips, not a.no_send, only=a.campaign, vod=vod) is not None:
+            return 0
+        log("no Twitch footage here; reading the whole VOD instead")
     try:
         results, tried, reasons = [], [], []
         if a.url:
-            camp = campaign_info(a.campaign) if a.campaign else None
+            camp = campaigns.info(a.campaign) if a.campaign else None
             try:
                 results, how = process(a.url, camp, a.creator, a.clips, a.max_minutes, not a.no_send, cfg)
             except NotGameplay as e:
@@ -883,11 +736,11 @@ def main() -> int:
             fatal = ""
             while done_campaigns < want and attempts > 0:
                 try:
-                    cid = a.campaign or auto_campaign(skip)
+                    cid = a.campaign or campaigns.next_campaign(cfg, skip)
                 except SystemExit as e:  # nothing left anywhere in today's report
                     reasons.append(str(e))
                     break
-                camp = campaign_info(cid)
+                camp = campaigns.info(cid)
                 skip.add(cid)
                 if not camp["video_links"]:
                     if a.campaign:
