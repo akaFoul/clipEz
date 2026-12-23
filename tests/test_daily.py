@@ -310,6 +310,9 @@ def test_finish():
     # A real problem, or a clip nobody would watch: no clip.
     assert go({**yes, "ok": False, "publish": False})[0] is None
     assert go({**yes, "score": 3})[0] is None
+    assert go({**yes, "score": 4})[0]  # viewers' favourite: one point less is enough
+    p["bonus"] = 0
+    assert go({**yes, "score": 4})[0] is None and go({**yes, "score": 5})[0]
 
 
 def test_run(footage: Path):

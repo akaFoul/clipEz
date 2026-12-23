@@ -31,7 +31,7 @@ OUT = ROOT / "out"
 # Settings of this path; a "clipper" section in config.json overrides them.
 CFG = {"campaigns_per_run": 3, "clips_per_campaign": 2, "picks_per_campaign": 4,
        "scenes_per_round": 9, "scene_rounds": 2,      # scenes shown to Claude at once; more when the first had nothing
-       "min_score": 7, "min_review": 5,               # out of 10: editor's score + CROWD, the last check's score
+       "min_score": 7, "min_review": 5,               # out of 10: editor's score + CROWD, the last check's score (1 less with CROWD)
        "min_len": 7, "max_len": 65,                   # seconds; most winning clips run 10-35
        "scene_model": "auto", "final_model": "large-v3-turbo",  # Whisper: judging scenes, final subtitles
        "limit_wait_hours": 4,                         # Claude plan used up: how long a run may wait for its reset
@@ -194,6 +194,10 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
     words = pick.fix_spelling(transcribe.words(src, cfg["final_model"], hint=hint), p["spelling"])
     s, e = settle(words, max(a - at, 0), b - at)
     title, plain, ok, done, out = p["title"], False, False, False, None
+    # Where many viewers clipped the same moment, their vote counts more than the last check's taste.
+    floor = cfg["min_review"] - bool(p["bonus"])
+    background = (f"{p['people']} viewers clipped this moment themselves (number {p['place']} of the stream). {p['what']} "
+                  f"What proves the title: {p.get('proof') or 'not said'}")
     try:
         for attempt in (1, 2, 3):
             if out:
@@ -203,8 +207,8 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
             if done:
                 break
             r = judge.review(out, title, e - s - cut, words, s, e, work, cfg["refine_model"],
-                             tag=f"check_{p['key']}_{attempt}", cut=cut, who=p["who"])
-            fix, ok = r["fix"], r["ok"] and r["score"] >= cfg["min_review"]
+                             tag=f"check_{p['key']}_{attempt}", cut=cut, who=p["who"], background=background)
+            fix, ok = r["fix"], r["ok"] and r["score"] >= floor
             log(f"  check {attempt}: {title!r} {hms(at + s)}-{hms(at + e)} ({e - s - cut:.0f} s, {lay['kind']}"
                 f"{f', {cut:g} s of silence cut' if cut else ''}): {r['score']:g}/10 {'PASS' if ok else 'no'}; "
                 f"{str(r.get('reason') or '')[:220]}" + (f"; wants {fix}" if fix else ""))
@@ -217,7 +221,7 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
                 s, e, title, plain = s2, e2, fix.get("title", title), bad_picture  # another version, checked again
                 continue
             # From here on nothing is looked at again: only small trims, and a title the check itself corrected.
-            if not ok and "title" in fix and r["score"] >= cfg["min_review"] and r.get("publish") is True \
+            if not ok and "title" in fix and r["score"] >= floor and r.get("publish") is True \
                     and all(r.get(k) is not False for k in ("gameplay", "safe")):
                 title, ok, done = fix["title"], True, True
             if ok and 0.2 < moved <= 3:

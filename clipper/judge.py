@@ -303,6 +303,7 @@ Open these pictures with the Read tool:
 STREAMER: {who}
 TITLE ON SCREEN: {title}
 LENGTH: {length:.0f} s{cut}
+FROM THE EDITOR, who watched the scene around it (a viewer won't know this): {background}
 THE STREAM'S WORDS around it, as number|word with seconds. The clip is words {i} to {j}; the words before and
 after are not in it:
 {words}
@@ -311,6 +312,7 @@ Answer:
 - "happens": what happens in this clip, in one sentence, using only the pictures and the words that are in it.
 - "clear": can a viewer tell what is going on, with the title's help?
 - "title_true": is the title true for what this clip shows (who did what to whom)? Is a quoted line really said?
+  Stills miss a lot: call it false when the words or pictures contradict it, not when they just don't show it.
 - "start_ok": does it open on the moment itself? The first two seconds decide whether people stay: no unrelated
   talk, no silence. "end_ok": does it stop right after the best part, not before it and not seconds later?
 - "picture_ok": the face in the top part isn't cut off or missing, title and subtitles are readable and don't
@@ -333,10 +335,10 @@ Reply with ONLY a JSON object:
 
 
 def review(clip: Path, title: str, length: float, words: list[dict], start: float, end: float, workdir: Path,
-           model: str, tag: str = "clip", cut: float = 0, who: str = "") -> dict:
+           model: str, tag: str = "clip", cut: float = 0, who: str = "", background: str = "") -> dict:
     """The check of a finished clip. `words`: the footage's words, wider than the clip, with `start`/`end`
-    the clip's place in them; `cut`: seconds of silence taken out; `who`: the streamer. "ok": nothing wrong with it. "fix"
-    comes back as {"start", "end", "title"} or {}."""
+    the clip's place in them; `cut`: seconds of silence taken out; `who`: the streamer; `background`: what
+    the editor knew about the moment. "ok": nothing wrong with it. "fix" comes back as {"start", "end", "title"} or {}."""
     first = sheet(clip, [min(0.8, length / 3)], workdir / f"{tag}_first.jpg", tiles_wide=2)
     grid = sheet(clip, [length * (k + 0.5) / 12 for k in range(12)], workdir / f"{tag}_frames.jpg", tiles_wide=6)
     if not first or not grid:
@@ -344,6 +346,7 @@ def review(clip: Path, title: str, length: float, words: list[dict], start: floa
     inside = [k for k, w in enumerate(words) if start <= (w["start"] + w["end"]) / 2 <= end]
     i, j = (inside[0], inside[-1]) if inside else (0, 0)
     r = ask(REVIEW.format(first=first.name, frames=grid.name, who=who or "unknown", title=title, length=length, i=i, j=j,
+                          background=background or "nothing",
                           cut=f" ({cut:.0f} s of silence inside it were cut out)" if cut else "",
                           words=pick._words_text(words, numbered=True)), model, workdir)
     raw, fix = r.get("fix") if isinstance(r.get("fix"), dict) else {}, {}
