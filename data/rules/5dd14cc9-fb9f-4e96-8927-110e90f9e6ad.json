@@ -1,0 +1,28 @@
+{
+  "fetched_at": 1798041343.635185,
+  "platform_rates": {
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.5,
+      "max_payout": 250.0
+    },
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.5,
+      "max_payout": 250.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.5,
+      "max_payout": 250.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "audience_rule": "40% Tier 1",
+  "text": "Clip for Prospering, a well-known Fortnite streamer with 629K TikTok followers, 146K Instagram followers and 195K YouTube subscribers. Earn $1 per 1,000 qualified views across TikTok, Instagram Reels and YouTube Shorts. Minimum 40% Tier 1 audience. Maximum payout: $250 per video."
+}

@@ -1,0 +1,27 @@
+{
+  "fetched_at": 1798041343.635855,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 0.5,
+      "min_payout": 1.0,
+      "max_payout": 200.0
+    },
+    "instagram": {
+      "rate_per_1k": 0.5,
+      "min_payout": 1.0,
+      "max_payout": 200.0
+    },
+    "youtube": {
+      "rate_per_1k": 0.5,
+      "min_payout": 1.0,
+      "max_payout": 200.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Make short videos about Anime Genesis, a new Roblox anime fighting simulator where you summon anime fighters and use their cinematic ultimates on giant bosses. It's out now, so get viewers to play it on Roblox."
+}
