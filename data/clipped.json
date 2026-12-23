@@ -265,5 +265,150 @@
   "https://www.youtube.com/watch?v=FWJVFJXMqPU": {
     "title": "",
     "clips": []
+  },
+  "https://www.twitch.tv/videos/2965352724": {
+    "title": "yapping, fortnite party games, GTA after | @quarterjade247",
+    "clips": [
+      {
+        "start": 7934.3,
+        "end": 7944.9,
+        "date": "2026-12-23",
+        "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
+        "title": "QuarterJade hatches one egg and gets rich"
+      }
+    ],
+    "judged": [
+      [
+        7834,
+        7970
+      ],
+      [
+        4656,
+        4828
+      ],
+      [
+        3015,
+        3185
+      ]
+    ]
+  },
+  "https://www.twitch.tv/videos/2965361933": {
+    "title": "chillin then fortnite mini games with john and jodi!!",
+    "clips": [],
+    "judged": [
+      [
+        2091,
+        2242
+      ],
+      [
+        4458,
+        4587
+      ]
+    ]
+  },
+  "https://www.twitch.tv/videos/2965367354": {
+    "title": "best day of the week, the power will not go out swarming vibes",
+    "clips": [],
+    "judged": [
+      [
+        5095,
+        5252
+      ]
+    ]
+  },
+  "https://www.twitch.tv/videos/2966101790": {
+    "title": "@Fortnite Party Games w/ @AstaBush @joshseki 🎉 !Fortnite !GameCodes 🎉 #Fortnite #EpicPartner",
+    "clips": [],
+    "judged": [
+      [
+        7232,
+        7372
+      ],
+      [
+        6272,
+        6335
+      ],
+      [
+        1151,
+        1251
+      ],
+      [
+        2000,
+        2131
+      ],
+      [
+        7612,
+        7642
+      ],
+      [
+        4957,
+        4968
+      ]
+    ]
+  },
+  "https://www.twitch.tv/videos/2965886603": {
+    "title": "immortal will be easy for us to achieve honestly i just don't try but i could totally hit it if i wanted to haha gonna try extra hard today",
+    "clips": [],
+    "judged": [
+      [
+        17232,
+        17262
+      ]
+    ]
+  },
+  "https://www.twitch.tv/videos/2966088493": {
+    "title": "Last stream before X-Mas, Back on the 27th !Fortnite #EpicPartner #Fortnite @Fortnite | 35% off subs | !Vlog !Socials !YT",
+    "clips": [],
+    "judged": [
+      [
+        2895,
+        2914
+      ]
+    ]
+  },
+  "https://www.twitch.tv/videos/2960924612": {
+    "title": "NEW GAME AND THEN SPONSORED !socials !youtube !merch",
+    "clips": [
+      {
+        "start": 9321.6,
+        "end": 9343.8,
+        "date": "2026-12-23",
+        "campaign": "97924902-e644-4a71-9215-2b6ac8505e3d",
+        "title": "Nalopia gets robbed while she's out stealing"
+      },
+      {
+        "start": 9244.0,
+        "end": 9282.1,
+        "date": "2026-12-23",
+        "campaign": "97924902-e644-4a71-9215-2b6ac8505e3d",
+        "title": "Nalopia and Jacque rob each other at the same time"
+      }
+    ],
+    "judged": [
+      [
+        9189,
+        9362
+      ],
+      [
+        10888,
+        11061
+      ],
+      [
+        10400,
+        10567
+      ],
+      [
+        11221,
+        11391
+      ],
+      [
+        13988,
+        14151
+      ],
+      [
+        8670,
+        8756
+      ]
+    ]
   }
 }
