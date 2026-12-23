@@ -137,6 +137,7 @@ jobs:
         run: python -m finder run --no-send > /dev/null || echo "finder had problems; using the last saved list"
 
       - name: Make clips
+        id: make
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -175,12 +176,16 @@ jobs:
         run: |
           git config user.name "clipEz bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data reports
+          # Only the clipper's own notes. The campaign list it refreshed for this run belongs to the finder, which may
+          # have saved a newer one meanwhile: that clash once lost the notes, and the same clips would have come again.
+          git add data/clipped.json data/campaign_state.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -qm "Clipped $(date -u +%F)"
-          for i in 1 2 3; do
+          git stash push --quiet --include-untracked -- data reports || true
+          for i in 1 2 3 4 5; do
             if git pull --rebase --quiet origin main && git push; then exit 0; fi
-            sleep 10
+            git rebase --abort 2> /dev/null || true
+            sleep $((i * 5))
           done
           exit 1
 
@@ -190,5 +195,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          MADE: ${{ steps.make.outcome }}
         run: |
-          python -c "import os; from finder import telegram as t; t.send(os.environ['TELEGRAM_BOT_TOKEN'], os.environ['TELEGRAM_CHAT_ID'], '⚠️ The clipper stopped with an error, so there may be no clips today. <a href=\"' + os.environ['RUN'] + '\">What happened</a>')"
+          MSG="The clipper stopped with an error, so there may be no clips today."
+          if [ "$MADE" = success ]; then MSG="Your clips are fine, but the clipper couldn't save its notes, so the same ones may come again tomorrow."; fi
+          MSG="$MSG" python -c "import os; from finder import telegram as t; t.send(os.environ['TELEGRAM_BOT_TOKEN'], os.environ['TELEGRAM_CHAT_ID'], '⚠️ ' + os.environ['MSG'] + ' <a href=\"' + os.environ['RUN'] + '\">What happened</a>')"

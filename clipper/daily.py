@@ -154,14 +154,21 @@ def prepare(scenes: list[dict], work: Path, cfg: dict, hint: str) -> list[dict]:
 
 def settle(words: list[dict], s: float, e: float) -> tuple[float, float]:
     """Fit a cut to the (better) final words: a word the cut runs through is kept whole when most of it
-    is inside, else left out whole."""
-    for w in words:
-        mid = (w["start"] + w["end"]) / 2
-        if w["start"] < s < w["end"]:
-            s = max(w["start"] - 0.1, 0) if mid >= s else w["end"] + 0.02
-        if w["start"] < e < w["end"]:
-            e = w["end"] + 0.25 if mid <= e else w["start"] - 0.03
-    return s, e
+    is inside, else left out whole. A little air around the words, but nothing of the ones before and after."""
+    mids = [(w["start"] + w["end"]) / 2 for w in words]
+    i = next((k for k, m in enumerate(mids) if m >= s), len(words))  # the first word in the clip
+    j = next((k for k in range(len(words) - 1, -1, -1) if mids[k] <= e), -1)  # and the last
+    first = words[i]["start"] if i < len(words) else float("inf")
+    last = words[j]["end"] if j >= 0 else 0.0
+    if s > first:
+        s = first - 0.1
+    if i:
+        s = max(s, words[i - 1]["end"] + 0.02)
+    if e < last:
+        e = last + 0.25
+    if j + 1 < len(words):
+        e = min(e, words[j + 1]["start"] - 0.03)
+    return max(0.0, min(s, first)), max(e, last)
 
 
 def _make(src: Path, words: list[dict], s: float, e: float, title: str, out: Path, silence: bool, plain: bool,
@@ -169,7 +176,7 @@ def _make(src: Path, words: list[dict], s: float, e: float, title: str, out: Pat
     """Render footage [s, e] with title and subtitles. silence: shorten the silences. Returns the layout,
     the words in the clip (its own seconds) and how many seconds of silence went."""
     inside = [{**w, "start": max(w["start"] - s, 0), "end": w["end"] - s} for w in words
-              if w["end"] > s + 0.05 and w["start"] < e - 0.05]
+              if s <= (w["start"] + w["end"]) / 2 <= e]
     lay = render.layout(src, s, e)  # on the original footage: there is more of it to find the camera in
     used, ss, to, cut = src, s, e, 0.0
     if silence and not lay.get("track"):
@@ -187,7 +194,7 @@ def _make(src: Path, words: list[dict], s: float, e: float, title: str, out: Pat
 
 def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
     """The pick in full quality with title and subtitles, once the last check passes it. The check may ask
-    for one better cut or title. None when something is wrong with it."""
+    for a better cut or title. None when something is wrong with it."""
     a, b = p["at"] + p["start"], p["at"] + p["end"]
     src, at = hls.piece(p["url"], max(a - EDGE_A, p["limits"][0]), min(b + EDGE_B, p["limits"][1]),
                         work / f"final_{p['key']}_{int(a)}", height=1080)
@@ -199,7 +206,7 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
     background = (f"{p['people']} viewers clipped this moment themselves (number {p['place']} of the stream). {p['what']} "
                   f"What proves the title: {p.get('proof') or 'not said'}")
     try:
-        for attempt in (1, 2, 3):
+        for attempt in (1, 2, 3, 4):
             if out:
                 out.unlink(missing_ok=True)
             out = day / f"{p['vod']}_{int(at + s)}.mp4"
@@ -217,8 +224,9 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
                 s2, e2 = s, e
             moved = max(abs(s2 - s), abs(e2 - e))
             bad_picture = r.get("picture_ok") is False and not plain
-            if attempt == 1 and ("title" in fix or moved > 0.7 or bad_picture):
-                s, e, title, plain = s2, e2, fix.get("title", title), bad_picture  # another version, checked again
+            # Another version, checked again. The second time only for a big change, like a long slow opening.
+            if (attempt == 1 and ("title" in fix or moved > 0.7 or bad_picture)) or (attempt == 2 and moved > 3):
+                s, e, title, plain = s2, e2, fix.get("title", title), plain or bad_picture
                 continue
             # From here on nothing is looked at again: only small trims, and a title the check itself corrected.
             if not ok and "title" in fix and r["score"] >= floor and r.get("publish") is True \

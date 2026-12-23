@@ -61,6 +61,14 @@ def test_settle():
     assert daily.settle(w, 2.2, 5.8) == (1.9, 6.25)   # mostly inside: both words kept whole
     assert daily.settle(w, 2.8, 5.2) == (3.02, 4.97)  # mostly outside: both left out
     assert daily.settle(w, 1.6, 4.0) == (1.6, 4.0)    # already between words
+    # Talk without a pause: a clip that starts on "oh" has nothing of "where this" in it, also when the times overlap.
+    for this_end in (1.9, 1.95):
+        w = [{"start": 1.0, "end": 1.4, "word": "where"}, {"start": 1.4, "end": this_end, "word": "this"},
+             {"start": 1.92, "end": 2.2, "word": "oh"}, {"start": 2.2, "end": 2.6, "word": "my"}, {"start": 2.6, "end": 3.0, "word": "egg"}]
+        s, e = daily.settle(w, judge._start_on(w, 2, 0.15), judge._end_on(w, 3, 0.5))
+        assert 1.9 < s <= 1.92 and 2.6 <= e <= 2.62, (s, e)
+        assert [x["word"] for x in w if s <= (x["start"] + x["end"]) / 2 <= e] == ["oh", "my"]
+    assert judge._start_on(w, 0, 0.15) == 0.85  # a pause before it: a little air
 
 
 def words(text, start=0.0, step=0.4):
@@ -274,6 +282,33 @@ def test_camera_there():
     assert render._camera_there(seen, [], None) == seen  # no box to look at: only the face counts
 
 
+def test_own_camera():
+    """Several webcams on screen: the streamer's own one goes on top, not the teammate who sits closest to the camera."""
+    import numpy as np
+    from clipper import cam
+    rng = np.random.default_rng(2)
+    def whose(*cams):
+        """cams: (camera box or None, face) in 960x540 pixels, the same in all frames."""
+        # A game: always changing, and moving, so it leaves no lasting lines.
+        g = np.stack([np.roll(rng.integers(0, 255, (18, 32), dtype=np.uint8).repeat(30, 0).repeat(30, 1),
+                              rng.integers(0, 30, 2), (0, 1)) for _ in range(24)])
+        for box, _ in cams:
+            if box:
+                x0, y0, x1, y1 = box
+                g[:, y0:y1, x0:x1] = 128 + rng.integers(-3, 4, (24, y1 - y0, x1 - x0))
+        faces = sorted((tuple(2.0 * v for v in face) for _, face in cams), key=lambda f: -f[2] * f[3])
+        got, spot = render._own_camera([faces] * 24, cam.lines(g), 1920, 1080)
+        return got, spot and [round(v / 2) for v in spot["face"][:2]]
+    big, small, small_2 = (645, 5, 955, 175), (645, 185, 795, 275), (805, 185, 955, 275)
+    far, near, near_2 = (790, 60, 36, 48), (700, 205, 42, 54), (860, 205, 40, 52)
+    assert whose((big, far), (small, near), (small_2, near_2)) == ("own", [790, 60])  # far from a big camera
+    assert whose((big, (780, 60, 50, 66)), (small, near)) == ("usual", None)            # biggest face and biggest camera
+    assert whose((None, (60, 400, 70, 90)), (small, near), (small_2, near_2)) == ("usual", None)  # cut out over the game
+    assert whose((None, (60, 400, 44, 56)), (small, near), (small_2, near_2)) == ("unclear", None)
+    assert whose(((645, 5, 845, 130), (720, 40, 36, 48)), (small, near)) == ("unclear", None)  # not much bigger
+    assert whose((small, near)) == ("usual", None)
+
+
 def test_finish():
     """What happens with the last check's answers: another version, a small trim, a corrected title, or no clip."""
     from clipper.__main__ import CFG
@@ -307,6 +342,11 @@ def test_finish():
     # The second check only disputes the title and gives the true one: keep the clip with it.
     rec, made = go({**yes, "ok": False, "fix": {"title": "Second"}}, {**yes, "ok": False, "fix": {"title": "Third"}})
     assert rec["title"] == "Third" and len(made) == 3, made
+    # The second check finds a long slow opening: cut it and look once more, then only a small trim.
+    rec, made = go({**yes, "fix": {"start": 17.25}}, {**yes, "fix": {"start": 22.05, "title": "Second"}}, {**yes, "fix": {"end": 33.9}})
+    assert [round(m[0]) for m in made] == [15, 17, 22, 22] and rec["title"] == "Second" and made[3][1] < made[2][1], made
+    rec, made = go({**yes, "fix": {"start": 17.25}}, {**yes, "fix": {"start": 22.05}}, {**yes, "fix": {"start": 26.05}})
+    assert len(made) == 3 and round(made[2][0]) == 22, made  # no endless cutting
     # A real problem, or a clip nobody would watch: no clip.
     assert go({**yes, "ok": False, "publish": False})[0] is None
     assert go({**yes, "score": 3})[0] is None

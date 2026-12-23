@@ -239,6 +239,12 @@ def clean_title(t: str) -> str:
     return re.sub(r"\s+", " ", t).strip(" .")
 
 
+def _start_on(words: list[dict], i: int, lead: float) -> float:
+    """Where a clip whose first word is `i` starts: `lead` s earlier, but after the word before it."""
+    before = words[i - 1]["end"] + 0.02 if i else 0.0
+    return max(0.0, min(words[i]["start"], max(words[i]["start"] - lead, before)))
+
+
 def _end_on(words: list[dict], j: int, tail: float) -> float:
     """Where a clip whose last word is `j` stops: `tail` s later, but before anybody says the next word."""
     end = words[j]["end"]
@@ -265,7 +271,8 @@ def edit(scenes: list[dict], workdir: Path, what: str, rules: str, n: int, model
         end = _num(r.get("end"), float("-inf"))
         i, j = _index(r.get("start_word"), len(words)), _index(r.get("end_word"), len(words))
         if i is not None:
-            start = words[i]["start"] - 0.15 - min(max(_num(r.get("lead")), 0), 4)
+            lead = min(max(_num(r.get("lead")), 0), 4)
+            start = words[i]["start"] - 0.15 - lead if lead else _start_on(words, i, 0.15)
         if j is not None:
             end = _end_on(words, j, min(max(_num(r.get("tail"), 0.5), 0.3), 2))
         fixes = {str(k).strip(): str(v).strip() for k, v in (r.get("spelling") or {}).items()
@@ -352,7 +359,7 @@ def review(clip: Path, title: str, length: float, words: list[dict], start: floa
     raw, fix = r.get("fix") if isinstance(r.get("fix"), dict) else {}, {}
     a, b = _index(raw.get("start_word"), len(words)), _index(raw.get("end_word"), len(words))
     if a is not None and a != i:
-        fix["start"] = max(0.0, words[a]["start"] - 0.15)
+        fix["start"] = _start_on(words, a, 0.15)
     if b is not None and b != j:
         fix["end"] = _end_on(words, b, 0.5)
     new = clean_title(raw.get("title"))

@@ -51,13 +51,21 @@ def _best_lines(cover: np.ndarray, lo: int, hi: int, n: int = 14) -> list[int]:
     return out
 
 
-def find(gray: np.ndarray, face: tuple[float, float, float, float]) -> tuple[tuple[int, int, int, int], float] | None:
-    """gray: (frames, h, w) uint8, face: (x, y, w, h) in the same pixels.
-    Returns ((x0, y0, x1, y1), score) of the camera box around the face, or None."""
-    _, H, W = gray.shape
+def lines(gray: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """The lasting vertical and horizontal edges of these frames (frames, h, w)."""
+    return _widen(_lasting(gray, 2), 1), _widen(_lasting(gray, 1), 0)
+
+
+def find(edges: tuple[np.ndarray, np.ndarray], face: tuple[float, float, float, float],
+         others: list[tuple[float, float]] | None = None) -> tuple[tuple[int, int, int, int], float] | None:
+    """edges: from `lines`, face: (x, y, w, h) in the same pixels.
+    Returns ((x0, y0, x1, y1), score) of the camera box around the face, or None.
+    `others` (when cameras are compared by size): the middles of the other faces. No box may hold one of those, and
+    of boxes that fit about equally well the largest counts: a tree or shelf in the room also makes a line."""
+    vert, horiz = edges
+    H, W = vert.shape
     fx, fy, fw, fh = face
     cx, cy = fx + fw / 2, fy + fh / 2
-    vert, horiz = _widen(_lasting(gray, 2), 1), _widen(_lasting(gray, 1), 0)
     # Coverage of candidate lines, measured next to the face (every side of the box passes it).
     y0, y1 = int(max(0, fy)), int(min(H, fy + fh))
     x0, x1 = int(max(0, fx)), int(min(W, fx + fw))
@@ -76,7 +84,7 @@ def find(gray: np.ndarray, face: tuple[float, float, float, float]) -> tuple[tup
     # Summed-area tables make each side's coverage a subtraction.
     sv = np.vstack([np.zeros((1, W), np.float32), np.cumsum(vert, 0)])
     sh = np.hstack([np.zeros((H, 1), np.float32), np.cumsum(horiz, 1)])
-    best = None
+    best, fits = None, []
     for t in T:
         for b in B:
             h = b - t
@@ -96,9 +104,18 @@ def find(gray: np.ndarray, face: tuple[float, float, float, float]) -> tuple[tup
                     score = 0.6 * sum(sides) / 4 + 0.4 * min(sides)
                     # A box hugging the face is usually a poster or window behind the streamer.
                     score -= 0.05 * (w < fw * 2) + 0.05 * (h < fh * 1.9)
+                    if others is not None:
+                        if any(l < x < r and t < y < b for x, y in others):
+                            continue
+                        fits.append(((l, t, r, b), score))
                     if best is None or score > best[1]:
                         best = ((l, t, r, b), score)
-    return best if best and best[1] >= MIN_SCORE else None
+    if not best or best[1] < MIN_SCORE:
+        return None
+    if others is None:
+        return best
+    return max((f for f in fits if f[1] >= max(best[1] - 0.05, MIN_SCORE)),
+               key=lambda f: (f[0][2] - f[0][0]) * (f[0][3] - f[0][1]))
 
 
 def outline(gray: np.ndarray, box: tuple[int, int, int, int]) -> np.ndarray:

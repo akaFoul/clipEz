@@ -86,6 +86,7 @@ def _yunet():
 GRAY = (960, 540)   # size of the frames the camera-box search looks at
 FACE_W = 640        # faces are looked for on a copy this wide: fast, and plenty for face cams
 SMALL_FPS = 2
+CLEAR_BOX = 0.78      # a teammate's camera counts when its box is found this clearly (cam.find's score)
 BOX_AROUND = 15.0   # look this many seconds beyond the clip for the camera box: more game movement
 
 
@@ -165,9 +166,71 @@ def _camera_there(seen: list[bool], grays: list[np.ndarray], box: tuple | None) 
     return [bool(s or v >= 0.6 * usual) for s, v in zip(seen, line)]
 
 
+def _spots(every: list[list[tuple]], fw: int, fh: int) -> list[dict]:
+    """Faces that stay in one place: [{"face": its middle (x, y, w, h), "at": {frame number: face}}]."""
+    spots: list[dict] = []
+    for k, faces in enumerate(every):
+        for f in faces:
+            x, y = f[0] + f[2] / 2, f[1] + f[3] / 2
+            for s in spots:
+                a = s["face"]
+                if k not in s["at"] and abs(a[0] + a[2] / 2 - x) < fw * 0.05 and abs(a[1] + a[3] / 2 - y) < fh * 0.08:
+                    s["at"][k] = f
+                    s["face"] = tuple(float(np.median([v[j] for v in s["at"].values()])) for j in range(4))
+                    break
+            else:
+                spots.append({"face": tuple(map(float, f)), "at": {k: f}})
+    return spots
+
+
+def _own_camera(every: list[list[tuple]], edges: tuple, fw: int, fh: int) -> tuple[str, dict | None]:
+    """Squad streams show the teammates' webcams too, and a teammate may sit closer to the camera than the streamer.
+    The streamer's own webcam is the biggest one, or the streamer is cut out over the game without a box.
+    ("usual", None): the biggest face is the right one. ("own", spot with its "box" and "score"): this face is.
+    ("unclear", None): can't tell, so the clip has to show the whole picture."""
+    kx, ky, n = fw / GRAY[0], fh / GRAY[1], len(every)
+    spots = [s for s in _spots(every, fw, fh) if len(s["at"]) >= n * 0.12]
+    for s in spots:
+        x, y, w, h = s["small"] = tuple(v / k for v, k in zip(s["face"], (kx, ky, kx, ky)))
+        s["mid"] = (x + w / 2, y + h / 2)
+        s["wins"] = sum(every[k][0] == f for k, f in s["at"].items())  # how often it is the biggest face
+    spots.sort(key=lambda s: -s["wins"])
+    cams: list[dict] = []
+    for s in spots:
+        if any(c["both"] and c["both"][0] <= s["mid"][0] <= c["both"][2] and c["both"][1] <= s["mid"][1] <= c["both"][3]
+               for c in cams):
+            continue  # a second face in a camera we have: a logo on the chair, a poster, a friend on the couch
+        got = cam.find(edges, s["small"], [o["mid"] for o in spots if o is not s])
+        whole = cam.find(edges, s["small"])
+        s["both"] = whole[0] if whole and whole[1] > (got[1] if got else 0) + 0.15 else None
+        s["box"], s["score"] = (whole if s["both"] else got) or (None, 0.0)
+        s["area"] = (s["box"][2] - s["box"][0]) * (s["box"][3] - s["box"][1]) / (GRAY[0] * GRAY[1]) if s["box"] else 0.0
+        s["centred"] = 0.3 < s["mid"][0] / GRAY[0] < 0.7 and 0.15 < s["mid"][1] / GRAY[1] < 0.75
+        if s["area"] > 0.3 or (s["centred"] and (s["score"] < 0.85 or s["area"] > 0.12)):
+            s["box"], s["area"] = None, 0.0  # a full-screen camera, or something in the game
+        cams.append(s)
+    others = [s for s in cams[1:] if s["box"] and s["score"] >= CLEAR_BOX]
+    if not others or (not cams[0]["box"] and cams[0]["centred"]):
+        return "usual", None
+    main, best = cams[0], max(others, key=lambda s: s["area"])
+    if not main["box"]:
+        return ("usual" if main["face"][2] >= 1.3 * max(s["face"][2] for s in others) else "unclear"), None
+    if best["area"] <= 1.2 * main["area"]:
+        return "usual", None
+    return ("own", best) if best["area"] >= 2 * main["area"] and len(best["at"]) >= n * 0.5 else ("unclear", None)
+
+
 def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
     every, fw, fh = _all_faces(video, ss, to)
-    boxes = [f[0] if f else None for f in every]
+    length = _duration(video)
+    a, b = max(0.0, ss - BOX_AROUND), min(length, (to or length) + BOX_AROUND)
+    grays = _frames_at(video, [a + (b - a) * (k + 0.5) / 24 for k in range(24)], grey=True)[0]
+    edges = cam.lines(np.stack(grays))
+    whose, own = _own_camera(every, edges, fw, fh)
+    if whose == "unclear":
+        x = float(np.median([f[0][0] + f[0][2] / 2 for f in every if f]))
+        return {**_plain({"fw": fw, "fh": fh, "cam": (0, 0, x, 0)}), "why": "several webcams, not clear which is the streamer's"}
+    boxes = [own["at"].get(k) for k in range(len(every))] if own else [f[0] if f else None for f in every]
     found = np.array([b for b in boxes if b is not None])
     if len(found) < len(boxes) * 0.5:
         return {"kind": "fill", "fw": fw, "fh": fh, "cx": fw / 2, "why": f"face in {len(found)}/{len(boxes)} frames"}
@@ -180,10 +243,8 @@ def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
     w_med = np.median(found[:, 2])
     face = tuple(float(np.median(found[:, k])) for k in range(4))
     kx, ky = fw / GRAY[0], fh / GRAY[1]
-    length = _duration(video)
-    a, b = max(0.0, ss - BOX_AROUND), min(length, (to or length) + BOX_AROUND)
-    grays = _frames_at(video, [a + (b - a) * (k + 0.5) / 24 for k in range(24)], grey=True)[0]
-    got = cam.find(np.stack(grays), (face[0] / kx, face[1] / ky, face[2] / kx, face[3] / ky)) if len(grays) >= 6 else None
+    got = (own["box"], own["score"]) if own else \
+        cam.find(edges, (face[0] / kx, face[1] / ky, face[2] / kx, face[3] / ky))
     share = (got[0][2] - got[0][0]) * (got[0][3] - got[0][1]) / (GRAY[0] * GRAY[1]) if got else 0
     centred = 0.3 < mx / fw < 0.7 and 0.15 < my / fh < 0.75
     # Mid-screen, only a clear and small box counts: shelves and screens in the room make boxes too.
@@ -208,7 +269,7 @@ def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
     if got:
         (x0, y0, x1, y1), score = got
         box = (x0 * kx, y0 * ky, x1 * kx, y1 * ky)
-        band, why = cam.crop(box, face, W / TOP_H), f"camera box found ({score:.2f})"
+        band, why = cam.crop(box, face, W / TOP_H), f"camera box found ({score:.2f})" + (", the biggest of several webcams" if own else "")
     else:  # cut out over the game with a green screen, or no clear border
         band, why = cam.around(face, W / TOP_H, fw, fh), "no camera box: framed around the face"
         box = (band[2], band[3], band[2] + band[0], band[3] + band[1])
