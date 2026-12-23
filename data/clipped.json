@@ -193,15 +193,11 @@
   },
   "https://www.youtube.com/watch?v=nOi0TmZw6uM": {
     "title": "",
-    "clips": [],
-    "exhausted": true,
-    "note": "https://www.youtube.com/watch?v=nOi0TmZw6uM failed: [WinError 32] The process cannot access the file because it is being used by another process: 'D:\\\\Per Pro\\\\actions-runner\\\\_work\\\\clipEz\\\\clipEz\\\\w"
+    "clips": []
   },
   "https://www.youtube.com/watch?v=91c96JtcIFg": {
     "title": "",
-    "clips": [],
-    "exhausted": true,
-    "note": "https://www.youtube.com/watch?v=91c96JtcIFg failed: [WinError 32] The process cannot access the file because it is being used by another process: 'D:\\\\Per Pro\\\\actions-runner\\\\_work\\\\clipEz\\\\clipEz\\\\w"
+    "clips": []
   },
   "https://www.twitch.tv/videos/2934045907": {
     "title": "",
@@ -255,9 +251,7 @@
   },
   "https://www.youtube.com/watch?v=izXcd-bU72k": {
     "title": "",
-    "clips": [],
-    "exhausted": true,
-    "note": "https://www.youtube.com/watch?v=izXcd-bU72k failed: [WinError 32] The process cannot access the file because it is being used by another process: 'D:\\\\Per Pro\\\\actions-runner\\\\_work\\\\clipEz\\\\clipEz\\\\w"
+    "clips": []
   },
   "https://www.twitch.tv/videos/2895397626": {
     "title": "SCARY GAMES",
@@ -266,14 +260,10 @@
   },
   "https://www.youtube.com/watch?v=35S7CRl1y4U": {
     "title": "",
-    "clips": [],
-    "exhausted": true,
-    "note": "https://www.youtube.com/watch?v=35S7CRl1y4U failed: [WinError 32] The process cannot access the file because it is being used by another process: 'D:\\\\Per Pro\\\\actions-runner\\\\_work\\\\clipEz\\\\clipEz\\\\w"
+    "clips": []
   },
   "https://www.youtube.com/watch?v=FWJVFJXMqPU": {
     "title": "",
-    "clips": [],
-    "exhausted": true,
-    "note": "https://www.youtube.com/watch?v=FWJVFJXMqPU failed: [WinError 32] The process cannot access the file because it is being used by another process: 'D:\\\\Per Pro\\\\actions-runner\\\\_work\\\\clipEz\\\\clipEz\\\\w"
+    "clips": []
   }
 }

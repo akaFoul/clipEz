@@ -3,81 +3,62 @@
 An automated clipping side hustle: find paid clipping campaigns, cut the viral moments from
 streams, post them, and get paid per view.
 
-- **Part 1, campaign finder: working.** Runs daily on GitHub Actions and sends a Telegram digest.
-- **Part 2, clipper: Phase 1 working.** Footage → viral moments → 9:16 clip with subtitles → Telegram.
+- **Part 1, campaign finder.** Runs daily on GitHub Actions and sends a Telegram digest.
+- **Part 2, clipper (Phase 1).** Every morning up to 3 finished clips arrive on Telegram, ready to post.
   Auto-posting (Phase 2) and campaign submission (Phase 3) come next.
 
 ## Clipper
 
-Run it from **Actions → Clipper → Run workflow**. Leave everything empty to clip the top 3
-campaigns in today's finder report, or give a campaign id and/or a footage link (Twitch,
-YouTube, Kick VOD, or a public Google Drive file/folder). Pick **where = home** to run it on
-your own PC (see [docs/home-runner.md](docs/home-runner.md)): YouTube blocks GitHub's servers.
-Twitch API setup for viewer clips: [docs/twitch-app.md](docs/twitch-app.md).
+Starts by itself every morning at about 05:50 IST on GitHub's servers; the clips arrive around an hour
+later. No PC needs to be on. If nothing was good enough, or something broke, it says so on Telegram.
 
-1. Picks footage the campaign gives (listed VODs, Drive files, else the latest streams of the
-   linked channels) that hasn't been clipped yet, newest stream first.
-2. Downloads only its audio, transcribes it with Whisper, and measures loudness to find hype
-   peaks, adding the audience signals it can get:
-   - **Twitch viewer clips** of that VOD (where viewers clipped it, how many views, their titles),
-     from Twitch's API.
-   - **Live chat** recorded during the stream by the chat recorder (below). Twitch no longer
-     gives out chat replays, so we record chat while they're live.
-   - YouTube's **"most replayed"** graph, and YouTube chat replays, when there are any.
-   - The **streamer's size and account age** (Partner/Affiliate, followers): for big streamers the
-     audience signals count more; for small ones Claude relies on the transcript and gameplay.
-   - **On-screen motion** from a tiny 160p copy of the VOD (scene changes, death/kill screens), so a
-     quiet streamer's big play can still surface.
-   Moments where several signals fire together rank higher (loud alone may be music; chat alone may be
-   spam, and each chatter only counts once every 3 s).
-3. Claude reads the transcript, the peaks and the campaign rules, and picks the best 15–45 s
-   moments: reactions, funny bits, and also talking moments (hot takes, advice, stories,
-   rants) judged on the words. A face-emotion model marks where the streamer laughs, looks shocked
-   or rages. Then it looks at frames of each and trims them on exact word numbers (needs the
-   `CLAUDE_CODE_OAUTH_TOKEN` secret from `claude setup-token`; without it, the strongest
-   peaks are used). On a stream under 48 h old it goes for the biggest moments (speed wins);
-   on older ones, for good moments other clippers likely skipped. Moments scored 6+ are sent as ready; up to 2 scored 5 come as "maybe".
-4. Downloads just those sections, picks a layout by face detection (face cam on top + gameplay
-   below, a face-following crop, or the full frame on a blurred background), and burns in
-   word-by-word subtitles. In talking clips (hot takes, advice, stories, rants) pauses over
-   0.5 s are cut out.
-   Audio is levelled to −14 LUFS (what Shorts/Reels play at); swear words are masked in the
-   subtitles and title (`f***`), the audio is untouched (`--no-swear-mask` to turn it off).
-5. Sends each clip to Telegram with a cover image, then the text to paste: YouTube title,
-   Instagram caption, X post (each with the campaign hashtags) and two other on-screen titles. After
-   each VOD a chart shows every signal over the stream with the chosen clips marked. Clips are also kept
-   as a run artifact for 7 days. Clipped moments are remembered in `data/clipped.json`.
+**What you do with a clip:** download it, post it on YouTube Shorts, Instagram Reels and X with the title and
+description from the message (tap to copy), tick "paid promotion", and submit each link on the campaign
+page within 30 minutes.
 
-Only gaming/streamer campaigns are clipped (and listed by the finder): podcast and lifestyle campaigns
-would hurt the gaming channel's standing with gaming campaigns. Clips are gameplay only:
-- If a campaign's reference materials give a time range ("Emiru (5:34:02 - 7:39:02)"), only that part
-  of the VOD is clipped.
-- Otherwise the Twitch chapters decide: Just Chatting parts are skipped.
-- With no chapters, Claude looks at 16 frames to find the gameplay.
+### How a clip is made
 
-A campaign whose creator never shows gameplay (a talk-only "Streamer" campaign) is skipped for
-14 days (`data/campaign_state.json`).
+1. **Campaigns** (`clipper/campaigns.py`). The best open gaming campaigns from today's finder report that have
+   Twitch footage. Left out: creators who don't game, prize pools for the top few clippers, campaigns that ban
+   AI edits or AI captions, campaigns that want their logo on the video, and those closing within 36 hours.
+2. **Streams.** The VODs the campaign lists, only inside its time ranges ("Emiru (5:34:02 - 7:39:02)"). If it
+   lists none, recent streams of its creators.
+3. **Scenes** (`clipper/crowd.py`). Viewers' own Twitch clips, grouped into scenes of up to three minutes and
+   ranked by how many different people clipped them. On 7 campaign streams, the first scene held one of the
+   campaign's best-paid clips 5 times, one of the first three 6 times. Just Chatting parts are left out.
+4. **Moment, cut and title** (`clipper/judge.py`). Claude sees pictures and every word of the top scenes, finds
+   the moment in each, cuts it on exact words and writes a title that says what happens.
+5. **Look** (`clipper/render.py`). Only those seconds are downloaded in 1080p. Webcam on top, game below, the
+   title on the line between them for the whole clip, 1-3 word subtitles under it, "#ad" in the first seconds,
+   long silences cut when people are only talking, sound levelled to -14 LUFS, swear words masked in the text.
+6. **Last check.** Claude looks at the finished clip like a viewer: is the title true, does it start and end in
+   the right place, is the picture fine? It may ask for one better cut or title; a clip with a real problem
+   isn't sent.
+7. **Telegram.** The best 3 of all campaigns, strongest first. What was sent or turned down is remembered in
+   `data/clipped.json`.
 
-The first time a campaign gets clips, Telegram gets a checklist of its rules, for example "needs
-a new account dedicated to the creator if you have under 100 followers". You get it again only
-when the rules change.
+Settings (how many clips, how strict) are at the top of `clipper/daily.py`; a `"clipper"` section in
+`config.json` overrides them.
 
-Clips end 0.5–1 s after the payoff. The direction box in the workflow
-takes your own instructions for a run ("only the boss fight", "skip 1:00:00-1:30:00").
+### By hand
 
-**Moments mode** (the workflow's default) makes no clips. It sends the stream's 15 strongest moments
-to Telegram:
-- a link that opens about 25 s before each peak;
-- which signals fired there;
-- what was said;
-- a chart with the moments numbered.
+- **Actions → Clipper → Run workflow**: the same as every morning, or for one campaign id or one VOD link. The
+  direction box takes your own instructions ("only the boss fight").
+- **Moments mode** (`mode = moments`): no clips, but a list of a stream's 15 strongest moments with links, to
+  watch and choose yourself.
+- **Actions → Recut clip**: VOD link, your own start, end and title. Makes that clip in the same look.
+- **On your PC**: `pip install -r requirements-clipper.txt`, then
+  `python -m clipper run --campaign <id> --clips 2 --no-send`. Tests: `python tests/test_daily.py`.
 
-Watch the ones that look good, then run **Recut clip** with the VOD link, your own start and end, and
-a title. Nothing is marked as clipped, so the VOD can still be clipped later.
-`python -m clipper run --url <vod> --moments 15`.
+### Footage that isn't on Twitch
 
-Locally: `pip install -r requirements-clipper.txt`, then
-`python -m clipper run --campaign <id> --clips 2 --max-minutes 15 --no-send`.
+YouTube, Kick and Google Drive footage has no viewer clips, so an older path handles it: the whole audio is
+transcribed, and loudness, YouTube's "most replayed" graph, chat, faces and motion mark the peaks Claude
+chooses from. YouTube blocks GitHub's servers, so run it with **where = home**
+([docs/home-runner.md](docs/home-runner.md)). The morning run only uses Twitch footage.
+
+Setup of the Twitch API for viewer clips: [docs/twitch-app.md](docs/twitch-app.md). Claude needs the
+`CLAUDE_CODE_OAUTH_TOKEN` secret (from `claude setup-token`).
 
 Only clip VODs from campaigns that pay for clips, or creators who allow clipping.
 
