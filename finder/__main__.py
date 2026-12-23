@@ -15,6 +15,7 @@ import re
 import sys
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
@@ -26,7 +27,8 @@ DATA = ROOT / "data"
 RULES_DIR = DATA / "rules"
 REPORTS = ROOT / "reports"
 STATE = DATA / "state.json"
-RULES_TTL_DAYS = 3
+RULES_TTL_DAYS = 1   # campaigns add new streams and change rules while they run
+LOOK_CLOSER = 48     # how many of the best-looking campaigns get their rules page read
 
 
 # ---------- helpers ----------
@@ -102,12 +104,29 @@ def us_candidates(campaigns: list[dict], cfg: dict) -> list[dict]:
     return out
 
 
+def clippable(c: dict) -> float:
+    """How well a campaign suits our clipper, from its rules page (1 before that has been read)."""
+    r = c.get("rules")
+    if not r:
+        return 1.0
+    fit = 1.0
+    if any("twitch.tv/videos/" in f["url"] for f in r.get("footage") or []):
+        fit *= 1.5  # says exactly which streams to clip, and Twitch works without the home PC
+    if r.get("no_ai_edits"):
+        fit *= 0.1  # our clips are cut and titled with AI
+    if r.get("needs_logo"):
+        fit *= 0.3
+    if r.get("closes_at") and r["closes_at"] - time.time() < 36 * 3600:
+        fit *= 0.2
+    return fit
+
+
 def score(c: dict, cfg: dict) -> float:
     boost = cfg["category_boost"].get(c["category"], 1.0)
     competition = 1 / (1 + c["creators"] / 300)
     # A high minimum-view bar (e.g. Lacy's 1M) is unrealistic for a new account.
     min_views = (c.get("rules") or {}).get("min_views") or 0
-    reach = 1 / (1 + min_views / 100_000)
+    reach = 1 / (1 + min_views / 100_000) * clippable(c)
     if c["type"] == "pool":
         # Pools pay the top clippers; value ~ prize money per competing clipper.
         return round(boost * reach * min(3.0, c["pool"] / (c["creators"] + 20) / 10), 3)
@@ -121,7 +140,9 @@ def enrich(c: dict, session: requests.Session, errors: list[str]) -> dict:
     RULES_DIR.mkdir(parents=True, exist_ok=True)
     cache = RULES_DIR / f"{c['id']}.json"
     cached = load_json(cache, None)
-    fresh = cached and (time.time() - cached.get("fetched_at", 0)) < RULES_TTL_DAYS * 86400
+    # 20 h, not 24: the daily run never starts at exactly the same minute.
+    fresh = cached and "footage" in cached and \
+        time.time() - cached.get("fetched_at", 0) < RULES_TTL_DAYS * 86400 - 4 * 3600
     if not fresh:
         info = {"fetched_at": time.time()}
         try:
@@ -160,8 +181,12 @@ def rule_bits(c: dict) -> list[str]:
         bits.append("US/English audience")
     if r.get("submit_within"):
         bits.append(f"submit within {r['submit_within']}")
-    if r.get("no_ai_generated"):
+    if r.get("no_ai_edits"):
+        bits.append("⛔ bans AI edits/captions, so the clipper skips it")
+    elif r.get("no_ai_generated"):
         bits.append("no AI-generated")
+    if r.get("closes_at"):
+        bits.append(f"closes {dt.datetime.fromtimestamp(r['closes_at'], dt.timezone.utc):%b %d}")
     if c["requires_application"]:
         bits.append("needs application")
     return bits
@@ -245,7 +270,8 @@ def cmd_run(send: bool) -> int:
     us = us_candidates(cr_all, us_cfg)
     us.sort(key=lambda c: score(c, us_cfg), reverse=True)  # rough sort before enriching
     top_n = cfg["report"]["top_n"]
-    us = [enrich(c, session, errors) for c in us[: top_n * 2]]
+    with ThreadPoolExecutor(3) as pool:
+        us = list(pool.map(lambda c: enrich(c, session, errors), us[:max(LOOK_CLOSER, top_n * 2)]))
     for c in us:
         c["score"] = score(c, us_cfg)
     us.sort(key=lambda c: c["score"], reverse=True)
@@ -264,7 +290,8 @@ def cmd_run(send: bool) -> int:
     REPORTS.mkdir(exist_ok=True)
     (REPORTS / f"{today}.md").write_text(md, encoding="utf8")
     save_json(DATA / "latest.json", {"date": today, "us": us, "india": india, "errors": errors})
-    save_json(STATE, state)
+    if send:  # what counts as new is decided by the digest you actually see
+        save_json(STATE, state)
     print(md)
 
     if send and cfg.get("telegram", {}).get("enabled"):
@@ -320,6 +347,8 @@ def cmd_telegram_setup() -> int:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):  # Windows consoles can't print emoji otherwise
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(prog="python -m finder")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")

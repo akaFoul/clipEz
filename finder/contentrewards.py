@@ -13,7 +13,11 @@ import time
 import requests
 
 BASE = "https://contentrewards.com"
-LIST_PAGES = ["/c/discover", "/c/discover/clipping"]
+# The main page shows a selection only; the numbered clipping pages hold the full list (100 each).
+LIST_PAGES = ["/c/discover", "/c/discover/clipping", "/c/discover/youtube", "/c/discover/instagram",
+              "/c/discover/x", "/c/discover/high-paying"]
+NUMBERED = "/c/discover/clipping?page={n}"
+MAX_PAGES = 15
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ClipHustleCampaignFinder/1.0"
 _PUSH_RE = re.compile(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', re.S)
 
@@ -95,15 +99,34 @@ def _normalise(c: dict) -> dict:
     }
 
 
-def list_campaigns(session: requests.Session | None = None) -> list[dict]:
+def _page_campaigns(path: str, session: requests.Session) -> list[dict]:
+    payload = _rsc_payload(_get(BASE + path, session))
+    return [_normalise(c) for c in _campaign_objects(payload) if isinstance(c, dict) and c.get("id") and c.get("title")]
+
+
+def list_campaigns(session: requests.Session | None = None, pause: float = 1.0) -> list[dict]:
+    """Every live clipping campaign. The site lists 100 per numbered page, so walk the pages until one
+    is empty or missing; the first two pages alone hold only about a quarter of them."""
     session = session or requests.Session()
     found: dict[str, dict] = {}
     for path in LIST_PAGES:
-        payload = _rsc_payload(_get(BASE + path, session))
-        for c in _campaign_objects(payload):
-            if isinstance(c, dict) and c.get("id") and c.get("title"):
-                found.setdefault(c["id"], _normalise(c))
-        time.sleep(1)
+        try:
+            for c in _page_campaigns(path, session):
+                found.setdefault(c["id"], c)
+        except requests.HTTPError:
+            if path in LIST_PAGES[:2]:  # the two main lists must work; the hub pages are extras
+                raise
+        time.sleep(pause)
+    for n in range(2, MAX_PAGES + 1):
+        try:
+            got = _page_campaigns(NUMBERED.format(n=n), session)
+        except requests.HTTPError:  # past the last page
+            break
+        if not got:
+            break
+        for c in got:
+            found.setdefault(c["id"], c)
+        time.sleep(pause)
     return list(found.values())
 
 
