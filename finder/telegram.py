@@ -5,11 +5,13 @@ Errors never include the token: the URL that contains it is not echoed.
 from __future__ import annotations
 
 import html
+import re
 
 import requests
 
 API = "https://api.telegram.org/bot{token}/{method}"
 LIMIT = 4000  # Telegram caps messages at 4096 chars
+CAPTION = 1000  # and the text under a video at 1024, not counting the tags
 
 
 class TelegramError(RuntimeError):
@@ -56,17 +58,22 @@ def send(token: str, chat_id: str, text: str) -> None:
 
 
 def send_video(token: str, chat_id: str, path, caption: str) -> None:
-    """Upload a clip (bots may send files up to 50 MB)."""
+    """Upload a clip (bots may send files up to 50 MB). Text that is too long for a caption follows as a message."""
+    rest = ""
+    if len(html.unescape(re.sub(r"<[^>]+>", "", caption))) > CAPTION:
+        caption, _, rest = caption.partition("\n")
     try:
         with open(path, "rb") as f:
             r = requests.post(API.format(token=token.strip(), method="sendVideo"),
-                              data={"chat_id": chat_id.strip(), "caption": caption[:1024], "parse_mode": "HTML",
+                              data={"chat_id": chat_id.strip(), "caption": caption, "parse_mode": "HTML",
                                     "supports_streaming": "true", "width": 1080, "height": 1920},
                               files={"video": f}, timeout=300)
     except requests.RequestException as e:
         raise TelegramError(f"sendVideo: can't reach Telegram ({type(e).__name__})") from None
     if not r.ok:
         raise TelegramError(f"sendVideo: HTTP {r.status_code}: {r.json().get('description', '')[:200]}")
+    if rest.strip():
+        send(token, chat_id, rest)
 
 
 def send_photo(token: str, chat_id: str, path, caption: str = "") -> None:

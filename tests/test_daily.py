@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from clipper import campaigns, crowd, daily, judge, pick, transcribe, twitch  # noqa: E402
+from clipper import campaigns, crowd, daily, judge, pick, render, tools, transcribe, twitch  # noqa: E402
 
 
 @contextlib.contextmanager
@@ -166,6 +166,112 @@ def test_trouble():
         sent.clear()
         assert len(daily.run(cfg, 3, True)) == 1 and "He did it" in sent[0] and "⚠️ tag them" in sent[0], sent
         assert len(state()["clips"]) == 1 and [200, 250] in state()["judged"] and [100, 150] not in state()["judged"], state()
+
+
+def test_claude_limit():
+    """The plan's limit is recognised from Claude Code's answer, and a run with nothing to send yet waits for it."""
+    import os
+    import subprocess
+    said, seen = {}, []
+    def claude(cmd, **k):
+        seen.append(k)
+        return subprocess.CompletedProcess(cmd, said["code"], said["out"], "")
+    with swapped((pick.shutil, "which", lambda n: n), (pick, "available", lambda: True), (pick.subprocess, "run", claude)):
+        said.update(code=0, out=json.dumps({"is_error": False, "result": "hello"}))
+        assert pick._claude("x", "m") == "hello" and "CLAUDE_CODE_RETRY_WATCHDOG" not in seen[-1]["env"]
+        for text, kind in (("You've hit your session limit · resets 3:45pm", pick.ClaudeLimit),
+                           ("You've hit your Opus limit · resets 3:45pm", pick.ClaudeLimit), ("Not logged in", RuntimeError)):
+            said.update(code=1, out=json.dumps({"is_error": True, "result": text}))
+            try:
+                pick._claude("x", "m")
+                raise SystemExit("should have failed")
+            except RuntimeError as e:
+                assert type(e) is kind and text in str(e), (type(e), e)
+        with swapped((pick, "wait_until", pick.time.time() + 3600)):
+            said.update(code=0, out=json.dumps({"result": "later"}))
+            assert pick._claude("x", "m") == "later" and seen[-1]["env"]["CLAUDE_CODE_RETRY_WATCHDOG"] == "1"
+            assert 3590000 < int(seen[-1]["env"]["CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS"]) <= 3600000
+            assert seen[-1]["timeout"] > 5000 and "CLAUDE_CODE_RETRY_WATCHDOG" not in os.environ
+
+
+def test_limit_in_the_middle():
+    """Out of Claude after one clip: that clip is sent, the other good one waits for tomorrow, no next campaign."""
+    from clipper.__main__ import CFG
+    scene = lambda k: {"key": f"111_{k}", "url": URL, "a": k, "b": k + 50, "hint": ""}
+    asked, waits, sent = [], [], []
+    limit = pick.ClaudeLimit("You've hit your session limit · resets 3:45pm")
+    def picks_of(camp, *_):
+        asked.append(camp["id"])
+        if first[0]:
+            raise limit
+        return [scene(100), scene(200)], [scene(100), scene(200), scene(300)], {"miss": "", "before_posting": ""}
+    def finish(p, *_):
+        waits.append(pick.wait_until > 0)
+        if p["key"] == "111_200":
+            raise limit
+        return {"key": p["key"], "url": URL, "who": "Jynxzi", "title": "He did it", "about": "x", "start": 110.0, "end": 130.0,
+                "score": 8, "review": 7, "rank": 9, "place": 1, "size_mb": 1, "layout": "split", "file": "x.mp4"}
+    first = [True]
+    with tempfile.TemporaryDirectory() as d, swapped(
+            (pick, "available", lambda: True), (pick, "wait_until", 0.0), (twitch, "configured", lambda: True),
+            (campaigns, "info", lambda cid, vods=True: {"id": cid, "title": cid, "url": "https://x", "rules_text": ""}),
+            (campaigns, "ranked", lambda cfg: [{"id": c, "title": c} for c in "abc"]),
+            (campaigns, "streams", lambda camp: [{"url": URL, "v": V, "start": 0, "end": None}]),
+            (daily, "picks_of", picks_of), (daily, "finish", finish), (daily, "CLIPPED", Path(d) / "clipped.json"),
+            (daily, "OUT", Path(d) / "out"), (daily, "WORK", Path(d) / "work"), (daily, "ROOT", Path(d)),
+            (daily, "load_env", lambda: {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "c"}),
+            (daily.telegram, "send_video", lambda tok, chat, path, cap: sent.append(cap)),
+            (daily.telegram, "send", lambda tok, chat, text: sent.append(text))):
+        cfg = {**CFG, **daily.CFG}
+        assert daily.run(cfg, 3, True) == [] and asked == ["a"], asked
+        assert "plan's limit is used up" in sent[0] and "3:45pm" in sent[0], sent
+        first[0] = False
+        sent.clear()
+        assert len(daily.run(cfg, 3, True)) == 1 and asked == ["a", "a"] and len(sent) == 1 and "He did it" in sent[0], (asked, sent)
+        assert waits == [True, False], waits  # waits for the reset only while there is nothing to send
+        left = json.loads((Path(d) / "clipped.json").read_text(encoding="utf8"))[URL]
+        assert len(left["clips"]) == 1 and [200, 250] not in left["judged"] and [300, 350] in left["judged"], left
+
+
+def test_long_message():
+    """A long caption is never cut inside a link: Telegram would refuse the clip."""
+    from finder import telegram
+    posts = []
+    class Ok:
+        ok = True
+        status_code = 200
+        def json(self):
+            return {"ok": True}
+    with tempfile.TemporaryDirectory() as d, swapped(
+            (telegram.requests, "post", lambda url, data=None, **k: posts.append(data["caption"]) or Ok()),
+            (telegram.requests, "request", lambda m, url, json=None, **k: posts.append(json["text"]) or Ok()),
+            (daily, "ROOT", Path(d))):
+        (Path(d) / "x.mp4").write_bytes(b"x")
+        rec = {"who": "Jynxzi", "yt_title": "T" * 100, "caption": "#ad " + "word " * 60 + "#fortnite", "before_posting": "tag them " * 40,
+               "start": 1, "end": 30, "url": "https://www.twitch.tv/videos/1", "file": "x.mp4"}
+        camp = {"id": "a", "title": "Campaign <& friends> " * 5, "url": "https://contentrewards.com/c/campaigns/" + "a" * 36}
+        env = {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "c"}
+        daily.send_clip(rec, 1, 3, camp, env)
+        assert len(posts) == 1 and posts[0].count("<a ") == posts[0].count("</a>") == 3 and len(posts[0]) > 1024, posts
+        posts.clear()
+        daily.send_clip({**rec, "caption": "word " * 250}, 1, 3, camp, env)  # too long: the rest is a second message
+        assert len(posts) == 2 and posts[0].startswith("🎬") and "\n" not in posts[0] and "submit the link" in posts[1], posts
+    assert tools.short("one two three", 9) == "one two…" and tools.short("  a  b ", 9) == "a b"
+
+
+def test_camera_there():
+    """A webcam that is only there for part of the clip isn't framed; one whose face is just turned away is."""
+    import numpy as np
+    rng = np.random.default_rng(1)
+    def frame(camera):
+        g = rng.integers(0, 255, (18, 32), dtype=np.uint8).repeat(30, 0).repeat(30, 1)  # a game: always changing
+        if camera:
+            g[40:220, 700:940] = 128 + rng.integers(-3, 4, (180, 240))
+        return g
+    box, seen = (700, 40, 940, 220), [i >= 8 for i in range(24)]
+    assert render._camera_there(seen, [frame(i >= 8) for i in range(24)], box) == seen
+    assert all(render._camera_there(seen, [frame(True) for _ in range(24)], box))
+    assert render._camera_there(seen, [], None) == seen  # no box to look at: only the face counts
 
 
 def test_finish():

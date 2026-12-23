@@ -22,7 +22,7 @@ import cv2
 import numpy as np
 
 from . import pick
-from .tools import ffmpeg
+from .tools import ffmpeg, short
 
 SHEET_W = 1568  # widest picture Claude looks at without shrinking it
 GRAB_FPS = 5    # frames for the pictures are taken from the video read at this rate
@@ -124,9 +124,10 @@ Reply with ONLY a JSON object:
 "proof": "the words or the frame that prove the title", "about": "one natural sentence for the post description
 that names the creator", "game": "name of the game or empty", "spelling": {{"heard word": "correct spelling"}}}}],
 "left_out": "one line: each ★ scene you returned nothing from and why; else the closest miss and why",
-"before_posting": "one short line, only if the rules demand something of the account or the post that a clipper
-could miss (a dedicated account, minimum followers, an account to tag, a required label); empty otherwise. Leave out
-hashtags, naming the creator, #ad and the submission deadline: those are taken care of"}}
+"before_posting": "what the rules want the person posting to do by hand, as one plain sentence under 110 characters
+(an account to tag, a link to put in, a dedicated account, minimum followers); empty when there is nothing. Leave out
+what is taken care of or always true: hashtags, naming the creator, #ad and paid promotion, the submission deadline,
+which footage may be used, logos, a gaming account, the audience's countries, length, original editing"}}
 
 {scenes}
 """
@@ -286,7 +287,7 @@ def edit(scenes: list[dict], workdir: Path, what: str, rules: str, n: int, model
         (bad if problem else good).append({**p, "problem": problem})
     good.sort(key=lambda p: -p["score"])
     return good, bad, {"miss": str(out.get("left_out") or "")[:300],
-                       "before_posting": str(out.get("before_posting") or "")[:200]}
+                       "before_posting": short(out.get("before_posting"), 160)}
 
 
 REVIEW = """You are the last check before a clip is posted on a gaming channel (YouTube Shorts, Instagram Reels, X).

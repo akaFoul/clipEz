@@ -124,21 +124,27 @@ def _frames_at(video: Path, times: list[float], grey: bool = False) -> tuple[lis
     return [pool[min(max(int(t * SMALL_FPS), 0), len(pool) - 1)] for t in times], fw, fh
 
 
-def _faces(video: Path, ss: float, to: float | None, samples: int = 24):
-    """Best real-face box per sampled frame (None where no face)."""
+def _all_faces(video: Path, ss: float, to: float | None, samples: int = 24) -> tuple[list[list[tuple]], int, int]:
+    """Every real face in each sampled frame as (x, y, w, h), largest first."""
     end = to or _duration(video)
     frames, fw, fh = _frames_at(video, [ss + (end - ss) * (k + 0.5) / samples for k in range(samples)])
     det = _yunet()
     scale = FACE_W / fw
     det.setInputSize((frames[0].shape[1], frames[0].shape[0]))
-    boxes, seen = [], {}
+    out, seen = [], {}
     for frame in frames:
         if id(frame) not in seen:  # a short clip asks for some frames twice
             _, faces = det.detect(frame)
-            seen[id(frame)] = None if faces is None or not len(faces) else \
-                tuple((faces[np.argmax(faces[:, 2] * faces[:, 3])][:4] / scale).tolist())
-        boxes.append(seen[id(frame)])
-    return boxes, fw, fh
+            seen[id(frame)] = [] if faces is None else \
+                sorted((tuple((f[:4] / scale).tolist()) for f in faces), key=lambda b: -b[2] * b[3])
+        out.append(seen[id(frame)])
+    return out, fw, fh
+
+
+def _faces(video: Path, ss: float, to: float | None, samples: int = 24):
+    """The largest real face in each sampled frame (None where there is none)."""
+    every, fw, fh = _all_faces(video, ss, to, samples)
+    return [f[0] if f else None for f in every], fw, fh
 
 
 def _duration(video: Path) -> float:
@@ -148,8 +154,20 @@ def _duration(video: Path) -> float:
     return n / fps if n > 0 else 0.0
 
 
+def _camera_there(seen: list[bool], grays: list[np.ndarray], box: tuple | None) -> list[bool]:
+    """For each sampled frame: is the camera picture there? Streamers switch scenes, and then the top half of
+    the clip would show a piece of the game. `seen`: a face is in it. When the face is hidden or turned away,
+    the outline of the camera's `box` tells; a streamer cut out over the game has none, so only the face counts."""
+    if not box or all(seen) or not any(seen):
+        return list(seen)
+    line = cam.outline(np.stack(grays), box)
+    usual = float(np.median(line[np.array(seen)]))
+    return [bool(s or v >= 0.6 * usual) for s, v in zip(seen, line)]
+
+
 def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
-    boxes, fw, fh = _faces(video, ss, to)
+    every, fw, fh = _all_faces(video, ss, to)
+    boxes = [f[0] if f else None for f in every]
     found = np.array([b for b in boxes if b is not None])
     if len(found) < len(boxes) * 0.5:
         return {"kind": "fill", "fw": fw, "fh": fh, "cx": fw / 2, "why": f"face in {len(found)}/{len(boxes)} frames"}
@@ -194,6 +212,12 @@ def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
     else:  # cut out over the game with a green screen, or no clear border
         band, why = cam.around(face, W / TOP_H, fw, fh), "no camera box: framed around the face"
         box = (band[2], band[3], band[2] + band[0], band[3] + band[1])
+    n = len(every)
+    times = [ss + ((to or length) - ss) * (k + 0.5) / n for k in range(n)]
+    there = _camera_there([any(box[0] <= f[0] + f[2] / 2 <= box[2] and box[1] <= f[1] + f[3] / 2 <= box[3] for f in fs)
+                           for fs in every], _frames_at(video, times, grey=True)[0], got and got[0])
+    if there.count(False) >= n * (0.12 if got else 0.34) or not any(there[:2 if got else 4]):
+        return {**_plain({"fw": fw, "fh": fh, "cam": band}), "why": f"camera picture missing in {there.count(False)}/{n} frames"}
     gw = min(int(fh * W / (H - TOP_H)) // 2 * 2, fw)  # gameplay crop for the bottom band
     gx = (fw - gw) / 2
     # Slide the game crop off the camera when a small move does it, so the face isn't on screen twice.

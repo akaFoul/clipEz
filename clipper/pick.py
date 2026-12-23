@@ -12,6 +12,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 
 from .tools import hms
 
@@ -154,6 +155,17 @@ def available() -> bool:
         or os.environ.get("CLIPPER_ALLOW_LOCAL_CLAUDE"))
 
 
+class NoClaude(RuntimeError):
+    """Claude can't be asked at all: stop instead of sending unchecked clips."""
+
+
+class ClaudeLimit(NoClaude):
+    """The Claude plan's usage limit is reached. The text says when it resets."""
+
+
+wait_until = 0.0  # time.time() until which a question may wait for that reset (the daily run sets it)
+
+
 def _claude(prompt: str, model: str, cwd: str | None = None, read_files: bool = False) -> str:
     exe = shutil.which("claude")
     if not exe:
@@ -163,11 +175,25 @@ def _claude(prompt: str, model: str, cwd: str | None = None, read_files: bool = 
     cmd = [exe, "-p", "--output-format", "json", "--model", model]
     # Reading images needs the Read tool and a turn per file; nothing else is allowed.
     cmd += ["--allowedTools", "Read", "--max-turns", "60"] if read_files else ["--max-turns", "1"]
+    patience, env = max(wait_until - time.time(), 0), dict(os.environ)
+    if patience:  # Claude Code then waits for the reset by itself, unless the reset is further away than this
+        env["CLAUDE_CODE_RETRY_WATCHDOG"] = "1"
+        env["CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS"] = str(int(patience * 1000))
     p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
-                       timeout=1500, cwd=cwd)
-    if p.returncode != 0:
-        raise RuntimeError(f"claude exited {p.returncode}: {p.stderr[-500:]}")
-    return json.loads(p.stdout).get("result", "")
+                       timeout=1500 + patience, cwd=cwd, env=env)
+    try:
+        answer = json.loads(p.stdout)
+    except ValueError:
+        answer = None
+    if not isinstance(answer, dict):
+        answer = {}
+    if p.returncode == 0 and answer and not answer.get("is_error"):
+        return answer.get("result", "")
+    # The reason stands in the answer, not in stderr.
+    said = " ".join(str(answer.get("result") or p.stderr or p.stdout).split())[-300:]
+    if re.search(r"hit your .*limit|limit reached", said, re.I):
+        raise ClaudeLimit(said)
+    raise RuntimeError(f"claude exited {p.returncode}: {said or 'it gave no reason'}")
 
 
 def _parse(text: str) -> list[dict]:

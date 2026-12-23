@@ -24,7 +24,7 @@ from finder.__main__ import load_env, load_json, save_json
 
 from . import campaigns, chatrec, crowd, hls, judge, pick, render, source, transcribe, twitch
 from .campaigns import CLIPPED, ROOT
-from .tools import hms, log
+from .tools import hms, log, short
 
 WORK = ROOT / "work"
 OUT = ROOT / "out"
@@ -34,6 +34,7 @@ CFG = {"campaigns_per_run": 3, "clips_per_campaign": 2, "picks_per_campaign": 4,
        "min_score": 7, "min_review": 5,               # out of 10: editor's score + CROWD, the last check's score
        "min_len": 7, "max_len": 65,                   # seconds; most winning clips run 10-35
        "scene_model": "auto", "final_model": "large-v3-turbo",  # Whisper: judging scenes, final subtitles
+       "limit_wait_hours": 4,                         # Claude plan used up: how long a run may wait for its reset
        "ad_label": "#ad",                             # paid posts must say so (US rules and the campaigns')
        "clip_campaigns_that_ban_ai_edits": False}
 BEFORE, AFTER = 15, 8     # footage around a scene: the set-up is often just before the first viewer's clip
@@ -47,10 +48,6 @@ NON_GAMES = {"just chatting", "irl", "talk shows & podcasts", "music", "art", "a
              "special events", "travel & outdoors", "food & drink", "sports", "makers & crafting",
              "science & technology", "software and game development", "fitness & health", "politics",
              "watch party", "chess", "slots", "virtual casino", "co-working & studying", "animals, aquariums, and zoos"}
-
-
-class NoClaude(RuntimeError):
-    """Claude can't be reached (no token, usage limit): stop instead of sending unchecked clips."""
 
 
 def vocab_hint(vod: dict, camp: dict | None, clips: list[dict]) -> str:
@@ -228,6 +225,10 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
             if not ok or not done:
                 break
             log(f"  last touch: {title!r} {hms(at + s)}-{hms(at + e)}")
+    except BaseException:
+        if out:
+            out.unlink(missing_ok=True)
+        raise
     finally:
         src.unlink(missing_ok=True)
     if not ok:
@@ -264,8 +265,10 @@ def picks_of(camp: dict, streams: list[dict], state: dict, work: Path, cfg: dict
                                          max(cfg["picks_per_campaign"], sum(s["star"] for s in ready)),
                                          cfg["refine_model"], cfg["direction"],
                                          cfg["min_len"], cfg["max_len"])
+        except pick.NoClaude:
+            raise
         except Exception as e:
-            raise NoClaude(f"Claude didn't answer: {str(e)[:300]}") from e
+            raise pick.NoClaude(f"Claude didn't answer: {str(e)[:300]}") from e
         for p in good + bad:
             log(f"  pick: scene {p['id']} {p['who']} {hms(p['at'] + p['start'])}-{hms(p['at'] + p['end'])} "
                 f"({p['end'] - p['start']:.0f} s) {p['score']:g}+{p['bonus']}/10 {p['title']!r}: {p['what'][:160]}"
@@ -299,7 +302,7 @@ def post_text(rec: dict, camp: dict | None, cfg: dict) -> tuple[str, str]:
     """(YouTube title, description / caption) ready to paste. Paid posts have to start with #ad, and
     campaigns turn clips down that don't name the creator."""
     m = render.mask_swears
-    about = m(rec["about"] or rec["title"]).strip()
+    about = short(m(rec["about"] or rec["title"]), 300)
     names = [rec["who"], *((camp or {}).get("must_name") or [])]
     if not any(n.lower() in f"{about} {rec['title']}".lower() for n in names if n):
         about = f"{rec['who']}: {about}"
@@ -318,7 +321,7 @@ def send_clip(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
     lines += ["", "<b>Title</b>", f"<code>{esc(rec['yt_title'])}</code>", "",
               "<b>Description / caption</b>", f"<code>{esc(rec['caption'])}</code>", ""]
     if rec.get("before_posting"):
-        lines.append(f"⚠️ {esc(rec['before_posting'])}")
+        lines.append(f"⚠️ {esc(short(rec['before_posting'], 160))}")
     if url:
         lines.append(f"✅ Post with “paid promotion” ticked, then <a href=\"{url}\">submit the link</a> within "
                      f"{esc((camp or {}).get('submit_within') or '30 minutes')}.")
@@ -384,6 +387,7 @@ def run(cfg: dict, n: int, send: bool, only: str | None = None, vod: dict | None
     day = OUT / dt.date.today().isoformat()
     day.mkdir(parents=True, exist_ok=True)
     results, tried, misses, looked, trouble = [], 0, [], 0, ""
+    pick.wait_until = t0 + cfg["limit_wait_hours"] * 3600 if send else 0.0
     for camp, found in jobs:
         if tried >= cfg["campaigns_per_run"]:
             break
@@ -396,12 +400,17 @@ def run(cfg: dict, n: int, send: bool, only: str | None = None, vod: dict | None
             tried += bool(judged)
             made: list[dict] = []
             later = {p["key"] for p in picks}  # good picks we don't get to today stay open for tomorrow
+            limit = None
             for p in picks:
                 if len(made) >= min(cfg["clips_per_campaign"], n):
                     break
                 later.discard(p["key"])
                 try:
                     rec = finish(p, work, day, cfg, p["hint"])
+                except pick.NoClaude as e:
+                    limit = e
+                    later.add(p["key"])
+                    break
                 except Exception as e:
                     log(f"  clip failed: {str(e)[:300]}")
                     trouble = f"A clip couldn't be made: {_line(e)}"
@@ -411,11 +420,14 @@ def run(cfg: dict, n: int, send: bool, only: str | None = None, vod: dict | None
                     rec["yt_title"], rec["caption"] = post_text(rec, camp, cfg)
                     rec["before_posting"] = notes.get("before_posting")
                     made.append(rec)
+                    pick.wait_until = 0.0  # a finished clip doesn't wait for hours: out of Claude now = send what's there
             results.append({"camp": camp, "streams": found, "judged": judged, "made": made, "later": later})
+            if limit:
+                raise limit
             if notes.get("miss") and not made:
                 misses.append(notes["miss"])
-        except NoClaude as e:
-            trouble = str(e)
+        except pick.NoClaude as e:
+            trouble = f"Your Claude plan's limit is used up ({e})." if isinstance(e, pick.ClaudeLimit) else str(e)
             log(trouble)
             break
         except Exception as e:  # the next campaign may still work

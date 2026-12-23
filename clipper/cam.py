@@ -101,6 +101,23 @@ def find(gray: np.ndarray, face: tuple[float, float, float, float]) -> tuple[tup
     return best if best and best[1] >= MIN_SCORE else None
 
 
+def outline(gray: np.ndarray, box: tuple[int, int, int, int]) -> np.ndarray:
+    """For each frame, how much of the box's outline (0-1) shows as a line. gray: (frames, h, w).
+    When the streamer switches to a scene without the camera, the outline goes with it."""
+    _, H, W = gray.shape
+    x0, y0, x1, y1 = box
+    g, sides = gray.astype(np.int16), []
+    for x in (x0, x1):
+        if 3 <= x <= W - 4:
+            strip = g[:, y0:y1, x - 3:x + 4]
+            sides.append((np.abs(strip[:, :, 2:] - strip[:, :, :-2]).max(2) >= EDGE).mean(1))
+    for y in (y0, y1):
+        if 3 <= y <= H - 4:
+            strip = g[:, y - 3:y + 4, x0:x1]
+            sides.append((np.abs(strip[:, 2:, :] - strip[:, :-2, :]).max(1) >= EDGE).mean(1))
+    return np.mean(sides, axis=0) if sides else np.ones(len(gray))
+
+
 FACE_SHARE = 0.27  # the face fills at least this much of the crop's height
 
 

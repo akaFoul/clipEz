@@ -62,5 +62,11 @@ def hms(sec: float) -> str:
     return f"{sec // 3600:d}:{sec % 3600 // 60:02d}:{sec % 60:02d}"
 
 
+def short(text, n: int) -> str:
+    """At most n characters of a text, ending on a whole word."""
+    text = " ".join(str(text or "").split())
+    return text if len(text) <= n else text[:n - 1].rsplit(" ", 1)[0].rstrip(" ,;:.-") + "…"
+
+
 def log(msg: str) -> None:
     print(f"[{dt.datetime.now():%H:%M:%S}] {msg}", flush=True)
