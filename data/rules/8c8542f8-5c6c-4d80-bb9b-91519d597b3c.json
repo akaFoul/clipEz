@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1797936931.0863373,
+  "fetched_at": 1798023477.3497894,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 2.5,
@@ -21,6 +21,8 @@
   "source_links": [],
   "video_links": [],
   "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
   "hashtags": [
     "#Ad"
   ],

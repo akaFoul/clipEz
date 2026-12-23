@@ -1,0 +1,27 @@
+{
+  "fetched_at": 1798023487.6592605,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.5,
+      "min_payout": 2.25,
+      "max_payout": 350.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.5,
+      "min_payout": 2.25,
+      "max_payout": 350.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.5,
+      "min_payout": 2.25,
+      "max_payout": 350.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "The CUBE is a shared-world RPG shooter set in the Atomic Heart universe. Explore the vast, rotating Cube, where each turn changes its world, threats, and conditions you face. Make a home on the Vine, go on scientific expeditions, fight paradoxical bosses. Adapt and unite to solve the Cube's mystery."
+}

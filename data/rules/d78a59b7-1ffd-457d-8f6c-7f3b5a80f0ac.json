@@ -1,25 +1,27 @@
 {
-  "fetched_at": 1797673573.473933,
+  "fetched_at": 1798023490.6212227,
   "platform_rates": {
     "instagram": {
-      "rate_per_1k": 2.0,
-      "min_payout": 2.0,
-      "max_payout": 500.0
+      "rate_per_1k": 1.4,
+      "min_payout": 1.4,
+      "max_payout": 600.0
     },
     "tiktok": {
-      "rate_per_1k": 2.0,
-      "min_payout": 2.0,
-      "max_payout": 500.0
+      "rate_per_1k": 1.4,
+      "min_payout": 1.4,
+      "max_payout": 600.0
     },
     "youtube": {
-      "rate_per_1k": 2.0,
-      "min_payout": 2.0,
-      "max_payout": 500.0
+      "rate_per_1k": 1.4,
+      "min_payout": 1.4,
+      "max_payout": 600.0
     }
   },
   "rules_url": null,
   "source_links": [],
   "video_links": [],
   "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
   "text": "¡Crea clips virales en español para XSHOT México x LATAM y gana $1.50 por cada 1,000 vistas! Comparte batallas, retos, trucos, bromas y momentos de Roblox Blitz FPS para convertir a XSHOT en la marca de blasters que todos conocen."
 }

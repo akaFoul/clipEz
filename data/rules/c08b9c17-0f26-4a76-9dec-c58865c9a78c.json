@@ -1,0 +1,32 @@
+{
+  "fetched_at": 1798023479.961174,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 2.0,
+      "min_payout": 5.0,
+      "max_payout": 750.0
+    },
+    "instagram": {
+      "rate_per_1k": 2.0,
+      "min_payout": 5.0,
+      "max_payout": 750.0
+    },
+    "youtube": {
+      "rate_per_1k": 2.0,
+      "min_payout": 5.0,
+      "max_payout": 750.0
+    },
+    "x": {
+      "rate_per_1k": 2.0,
+      "min_payout": 5.0,
+      "max_payout": 750.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Watch & react/clip from any streamers VOD's from the approved livestream list who watched The Game Awards and reacted in a positive light"
+}

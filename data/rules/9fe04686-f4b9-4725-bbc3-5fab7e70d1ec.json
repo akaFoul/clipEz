@@ -1,0 +1,27 @@
+{
+  "fetched_at": 1798023488.7417276,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 7.0,
+      "max_payout": 150.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 7.0,
+      "max_payout": 150.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 7.0,
+      "max_payout": 150.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Campagne de clipping pour Builblox, le SaaS Roblox. Formats attendus : contenu gameplay Roblox, vidéos IA storytelling, micro-trottoirs et extraits podcast. Objectif : faire découvrir l'outil à la communauté Roblox et générer un max de vues sur TikTok, Reels et Shorts"
+}

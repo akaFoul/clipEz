@@ -1,0 +1,27 @@
+{
+  "fetched_at": 1798023493.3250053,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 300.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 300.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 300.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Clip Rescue Drone Simulator: Second Chance, a game where you pilot drones through dangerous rescue missions, find survivors, and fight fires. Turn the supplied gameplay into entertaining short videos that reach gaming, simulation, and drone fans and get viewers interested in the game on Steam."
+}

@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1797852197.6580467,
+  "fetched_at": 1798023484.3067145,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 1.0,
@@ -29,9 +29,29 @@
     "https://www.twitch.tv/videos/2960995237?t=0h15m25s"
   ],
   "drive_links": [],
+  "footage": [
+    {
+      "url": "https://www.twitch.tv/videos/2960924612?t=2h23m24s",
+      "label": "Nalopia",
+      "start": 8604.0,
+      "end": 17147.0
+    },
+    {
+      "url": "https://www.twitch.tv/videos/2960995237?t=0h15m25s",
+      "label": "Jacque",
+      "start": 925.0,
+      "end": 15505.0
+    }
+  ],
+  "approved_channels": [],
   "min_views": 10000,
   "audience_rule": "50% native English",
   "no_ai_generated": true,
+  "must_name": [
+    "Nalopia",
+    "Jacque"
+  ],
+  "footage_date": "2026-12-17",
   "submit_within": "30 minutes",
   "hashtags": [
     "#fortnitecreative",

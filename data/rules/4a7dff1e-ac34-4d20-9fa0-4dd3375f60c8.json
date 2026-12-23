@@ -1,0 +1,27 @@
+{
+  "fetched_at": 1798023479.760331,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 2.0,
+      "min_payout": 4.0,
+      "max_payout": 25.0
+    },
+    "instagram": {
+      "rate_per_1k": 2.0,
+      "min_payout": 4.0,
+      "max_payout": 25.0
+    },
+    "youtube": {
+      "rate_per_1k": 2.0,
+      "min_payout": 4.0,
+      "max_payout": 25.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Matchday FC is a free football card game (iOS + Android). Cut short clips from our source pack and post them on your own TikTok, Instagram Reels or YouTube Shorts, in English, for a UK audience. Paid per 1,000 verified views. Hard rules in the brief: no club names or crests, no tournament logos."
+}

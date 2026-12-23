@@ -1,0 +1,31 @@
+{
+  "fetched_at": 1798023485.921225,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.5,
+      "min_payout": 1.5,
+      "max_payout": 100.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.5,
+      "min_payout": 1.5,
+      "max_payout": 100.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.5,
+      "min_payout": 1.5,
+      "max_payout": 100.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "hashtags": [
+    "#onestatemove8"
+  ],
+  "needs_logo": true,
+  "text": "Post Korean videos about OneState, a free open-world RP mobile game. Use our ready-to-post clips or make your own from the brief. South Korean audience only, on TikTok, Reels and Shorts. The STATEH3KP banner and full caption with #onestatemove8 are required. Read the full brief before posting."
+}

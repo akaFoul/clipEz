@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1797936932.3954377,
+  "fetched_at": 1798023488.3756511,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 1.0,
@@ -28,9 +28,21 @@
     "https://www.twitch.tv/videos/2962112970"
   ],
   "drive_links": [],
+  "footage": [
+    {
+      "url": "https://www.twitch.tv/videos/2962112970",
+      "label": "Footage",
+      "start": 2365.0,
+      "end": 8025.0
+    }
+  ],
+  "approved_channels": [],
   "min_views": 10000,
   "audience_rule": "50% native English",
   "no_ai_generated": true,
+  "no_ai_edits": true,
+  "footage_date": "2026-12-18",
+  "closes_at": 1798084800.0,
   "submit_within": "30 minutes",
   "hashtags": [
     "#FortniteFP"

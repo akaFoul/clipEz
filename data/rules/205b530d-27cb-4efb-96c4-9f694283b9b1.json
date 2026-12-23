@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1796561156.5965695,
+  "fetched_at": 1798023494.16722,
   "platform_rates": {
     "youtube": {
       "rate_per_1k": 0.75,
@@ -26,5 +26,7 @@
   "source_links": [],
   "video_links": [],
   "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
   "text": "Clip Boethiah's BONELAB videos!"
 }

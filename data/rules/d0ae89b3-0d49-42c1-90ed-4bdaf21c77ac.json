@@ -1,0 +1,27 @@
+{
+  "fetched_at": 1798023494.7977636,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 5.0,
+      "max_payout": 50.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 5.0,
+      "max_payout": 50.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 5.0,
+      "max_payout": 50.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Hi, I'm a comedy and lifestyle YouTuber taking inspo from Streamers like \"Yonna Jay\" and YouTuber \"Quen Blackwell\". I attached some example clips that you could use for examples! Thank you so much!"
+}

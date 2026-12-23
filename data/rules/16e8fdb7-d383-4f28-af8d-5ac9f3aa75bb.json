@@ -1,0 +1,26 @@
+{
+  "fetched_at": 1798023490.165913,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 2.0,
+      "min_payout": 2.0,
+      "max_payout": 150.0
+    },
+    "instagram": {
+      "rate_per_1k": 2.0,
+      "min_payout": 2.0,
+      "max_payout": 150.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "footage_date": "2026-11-13",
+  "hashtags": [
+    "#UltimateBots"
+  ],
+  "text": "Ultimate Bots live at TwitchCon, Nov 13 to 15.\nClip the robot boxing, kickboxing and dancing from twitch.tv/ufb0ts.\n\"Follow @ufbots on Instagram #UltimateBots\" in every caption.\nCall it boxing, kickboxing or dancing only.\n$2 CPM, up to $150 per clip.\nFull rules in the guidelines."
+}

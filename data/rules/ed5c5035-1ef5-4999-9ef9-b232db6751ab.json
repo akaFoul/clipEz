@@ -1,0 +1,27 @@
+{
+  "fetched_at": 1798023490.3989153,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 2.0,
+      "min_payout": 6.0,
+      "max_payout": 200.0
+    },
+    "youtube": {
+      "rate_per_1k": 2.0,
+      "min_payout": 6.0,
+      "max_payout": 200.0
+    },
+    "x": {
+      "rate_per_1k": 2.0,
+      "min_payout": 20.0,
+      "max_payout": 200.0
+    }
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Make short clips about BLOXG, where Roblox developers get their games played: playtesting with real players, packages with visits, likes and favs, or hiring Roblox creators. $2 per 1,000 views, paid per video."
+}
