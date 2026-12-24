@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "us": [
     {
       "source": "contentrewards",
@@ -21,8 +21,8 @@
       "pool": 30000.0,
       "budget_total": 30000,
       "budget_left": 30000,
-      "creators": 1317,
-      "submissions": 9371,
+      "creators": 1463,
+      "submissions": 10411,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797004741000,
@@ -64,7 +64,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 3.59
+      "score": 3.237
     },
     {
       "source": "contentrewards",
@@ -84,7 +84,7 @@
       "rate_label": "$2.50",
       "pool": 0,
       "budget_total": 10100.77,
-      "budget_left": 4328.530000000001,
+      "budget_left": 4248.67,
       "creators": 60,
       "submissions": 260,
       "requires_application": false,
@@ -140,9 +140,9 @@
       "rate_label": "$3",
       "pool": 0,
       "budget_total": 10000,
-      "budget_left": 6454.3,
-      "creators": 46,
-      "submissions": 545,
+      "budget_left": 5300.1,
+      "creators": 54,
+      "submissions": 601,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797218987000,
@@ -173,7 +173,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 2.601
+      "score": 2.542
     },
     {
       "source": "contentrewards",
@@ -300,9 +300,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 6000,
-      "budget_left": 3913.42,
-      "creators": 50,
-      "submissions": 79,
+      "budget_left": 3738.05,
+      "creators": 57,
+      "submissions": 91,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797099869000,
@@ -339,105 +339,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 2.229
-    },
-    {
-      "source": "contentrewards",
-      "id": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
-      "url": "https://contentrewards.com/c/campaigns/5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
-      "title": "Sydeon, QuarterJade & Masayoshi Gaming Campaign",
-      "brand": "Reach",
-      "category": "Streamer",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 4000,
-      "budget_left": 4000,
-      "creators": 0,
-      "submissions": 0,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797896727000,
-      "description": "Get paid to clip Sydeon, QuarterJade and Masayoshi playing Fortnite. Content can be taken from their streams beginning December 21st, and their VODs, linked under resources.\n\nRead the Rules & Requirements: https://reachclipping.whop.site/brief/h1VGiW6kjHcarS5gnkNbXxsJ",
-      "max_payout": 750.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        },
-        "x": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": "https://reachclipping.whop.site/brief/h1VGiW6kjHcarS5gnkNbXxsJ",
-        "source_links": [],
-        "video_links": [
-          "https://www.twitch.tv/videos/2965361933?t=00h34m00s",
-          "https://www.twitch.tv/videos/2965352724?t=00h45m50s",
-          "https://www.twitch.tv/videos/2965367354?t=00h26m50s"
-        ],
-        "drive_links": [],
-        "footage": [
-          {
-            "url": "https://www.twitch.tv/videos/2965361933?t=00h34m00s",
-            "label": "Sydeon",
-            "start": 2040.0,
-            "end": null
-          },
-          {
-            "url": "https://www.twitch.tv/videos/2965352724?t=00h45m50s",
-            "label": "QuarterJade",
-            "start": 2750.0,
-            "end": 9345.0
-          },
-          {
-            "url": "https://www.twitch.tv/videos/2965367354?t=00h26m50s",
-            "label": "Masayoshi",
-            "start": 1610.0,
-            "end": 9270.0
-          }
-        ],
-        "approved_channels": [],
-        "min_views": 10000,
-        "audience_rule": "50% native English",
-        "no_ai_generated": true,
-        "must_name": [
-          "Sydeon",
-          "QuarterJade",
-          "Masayoshi"
-        ],
-        "footage_date": "2026-12-21",
-        "submit_within": "30 minutes",
-        "hashtags": [
-          "#fortnitecreative",
-          "#uefn"
-        ],
-        "english_only": true
-      },
-      "score": 2.182
+      "score": 2.185
     },
     {
       "source": "contentrewards",
@@ -539,6 +441,104 @@
     },
     {
       "source": "contentrewards",
+      "id": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
+      "url": "https://contentrewards.com/c/campaigns/5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
+      "title": "Sydeon, QuarterJade & Masayoshi Gaming Campaign",
+      "brand": "Reach",
+      "category": "Streamer",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 4000,
+      "budget_left": 4000,
+      "creators": 1,
+      "submissions": 2,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1797896727000,
+      "description": "Get paid to clip Sydeon, QuarterJade and Masayoshi playing Fortnite. Content can be taken from their streams beginning December 21st, and their VODs, linked under resources.\n\nRead the Rules & Requirements: https://reachclipping.whop.site/brief/h1VGiW6kjHcarS5gnkNbXxsJ",
+      "max_payout": 750.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 750.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 750.0
+        },
+        "x": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 750.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": "https://reachclipping.whop.site/brief/h1VGiW6kjHcarS5gnkNbXxsJ",
+        "source_links": [],
+        "video_links": [
+          "https://www.twitch.tv/videos/2965361933?t=00h34m00s",
+          "https://www.twitch.tv/videos/2965352724?t=00h45m50s",
+          "https://www.twitch.tv/videos/2965367354?t=00h26m50s"
+        ],
+        "drive_links": [],
+        "footage": [
+          {
+            "url": "https://www.twitch.tv/videos/2965361933?t=00h34m00s",
+            "label": "Sydeon",
+            "start": 2040.0,
+            "end": null
+          },
+          {
+            "url": "https://www.twitch.tv/videos/2965352724?t=00h45m50s",
+            "label": "QuarterJade",
+            "start": 2750.0,
+            "end": 9345.0
+          },
+          {
+            "url": "https://www.twitch.tv/videos/2965367354?t=00h26m50s",
+            "label": "Masayoshi",
+            "start": 1610.0,
+            "end": 9270.0
+          }
+        ],
+        "approved_channels": [],
+        "min_views": 10000,
+        "audience_rule": "50% native English",
+        "no_ai_generated": true,
+        "must_name": [
+          "Sydeon",
+          "QuarterJade",
+          "Masayoshi"
+        ],
+        "footage_date": "2026-12-21",
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#fortnitecreative",
+          "#uefn"
+        ],
+        "english_only": true
+      },
+      "score": 2.175
+    },
+    {
+      "source": "contentrewards",
       "id": "97924902-e644-4a71-9215-2b6ac8505e3d",
       "url": "https://contentrewards.com/c/campaigns/97924902-e644-4a71-9215-2b6ac8505e3d",
       "title": "$4,000 Nalopia & Jacque Gaming Campaign",
@@ -556,9 +556,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 3878.01,
-      "creators": 2,
-      "submissions": 3,
+      "budget_left": 3858.07,
+      "creators": 3,
+      "submissions": 4,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797693117000,
@@ -625,7 +625,7 @@
         ],
         "english_only": true
       },
-      "score": 2.167
+      "score": 2.16
     },
     {
       "source": "contentrewards",
@@ -644,9 +644,9 @@
       "rate_label": "$2.00",
       "pool": 0,
       "budget_total": 17000,
-      "budget_left": 8630.52,
-      "creators": 72,
-      "submissions": 353,
+      "budget_left": 7464.16,
+      "creators": 79,
+      "submissions": 404,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797621686000,
@@ -671,7 +671,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 2.097
+      "score": 2.058
     },
     {
       "source": "contentrewards",
@@ -737,14 +737,14 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 2100,
-      "budget_left": 1818.02,
+      "budget_left": 1817.95,
       "creators": 44,
       "submissions": 127,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796068855000,
       "description": "Clip Tyr, the multiplayer tank shooter from Stoke Games where positioning, teamwork, and tank abilities can turn a fight around. Turn the best gameplay moments into short videos that introduce people to Tyr and get them interested in checking it out on Steam.",
-      "max_payout": 300.0,
+      "max_payout": 250.0,
       "usable_platforms": [
         "instagram",
         "youtube"
@@ -752,13 +752,13 @@
       "platform_rates": {
         "instagram": {
           "rate_per_1k": 2.0,
-          "min_payout": 4.0,
-          "max_payout": 300.0
+          "min_payout": 2.0,
+          "max_payout": 250.0
         },
         "youtube": {
           "rate_per_1k": 2.0,
           "min_payout": 4.0,
-          "max_payout": 300.0
+          "max_payout": 250.0
         }
       },
       "best_rate": 2.0,
@@ -827,53 +827,70 @@
     },
     {
       "source": "contentrewards",
-      "id": "16e8fdb7-d383-4f28-af8d-5ac9f3aa75bb",
-      "url": "https://contentrewards.com/c/campaigns/16e8fdb7-d383-4f28-af8d-5ac9f3aa75bb",
-      "title": "$5,000 Ultimate Fighting Bots Campaign",
-      "brand": "ClippedIn",
-      "category": "Entertainment",
-      "type": "cpm",
+      "id": "0649d617-c731-43ea-a825-5860c7e2b59f",
+      "url": "https://contentrewards.com/c/campaigns/0649d617-c731-43ea-a825-5860c7e2b59f",
+      "title": "YourRAGE $10,000 Pool Campaign",
+      "brand": "Reach",
+      "category": "Streamer",
+      "type": "pool",
       "platforms": [
         "instagram",
-        "tiktok"
+        "tiktok",
+        "x",
+        "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 1818.6799999999998,
-      "creators": 53,
-      "submissions": 253,
+      "rate_per_1k": 0,
+      "rate_label": "",
+      "pool": 10000.0,
+      "budget_total": 10000,
+      "budget_left": 10000,
+      "creators": 0,
+      "submissions": 0,
       "requires_application": false,
       "verified": true,
-      "launched_ms": 1794611095000,
-      "description": "Ultimate Bots live at TwitchCon, Nov 13 to 15.\nClip the robot boxing, kickboxing and dancing from twitch.tv/ufb0ts.\n\"Follow @ufbots on Instagram #UltimateBots\" in every caption.\nCall it boxing, kickboxing or dancing only.\n$2 CPM, up to $150 per clip.\nFull rules in the guidelines.",
-      "max_payout": 150.0,
+      "launched_ms": 1798044005000,
+      "description": "Clip YourRAGE and get paid from the pool! For the next 30 days, turn Rage's streams and social posts into short-form content for TikTok, Instagram Reels, YouTube Shorts and X.\n\nRead the Rules & Requirements here: https://reachclipping.whop.site/brief/He88OtOXA7F1hy5AtJTq6tB0",
+      "max_payout": 0.0,
       "usable_platforms": [
-        "instagram"
+        "instagram",
+        "x",
+        "youtube"
       ],
       "platform_rates": {
         "instagram": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 150.0
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        },
+        "x": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
         }
       },
-      "best_rate": 2.0,
+      "best_rate": 0.0,
       "rules": {
-        "rules_url": null,
+        "rules_url": "https://reachclipping.whop.site/brief/He88OtOXA7F1hy5AtJTq6tB0",
         "source_links": [],
         "video_links": [],
         "drive_links": [],
         "footage": [],
         "approved_channels": [],
-        "footage_date": "2026-11-13",
+        "min_views": 250000,
+        "audience_rule": "50% native English",
+        "submit_within": "30 minutes",
         "hashtags": [
-          "#UltimateBots"
-        ]
+          "#YourRAGE"
+        ],
+        "english_only": true
       },
-      "score": 1.323
+      "score": 1.371
     },
     {
       "source": "contentrewards",
@@ -894,9 +911,9 @@
       "rate_label": "⁦$0.75–$1⁩",
       "pool": 0,
       "budget_total": 10000,
-      "budget_left": 6095.83,
-      "creators": 38,
-      "submissions": 99,
+      "budget_left": 5664.25,
+      "creators": 47,
+      "submissions": 121,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797429479000,
@@ -950,7 +967,7 @@
           "#GirliesCup"
         ]
       },
-      "score": 1.291
+      "score": 1.258
     },
     {
       "source": "contentrewards",
@@ -1000,44 +1017,37 @@
     },
     {
       "source": "contentrewards",
-      "id": "bec622f6-681c-4243-a60d-d3463c7c746d",
-      "url": "https://contentrewards.com/c/campaigns/bec622f6-681c-4243-a60d-d3463c7c746d",
-      "title": "Gameful [ROBLOX]",
-      "brand": "BloxClips",
-      "category": "Roblox",
+      "id": "16e8fdb7-d383-4f28-af8d-5ac9f3aa75bb",
+      "url": "https://contentrewards.com/c/campaigns/16e8fdb7-d383-4f28-af8d-5ac9f3aa75bb",
+      "title": "$5,000 Ultimate Fighting Bots Campaign",
+      "brand": "ClippedIn",
+      "category": "Entertainment",
       "type": "cpm",
       "platforms": [
         "instagram",
-        "tiktok",
-        "youtube"
+        "tiktok"
       ],
       "currency": "USD",
       "rate_per_1k": 2,
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 1936.44,
-      "creators": 144,
-      "submissions": 1014,
+      "budget_left": 1525.23,
+      "creators": 56,
+      "submissions": 257,
       "requires_application": false,
       "verified": true,
-      "launched_ms": 1795661424000,
-      "description": "Make your own videos about Roblox trading, item values and the community around your game, show Gameful in them, and get your viewers to use gameful.com.",
-      "max_payout": 250.0,
+      "launched_ms": 1794611095000,
+      "description": "Ultimate Bots live at TwitchCon, Nov 13 to 15.\nClip the robot boxing, kickboxing and dancing from twitch.tv/ufb0ts.\n\"Follow @ufbots on Instagram #UltimateBots\" in every caption.\nCall it boxing, kickboxing or dancing only.\n$2 CPM, up to $150 per clip.\nFull rules in the guidelines.",
+      "max_payout": 150.0,
       "usable_platforms": [
-        "instagram",
-        "youtube"
+        "instagram"
       ],
       "platform_rates": {
         "instagram": {
           "rate_per_1k": 2.0,
           "min_payout": 2.0,
-          "max_payout": 250.0
-        },
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 250.0
+          "max_payout": 150.0
         }
       },
       "best_rate": 2.0,
@@ -1047,9 +1057,13 @@
         "video_links": [],
         "drive_links": [],
         "footage": [],
-        "approved_channels": []
+        "approved_channels": [],
+        "footage_date": "2026-11-13",
+        "hashtags": [
+          "#UltimateBots"
+        ]
       },
-      "score": 1.194
+      "score": 1.202
     },
     {
       "source": "contentrewards",
@@ -1069,9 +1083,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 12000,
-      "budget_left": 6596.29,
-      "creators": 89,
-      "submissions": 345,
+      "budget_left": 5016.24,
+      "creators": 122,
+      "submissions": 474,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797604894000,
@@ -1102,7 +1116,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 1.157
+      "score": 1.066
     },
     {
       "source": "contentrewards",
@@ -1159,6 +1173,112 @@
     },
     {
       "source": "contentrewards",
+      "id": "ed5c5035-1ef5-4999-9ef9-b232db6751ab",
+      "url": "https://contentrewards.com/c/campaigns/ed5c5035-1ef5-4999-9ef9-b232db6751ab",
+      "title": "BLOXG x Roblox Campaign",
+      "brand": "Clipping News",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 680.73,
+      "creators": 19,
+      "submissions": 28,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1797783624000,
+      "description": "Make short clips about BLOXG, where Roblox developers get their games played: playtesting with real players, packages with visits, likes and favs, or hiring Roblox creators. $2 per 1,000 views, paid per video.",
+      "max_payout": 200.0,
+      "usable_platforms": [
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 6.0,
+          "max_payout": 200.0
+        },
+        "x": {
+          "rate_per_1k": 2.0,
+          "min_payout": 20.0,
+          "max_payout": 200.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.986
+    },
+    {
+      "source": "contentrewards",
+      "id": "bec622f6-681c-4243-a60d-d3463c7c746d",
+      "url": "https://contentrewards.com/c/campaigns/bec622f6-681c-4243-a60d-d3463c7c746d",
+      "title": "Gameful [ROBLOX]",
+      "brand": "BloxClips",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 1351.4499999999998,
+      "creators": 158,
+      "submissions": 1170,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1795661424000,
+      "description": "Make your own videos about Roblox trading, item values and the community around your game, show Gameful in them, and get your viewers to use gameful.com.",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 250.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 250.0
+        }
+      },
+      "best_rate": 2.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.967
+    },
+    {
+      "source": "contentrewards",
       "id": "f2c529a0-6777-4e8a-b50b-4c8bd4e4d90f",
       "url": "https://contentrewards.com/c/campaigns/f2c529a0-6777-4e8a-b50b-4c8bd4e4d90f",
       "title": "SypherPK $7,500 Clipping Campaign",
@@ -1176,9 +1296,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 7500,
-      "budget_left": 409.46000000000004,
-      "creators": 44,
-      "submissions": 134,
+      "budget_left": 346.6099999999997,
+      "creators": 45,
+      "submissions": 135,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1794862120000,
@@ -1216,113 +1336,7 @@
         "approved_channels": [],
         "footage_date": "2026-11-15"
       },
-      "score": 1.031
-    },
-    {
-      "source": "contentrewards",
-      "id": "ed5c5035-1ef5-4999-9ef9-b232db6751ab",
-      "url": "https://contentrewards.com/c/campaigns/ed5c5035-1ef5-4999-9ef9-b232db6751ab",
-      "title": "BLOXG x Roblox Campaign",
-      "brand": "Clipping News",
-      "category": "Roblox",
-      "type": "cpm",
-      "platforms": [
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 704.36,
-      "creators": 19,
-      "submissions": 28,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1797783624000,
-      "description": "Make short clips about BLOXG, where Roblox developers get their games played: playtesting with real players, packages with visits, likes and favs, or hiring Roblox creators. $2 per 1,000 views, paid per video.",
-      "max_payout": 200.0,
-      "usable_platforms": [
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 6.0,
-          "max_payout": 200.0
-        },
-        "x": {
-          "rate_per_1k": 2.0,
-          "min_payout": 20.0,
-          "max_payout": 200.0
-        }
-      },
-      "best_rate": 2.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 1.003
-    },
-    {
-      "source": "contentrewards",
-      "id": "d78a59b7-1ffd-457d-8f6c-7f3b5a80f0ac",
-      "url": "https://contentrewards.com/c/campaigns/d78a59b7-1ffd-457d-8f6c-7f3b5a80f0ac",
-      "title": "XSHOT MEXICO / LATAM Clipping",
-      "brand": "Clip Influence",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.4,
-      "rate_label": "$1.40",
-      "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 1239.6599999999999,
-      "creators": 8,
-      "submissions": 111,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797357540000,
-      "description": "¡Crea clips virales en español para XSHOT México x LATAM y gana $1.50 por cada 1,000 vistas! Comparte batallas, retos, trucos, bromas y momentos de Roblox Blitz FPS para convertir a XSHOT en la marca de blasters que todos conocen.",
-      "max_payout": 600.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.4,
-          "min_payout": 1.4,
-          "max_payout": 600.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.4,
-          "min_payout": 1.4,
-          "max_payout": 600.0
-        }
-      },
-      "best_rate": 1.4,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.877
+      "score": 0.946
     },
     {
       "source": "contentrewards",
@@ -1342,9 +1356,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 17500,
-      "budget_left": 14202.630000000001,
-      "creators": 96,
-      "submissions": 1772,
+      "budget_left": 14183.18,
+      "creators": 97,
+      "submissions": 1775,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796143063000,
@@ -1375,69 +1389,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 0.833
-    },
-    {
-      "source": "contentrewards",
-      "id": "2cf93185-6bb3-4507-ae54-40c46aac0a33",
-      "url": "https://contentrewards.com/c/campaigns/2cf93185-6bb3-4507-ae54-40c46aac0a33",
-      "title": "$9,000 Jason Pool Campaign",
-      "brand": "Reach",
-      "category": "Entertainment",
-      "type": "pool",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 0,
-      "rate_label": "",
-      "pool": 9000.0,
-      "budget_total": 9000,
-      "budget_left": 9000,
-      "creators": 1076,
-      "submissions": 7823,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796137115000,
-      "description": "Get paid to clip JasonTheWeen's content!\n\nhttps://www.youtube.com/@JasonTheWeenie\ntwitch.tv/jasontheween\ntiktok.com/@jasontheween\ninstagram.com/jasontheween",
-      "max_payout": 0.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 0.0,
-          "min_payout": 0.0,
-          "max_payout": 0.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.0,
-          "min_payout": 0.0,
-          "max_payout": 0.0
-        },
-        "x": {
-          "rate_per_1k": 0.0,
-          "min_payout": 0.0,
-          "max_payout": 0.0
-        }
-      },
-      "best_rate": 0.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [
-          "https://www.youtube.com/@JasonTheWeenie"
-        ],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.821
+      "score": 0.831
     },
     {
       "source": "contentrewards",
@@ -1457,7 +1409,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 970.61,
+      "budget_left": 969.9,
       "creators": 43,
       "submissions": 116,
       "requires_application": false,
@@ -1554,56 +1506,65 @@
     },
     {
       "source": "contentrewards",
-      "id": "c62ae0ca-97b7-4038-9c20-d0016add93cc",
-      "url": "https://contentrewards.com/c/campaigns/c62ae0ca-97b7-4038-9c20-d0016add93cc",
-      "title": "AI Game Making Clipping | Nilo",
-      "brand": "ClipScales",
-      "category": "Gaming",
-      "type": "cpm",
+      "id": "2cf93185-6bb3-4507-ae54-40c46aac0a33",
+      "url": "https://contentrewards.com/c/campaigns/2cf93185-6bb3-4507-ae54-40c46aac0a33",
+      "title": "$9,000 Jason Pool Campaign",
+      "brand": "Reach",
+      "category": "Entertainment",
+      "type": "pool",
       "platforms": [
         "instagram",
         "tiktok",
+        "x",
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "⁦$0.85–$1.50⁩",
-      "pool": 0,
-      "budget_total": 5300,
-      "budget_left": 2087.26,
-      "creators": 80,
-      "submissions": 1090,
+      "rate_per_1k": 0,
+      "rate_label": "",
+      "pool": 9000.0,
+      "budget_total": 9000,
+      "budget_left": 9000,
+      "creators": 1102,
+      "submissions": 8140,
       "requires_application": false,
-      "verified": false,
-      "launched_ms": 1794771225000,
-      "description": "Create original, engaging short-form videos clipping Nilo, an AI that makes games. Easy Virality. Earn Big.\n\n",
-      "max_payout": 300.0,
+      "verified": true,
+      "launched_ms": 1796137115000,
+      "description": "Get paid to clip JasonTheWeen's content!\n\nhttps://www.youtube.com/@JasonTheWeenie\ntwitch.tv/jasontheween\ntiktok.com/@jasontheween\ninstagram.com/jasontheween",
+      "max_payout": 0.0,
       "usable_platforms": [
         "instagram",
+        "x",
         "youtube"
       ],
       "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 0.9,
-          "min_payout": 0.9,
-          "max_payout": 300.0
-        },
         "instagram": {
-          "rate_per_1k": 0.85,
-          "min_payout": 0.85,
-          "max_payout": 300.0
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
+        },
+        "x": {
+          "rate_per_1k": 0.0,
+          "min_payout": 0.0,
+          "max_payout": 0.0
         }
       },
-      "best_rate": 0.9,
+      "best_rate": 0.0,
       "rules": {
         "rules_url": null,
-        "source_links": [],
+        "source_links": [
+          "https://www.youtube.com/@JasonTheWeenie"
+        ],
         "video_links": [],
         "drive_links": [],
         "footage": [],
         "approved_channels": []
       },
-      "score": 0.77
+      "score": 0.802
     },
     {
       "source": "contentrewards",
@@ -1683,9 +1644,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 993.21,
-      "creators": 3,
-      "submissions": 5,
+      "budget_left": 989.29,
+      "creators": 4,
+      "submissions": 8,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797343469000,
@@ -1716,7 +1677,60 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 0.741
+      "score": 0.737
+    },
+    {
+      "source": "contentrewards",
+      "id": "d78a59b7-1ffd-457d-8f6c-7f3b5a80f0ac",
+      "url": "https://contentrewards.com/c/campaigns/d78a59b7-1ffd-457d-8f6c-7f3b5a80f0ac",
+      "title": "XSHOT MEXICO / LATAM Clipping",
+      "brand": "Clip Influence",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.4,
+      "rate_label": "$1.40",
+      "pool": 0,
+      "budget_total": 5000,
+      "budget_left": 815.4799999999996,
+      "creators": 11,
+      "submissions": 128,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1797357540000,
+      "description": "¡Crea clips virales en español para XSHOT México x LATAM y gana $1.50 por cada 1,000 vistas! Comparte batallas, retos, trucos, bromas y momentos de Roblox Blitz FPS para convertir a XSHOT en la marca de blasters que todos conocen.",
+      "max_payout": 600.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.4,
+          "min_payout": 1.4,
+          "max_payout": 600.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.4,
+          "min_payout": 1.4,
+          "max_payout": 600.0
+        }
+      },
+      "best_rate": 1.4,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.704
     },
     {
       "source": "contentrewards",
@@ -1833,6 +1847,59 @@
     },
     {
       "source": "contentrewards",
+      "id": "d0ae89b3-0d49-42c1-90ed-4bdaf21c77ac",
+      "url": "https://contentrewards.com/c/campaigns/d0ae89b3-0d49-42c1-90ed-4bdaf21c77ac",
+      "title": "Clip Comedy Youtuber Mya Angelise",
+      "brand": "Mya Angelise Clips",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 1500,
+      "budget_left": 1410.32,
+      "creators": 10,
+      "submissions": 12,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1796743938000,
+      "description": "Hi, I'm a comedy and lifestyle YouTuber taking inspo from Streamers like \"Yonna Jay\" and YouTuber \"Quen Blackwell\". I attached some example clips that you could use for examples! Thank you so much!",
+      "max_payout": 50.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 5.0,
+          "max_payout": 50.0
+        },
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 5.0,
+          "max_payout": 50.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.664
+    },
+    {
+      "source": "contentrewards",
       "id": "ed654eb8-7204-4e57-9a9d-e3c9f1f8a67d",
       "url": "https://contentrewards.com/c/campaigns/ed654eb8-7204-4e57-9a9d-e3c9f1f8a67d",
       "title": "Yugi $3,000 Pool Campaign",
@@ -1851,8 +1918,8 @@
       "pool": 3000.0,
       "budget_total": 3000,
       "budget_left": 3000,
-      "creators": 183,
-      "submissions": 1298,
+      "creators": 188,
+      "submissions": 1324,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796508420000,
@@ -1900,7 +1967,278 @@
           "#Yugi2x"
         ]
       },
-      "score": 0.676
+      "score": 0.659
+    },
+    {
+      "source": "contentrewards",
+      "id": "a849c31f-e39d-449b-898a-4b9aa0f5fed4",
+      "url": "https://contentrewards.com/c/campaigns/a849c31f-e39d-449b-898a-4b9aa0f5fed4",
+      "title": "Elliot $1,000 Clipping Campaign",
+      "brand": "Bloxi Studios",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "⁦$0.50–$1⁩",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 790.26,
+      "creators": 19,
+      "submissions": 38,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1797377783000,
+      "description": "Clip Elliot's \"1 Pro vs 9 Hunters\" video!",
+      "max_payout": 50.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 0.75,
+          "min_payout": 5.0,
+          "max_payout": 50.0
+        },
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 5.0,
+          "max_payout": 50.0
+        },
+        "x": {
+          "rate_per_1k": 0.5,
+          "min_payout": 2.5,
+          "max_payout": 25.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.627
+    },
+    {
+      "source": "contentrewards",
+      "id": "210d2118-75aa-42e9-ac43-a5610d2f4dd4",
+      "url": "https://contentrewards.com/c/campaigns/210d2118-75aa-42e9-ac43-a5610d2f4dd4",
+      "title": "SSundee $1,000 Clipping Campaign",
+      "brand": "Bloxi Studios",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "⁦$0.50–$1⁩",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 883.53,
+      "creators": 44,
+      "submissions": 109,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1797445153000,
+      "description": "Clip SSundee’s videos!",
+      "max_payout": 50.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 5.0,
+          "max_payout": 50.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.75,
+          "min_payout": 5.0,
+          "max_payout": 50.0
+        },
+        "x": {
+          "rate_per_1k": 0.5,
+          "min_payout": 2.5,
+          "max_payout": 25.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.615
+    },
+    {
+      "source": "contentrewards",
+      "id": "16372325-26c7-4171-876b-d345899673f1",
+      "url": "https://contentrewards.com/c/campaigns/16372325-26c7-4171-876b-d345899673f1",
+      "title": "16MB Games - Terra Campaign",
+      "brand": "16MB Games",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 0.75,
+      "rate_label": "$0.75",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 1000,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1798108220000,
+      "description": "Start with a tiny needle and destroy an entire city!  Upgrade your tools, unlock explosives and deploy demolition machines in Demolition Earth. Create engaging gameplay clips and show the world this incredible free browser game. No downloads required. Play now at 16MBgames.com!",
+      "max_payout": 75.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.75,
+          "min_payout": 3.0,
+          "max_payout": 75.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.75,
+          "min_payout": 3.0,
+          "max_payout": 75.0
+        }
+      },
+      "best_rate": 0.75,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.563
+    },
+    {
+      "source": "contentrewards",
+      "id": "91c4b670-f731-456f-9d69-681271317fc5",
+      "url": "https://contentrewards.com/c/campaigns/91c4b670-f731-456f-9d69-681271317fc5",
+      "title": "KNIFE RIVALS [ROBLOX]",
+      "brand": "BloxClips",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 1500,
+      "budget_left": 1159.56,
+      "creators": 70,
+      "submissions": 151,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1797094933000,
+      "description": "Make short videos about Knife Rivals, a new first-person knife fighting game on Roblox that just came out. Get viewers to play it on Roblox.",
+      "max_payout": 200.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 200.0
+        },
+        "youtube": {
+          "rate_per_1k": 0.5,
+          "min_payout": 1.0,
+          "max_payout": 200.0
+        }
+      },
+      "best_rate": 1.0,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.554
+    },
+    {
+      "source": "contentrewards",
+      "id": "c4581ef5-74d0-4370-8d12-57e52c4ca352",
+      "url": "https://contentrewards.com/c/campaigns/c4581ef5-74d0-4370-8d12-57e52c4ca352",
+      "title": "Revix Roblox AI Clipping",
+      "brand": "Revix",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 395.04999999999995,
+      "creators": 83,
+      "submissions": 260,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1797435638000,
+      "description": "Edit & post viral Roblox AI build videos for Revix — zero Roblox Studio needed!\n\nWe provide EVERYTHING for you:\n• Raw Roblox AI build footage, time-lapses & reveals\n• Official animated Revix Prompt Bar Maker (1-click Green Screen video or Transparent PNG for CapCut/Premiere)\n• 160+ bonus ready-to-ed",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 2.5,
+          "max_payout": 250.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.554
     },
     {
       "source": "contentrewards",
@@ -1921,9 +2259,9 @@
       "rate_label": "$1.25",
       "pool": 0,
       "budget_total": 5000,
-      "budget_left": 2403.1,
-      "creators": 42,
-      "submissions": 70,
+      "budget_left": 1674.92,
+      "creators": 48,
+      "submissions": 93,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796853340000,
@@ -1982,226 +2320,7 @@
         ],
         "needs_logo": true
       },
-      "score": 0.673
-    },
-    {
-      "source": "contentrewards",
-      "id": "d0ae89b3-0d49-42c1-90ed-4bdaf21c77ac",
-      "url": "https://contentrewards.com/c/campaigns/d0ae89b3-0d49-42c1-90ed-4bdaf21c77ac",
-      "title": "Clip Comedy Youtuber Mya Angelise",
-      "brand": "Mya Angelise Clips",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 1500,
-      "budget_left": 1410.32,
-      "creators": 10,
-      "submissions": 12,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1796743938000,
-      "description": "Hi, I'm a comedy and lifestyle YouTuber taking inspo from Streamers like \"Yonna Jay\" and YouTuber \"Quen Blackwell\". I attached some example clips that you could use for examples! Thank you so much!",
-      "max_payout": 50.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 5.0,
-          "max_payout": 50.0
-        },
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 5.0,
-          "max_payout": 50.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.664
-    },
-    {
-      "source": "contentrewards",
-      "id": "c4581ef5-74d0-4370-8d12-57e52c4ca352",
-      "url": "https://contentrewards.com/c/campaigns/c4581ef5-74d0-4370-8d12-57e52c4ca352",
-      "title": "Revix Roblox AI Clipping",
-      "brand": "Revix",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 532.8199999999999,
-      "creators": 78,
-      "submissions": 237,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1797435638000,
-      "description": "Edit & post viral Roblox AI build videos for Revix — zero Roblox Studio needed!\n\nWe provide EVERYTHING for you:\n• Raw Roblox AI build footage, time-lapses & reveals\n• Official animated Revix Prompt Bar Maker (1-click Green Screen video or Transparent PNG for CapCut/Premiere)\n• 160+ bonus ready-to-ed",
-      "max_payout": 250.0,
-      "usable_platforms": [
-        "instagram"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.5,
-          "min_payout": 2.5,
-          "max_payout": 250.0
-        }
-      },
-      "best_rate": 1.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.652
-    },
-    {
-      "source": "contentrewards",
-      "id": "a849c31f-e39d-449b-898a-4b9aa0f5fed4",
-      "url": "https://contentrewards.com/c/campaigns/a849c31f-e39d-449b-898a-4b9aa0f5fed4",
-      "title": "Elliot $1,000 Clipping Campaign",
-      "brand": "Bloxi Studios",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "⁦$0.50–$1⁩",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 790.35,
-      "creators": 19,
-      "submissions": 38,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1797377783000,
-      "description": "Clip Elliot's \"1 Pro vs 9 Hunters\" video!",
-      "max_payout": 50.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 0.75,
-          "min_payout": 5.0,
-          "max_payout": 50.0
-        },
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 5.0,
-          "max_payout": 50.0
-        },
-        "x": {
-          "rate_per_1k": 0.5,
-          "min_payout": 2.5,
-          "max_payout": 25.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.628
-    },
-    {
-      "source": "contentrewards",
-      "id": "210d2118-75aa-42e9-ac43-a5610d2f4dd4",
-      "url": "https://contentrewards.com/c/campaigns/210d2118-75aa-42e9-ac43-a5610d2f4dd4",
-      "title": "SSundee $1,000 Clipping Campaign",
-      "brand": "Bloxi Studios",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "⁦$0.50–$1⁩",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 890.71,
-      "creators": 44,
-      "submissions": 109,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1797445153000,
-      "description": "Clip SSundee’s videos!",
-      "max_payout": 50.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 5.0,
-          "max_payout": 50.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.75,
-          "min_payout": 5.0,
-          "max_payout": 50.0
-        },
-        "x": {
-          "rate_per_1k": 0.5,
-          "min_payout": 2.5,
-          "max_payout": 25.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.618
+      "score": 0.552
     },
     {
       "source": "contentrewards",
@@ -2217,13 +2336,13 @@
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "⁦$0.50–$1⁩",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 1323.87,
-      "creators": 71,
-      "submissions": 115,
+      "budget_left": 1179.0900000000001,
+      "creators": 75,
+      "submissions": 133,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797021042000,
@@ -2254,15 +2373,15 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 0.591
+      "score": 0.552
     },
     {
       "source": "contentrewards",
-      "id": "91c4b670-f731-456f-9d69-681271317fc5",
-      "url": "https://contentrewards.com/c/campaigns/91c4b670-f731-456f-9d69-681271317fc5",
-      "title": "KNIFE RIVALS [ROBLOX]",
-      "brand": "BloxClips",
-      "category": "Roblox",
+      "id": "c62ae0ca-97b7-4038-9c20-d0016add93cc",
+      "url": "https://contentrewards.com/c/campaigns/c62ae0ca-97b7-4038-9c20-d0016add93cc",
+      "title": "AI Game Making Clipping | Nilo",
+      "brand": "ClipScales",
+      "category": "Gaming",
       "type": "cpm",
       "platforms": [
         "instagram",
@@ -2270,35 +2389,35 @@
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "⁦$0.50–$1⁩",
+      "rate_per_1k": 1.5,
+      "rate_label": "⁦$0.85–$1.50⁩",
       "pool": 0,
-      "budget_total": 1500,
-      "budget_left": 1170.26,
-      "creators": 69,
-      "submissions": 149,
+      "budget_total": 5300,
+      "budget_left": 1086.2299999999996,
+      "creators": 87,
+      "submissions": 1234,
       "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797094933000,
-      "description": "Make short videos about Knife Rivals, a new first-person knife fighting game on Roblox that just came out. Get viewers to play it on Roblox.",
-      "max_payout": 200.0,
+      "verified": false,
+      "launched_ms": 1794771225000,
+      "description": "Create original, engaging short-form videos clipping Nilo, an AI that makes games. Easy Virality. Earn Big.\n\n",
+      "max_payout": 300.0,
       "usable_platforms": [
         "instagram",
         "youtube"
       ],
       "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 200.0
-        },
         "youtube": {
-          "rate_per_1k": 0.5,
-          "min_payout": 1.5,
-          "max_payout": 200.0
+          "rate_per_1k": 0.9,
+          "min_payout": 0.9,
+          "max_payout": 300.0
+        },
+        "instagram": {
+          "rate_per_1k": 0.85,
+          "min_payout": 0.85,
+          "max_payout": 300.0
         }
       },
-      "best_rate": 1.0,
+      "best_rate": 0.9,
       "rules": {
         "rules_url": null,
         "source_links": [],
@@ -2307,7 +2426,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 0.559
+      "score": 0.546
     },
     {
       "source": "contentrewards",
@@ -2327,9 +2446,9 @@
       "rate_label": "$0.80",
       "pool": 0,
       "budget_total": 26300,
-      "budget_left": 7685.91,
-      "creators": 147,
-      "submissions": 1769,
+      "budget_left": 7610.669999999998,
+      "creators": 155,
+      "submissions": 4960,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1790060852000,
@@ -2360,7 +2479,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 0.537
+      "score": 0.527
     },
     {
       "source": "contentrewards",
@@ -2380,7 +2499,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 595.99,
+      "budget_left": 595.97,
       "creators": 52,
       "submissions": 82,
       "requires_application": false,
@@ -2415,6 +2534,52 @@
         "audience_rule": "40% Tier 1"
       },
       "score": 0.494
+    },
+    {
+      "source": "contentrewards",
+      "id": "bb11120c-865b-4d12-911f-aec4e701767c",
+      "url": "https://contentrewards.com/c/campaigns/bb11120c-865b-4d12-911f-aec4e701767c",
+      "title": "G2G Channel Clipping Campaign",
+      "brand": "G2G Clippers",
+      "category": "Sports",
+      "type": "cpm",
+      "platforms": [
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 669.8399999999999,
+      "creators": 149,
+      "submissions": 993,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1786029023000,
+      "description": "We are looking for experienced, creative video editors to join the G2G Channel team! Help us transform our best live stream moments, highlights, and reactions into engaging, high-performing short clips.\n\nWhat We're Looking For:\n\nProven experience in video editing and clipping stream highlights.\n\nA strong eye for pacing, storytelling, and viral-ready content.\n\nFamiliarity with our content, community, and dynamic live stream style",
+      "max_payout": 15.0,
+      "usable_platforms": [
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 2.5,
+          "max_payout": 15.0
+        }
+      },
+      "best_rate": 1.5,
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.474
     },
     {
       "source": "contentrewards",
@@ -2493,8 +2658,8 @@
       "pool": 35000.0,
       "budget_total": 35000,
       "budget_left": 35000,
-      "creators": 172,
-      "submissions": 364,
+      "creators": 678,
+      "submissions": 1742,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797962447000,
@@ -2527,6 +2692,7 @@
         "approved_channels": [],
         "min_views": 1500000,
         "audience_rule": "50% native English",
+        "closes_at": 1800518400.0,
         "submit_within": "30 minutes",
         "hashtags": [
           "#Lacy"
@@ -2554,7 +2720,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 15000,
-      "budget_left": 14975.12,
+      "budget_left": 14984.57,
       "creators": 1,
       "submissions": 1,
       "requires_application": false,
@@ -2633,59 +2799,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "b3082016-2b16-4c46-a51d-789449280c8f",
-      "url": "https://contentrewards.com/c/campaigns/b3082016-2b16-4c46-a51d-789449280c8f",
-      "title": "Anime Genesis",
-      "brand": "BloxClips",
-      "category": "Roblox",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 585.21,
-      "creators": 146,
-      "submissions": 232,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797429733000,
-      "description": "Make short videos about Anime Genesis, a new Roblox anime fighting simulator where you summon anime fighters and use their cinematic ultimates on giant bosses. It's out now, so get viewers to play it on Roblox.",
-      "max_payout": 200.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 0.5,
-          "min_payout": 1.0,
-          "max_payout": 200.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.5,
-          "min_payout": 1.0,
-          "max_payout": 200.0
-        }
-      },
-      "best_rate": 0.5,
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.163
-    },
-    {
-      "source": "contentrewards",
       "id": "938147e3-328b-4700-b53c-a2b327556c0b",
       "url": "https://contentrewards.com/c/campaigns/938147e3-328b-4700-b53c-a2b327556c0b",
       "title": "$10,000 TapCaps Clipping Campaign",
@@ -2703,9 +2816,9 @@
       "rate_label": "$0.70",
       "pool": 0,
       "budget_total": 10000,
-      "budget_left": 4479.6,
-      "creators": 56,
-      "submissions": 164,
+      "budget_left": 4172.83,
+      "creators": 59,
+      "submissions": 173,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1796155146000,
@@ -2751,208 +2864,7 @@
         ],
         "needs_logo": true
       },
-      "score": 0.161
-    },
-    {
-      "source": "contentrewards",
-      "id": "cf35a4d1-bc1b-4806-9ea3-4562328254a4",
-      "url": "https://contentrewards.com/c/campaigns/cf35a4d1-bc1b-4806-9ea3-4562328254a4",
-      "title": "$20,000 TFUE Tournament Campaign",
-      "brand": "Reach",
-      "category": "Streamer",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 20000,
-      "budget_left": 871.2999999999993,
-      "creators": 150,
-      "submissions": 287,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797784809000,
-      "description": "Get paid to clip the Tfue Tournament hosted by Fortnite, starting December 20th at 12:00 PM EST. Content can be taken from any of the approved creators' tournament streams, attached below.\n\nRead the Rules & Requirements: https://reachclipping.whop.site/brief/uqZ4iBlGd623nyR53EYNcmgx",
-      "max_payout": 750.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        },
-        "x": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": "https://reachclipping.whop.site/brief/uqZ4iBlGd623nyR53EYNcmgx",
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": [
-          "faxuty",
-          "zemie",
-          "khanada",
-          "pollofn6",
-          "higgs",
-          "stableronaldo",
-          "sphinx",
-          "clix",
-          "epikwhale",
-          "reet",
-          "tfue",
-          "jynxzi",
-          "xqc",
-          "thesketchreal",
-          "bazerkks",
-          "joesizl",
-          "vardangerous",
-          "scoped",
-          "primatepaige",
-          "kingsman265",
-          "luckyzeal",
-          "bizzle",
-          "americandad",
-          "gingy",
-          "stompn",
-          "justindubs",
-          "sway",
-          "misterarther",
-          "funk",
-          "playboijd",
-          "reverse2k",
-          "joogsquad",
-          "a2guapo",
-          "natehill",
-          "freezertarps",
-          "spacelyon",
-          "happyhappygal",
-          "headshotchick",
-          "hotrodd",
-          "carsonhocevar",
-          "thelittlestsnail",
-          "loeya",
-          "boostedboikyle",
-          "huskerrs",
-          "fraanticc",
-          "jacob",
-          "issa",
-          "odablock",
-          "theburntpeanut"
-        ],
-        "min_views": 10000,
-        "audience_rule": "50% native English",
-        "no_ai_generated": true,
-        "no_ai_edits": true,
-        "footage_date": "2026-12-20",
-        "closes_at": 1798257600.0,
-        "submit_within": "30 minutes",
-        "hashtags": [
-          "#FortniteReloadZB"
-        ],
-        "english_only": true
-      },
-      "score": 0.052
-    },
-    {
-      "source": "contentrewards",
-      "id": "4e8f7d3a-4582-4323-a4e9-56b8a5403ab5",
-      "url": "https://contentrewards.com/c/campaigns/4e8f7d3a-4582-4323-a4e9-56b8a5403ab5",
-      "title": "$10,000 TimTheTatMan Gaming Campaign",
-      "brand": "Reach",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 10000,
-      "budget_left": 7885.91,
-      "creators": 52,
-      "submissions": 84,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797611502000,
-      "description": "Get paid to clip TimTheTatman's Fortnite stream on December 18th as he jumps into Fortnite's new First-Person Mode. Any First-Person gameplay from today's stream counts.\n\nRead the Rules & Requirements here: https://reachclipping.whop.site/brief/i3TdeJWR9cnr8PMNBu9LCsm9",
-      "max_payout": 750.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        },
-        "x": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        }
-      },
-      "best_rate": 1.0,
-      "rules": {
-        "rules_url": "https://reachclipping.whop.site/brief/i3TdeJWR9cnr8PMNBu9LCsm9",
-        "source_links": [],
-        "video_links": [
-          "https://www.twitch.tv/videos/2962112970"
-        ],
-        "drive_links": [],
-        "footage": [
-          {
-            "url": "https://www.twitch.tv/videos/2962112970",
-            "label": "Footage",
-            "start": 2365.0,
-            "end": 8025.0
-          }
-        ],
-        "approved_channels": [],
-        "min_views": 10000,
-        "audience_rule": "50% native English",
-        "no_ai_generated": true,
-        "no_ai_edits": true,
-        "footage_date": "2026-12-18",
-        "closes_at": 1798084800.0,
-        "submit_within": "30 minutes",
-        "hashtags": [
-          "#FortniteFP"
-        ],
-        "english_only": true
-      },
-      "score": 0.03
+      "score": 0.16
     }
   ],
   "india": [],
