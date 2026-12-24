@@ -241,7 +241,9 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
                 break
             r = judge.review(out, title, e - s - cut, words, s, e, work, cfg["refine_model"],
                              tag=f"check_{p['key']}_{attempt}", cut=cut, who=p["who"], background=background)
-            fix, ok, heard = r["fix"], r["ok"] and r["score"] >= floor, words
+            # A clip that still looks bad gets no bonus for its moment: a proven moment in a bad picture doesn't pay.
+            need = cfg["min_review"] if r.get("picture_ok") is False else floor
+            fix, ok, heard = r["fix"], r["ok"] and r["score"] >= need, words
             words = pick.fix_spelling(words, r.get("spelling") or {})
             respelled = words != heard
             log(f"  check {attempt}: {title!r} {hms(at + s)}-{hms(at + e)} ({e - s - cut:.0f} s, {lay['kind']}"
@@ -253,8 +255,9 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
             moved = max(abs(s2 - s), abs(e2 - e))
             bad_picture = r.get("picture_ok") is False and not plain
             # Another version, checked again. The second time only for a big change, like a long slow opening.
-            if (attempt == 1 and ("title" in fix or moved > 0.7 or bad_picture)) or (attempt == 2 and moved > 3):
-                s, e, title, plain = s2, e2, fix.get("title", title), plain or bad_picture
+            if (attempt == 1 and ("title" in fix or moved > 0.7 or bad_picture)) or (attempt == 2 and (moved > 3 or bad_picture)):
+                # Often only the part that is cut off now looked bad: the plain framing comes when that didn't help.
+                s, e, title, plain = s2, e2, fix.get("title", title), plain or (bad_picture and (attempt == 2 or moved <= 0.7))
                 continue
             # From here on nothing is looked at again: only small trims, and a title the check itself corrected.
             if not ok and "title" in fix and r["score"] >= floor and r.get("publish") is True \

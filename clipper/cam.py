@@ -114,8 +114,10 @@ def find(edges: tuple[np.ndarray, np.ndarray], face: tuple[float, float, float, 
         return None
     if others is None:
         return best
-    return max((f for f in fits if f[1] >= max(best[1] - 0.05, MIN_SCORE)),
-               key=lambda f: (f[0][2] - f[0][0]) * (f[0][3] - f[0][1]))
+    good = [f for f in fits if f[1] >= max(best[1] - 0.05, MIN_SCORE)]
+    size = lambda f: (f[0][2] - f[0][0]) * (f[0][3] - f[0][1])
+    # Of the boxes about as large as the largest, the clearest: else a strip of the game or a banner comes along.
+    return max((f for f in good if size(f) >= 0.85 * max(map(size, good))), key=lambda f: f[1])
 
 
 def outline(gray: np.ndarray, box: tuple[int, int, int, int]) -> np.ndarray:
@@ -133,6 +135,18 @@ def outline(gray: np.ndarray, box: tuple[int, int, int, int]) -> np.ndarray:
             strip = g[:, y - 3:y + 4, x0:x1]
             sides.append((np.abs(strip[:, 2:, :] - strip[:, :-2, :]).max(1) >= EDGE).mean(1))
     return np.mean(sides, axis=0) if sides else np.ones(len(gray))
+
+
+def same_room(gray: np.ndarray, box: tuple[int, int, int, int], seen: list[bool]) -> list[bool]:
+    """For each frame: does the picture in the box look like in the frames where its face was `seen`? A streamer moves,
+    but the room behind doesn't; a web page or the game in the same place looks different, whatever lines it has."""
+    x0, y0, x1, y1 = box
+    small = gray[:, y0:y1:4, x0:x1:4].astype(np.float32)
+    usual = np.median(small[np.array(seen)], axis=0)
+    near = np.abs(small - usual).mean((1, 2)) < 12
+    a, b = small - small.mean((1, 2), keepdims=True), usual - usual.mean()
+    alike = (a * b).mean((1, 2)) / (small.std((1, 2)) * usual.std() + 1e-3) > 0.5
+    return (near | alike).tolist()
 
 
 FACE_SHARE = 0.27  # the face fills at least this much of the crop's height

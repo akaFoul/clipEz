@@ -541,14 +541,6 @@
         "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
         "title": "Clix sees Lucka's duo dropped 94 elims",
         "because": "Somebody else's clip of this moment got 207,427 views."
-      },
-      {
-        "start": 9063.6,
-        "end": 9099.3,
-        "date": "2026-12-24",
-        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
-        "title": "Clix roasts Fran's giant panda skin in a Fortnite cup",
-        "because": "This story already passed 10,000 views 17 times for others (best 31,000)."
       }
     ],
     "judged": [
@@ -563,10 +555,6 @@
       [
         9710,
         9873
-      ],
-      [
-        8935,
-        9107
       ],
       [
         9485,
@@ -599,12 +587,34 @@
   },
   "https://www.twitch.tv/videos/2960669493": {
     "title": "[DROPS ON] 🏆 WATCHING NA DUO RELOAD GIRLIES CUP 🏆  | 🚨 GET IN HERE 🚨 | !twitter !ig !maps",
-    "clips": [],
+    "clips": [
+      {
+        "start": 1975.5,
+        "end": 1988.8,
+        "date": "2026-12-24",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "Fran's panda skin is so big it blocks the screen",
+        "because": "This story already passed 10,000 views 16 times for others (best 31,000)."
+      }
+    ],
     "judged": [
       [
         16854,
         17031
       ]
+    ]
+  },
+  "https://www.twitch.tv/videos/2960418434": {
+    "title": "Girlies Cup, official Fortnite broadcast",
+    "clips": [
+      {
+        "start": 8943.0,
+        "end": 8971.0,
+        "date": "2026-12-24",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "Lucka hunts down the last duo for her 17th kill",
+        "because": "Somebody else's clip of this moment got 230,005 views."
+      }
     ]
   }
 }

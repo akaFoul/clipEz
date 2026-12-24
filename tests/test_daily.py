@@ -593,7 +593,7 @@ def test_own_camera():
                 x0, y0, x1, y1 = box
                 g[:, y0:y1, x0:x1] = 128 + rng.integers(-3, 4, (24, y1 - y0, x1 - x0))
         faces = sorted((tuple(2.0 * v for v in face) for _, face in cams), key=lambda f: -f[2] * f[3])
-        got, spot = render._own_camera([faces] * 24, cam.lines(g), 1920, 1080)
+        got, spot, _ = render._own_camera([faces] * 24, cam.lines(g), 1920, 1080)
         return got, spot and [round(v / 2) for v in spot["face"][:2]]
     big, small, small_2 = (645, 5, 955, 175), (645, 185, 795, 275), (805, 185, 955, 275)
     far, near, near_2 = (790, 60, 36, 48), (700, 205, 42, 54), (860, 205, 40, 52)
@@ -603,6 +603,24 @@ def test_own_camera():
     assert whose((None, (60, 400, 44, 56)), (small, near), (small_2, near_2)) == ("unclear", None)
     assert whose(((645, 5, 845, 130), (720, 40, 36, 48)), (small, near)) == ("unclear", None)  # not much bigger
     assert whose((small, near)) == ("usual", None)
+
+
+def test_two_webcams():
+    """Two webcams go side by side on top, each inside its own box; one that is gone for a while doesn't count as staying."""
+    import numpy as np
+    from clipper import cam
+    boxes = [((0, 440, 418, 678), (150, 520, 50, 66)), ((46, 650, 471, 886), (230, 700, 80, 100))]
+    lay = render._split(boxes, 1920, 1080, "x")
+    for band, (box, face) in zip((lay["cam"], lay["cam2"]), boxes):
+        w, h, x, y = band
+        assert box[0] <= x and box[1] <= y and x + w <= box[2] and y + h <= box[3], (band, box)
+        assert x <= face[0] and face[0] + face[2] <= x + w, (band, face)
+    assert "hstack" in render._filter(lay)[0] and "cam2" not in render._split(boxes[:1], 1920, 1080, "x")
+    rng = np.random.default_rng(3)
+    room = rng.integers(0, 255, (12, 20), dtype=np.uint8).repeat(10, 0).repeat(10, 1)
+    grays = np.stack([rng.integers(0, 255, (540, 960), dtype=np.uint8) for _ in range(6)])
+    grays[:4, 100:220, 200:400] = room  # the camera is there in the first four frames only
+    assert cam.same_room(grays, (200, 100, 400, 220), [True, True, True, False, False, False]) == [True] * 4 + [False] * 2
 
 
 def test_finish():
@@ -615,10 +633,11 @@ def test_finish():
          "people": 5, "n": 6, "place": 1, "of": 9, "bonus": 2, "proven": [], "told": [], "emoji": ""}
     yes = {"ok": True, "score": 6, "publish": True, "gameplay": True, "safe": True, "picture_ok": True, "fix": {}}
     def go(*verdicts):
-        left, made = list(verdicts), []
+        left, made, go.plain = list(verdicts), [], []
         with tempfile.TemporaryDirectory() as d:
-            def make(src, ws, s, e, title, out, *_):
+            def make(src, ws, s, e, title, out, cut_silence, plain, cfg):
                 out.write_bytes(b"x")
+                go.plain.append(plain)
                 made.append((round(s, 2), round(e, 2), title))
                 return {"kind": "split"}, ws, 0.0
             def piece(url, a, b, out, height=1080):
@@ -643,6 +662,11 @@ def test_finish():
     assert [round(m[0]) for m in made] == [15, 17, 22, 22] and rec["title"] == "Second" and made[3][1] < made[2][1], made
     rec, made = go({**yes, "fix": {"start": 17.25}}, {**yes, "fix": {"start": 22.05}}, {**yes, "fix": {"start": 26.05}})
     assert len(made) == 3 and round(made[2][0]) == 22, made  # no endless cutting
+    # A bad picture: when the cut changes too, first the new cut in the same framing, and the plain one only if that didn't help.
+    bad = {**yes, "ok": False, "picture_ok": False}
+    assert go({**bad, "fix": {"start": 17.25}}, yes)[0] and go.plain == [False, False], go.plain
+    assert go({**bad, "fix": {"start": 17.25}}, bad, yes)[0] and go.plain == [False, False, True], go.plain
+    assert go(bad, yes)[0] and go.plain == [False, True], go.plain
     # A misheard name is put right in the subtitles without another check.
     rec, made = go({**yes, "spelling": {"Nicholas": "Nick"}})
     assert len(made) == 2 and made[0] == made[1] and "Nick" in rec["said"] and "Nicholas" not in rec["said"], (made, rec)
@@ -654,6 +678,8 @@ def test_finish():
     assert go({**yes, "score": 4})[0] is None and go({**yes, "score": 5})[0]
     p["bonus"], p["proven"] = daily.PROVEN, [won(20, 40, 700_000)]  # strangers liked it before: their views count most
     assert go({**yes, "score": 2})[0] is None and go({**yes, "score": 3})[0]["won"] == [700_000]
+    ugly = {**yes, "score": 3, "picture_ok": False}  # but not when the picture stays bad
+    assert go(ugly, ugly)[0] is None
 
 
 def test_run(footage: Path):
