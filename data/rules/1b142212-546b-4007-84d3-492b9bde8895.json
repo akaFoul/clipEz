@@ -1,0 +1,46 @@
+{
+  "fetched_at": 1798115419.2407951,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 2.0,
+      "max_payout": 250.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 2.0,
+      "max_payout": 250.0
+    },
+    "x": {
+      "rate_per_1k": 1.0,
+      "min_payout": 2.0,
+      "max_payout": 250.0
+    },
+    "facebook": {
+      "rate_per_1k": 1.0,
+      "min_payout": 2.0,
+      "max_payout": 250.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 2.0,
+      "max_payout": 250.0
+    }
+  },
+  "paid": {
+    "clips": 62,
+    "people": 41,
+    "views": 354711,
+    "spent": 171.81,
+    "clips_a_day": 8.29,
+    "views_a_day": 100704,
+    "on_hold": false
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Get paid to turn MujAlj's funniest reactions, gaming moments, wild takes, and entertaining conversations into viral short-form content. Be creative, make engaging edits, and earn money based on your views. Help build the next big streaming community. "
+}

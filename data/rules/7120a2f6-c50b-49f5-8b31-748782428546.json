@@ -1,0 +1,41 @@
+{
+  "fetched_at": 1798115412.3221903,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 10.0,
+      "max_payout": 100.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 10.0,
+      "max_payout": 100.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 10.0,
+      "max_payout": 100.0
+    },
+    "x": {
+      "rate_per_1k": 1.0,
+      "min_payout": 10.0,
+      "max_payout": 100.0
+    }
+  },
+  "paid": {
+    "clips": 16,
+    "people": 11,
+    "views": 11185365,
+    "spent": 1729.47,
+    "clips_a_day": 0.0,
+    "views_a_day": 3616,
+    "on_hold": false
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Clipping the feature film \"T Bird\" all over social media. Description must say \" T BIRD movie streaming now \" audience engagement matters\nInstagram tag: @chilla"
+}

@@ -1,0 +1,36 @@
+{
+  "fetched_at": 1798115413.193293,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 0.5,
+      "min_payout": 5.0,
+      "max_payout": 250.0
+    },
+    "instagram": {
+      "rate_per_1k": 0.5,
+      "min_payout": 5.0,
+      "max_payout": 250.0
+    },
+    "youtube": {
+      "rate_per_1k": 0.5,
+      "min_payout": 5.0,
+      "max_payout": 250.0
+    }
+  },
+  "paid": {
+    "clips": 189,
+    "people": 74,
+    "views": 2582067,
+    "spent": 1118.05,
+    "clips_a_day": 1.0,
+    "views_a_day": 1256,
+    "on_hold": false
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Create Content from Yusuf7n's social media accounts. Read the rules and requirements for more information."
+}

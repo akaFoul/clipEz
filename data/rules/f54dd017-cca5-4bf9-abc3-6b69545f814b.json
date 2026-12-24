@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1797187267.8763998,
+  "fetched_at": 1798115416.785356,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 1.65,
@@ -17,9 +17,20 @@
       "max_payout": 100.0
     }
   },
+  "paid": {
+    "clips": 753,
+    "people": 133,
+    "views": 2111351,
+    "spent": 3763.85,
+    "clips_a_day": 19.29,
+    "views_a_day": 4685,
+    "on_hold": false
+  },
   "rules_url": null,
   "source_links": [],
   "video_links": [],
   "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
   "text": "Create engaging short-form clips using approved Bucket Golf YouTube content on dedicated fan pages. Showcase gameplay, entertaining moments, and reactions to build brand awareness, drive traffic to the Bucket Golf website, and encourage viewers to follow the official accounts. Earn $1.75 per 1,000 v"
 }
