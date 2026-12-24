@@ -530,5 +530,81 @@
         11151
       ]
     ]
+  },
+  "https://www.twitch.tv/videos/2960759910": {
+    "title": "⭐ FIRST EVER STREAM AT NEW SPOT ⭐ [DROPS ON] ⭐ WATCHING NA DUO RELOAD GIRLIES CUP  ⭐ COME NOW",
+    "clips": [
+      {
+        "start": 2104.3,
+        "end": 2126.0,
+        "date": "2026-12-24",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "Clix sees Lucka's duo dropped 94 elims",
+        "because": "Somebody else's clip of this moment got 207,427 views."
+      },
+      {
+        "start": 9063.6,
+        "end": 9099.3,
+        "date": "2026-12-24",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "Clix roasts Fran's giant panda skin in a Fortnite cup",
+        "because": "This story already passed 10,000 views 17 times for others (best 31,000)."
+      }
+    ],
+    "judged": [
+      [
+        1985,
+        2147
+      ],
+      [
+        3486,
+        3664
+      ],
+      [
+        9710,
+        9873
+      ],
+      [
+        8935,
+        9107
+      ],
+      [
+        9485,
+        9641
+      ],
+      [
+        1007,
+        1136
+      ]
+    ]
+  },
+  "https://www.twitch.tv/videos/2960418705": {
+    "title": "🩷DROPS ON🩷 $100,000 Girlies Cup! | !PS5GIVEAWAY | Fortnite INFINITE | Use Code “TOXICBLONDE” #EpicPartner",
+    "clips": [
+      {
+        "start": 8946.3,
+        "end": 8956.8,
+        "date": "2026-12-24",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "Lucka has 15 kills and hunts the last duo",
+        "because": "Somebody else's clip of this moment got 230,005 views."
+      }
+    ],
+    "judged": [
+      [
+        8916,
+        8953
+      ]
+    ]
+  },
+  "https://www.twitch.tv/videos/2960669493": {
+    "title": "[DROPS ON] 🏆 WATCHING NA DUO RELOAD GIRLIES CUP 🏆  | 🚨 GET IN HERE 🚨 | !twitter !ig !maps",
+    "clips": [],
+    "judged": [
+      [
+        16854,
+        17031
+      ]
+    ]
   }
 }
