@@ -131,7 +131,8 @@ def list_campaigns(session: requests.Session | None = None, pause: float = 1.0) 
 
 
 def campaign_details(campaign_id: str, session: requests.Session | None = None) -> dict:
-    """Per-platform rates and min/max payout per clip from the campaign page."""
+    """From the campaign page: per-platform rates and min/max payout per clip, and how its clips did so far
+    ("paid", see _paid)."""
     session = session or requests.Session()
     payload = _rsc_payload(_get(f"{BASE}/c/campaigns/{campaign_id}", session))
     rates = {}
@@ -146,4 +147,47 @@ def campaign_details(campaign_id: str, session: requests.Session | None = None) 
                     }
             if rates:
                 break
-    return {"platform_rates": rates}
+    return {"platform_rates": rates, "paid": _paid(payload)}
+
+
+def _paid(payload: str) -> dict | None:
+    """What clippers got out of a campaign so far: {"clips": approved ones, "people", "views", "spent": dollars,
+    "clips_a_day": over its last seven full days (they are approved in batches), "views_a_day": over the last three,
+    "on_hold": takes no clips now}. None when the page doesn't say."""
+    m = next((x for x in _objects_after(payload, "metrics") if isinstance(x, dict) and "approvedSubmissionCount" in x), None)
+    if not m:
+        return None
+    days = [d for d in m.get("chartPoints") or [] if isinstance(d, dict)][:-1]  # the last one is today, not over yet
+    while days and not days[0].get("totalViews"):  # before the first clip
+        days.pop(0)
+    week, last = days[-7:], days[-3:]
+    return {"clips": m.get("approvedSubmissionCount") or 0, "people": m.get("creatorCount") or 0, "views": m.get("totalViews") or 0,
+            "spent": (m.get("budgetSpentCents") or 0) / 100,
+            "clips_a_day": round(sum(d.get("approvedSubmissionCount") or 0 for d in week) / max(len(week), 1), 2),
+            "views_a_day": round(sum(d.get("totalViews") or 0 for d in last) / max(len(last), 1)),
+            "on_hold": next((x for x in _objects_after(payload, "submissionsOnHold")), False) is True}
+
+
+def post_time(url: str) -> float | None:
+    """When a TikTok, X or Instagram post was made (unix time): their post numbers contain it. YouTube's don't."""
+    if m := re.search(r"tiktok\.com/.*?/(?:video|photo)/(\d{15,})", url):
+        return float(int(m[1]) >> 32)
+    if m := re.search(r"(?:x|twitter)\.com/.*?/status/(\d{15,})", url):
+        return ((int(m[1]) >> 22) + 1288834974657) / 1000
+    if m := re.search(r"instagram\.com/(?:[\w.]+/)?(?:reels?|p)/([\w-]{11})", url):
+        n = 0
+        for c in m[1]:
+            n = n * 64 + "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".index(c)
+        return ((n >> 23) + 1314220021721) / 1000
+    return None
+
+
+def top_clips(campaign_id: str, session: requests.Session | None = None) -> list[dict]:
+    """The campaign's best clips so far, as its page shows them (up to nine, most viewed first): views,
+    title, who made it ("by"), platform, a link to the video file and when it was posted (if the link says so)."""
+    payload = _rsc_payload(_get(f"{BASE}/c/campaigns/{campaign_id}", session or requests.Session()))
+    best = max((x for x in _objects_after(payload, "topClips") if isinstance(x, list)), key=len, default=[])
+    out = [{"views": int(c.get("totalViews") or 0), "title": _unescape(c.get("title") or "").strip(), "by": c.get("userId"),
+            "platform": c.get("platform") or "", "video": c["videoUrl"], "posted": post_time(c.get("postUrl") or "")}
+           for c in best if isinstance(c, dict) and str(c.get("videoUrl") or "").startswith("https://")]
+    return sorted(out, key=lambda c: -c["views"])

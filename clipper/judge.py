@@ -1,8 +1,9 @@
 """The editor and the reviewer (both Claude).
 
-edit():   looks at the scenes live viewers clipped most (pictures + every word), finds the moment in them,
-          cuts it on exact words and titles it the way winning clips are. The viewers' clips decide where to
-          look; the editor decides how to cut, and which of the less-clipped scenes are worth it.
+edit():   looks at the scenes where a clip already earned money, a story is told that already won, or viewers clipped
+          most (pictures + every word), finds the moment in them, cuts it on exact words and titles it the way winning
+          clips are. That evidence decides where to look; the editor decides how to cut, and which of the other scenes
+          are worth it.
 review(): sees each *finished* clip for the first time, like a viewer, and catches mistakes: a title that
           isn't true, a slow start, a late end, a cut-off face. It may ask for one better cut or title. It
           stands in for the check the channel owner did by hand.
@@ -26,6 +27,7 @@ from .tools import ffmpeg, short
 
 SHEET_W = 1568  # widest picture Claude looks at without shrinking it
 GRAB_FPS = 5    # frames for the pictures are taken from the video read at this rate
+PLATFORMS = {"youtube": "YouTube", "tiktok": "TikTok", "instagram": "Instagram", "x": "X"}
 
 # What the best-paid clips of these campaigns were called (December 2026, with their views).
 WINNERS = """  1.8M  Jynxzi gets roasted by his teammate
@@ -46,21 +48,29 @@ EDITOR = """You pick and cut clips from gaming livestreams for YouTube Shorts, I
 paid only when a clip passes 10,000 views, so a clip that is merely fine is worth nothing. Viewers are
 English-speaking strangers who are scrolling: they don't know the streamer and give you one second.
 
-Below are {k} SCENES from {what}. People watching live pressed "clip" in every one of them. For each scene
-you get:
+Below are {k} SCENES from {what}. For each scene you get:
 - a PICTURE: frames in time order, each labelled with its second in that scene. Open every picture with
   the Read tool before you judge anything.
-- how many viewers clipped it, which seconds they kept, and the titles they typed (jokes and guesses, often
-  a good hint at what was funny, not always true).
+- why it is here. PROVEN: somebody else's clip of this moment already earned money in this campaign, with its
+  views and seconds. STORY: other clippers' Shorts telling the same story already passed 10,000 views, with how
+  often and what they were called. Or how many people watching live pressed "clip", which seconds they kept, and the
+  titles they typed (jokes and guesses, often a good hint at what was funny, not always true). READ: a first reader
+  who saw only the words found a moment there; just a hint.
 - every word heard, as number|word, with seconds from the start of that scene's footage. Speech recognition
   mishears names and doesn't say who is talking.
 
-WHERE TO CLIP: the viewers know better than you or anybody reading along. In 5 of 7 streams of campaigns like
-this one, the scene clipped by the most viewers held a moment that later got 17,000 to 1.3 million views as a
-Short, and the seconds most of them kept were often that very clip. Editors who had only the words and stills
-called the same moments ordinary: you can't hear the voices or feel the timing. So:
-- From every scene marked ★ (the most clipped of its stream) return its best moment, even if it looks plain to
-  you. Leave a ★ scene out only when it isn't gameplay, isn't allowed, or nobody could follow it.
+WHERE TO CLIP: strangers' views and the live viewers know better than you or anybody reading along. A PROVEN
+moment wins again: one minute of a Jynxzi stream gave four different people 1.8 million, 1.4 million, 286,000 and
+98,000 views, one of them three days after the first. And in 5 of 7 streams the scene clipped by the most viewers
+held a moment that later got 17,000 to 1.3 million views. A STORY that won for others wins about three times as often
+as one that was tried without success. Editors who had only the words and stills called the same moments ordinary:
+you can't hear the voices or feel the timing. So:
+- From every scene marked ★ (PROVEN, a winning STORY, or the most clipped of its stream) return its best moment, even
+  if it looks plain to you. Leave a ★ scene out only when it isn't gameplay, isn't allowed, nobody could follow it, or
+  the STORY isn't really in it.
+- In a PROVEN scene that is the very moment of the winning clip: stay close to its seconds (a slow start or end may
+  go). In a STORY scene the clip and its title tell exactly that story, so that a stranger gets it at once.
+- Your title must be your own, in other words than theirs.
 - From the other scenes return only moments you are sure about.
 - At most {n} in all, best first. A scene can hold two separate moments. The seconds most viewers kept are the
   first place to look, but check the whole scene: a moment often starts earlier or pays off later.
@@ -73,9 +83,10 @@ WHAT WORKS (measured on the best-paid clips of campaigns like this one):
 - Something new or rare in the game is tried for the first time (an item, a weapon, a skin, a place), and it goes
   wrong or is wilder than expected. Players of that game share these.
 - People talking to each other beat one person commentating. A face reacting beats a calm face.
-- 10 to 35 seconds. Up to 60 only when every second is needed. It opens on the line or action that starts the
-  moment, never on silence or on the end of something else, and stops right after the laugh, the scream or
-  the last funny line. Every extra second after that makes people swipe away.
+- Short: 10 to 16 seconds is best. Half of the Shorts that long passed 10,000 views, and only a quarter of those over
+  20 seconds. Cut down to the one exchange or action the title promises; longer, up to 45, only when nobody would get
+  it otherwise. It opens on the line or action that starts the moment, never on silence or on the end of something
+  else, and stops right after the laugh, the scream or the last funny line. Every extra second makes people swipe away.
 - No homework: if a stranger needs to know what was said before, who "he" is, or how the game works, either
   start earlier so it is clear, or let the title say it, or leave the scene out.
 WHAT FAILS: chat inside jokes, greetings, thank-yous for subs, plans and scheduling, reading menus, shop or
@@ -122,7 +133,8 @@ Reply with ONLY a JSON object:
 "what": "one sentence: what happens, with who says or does it", "why": "why a stranger watches to the end",
 "score": 0, "gameplay": true, "allowed": true, "title": "", "title_2": "a different title for the same clip",
 "proof": "the words or the frame that prove the title", "about": "one natural sentence for the post description
-that names the creator", "game": "name of the game or empty", "spelling": {{"heard word": "correct spelling"}}}}],
+that names the creator", "emoji": "the one emoji that fits its feeling, like 😭 😂 😳 💀 😮 🔥 🥹", "game": "name of the
+game or empty", "spelling": {{"heard word": "correct spelling"}}}}],
 "left_out": "one line: each ★ scene you returned nothing from and why; else the closest miss and why",
 "before_posting": "what the rules want the person posting to do by hand, as one plain sentence under 110 characters
 (an account to tag, a link to put in, a dedicated account, minimum followers); empty when there is nothing. Leave out
@@ -201,18 +213,37 @@ def ask(prompt: str, model: str, cwd: Path) -> dict:
     raise RuntimeError(f"Claude's answer wasn't valid JSON: {problem}")
 
 
+def evidence(s: dict) -> str:
+    """Why a scene is worth a look: what clips of it already earned, whether its story already won, and how many
+    viewers clipped it."""
+    out, n, people = [], s["n"], s["people"]
+    if s.get("proven"):
+        best = sorted(s["proven"], key=lambda c: -c["views"])
+        makers = len({c.get("by") or k for k, c in enumerate(best)})
+        got = ", ".join(f"{c['views']:,} views on {PLATFORMS.get(c.get('platform'), 'social media')}" for c in best)
+        out.append(f"PROVEN: this moment already got {got} as "
+                   + ("somebody else's clip." if makers == 1 else f"clips of {makers} different people."))
+    for st in {m["story"]["story"]: m["story"] for m in s.get("told") or [] if m.get("story") and m["points"] > 0}.values():
+        out.append(f"STORY that already won: {st['won']} of {st['n']} Shorts telling it passed 10,000 views, the best "
+                   f"{st['best']:,}. It is: {st['story']} They were called " + "; ".join(f"“{t}”" for t in st["titles"]) + ".")
+    if people:
+        place = f", number {s['place']} of {s['of']} in that stream" if s.get("place") else ""
+        out.append(f"Clipped by {people} viewer{'s' if people != 1 else ''}{f' ({n} clips)' if n > people else ''}{place}.")
+    return " ".join(out)
+
+
 def _scene_text(s: dict) -> str:
-    n, people = s["n"], s["people"]
-    place = f"number {s['place']} of {s['of']} in that stream" if s.get("place") else ""
     head = (f"### Scene {s['id']}{' ★' if s.get('star') else ''}: {s['who']}'s stream, {s['length']:.0f} s of footage. "
-            f"Clipped by {people} viewer{'s' if people != 1 else ''}{f' ({n} clips)' if n > people else ''}"
-            f"{f', {place}' if place else ''}. Most kept seconds {s['core'][0]:.0f}-{s['core'][1]:.0f}.")
+            f"{evidence(s)} Most kept seconds {s['core'][0]:.0f}-{s['core'][1]:.0f}.")
     if s.get("same"):
         head += (f" The same moment as scene {', '.join(map(str, s['same']))}, seen from another player's side: "
                  "use only the better one.")
-    titles = [f"  {c['t']:.0f}-{c['end']:.0f} s, {c['views']} views: \"{c['title']}\"" for c in s["clips"][:8] if c["title"]]
-    return "\n".join([head, f"PICTURE: {s['sheet'].name}", "VIEWERS' CLIPS:", *(titles or ["  (no titles)"]),
-                      "WORDS:", pick._words_text(s["words"], numbered=True)])
+    def listed(name, clips):
+        rows = [f"  {c['t']:.0f}-{c['end']:.0f} s, {c['views']:,} views: \"{short(c['title'], 90)}\"" for c in clips if c["title"]]
+        return [name, *rows] if rows else []
+    return "\n".join([head, f"PICTURE: {s['sheet'].name}", *listed("CLIPS THAT ALREADY EARNED MONEY:", s.get("proven") or []),
+                      *[f"READ: {m['t']:.0f}-{m['end']:.0f} s: {m['what']}" for m in (s.get("told") or [])[:4]],
+                      *listed("VIEWERS' CLIPS:", s["clips"][:8]), "WORDS:", pick._words_text(s["words"], numbered=True)])
 
 
 def _num(v, default: float = 0.0) -> float:
@@ -226,6 +257,12 @@ def _index(v, n: int) -> int | None:
     """Claude's word number, when it is one of the n words."""
     k = _num(v, -1)
     return int(k) if k == int(k) and 0 <= k < n else None
+
+
+def _spelling(r: dict) -> dict[str, str]:
+    """The misheard words in an answer: {heard: correct}."""
+    raw = r.get("spelling") if isinstance(r.get("spelling"), dict) else {}
+    return {str(k).strip(): str(v).strip() for k, v in raw.items() if 0 < len(str(k).strip()) <= 40 and 0 < len(str(v).strip()) <= 40}
 
 
 def _said(title: str, words: list[dict]) -> bool:
@@ -276,16 +313,14 @@ def edit(scenes: list[dict], workdir: Path, what: str, rules: str, n: int, model
             start = words[i]["start"] - 0.15 - lead if lead else _start_on(words, i, 0.15)
         if j is not None:
             end = _end_on(words, j, min(max(_num(r.get("tail"), 0.5), 0.3), 2))
-        fixes = {str(k).strip(): str(v).strip() for k, v in (r.get("spelling") or {}).items()
-                 if 0 < len(str(k).strip()) <= 40 and 0 < len(str(v).strip()) <= 40} \
-            if isinstance(r.get("spelling"), dict) else {}
+        fixes = _spelling(r)
         spelled = pick.fix_spelling(words, fixes)
         titles = [t for t in (clean_title(r.get("title")), clean_title(r.get("title_2")))
                   if 3 <= len(t) <= 80 and (_said(t, words) or _said(t, spelled))]
         p = {**s, "start": max(0.0, start), "end": min(s["length"], end), "score": _num(r.get("score")),
              "title": titles[0] if titles else "", "title_2": titles[1] if len(titles) > 1 else "",
              "spelling": fixes, "cut_silence": r.get("cut_silence") is True, **{k: re.sub(r"\s+", " ", str(r.get(k) or "")).strip()[:300]
-                                   for k in ("what", "why", "proof", "about", "game")}}
+                                   for k in ("what", "why", "proof", "about", "game", "emoji")}}
         length = p["end"] - p["start"]
         problem = ("no usable start or end" if not (min_len <= length < 10**6) else
                    f"too long ({length:.0f} s)" if length > max_len else
@@ -333,12 +368,15 @@ Answer:
   before and after; keep the set-up a viewer needs) and/or "title" (under 60 characters, plain words, what
   happens, with the streamer's name in it unless it is a quote, sentence case, no emoji). Leave the fields null
   when nothing needs to change; don't reword a title that is true and clear.
+- "spelling": subtitle words of this clip that were misheard and look silly: names, the game, its items ("rain rot" in
+  Steal the Brainrot is "Brainrot"). Only when you are sure what was said; not grammar, not style.
 - "publish": false only for a real problem that a fix can't solve: nobody could follow it, nothing happens, no
   game on screen, not safe, or the picture is unusable. Otherwise true.
 
 Reply with ONLY a JSON object:
 {{"happens": "", "clear": true, "title_true": true, "start_ok": true, "end_ok": true, "picture_ok": true,
 "gameplay": true, "safe": true, "score": 0, "fix": {{"start_word": null, "end_word": null, "title": null}},
+"spelling": {{"heard words": "correct"}},
 "publish": true, "reason": "one sentence"}}
 """
 
@@ -347,7 +385,8 @@ def review(clip: Path, title: str, length: float, words: list[dict], start: floa
            model: str, tag: str = "clip", cut: float = 0, who: str = "", background: str = "") -> dict:
     """The check of a finished clip. `words`: the footage's words, wider than the clip, with `start`/`end`
     the clip's place in them; `cut`: seconds of silence taken out; `who`: the streamer; `background`: what
-    the editor knew about the moment. "ok": nothing wrong with it. "fix" comes back as {"start", "end", "title"} or {}."""
+    the editor knew about the moment. "ok": nothing wrong with it. "fix" comes back as {"start", "end", "title"} or {},
+    "spelling" as {misheard words: correct ones}."""
     first = sheet(clip, [min(0.8, length / 3)], workdir / f"{tag}_first.jpg", tiles_wide=2)
     grid = sheet(clip, [length * (k + 0.5) / 12 for k in range(12)], workdir / f"{tag}_frames.jpg", tiles_wide=6)
     if not first or not grid:
@@ -369,4 +408,4 @@ def review(clip: Path, title: str, length: float, words: list[dict], start: floa
     if 3 <= len(new) <= 80 and new != title and _said(new, words):
         fix["title"] = new
     ok = r.get("publish") is True and all(r.get(k) is not False for k in ("clear", "title_true", "gameplay", "safe"))
-    return {**r, "score": _num(r.get("score")), "ok": ok, "fix": fix}
+    return {**r, "score": _num(r.get("score")), "ok": ok, "fix": fix, "spelling": _spelling(r)}

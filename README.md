@@ -20,14 +20,24 @@ page within 30 minutes.
 
 ### How a clip is made
 
-1. **Campaigns** (`clipper/campaigns.py`). The best open gaming campaigns from today's finder report that have
-   Twitch footage. Left out: creators who don't game, prize pools for the top few clippers, campaigns that ban
-   AI edits or AI captions, campaigns that want their logo on the video, and those closing within 36 hours.
+1. **Campaigns** (`clipper/campaigns.py`). Gaming campaigns with Twitch footage from today's finder report, in the
+   order of what one clip can earn there (see the campaign finder below). A campaign worth twice the next one gets
+   all of the day's clips. Left out: creators who don't game, prize pools for the top few clippers, campaigns that ban
+   AI edits or AI captions, that want their logo on the video, that take no clips at the moment or close within 36 hours.
 2. **Streams.** The VODs the campaign lists, only inside its time ranges ("Emiru (5:34:02 - 7:39:02)"). If it
-   lists none, recent streams of its creators.
-3. **Scenes** (`clipper/crowd.py`). Viewers' own Twitch clips, grouped into scenes of up to three minutes and
-   ranked by how many different people clipped them. On 7 campaign streams, the first scene held one of the
-   campaign's best-paid clips 5 times, one of the first three 6 times. Just Chatting parts are left out.
+   lists none, its creators' streams since shortly before the campaign started.
+3. **Scenes.** Four kinds of pointers say where to look, the strongest first. One that finds nothing doesn't stop the rest:
+   - *Already paid* (`clipper/proven.py`): the campaign's best clips are found in the streams by their sound. The same
+     moment earned money again for other people.
+   - *Stories that already won* (`clipper/stories.py`): the campaign's Shorts on YouTube are sorted into stories, with
+     how many of each passed 10,000 views. Claude then reads what was said in the streams and finds those stories.
+     On 3,500 Shorts, a story whose lookalikes mostly won did so three times as often as one that was tried in vain,
+     and telling it later than others did no harm.
+   - *Viewers' clips* (`clipper/crowd.py`): scenes ranked by how many different people clipped them on Twitch.
+   - *Reading* (`clipper/stories.py`): for a new campaign without any of that, the moments that read best. Only a
+     guess, and the message on Telegram says so.
+
+   Just Chatting parts are left out.
 4. **Moment, cut and title** (`clipper/judge.py`). Claude sees pictures and every word of the top scenes, finds
    the moment in each, cuts it on exact words and writes a title that says what happens.
 5. **Look** (`clipper/render.py`). Only those seconds are downloaded in 1080p. Webcam on top, game below, the
@@ -38,8 +48,8 @@ page within 30 minutes.
 6. **Last check.** Claude looks at the finished clip like a viewer: is the title true, does it start and end in
    the right place, is the picture fine? It may ask for a better cut or title; a clip with a real problem
    isn't sent.
-7. **Telegram.** The best 3 of all campaigns, strongest first. What was sent or turned down is remembered in
-   `data/clipped.json`.
+7. **Telegram.** Up to 3 clips, strongest first, each with the reason it was chosen. What was sent or turned down is
+   remembered in `data/clipped.json`, what was read in `data/stories` and `data/read`.
 
 Settings (how many clips, how strict) are at the top of `clipper/daily.py`; a `"clipper"` section in
 `config.json` overrides them.
@@ -92,8 +102,10 @@ Every day at about 09:30 IST a GitHub Actions job:
 3. For the best US campaigns, opens the campaign page and its rules page and pulls out the
    per-platform rate, minimum payout, minimum views, audience rule, posting deadline,
    hashtags and bans. The full rules text is cached in `data/rules/<id>.json` for the clipper.
-4. Ranks them (rate × category × budget left ÷ competition ÷ view minimum), marks new ones 🆕,
-   commits `reports/<date>.md`, and sends the digest to Telegram.
+4. Reads how each campaign's clips really do: how many were paid, with how many views, on its page, and how many of
+   its Shorts passed 10,000 views on YouTube (`finder/shorts.py`).
+5. Ranks them by the dollars one clip of ours can expect: the chance that it gets paid × what a paid clip earns there,
+   as long as the money lasts. Marks new ones 🆕, commits `reports/<date>.md`, and sends the digest to Telegram.
 
 Today's report is always in [`reports/`](reports/).
 
@@ -125,5 +137,6 @@ Filters and weights are in [`config.json`](config.json).
 | `finder/contentrewards.py` | Reads Content Rewards' public campaign pages (plain HTTP, no login) |
 | `finder/musubi.py` | Reads Musubi's campaign cards with headless Chromium (Cloudflare-protected page) |
 | `finder/rules.py` | Fetches each campaign's rules page and extracts the key rules |
+| `finder/shorts.py` | Reads the public list of Shorts under a campaign's hashtag, with their views |
 | `finder/__main__.py` | Filtering, ranking, report, Telegram digest |
 | `.github/workflows/daily-finder.yml` | Daily schedule on GitHub Actions |

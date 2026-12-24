@@ -178,7 +178,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Only the clipper's own notes. The campaign list it refreshed for this run belongs to the finder, which may
           # have saved a newer one meanwhile: that clash once lost the notes, and the same clips would have come again.
-          git add data/clipped.json data/campaign_state.json
+          for f in data/clipped.json data/campaign_state.json data/stories data/read; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then exit 0; fi
           git commit -qm "Clipped $(date -u +%F)"
           git stash push --quiet --include-untracked -- data reports || true

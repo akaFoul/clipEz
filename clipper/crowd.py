@@ -1,4 +1,5 @@
-"""The scenes live viewers clipped themselves: where the clipper looks first.
+"""The scenes worth a look: where a clip already earned money, where a story is told that already won, and what live
+viewers clipped themselves. This file puts those pointers together into scenes; the last kind was checked like this:
 
 Measured in December 2026 on 7 campaign streams and the 25 best-paid clips made from them (17k-1.8M views),
 leaving out random viewer clips to see what holds: the scene clipped by the most people held one of those
@@ -13,9 +14,10 @@ SPAN = 180  # a scene is at most this long (s): viewers clip a little early or l
 
 
 def scenes(clips: list[dict], begin: float = 0, end: float | None = None) -> list[dict]:
-    """Viewer clips (twitch.viewer_clips) of one VOD, grouped into scenes inside [begin, end]:
-    [{"a", "b", "n", "people", "views", "core", "clips"}], most clipped first. `core`: the seconds
-    the most clips cover, where the moment most likely is.
+    """Viewer clips (twitch.viewer_clips) of one VOD, clips of it that already earned money (proven.moments, marked
+    "proven") and moments found by reading (stories.moments, marked "told", with "points"), grouped into scenes inside
+    [begin, end]: [{"a", "b", "n", "people", "views", "core", "clips", "proven", "told"}], strongest first. `core`: the
+    seconds the most clips cover, where the moment most likely is.
     The best three minutes of the stream are taken out first, then the best of what is left, and so on.
     (Joining neighbouring clips from the start of the stream instead could cut a crowd in two.)"""
     stop = float("inf") if end is None else end
@@ -30,28 +32,53 @@ def scenes(clips: list[dict], begin: float = 0, end: float | None = None) -> lis
                     break
                 if c["end"] <= first["t"] + SPAN:
                     inside.append(c)
-            g = {"clips": inside or [first], "n": len(inside) or 1, "views": sum(c["views"] for c in inside or [first]),
-                 "people": len({c.get("by") or k for k, c in enumerate(inside or [first])})}
+            inside = inside or [first]
+            viewers = [c for c in inside if not c.get("proven") and not c.get("told")]
+            g = {"clips": viewers, "n": len(viewers), "views": sum(c["views"] for c in viewers),
+                 "people": len({c.get("by") or k for k, c in enumerate(viewers)}),
+                 "proven": [c for c in inside if c.get("proven")], "told": [c for c in inside if c.get("told")]}
             if best is None or rank(g) > rank(best):
                 best = g
-        taken = {id(c) for c in best["clips"]}
+        every = best["clips"] + best["proven"] + best["told"]
+        taken = {id(c) for c in every}
         left = [c for c in left if id(c) not in taken]
-        best["a"] = max(min(c["t"] for c in best["clips"]), begin)
-        best["b"] = min(max(c["end"] for c in best["clips"]), stop)
+        best["a"] = max(min(c["t"] for c in every), begin)
+        best["b"] = min(max(c["end"] for c in every), stop)
         best["core"] = _core(best)
         out.append(best)
     return sorted(out, key=rank, reverse=True)
 
 
 def rank(g: dict) -> float:
-    """How strongly live viewers point at a scene: how many different people clipped it. The same person
-    clipping it again counts a little, people who clipped the moment from another player's stream half, and
-    the views of the clips only decide between equals."""
+    """How strongly a scene is pointed at, counted in viewers who clipped it: `crowd`, plus what clips of it already
+    earned elsewhere (worth), plus 9 or 6 for a story that already won. A moment that only reads well is worth 2 at most."""
+    return (crowd(g) + worth(g.get("proven") or [])
+            + max((3 * max(m["points"], 0) + m["score"] / 50 for m in g.get("told") or []), default=0))
+
+
+def crowd(g: dict) -> float:
+    """How many different viewers clipped a scene. The same person clipping it again counts a little, people who
+    clipped the moment from another player's stream half, and the views on Twitch only decide between equals."""
     return g["people"] + 0.3 * (g["n"] - g["people"]) + 0.5 * g.get("elsewhere", 0) + math.log1p(g["views"]) / 100
 
 
+def worth(proven: list[dict]) -> float:
+    """Clips of a scene that already earned money, counted in viewers: one with 10,000 views is worth 10 of
+    them, one with a million 30. The same person's clip on two platforms counts once."""
+    best: dict = {}
+    for k, c in enumerate(proven):
+        who = c.get("by") or k
+        best[who] = max(best.get(who, 0), c["views"])
+    return sum(10 * math.log10(max(v, 1000) / 1000) for v in best.values())
+
+
 def _core(g: dict) -> tuple[float, float]:
-    """The stretch covered by at least 60% as many clips as the most-covered second."""
+    """The stretch covered by at least 60% as many clips as the most-covered second. Where a clip already
+    earned money, the seconds it used; where few viewers clipped, those of the moment found by reading."""
+    first = max(g["proven"], key=lambda c: c["views"]) if g["proven"] else \
+        max(g["told"], key=lambda m: (m["points"], m["score"])) if g["told"] and g["people"] < 3 else None
+    if first:
+        return max(first["t"], g["a"]), min(first["end"], g["b"])
     n = max(int(g["b"] - g["a"]), 1)
     cover = [0] * n
     for c in g["clips"]:

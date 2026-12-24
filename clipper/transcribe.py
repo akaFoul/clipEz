@@ -7,6 +7,7 @@ it runs base.en / small.en on the CPU in int8. Model "auto" picks for you; a nam
 from __future__ import annotations
 
 import os
+import re
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -152,6 +153,27 @@ def segments(audio: Path, model: str = "auto", duration: float = 0, log=print, b
     return out
 
 
+def said(media: Path, at: float = 0.0, model: str = "auto") -> list[dict]:
+    """Everything said in an hour or two of sound, as short lines [{"start", "end", "text"}] with `at` added to
+    their times. Several pieces are decoded together, which makes it very fast: two hours take a minute and a
+    half on GitHub's servers with base.en."""
+    from faster_whisper import BatchedInferencePipeline
+    def go():
+        name, dev = resolve(model, "scan"), _dev()
+        segs, _ = BatchedInferencePipeline(model=_model(name, dev)).transcribe(
+            sound, language="en", vad_filter=True, beam_size=1, batch_size=8, condition_on_previous_text=False,
+            without_timestamps=False)
+        return [{"start": round(at + s.start, 1), "end": round(at + s.end, 1), "text": s.text.strip()} for s in segs if s.text.strip()]
+    sound = _samples(media)
+    try:
+        return go()
+    except Exception as e:
+        if _dev() != "cuda":
+            raise
+        _to_cpu(e)
+        return go()
+
+
 def _word_list(media: Path, model: str, hint: str = "", **settings) -> list[dict]:
     # hotwords: names from the stream title / viewer clip titles, so Whisper spells them right.
     segs, _ = _model(resolve(model, "subtitle"), _dev()).transcribe(_samples(media), **{
@@ -165,17 +187,38 @@ def _word_list(media: Path, model: str, hint: str = "", **settings) -> list[dict
     return out
 
 
+def _stuck(ws: list[dict]) -> bool:
+    """Whisper got caught in a loop: the same one to four words again and again, faster than anybody talks or without
+    end, in place of what was really said ("chill, chill" became 90 of them in 3 seconds)."""
+    said = [re.sub(r"\W", "", w["word"].lower()) for w in ws]
+    for n in (1, 2, 3, 4):
+        run = 0
+        for i in range(n, len(ws)):
+            run = run + 1 if said[i] == said[i - n] else 0
+            if run >= 8 and (run >= 30 or ws[i]["end"] - ws[i - run]["start"] < 0.12 * (run + 1)):
+                return True
+    return False
+
+
 def words(media: Path, model: str = "auto", hint: str = "") -> list[dict]:
     """Word-level timings for one short clip (used for subtitles). `hint`: names to expect."""
-    settings = [{}, {"vad_filter": False}, {"vad_filter": False, "beam_size": 1, "hotwords": None}]
-    while True:
+    # Other settings get through where faster-whisper trips over a clip with hardly any speech, or is caught in a loop.
+    again = {"vad_filter": False, "condition_on_previous_text": False, "no_repeat_ngram_size": 4}
+    settings, got, error = [{}, again, {**again, "beam_size": 1, "hotwords": None}], None, None
+    while settings:
         try:
-            return _word_list(media, model, hint, **settings[0])
-        except IndexError:  # faster-whisper trips over some clips with hardly any speech; other settings get through
-            settings.pop(0)
-            if not settings:
-                raise
+            got = _word_list(media, model, hint, **settings[0])
+        except IndexError as e:
+            error = e
         except Exception as e:
             if _dev() != "cuda":
                 raise
             _to_cpu(e)
+            continue
+        else:
+            if not _stuck(got):
+                return got
+        settings.pop(0)
+    if got is None:
+        raise error
+    return got

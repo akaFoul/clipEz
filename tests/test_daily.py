@@ -12,7 +12,8 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from clipper import campaigns, crowd, daily, judge, pick, render, tools, transcribe, twitch  # noqa: E402
+from clipper import campaigns, crowd, daily, judge, pick, proven, render, stories, tools, transcribe, twitch  # noqa: E402
+from finder import __main__ as finder, contentrewards, shorts  # noqa: E402
 
 
 @contextlib.contextmanager
@@ -43,6 +44,256 @@ def test_scenes():
     # Nothing may grow past SPAN, however many clips chain together.
     chain = [clip(k * 20, k * 20 + 30) for k in range(40)]
     assert all(g["b"] - g["a"] <= crowd.SPAN for g in crowd.scenes(chain))
+
+
+def won(t, end, views, by="z", platform="youtube", title="their title"):
+    return {"t": t, "end": end, "views": views, "by": by, "platform": platform, "title": title}
+
+
+def test_proven_scenes():
+    """A clip that already earned money outranks the viewers' clips, and its seconds are the ones to look at."""
+    crowded = [clip(1000, 1030, 5, str(k)) for k in range(12)]
+    proof = [{**won(105, 140, 1_800_000, "p"), "proven": True}, {**won(100, 150, 90_000, "q"), "proven": True},
+             {**won(5000, 5020, 12_000, "r"), "proven": True}]
+    s = crowd.scenes(crowded + [clip(90, 120, 3, "a")] + proof)
+    assert [(g["people"], len(g["proven"])) for g in s] == [(1, 2), (12, 0), (0, 1)], s
+    assert s[0]["core"] == (105, 140) and (s[0]["a"], s[0]["b"]) == (90, 150) and s[0]["views"] == 3
+    assert crowd.worth([won(0, 9, 10_000)]) == 10 and crowd.worth([won(0, 9, 10_000), won(0, 9, 9_000)]) == 10  # one person
+    v = {**V, "id": "111"}
+    stream = [{"url": URL, "start": 0, "end": None, "v": v}]
+    clips = {URL: crowded + [clip(3000, 3030, 1, c) for c in "abcd"]}
+    with swapped((daily, "_not_a_game", lambda u: [])):
+        got = daily.scenes_of(stream, {}, clips, {URL: proof})
+        assert [round(g["core"][0]) for g in got] == [105, 5000, 1000, 3000], got
+        assert [(g["star"], g["bonus"], g["place"]) for g in got][2:] == [(True, 2, 1), (False, 1, 2)], got
+        assert all(g["star"] and g["bonus"] == daily.PROVEN for g in got[:2])
+        used = {URL: {"clips": [{"start": 110, "end": 130}]}}  # we made that one already
+        assert [round(g["core"][0]) for g in daily.scenes_of(stream, used, clips, {URL: proof})] == [5000, 1000, 3000]
+        assert [g["place"] for g in daily.scenes_of(stream, {}, clips)] == [1, 2]
+    text = judge.evidence({**got[0], "place": 3})
+    assert "PROVEN" in text and "1,800,000 views on YouTube" in text and "2 different people" in text and "viewer" not in text, text
+
+
+def story(name, n, w, times, best=30_000, who=("Clix",)):
+    return {"story": name, "who": list(who), "n": n, "won": w, "best": best, "times": times, "titles": [f"{name} 😭"]}
+
+
+def test_story_scenes():
+    """A story that won for others comes before what viewers clipped; one that many tried in vain comes last."""
+    def told(t, s=None, score=50):
+        return {"t": t, "end": t + 30, "score": score, "title": "x", "what": f"at {t}", "story": s}
+    strong, fair, weak = story("Kelly retires", 58, 20, 2.6), story("panda skin", 30, 8, 1.6), story("plain wins", 90, 1, 0.3)
+    assert [stories.points(s) for s in (strong, fair, weak, story("one hit", 1, 1, 1.8), None)] == [3, 2, -2, 0, 0]
+    clips = {URL: [clip(1000, 1030, 5, str(k)) for k in range(12)] + [clip(2000, 2030, 5, str(k)) for k in range(5)]
+             + [clip(3000, 3030, 5, str(k)) for k in range(4)]}
+    reads = {URL: [told(1005, strong), told(5000, fair), told(6000, weak, 95), told(7000, None, 90), told(8000, None, 40), told(3005, weak)]}
+    with swapped((daily, "_not_a_game", lambda u: [])):
+        got = daily.scenes_of([{"url": URL, "start": 0, "end": None, "v": V}], {}, clips, None, reads)
+    assert [round(g["a"]) for g in got] == [1000, 5000, 2000, 7000, 8000, 3000, 6000], [round(g["a"]) for g in got]
+    assert [(g["star"], g["bonus"]) for g in got] == [(True, 4), (True, 2), (False, 1), (False, 0), (False, 0), (False, -1), (False, -2)], got
+    assert got[1]["core"] == (5000, 5030) and got[0]["core"] == (1000, 1030)
+    text = judge.evidence(got[0])
+    assert "20 of 58 Shorts" in text and "Clipped by 12 viewers" in text and "“Kelly retires 😭”" in text, text
+    assert "STORY" not in judge.evidence(got[5]) and daily._story(got[5]) == "" and daily._story(got[1]) == "panda skin"
+    assert "20 times" in daily.because(got[0]) and "5 people" in daily.because(got[2]) and "guess" in daily.because(got[3])
+    assert "700,000" in daily.because({**got[0], "proven": [won(0, 9, 700_000)]})
+    # A story is told once a day, so its third scene waits behind everything else, unless it already earned money.
+    reads = {URL: [told(1005, strong), told(4000, strong), told(5000, strong), told(6000, strong, 99), told(7000, fair), told(8000)]}
+    with swapped((daily, "_not_a_game", lambda u: [])):
+        got = daily.scenes_of([{"url": URL, "start": 0, "end": None, "v": V}], {}, clips, {URL: [won(5000, 5030, 90_000)]}, reads)
+    assert [round(g["a"]) for g in got] == [5000, 1000, 7000, 2000, 3000, 8000, 6000, 4000], [round(g["a"]) for g in got]
+
+
+def test_known_stories():
+    """The campaign's Shorts are sorted into stories by Claude, but counted here."""
+    got = [{"id": str(k), "title": f"title {k} #tag", "views": v} for k, v in enumerate([50_000, 20_000, 12_000, 3000] + [1500] * 16 + [900])]
+    answer = {"stories": [{"story": "A", "who": ["Clix"], "numbers": [1, 2, 3, 4, 99, "x"]}, {"story": "B", "who": [], "numbers": list(range(4, 13))},
+                          {"story": "C", "who": [], "numbers": [13]}]}
+    camp = {"id": "c", "title": "Cup", "hashtags": ["#cup"]}
+    asked = []
+    def claude(prompt, model, **k):
+        asked.append(prompt)
+        return json.dumps(answer)
+    with tempfile.TemporaryDirectory() as d, swapped((stories, "STORIES", Path(d)), (shorts, "of_campaign", lambda *a: got), (pick, "_claude", claude)):
+        k = stories.known(camp, "sonnet")
+        assert (k["n"], k["won"]) == (20, 3) and [(s["story"], s["n"], s["won"], s["best"]) for s in k["stories"]] == \
+            [("A", 4, 3, 50_000), ("B", 8, 0, 1500)], k
+        assert k["stories"][0]["times"] == 2.33 and k["stories"][1]["times"] == 0.5, k
+        assert stories.good(k["stories"][0]) and "#tag" not in asked[0] and "\n1 title 0\n" in asked[0]
+        assert stories.known(camp, "sonnet") == k and len(asked) == 1  # once a day
+        streams = [{"v": {"name": "Loeya", "login": "loeya"}}, {"v": {"name": "Clix", "login": "clix"}}]
+        assert [s["v"]["login"] for s in stories.order(streams, k)] == ["clix", "loeya"] and stories.order(streams, None) == streams
+        got[:] = got[:5]
+        assert stories.known({**camp, "id": "new"}, "sonnet") is None and stories.known({"id": None}, "sonnet") is None
+    def limit(*a, **k):
+        raise pick.ClaudeLimit("used up")
+    got[:] = got * 5
+    for problem, wanted in ((limit, pick.ClaudeLimit), (lambda *a, **k: "no idea", None)):
+        with tempfile.TemporaryDirectory() as d, swapped((stories, "STORIES", Path(d)), (shorts, "of_campaign", lambda *a: got), (pick, "_claude", problem)):
+            try:
+                k = stories.known(camp, "sonnet")
+                assert wanted is None and k["stories"] == [], k
+            except pick.NoClaude as e:
+                assert type(e) is wanted
+
+
+def test_reading():
+    """Streams are read once, only so many hours a day, and what is found carries the story it tells."""
+    k = {"n": 100, "won": 10, "stories": [story("A", 9, 5, 2.4), story("B", 9, 2, 1.4), story("C", 50, 0, 0.3)]}
+    streams = [{"url": f"u/{n}", "start": 0, "end": None, "v": {**V, "id": str(n), "duration": 10_000}} for n in (1, 2)]
+    asked, broken = [], []
+    def claude(prompt, model, **_):
+        asked.append(prompt)
+        if broken:
+            raise broken[0]
+        t = tools.hms(pick._seconds(re.search(r"^\[(\S+)\]", prompt, re.M)[1]) + 600)
+        return json.dumps({"moments": [{"start": t, "end": t, "what": "w", "title": "t", "story": "S2", "score": 70},
+                                       {"start": t, "end": "0:00:01", "what": "w", "title": "t", "story": "S9", "score": "80"},
+                                       {"start": "9:00:00", "end": "9:00:10"}, {"what": "no time"}]})
+    def piece(url, a, b, out, height):
+        out.write_bytes(b"x")
+        return out, a
+    def said(f, at):
+        return [{"start": at + 60 * n, "end": at + 60 * n + 5, "text": f"line {n}"} for n in range(80)]
+    with tempfile.TemporaryDirectory() as d, swapped((stories, "READ", Path(d) / "read"), (stories.hls, "piece", piece),
+                                                     (stories.transcribe, "said", said), (pick, "_claude", claude)):
+        go = lambda hours, known=k: stories.moments(streams, {"id": "c", "title": "Cup"}, known, {"u/1": [clip(100, 130, 1, "a", "Kelly nooo")]},
+                                                    Path(d), "sonnet", hours)
+        out = go(3)
+        assert list(out) == ["u/1"] and len(asked) == 2, out  # both parts of the first stream
+        assert "S1. A" in asked[0] and "S3. " not in asked[0] and "hardly watched: C" in asked[0] and "(a viewer clipped this: Kelly nooo)" in asked[0]
+        m = out["u/1"]
+        assert len(m) == 4 and m[0]["story"]["story"] == "B" and m[1]["story"] is None and m[0]["end"] - m[0]["t"] == 10, m
+        assert list(go(3)) == ["u/1", "u/2"] and len(asked) == 4  # the next day: the other one
+        assert list(go(3)) == ["u/1", "u/2"] and len(asked) == 4  # and then nothing is left to read
+        assert go(3, {**k, "won": 25}) and len(asked) == 6  # many more winners by now: read again
+        broken.append(ValueError("odd answer"))
+        (Path(d) / "read" / "1.json").unlink()
+        assert list(go(3)) == ["u/2"]
+        broken[0] = pick.ClaudeLimit("used up")
+        try:
+            go(3)
+            raise SystemExit("should have failed")
+        except pick.ClaudeLimit:
+            pass
+        assert not list(Path(d).glob("said_*"))
+
+
+def test_campaign_value():
+    """Campaigns are ranked by what a clip can earn there: paid clips and views so far, not an empty field."""
+    import time
+    cfg = {"category_boost": {"Streamer": 1.6}}
+    now = time.time() * 1000
+    base = {"category": "Streamer", "type": "cpm", "rate_per_1k": 1.0, "budget_left": 5000, "budget_total": 10_000, "submissions": 0,
+            "launched_ms": now - 7 * 86400_000, "platform_rates": {"youtube": {"rate_per_1k": 1.0, "min_payout": 10}},
+            "rules": {"approved_channels": ["clix"], "min_views": 10_000}}
+    paid = lambda clips, day, views, vday=100_000: {"clips": clips, "clips_a_day": day, "views": clips * views, "views_a_day": vday, "on_hold": False}
+    cup = {**base, "paid": paid(121, 21, 34_000), "shorts": {"n": 749, "won": 88}}
+    empty = {**base, "paid": paid(0, 0, 0, 0)}
+    s = lambda c: finder.score(c, cfg)
+    assert 0.1 < finder.chance(cup) < 0.13 and finder.chance(empty) < 0.03
+    assert s(cup) > 5 * s(empty) and s({**empty, "launched_ms": now - 3600_000}) > s(empty)  # brand-new: not judged yet
+    assert s({**cup, "budget_left": 100}) < 0.3 * s(cup)  # its money is gone before our clip is paid
+    assert s({**cup, "best_rate": 0.0}) == 0 and s({**cup, "best_rate": 0.5}) < s(cup)  # what our platforms are paid counts
+    assert s({**cup, "paid": {**cup["paid"], "on_hold": True}}) < 0.1 * s(cup)
+    assert s({**cup, "rules": {**cup["rules"], "no_ai_edits": True}}) < 0.1 * s(cup)
+    assert s({**cup, "rules": {**cup["rules"], "min_views": 250_000}}) < 0.5 * s(cup)
+    assert s({k: v for k, v in cup.items() if k not in ("paid", "shorts", "rules", "platform_rates")}) > 0  # before its page is read
+
+
+def test_campaign_numbers():
+    """The campaign page's own numbers, and the views on YouTube's hashtag page."""
+    payload = ('x"metrics":{"approvedSubmissionCount":5,"creatorCount":3,"totalViews":90000,"budgetSpentCents":9000,"chartPoints":['
+               + ",".join(f'{{"bucket":"d{k}","approvedSubmissionCount":{a},"totalViews":{v}}}' for k, (a, v) in
+                          enumerate([(0, 0), (0, 0), (1, 10_000), (1, 20_000), (3, 60_000), (9, 9)]))
+               + ']},"submissionsOnHold":true')
+    p = contentrewards._paid(payload)
+    assert (p["clips"], p["people"], p["spent"], p["views_a_day"], p["on_hold"]) == (5, 3, 90.0, 30_000, True), p
+    assert p["clips_a_day"] == 1.67 and [round(finder.chance({"paid": {"clips_a_day": a}}), 2) for a in (76, 14, 0.8)] == [0.38, 0.17, 0.05] and contentrewards._paid("nothing") is None
+    assert [shorts._views(t) for t in ("3.2K views", "1.1M views", "950 views", "No views")] == [3200, 1_100_000, 950, None]
+    item = {"shortsLockupViewModel": {"entityId": "shorts-shelf-item-mUQaJw5_isU", "accessibilityText": "Clix, wow 😭 #cup, 3.2 thousand views - play Short",
+                                      "overlayMetadata": {"secondRow": {"metadataParts": [{"text": {"content": "3.2K views"}}]}}}}
+    assert shorts._page({"a": [item]}) == [{"id": "mUQaJw5_isU", "views": 3200, "title": "Clix, wow 😭 #cup"}]
+    pages = {"cup": [{"id": "1", "title": "x", "views": 5}], "nalopia": [{"id": "2", "title": "Nalopia #uefn", "views": 7}, {"id": "3", "title": "Nalopia", "views": 9}],
+             "uefn": [{"id": "4", "title": "somebody #uefn", "views": 9}, {"id": "2", "title": "Nalopia #uefn", "views": 7}]}
+    with swapped((shorts, "listed", lambda tag, pages_=0: pages[tag])):
+        assert [s["id"] for s in shorts.of_campaign(["#Cup", "#uefn"], ["Clix"])] == ["1"]  # its own hashtag is enough
+        assert [s["id"] for s in shorts.of_campaign(["#uefn"], ["Nalopia"])] == ["2"]
+        assert shorts.of_campaign(["#uefn"], []) == [] and shorts.of_campaign([], ["Nalopia"]) == []
+        pages["avatar"] = [{"id": str(k), "title": "a film from 2009", "views": 50_000} for k in range(40)]
+        assert shorts.of_campaign(["#avatar"], [], 1) == [] and len(shorts.of_campaign(["#avatar"], [], 20)) == 40  # fans' old hashtag
+
+
+def noise(seconds, seed):
+    """A made-up recording: tones that jump around, so it has peaks to recognise like speech and game sound do."""
+    import numpy as np
+    rng, n = np.random.default_rng(seed), int(seconds * proven.RATE)
+    out = np.zeros(n, np.float32)
+    for _ in range(int(seconds * 12)):
+        a, length = rng.integers(0, max(n - 2400, 1)), rng.integers(800, 2400)
+        out[a:a + length] += np.sin(2 * np.pi * rng.uniform(150, 3000) * np.arange(length) / proven.RATE).astype(np.float32)[:n - a] * 0.2
+    return out + rng.normal(0, 0.005, n).astype(np.float32)
+
+
+def test_find_by_sound():
+    """Clips made from a stream are found in it, also with music on top or cut together from pieces; others aren't."""
+    import numpy as np
+    stream = noise(400, 1)
+    h, t = proven.marks(stream)
+    order = np.argsort(h, kind="stable")
+    marks, sec = (h[order], t[order]), proven.RATE
+    def at(x):
+        return [(round(a), round(b)) for _, a, b, _ in proven.places(marks, proven.marks(x.astype(np.float32)))]
+    one = stream[120 * sec:145 * sec]
+    (a, b), = at(one * 0.5 + 0.5 * noise(25, 2))
+    assert abs(a - 120) <= 2 and abs(b - 145) <= 2, (a, b)
+    pieces = at(np.concatenate([stream[200 * sec:215 * sec], stream[230 * sec:240 * sec]]))
+    assert len(pieces) == 2 and abs(pieces[0][0] - 200) <= 2 and abs(pieces[1][1] - 240) <= 2, pieces
+    assert at(noise(30, 3)) == [] and at(np.zeros(100)) == []
+
+
+def test_post_time():
+    from finder.contentrewards import post_time
+    assert int(post_time("https://www.tiktok.com/@a/video/7581234567890123456")) == 1765143724
+    assert int(post_time("https://x.com/a/status/1998765432109876543")) == 1765377788
+    assert int(post_time("https://www.instagram.com/reel/DhRn7zaRYq5/")) == 1797995205
+    assert post_time("https://www.youtube.com/watch?v=x_zvLsNY31o") is None and post_time("") is None
+    assert proven._covered([(5, 9), (0, 3), (2, 6), (20, 21)]) == 10
+
+
+def test_moments():
+    """The campaign's best clips are placed in the right stream; small ones, strangers and trouble don't matter."""
+    import numpy as np
+    sec, long, other = proven.RATE, noise(4000, 4), noise(300, 5)
+    other[50 * sec:52 * sec] = long[701 * sec:703 * sec]  # the same jingle in another stream isn't the clip
+    lone = noise(60, 7)
+    lone[10 * sec:12 * sec] = long[2000 * sec:2002 * sec]
+    sounds = {"https://v/a": long[3580 * sec:3625 * sec], "https://v/b": long[700 * sec:720 * sec], "https://v/c": noise(20, 6),
+              "https://v/jingle": lone}
+    top = [{"views": v, "title": u, "by": u, "platform": "x", "video": u} for u, v in
+           (("https://v/a", 50_000), ("https://v/b", 20_000), ("https://v/c", 15_000), ("https://v/jingle", 12_000), ("https://v/small", 400))]
+    streams = [{"url": "u/2", "start": 0, "end": None, "v": {"duration": 300, "created": 9e5}},
+               {"url": "u/1", "start": 100, "end": 3900, "v": {"duration": 4000, "created": 1e6}}]
+    def piece(url, a, b, out, height):
+        a = a // 10 * 10
+        np.save(out.with_suffix(".npy"), (other if url == "u/2" else long)[int(a) * sec:int(b) * sec])
+        return out.with_suffix(".npy"), a
+    with tempfile.TemporaryDirectory() as d, swapped(
+            (proven.contentrewards, "top_clips", lambda cid: top), (proven.hls, "piece", piece),
+            (proven, "sound", lambda src: sounds[src] if src in sounds else np.load(src))):
+        got = proven.moments("c", streams, Path(d))
+        assert not list(Path(d).iterdir())
+        assert list(got) == ["u/1"] and [c["views"] for c in got["u/1"]] == [50_000, 20_000], got
+        a, b = got["u/1"]  # the first one runs over the border of two hours
+        assert abs(a["t"] - 3580) <= 3 and abs(a["end"] - 3625) <= 3 and abs(b["t"] - 700) <= 2, got
+        assert proven.moments(None, streams, Path(d)) == {}
+        for c in top:
+            c["posted"] = 1e6 + 1000  # after the moment of the second clip, before the one of the first: can't be from it
+        assert [c["views"] for c in proven.moments("c", streams, Path(d))["u/1"]] == [20_000]
+    def broken(cid):
+        raise OSError("no page")
+    with swapped((proven.contentrewards, "top_clips", broken)):
+        assert proven.moments("c", streams, Path(".")) == {}
 
 
 def test_same_moment_from_two_players():
@@ -113,8 +364,10 @@ def test_edit():
 def test_post_text():
     camp = {"hashtags": ["#fortnitecreative", "#uefn"], "must_name": ["Sydeon", "Masayoshi"]}
     cfg = {"ad_label": "#ad", "default_hashtags": ["#gaming"]}
-    t, d = daily.post_text({"title": "Sydeon loses it", "about": "The fucking worst round ever", "who": "Sydeon"}, camp, cfg)
-    assert t == "Sydeon loses it" and d == "#ad The f****** worst round ever #fortnitecreative #uefn"
+    t, d = daily.post_text({"title": "Sydeon loses it", "about": "The fucking worst round ever", "who": "Sydeon", "emoji": "😭"}, camp, cfg)
+    assert t == "Sydeon loses it 😭 #fortnitecreative #uefn #sydeon" and d == "#ad The f****** worst round ever #fortnitecreative #uefn", (t, d)
+    t, d = daily.post_text({"title": "Sydeon " + "a" * 65, "about": "", "who": "Sydeon", "emoji": "😭"}, camp, cfg)
+    assert len(t) <= 100 and t.endswith("😭 #fortnitecreative #uefn"), t
     t, d = daily.post_text({"title": "“no way”", "about": "Worst round", "who": "Sydeon"}, None, cfg)
     assert d == "#ad Sydeon: Worst round #gaming"
 
@@ -127,8 +380,18 @@ def test_words_retry():
         if len(seen) < 3:
             raise IndexError("boolean index did not match")
         return ["ok"]
-    with swapped((transcribe, "_word_list", flaky)):
+    with swapped((transcribe, "_word_list", flaky), (transcribe, "_stuck", lambda ws: False)):
         assert transcribe.words(Path("x")) == ["ok"] and seen[0] == {} and len(seen) == 3
+    # Whisper caught in a loop: tried again with settings that don't allow it. Excited people do repeat themselves.
+    said = lambda text, each: [{"start": k * each, "end": (k + 1) * each, "word": w} for k, w in enumerate(text.split())]
+    loop, real = said("oh " + "Chill, " * 60, 0.03), said("no " * 12 + "let's go " * 5, 0.2)
+    assert transcribe._stuck(loop) and transcribe._stuck(said("so good " * 40, 0.3)) and not transcribe._stuck(real)
+    tries = []
+    def caught(media, model, hint="", **settings):
+        tries.append(settings)
+        return real if settings.get("no_repeat_ngram_size") else loop
+    with swapped((transcribe, "_word_list", caught)):
+        assert transcribe.words(Path("x")) == real and len(tries) == 2
 
 
 V = {"id": "111", "user_id": "1", "login": "jynxzi", "name": "Jynxzi", "title": "FORTNITE", "language": "en",
@@ -139,7 +402,7 @@ URL = "https://www.twitch.tv/videos/111"
 def test_trouble():
     """A campaign, a clip and a Telegram message that fail don't cost the rest, and nothing good is lost."""
     from clipper.__main__ import CFG
-    scene = lambda k: {"key": f"111_{k}", "url": URL, "a": k, "b": k + 50, "hint": ""}
+    scene = lambda k: {"key": f"111_{k}", "url": URL, "a": k, "b": k + 50, "hint": "", "told": [], "clock": 0, "at": k, "start": 5, "end": 25}
     def info(cid, vods=True):
         if cid == "a":
             raise RuntimeError("site down")
@@ -147,12 +410,12 @@ def test_trouble():
     def picks_of(camp, *_):
         if camp["id"] == "b":
             raise ValueError("odd stream")
-        return [scene(100), scene(200)], [scene(100), scene(200), scene(300)], {"miss": "", "before_posting": "tag them"}
+        yield [scene(100), scene(200)], [scene(100), scene(200), scene(300)], {"miss": "", "before_posting": "tag them"}
     def finish(p, *_):
         if p["key"] == "111_100":
             raise RuntimeError("download broke")
         return {"key": p["key"], "url": URL, "who": "Jynxzi", "title": "He did it", "about": "x", "start": 210.0, "end": 230.0,
-                "score": 8, "review": 7, "rank": 9, "place": 1, "size_mb": 1, "layout": "split", "file": "x.mp4"}
+                "score": 8, "review": 7, "rank": 9, "place": 1, "size_mb": 1, "layout": "split", "file": "x.mp4", "story": "", "because": "why"}
     sent, down = [], [True]
     def video(tok, chat, path, cap):
         if down[0]:
@@ -205,20 +468,20 @@ def test_claude_limit():
 def test_limit_in_the_middle():
     """Out of Claude after one clip: that clip is sent, the other good one waits for tomorrow, no next campaign."""
     from clipper.__main__ import CFG
-    scene = lambda k: {"key": f"111_{k}", "url": URL, "a": k, "b": k + 50, "hint": ""}
+    scene = lambda k: {"key": f"111_{k}", "url": URL, "a": k, "b": k + 50, "hint": "", "told": [], "clock": 0, "at": k, "start": 5, "end": 25}
     asked, waits, sent = [], [], []
     limit = pick.ClaudeLimit("You've hit your session limit · resets 3:45pm")
     def picks_of(camp, *_):
         asked.append(camp["id"])
         if first[0]:
             raise limit
-        return [scene(100), scene(200)], [scene(100), scene(200), scene(300)], {"miss": "", "before_posting": ""}
+        yield [scene(100), scene(200)], [scene(100), scene(200), scene(300)], {"miss": "", "before_posting": ""}
     def finish(p, *_):
         waits.append(pick.wait_until > 0)
         if p["key"] == "111_200":
             raise limit
         return {"key": p["key"], "url": URL, "who": "Jynxzi", "title": "He did it", "about": "x", "start": 110.0, "end": 130.0,
-                "score": 8, "review": 7, "rank": 9, "place": 1, "size_mb": 1, "layout": "split", "file": "x.mp4"}
+                "score": 8, "review": 7, "rank": 9, "place": 1, "size_mb": 1, "layout": "split", "file": "x.mp4", "story": "", "because": "why"}
     first = [True]
     with tempfile.TemporaryDirectory() as d, swapped(
             (pick, "available", lambda: True), (pick, "wait_until", 0.0), (twitch, "configured", lambda: True),
@@ -239,6 +502,39 @@ def test_limit_in_the_middle():
         assert waits == [True, False], waits  # waits for the reset only while there is nothing to send
         left = json.loads((Path(d) / "clipped.json").read_text(encoding="utf8"))[URL]
         assert len(left["clips"]) == 1 and [200, 250] not in left["judged"] and [300, 350] in left["judged"], left
+
+
+def test_more_scenes():
+    """The best campaign is looked at further when its first scenes give too few clips; nothing is told twice."""
+    from clipper.__main__ import CFG
+    panda = [{"points": 3, "story": story("panda skin", 27, 16, 3.2)}]
+    scene = lambda k, told=(), clock=0: {"key": f"111_{k}", "url": URL, "a": k, "b": k + 50, "hint": "", "told": list(told), "clock": clock,
+                                         "at": k, "start": 5, "end": 25}
+    rounds, asked = [], []
+    def picks_of(camp, *_):
+        for part in ([scene(100, panda), scene(200, panda), scene(300)], [scene(900, clock=-800), scene(400), scene(500)], [scene(600)]):
+            rounds.append(camp["id"])
+            yield part, part, {"miss": "", "before_posting": ""}
+    def finish(p, *_):
+        asked.append(p["key"])
+        return None if p["key"] == "111_300" else {
+            "key": p["key"], "url": URL, "who": "Jynxzi", "title": p["key"], "about": "x", "start": p["a"] + 5.0, "end": p["a"] + 25.0, "score": 8,
+            "review": 7, "rank": 9, "place": 1, "size_mb": 1, "layout": "split", "file": "x.mp4", "story": daily._story(p), "because": "why"}
+    worth = {"a": 6.0, "b": 1.0}
+    with tempfile.TemporaryDirectory() as d, swapped(
+            (pick, "available", lambda: True), (twitch, "configured", lambda: True),
+            (campaigns, "info", lambda cid, vods=True: {"id": cid, "title": cid, "url": "https://x", "rules_text": "", "value": worth[cid]}),
+            (campaigns, "ranked", lambda cfg: [{"id": c, "title": c} for c in "ab"]),
+            (campaigns, "streams", lambda camp: [{"url": URL, "v": V, "start": 0, "end": None}]),
+            (daily, "picks_of", picks_of), (daily, "finish", finish), (daily, "CLIPPED", Path(d) / "clipped.json"),
+            (daily, "OUT", Path(d) / "out"), (daily, "WORK", Path(d) / "work"), (daily, "ROOT", Path(d)),
+            (daily, "load_env", lambda: {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "c"}),
+            (daily.telegram, "send_video", lambda *a: None), (daily.telegram, "send", lambda *a: None)):
+        got = daily.run({**CFG, **daily.CFG}, 3, True)
+        left = json.loads((Path(d) / "clipped.json").read_text(encoding="utf8"))[URL]
+    # 200 tells the story of 100, and 900 is the moment of 100 seen from another stream.
+    assert asked == ["111_100", "111_300", "111_400", "111_500"] and rounds == ["a", "a"] and len(got) == 3, (asked, rounds)
+    assert left["judged"] == [[100, 150], [300, 350], [400, 450], [500, 550]], left  # the others stay open
 
 
 def test_long_message():
@@ -316,7 +612,7 @@ def test_finish():
     w = words(SAID)  # a word every 0.4 s
     p = {"at": 100.0, "start": 20.0, "end": 40.0, "limits": (0, 9000), "url": URL, "key": "111_100", "vod": "111", "title": "First title",
          "spelling": {}, "cut_silence": False, "who": "Jynxzi", "what": "", "about": "", "game": "", "score": 7, "title_2": "",
-         "people": 5, "place": 1, "bonus": 2}
+         "people": 5, "n": 6, "place": 1, "of": 9, "bonus": 2, "proven": [], "told": [], "emoji": ""}
     yes = {"ok": True, "score": 6, "publish": True, "gameplay": True, "safe": True, "picture_ok": True, "fix": {}}
     def go(*verdicts):
         left, made = list(verdicts), []
@@ -347,12 +643,17 @@ def test_finish():
     assert [round(m[0]) for m in made] == [15, 17, 22, 22] and rec["title"] == "Second" and made[3][1] < made[2][1], made
     rec, made = go({**yes, "fix": {"start": 17.25}}, {**yes, "fix": {"start": 22.05}}, {**yes, "fix": {"start": 26.05}})
     assert len(made) == 3 and round(made[2][0]) == 22, made  # no endless cutting
+    # A misheard name is put right in the subtitles without another check.
+    rec, made = go({**yes, "spelling": {"Nicholas": "Nick"}})
+    assert len(made) == 2 and made[0] == made[1] and "Nick" in rec["said"] and "Nicholas" not in rec["said"], (made, rec)
     # A real problem, or a clip nobody would watch: no clip.
     assert go({**yes, "ok": False, "publish": False})[0] is None
     assert go({**yes, "score": 3})[0] is None
     assert go({**yes, "score": 4})[0]  # viewers' favourite: one point less is enough
     p["bonus"] = 0
     assert go({**yes, "score": 4})[0] is None and go({**yes, "score": 5})[0]
+    p["bonus"], p["proven"] = daily.PROVEN, [won(20, 40, 700_000)]  # strangers liked it before: their views count most
+    assert go({**yes, "score": 2})[0] is None and go({**yes, "score": 3})[0]["won"] == [700_000]
 
 
 def test_run(footage: Path):
@@ -361,7 +662,8 @@ def test_run(footage: Path):
     from clipper.__main__ import CFG
     verdict = {"happens": "x", "clear": True, "score": 6, "title_true": True, "picture_ok": True, "gameplay": True,
                "fix": {"start_word": 3, "end_word": 24, "title": "Teammate roasts Jynxzi's real name"}, "publish": True, "reason": "slow start"}
-    answers = [{"clips": [{"scene": 1, "start_word": 1, "end_word": 26, "score": 8, "gameplay": True, "allowed": True,
+    answers = [{"moments": [{"start": "0:33:20", "end": "0:33:40", "what": "somebody shouts", "title": "x", "score": 90}]},
+               {"clips": [{"scene": 1, "start_word": 1, "end_word": 26, "score": 8, "gameplay": True, "allowed": True,
                            "title": "Jynxzi gets roasted by his teammate", "what": "roast", "about": "A teammate roasts Jynxzi"}]},
                verdict, {**verdict, "score": 8, "fix": {}}]
     sent = []
@@ -375,6 +677,7 @@ def test_run(footage: Path):
             (twitch, "configured", lambda: True), (twitch, "video", lambda vid: V), (twitch, "viewer_clips", lambda v: viewer),
             (daily.source, "info", lambda u: {"chapters": [{"start": 3900, "end": 4200, "title": "Just Chatting"}]}),
             (daily.hls, "piece", piece), (daily.transcribe, "words", lambda *a, **k: words(SAID, 0.5, 0.35)),
+            (daily.transcribe, "said", lambda f, at: [{"start": 2000.0, "end": 2020.0, "text": "what was that"}]), (stories, "READ", Path(d) / "read"),
             (daily, "CLIPPED", Path(d) / "clipped.json"), (daily, "OUT", Path(d) / "out"), (daily, "ROOT", Path(d)),
             (daily, "WORK", Path(d) / "work"), (daily, "load_env", lambda: {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "c"}),
             (daily.telegram, "send_video", lambda tok, chat, path, cap: sent.append((Path(path).exists(), cap))),
@@ -384,7 +687,7 @@ def test_run(footage: Path):
         assert len(got) == 1 and got[0]["title"] == "Teammate roasts Jynxzi's real name", got
         assert sent and sent[0][0] is True and len(re.sub("<[^>]+>", "", sent[0][1])) < 1024, sent
         state = json.loads((Path(d) / "clipped.json").read_text(encoding="utf8"))[URL]
-        assert len(state["clips"]) == 1 and state["judged"] == [[1010, 1022]], state
+        assert len(state["clips"]) == 1 and state["judged"] == [[1010, 1022], [2000, 2020]], state  # clipped, and found by reading
         print(re.sub("<[^>]+>", "", sent[0][1]))
         if os.environ.get("KEEP_CLIP"):
             shutil.copy(Path(d) / got[0]["file"], os.environ["KEEP_CLIP"])

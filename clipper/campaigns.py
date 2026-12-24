@@ -68,6 +68,8 @@ def info(cid: str, vods: bool = True) -> dict:
     return {"id": cid, "title": camp.get("title", cid), "url": camp.get("url"),
             "rules_text": cache.get("text", ""), "hashtags": cache.get("hashtags", []),
             "submit_within": cache.get("submit_within"), "video_links": links, "vod_source": how,
+            "launched": (camp.get("launched_ms") or 0) / 1000 or None, "value": camp.get("score"),
+            "paid": (camp.get("paid") or {}).get("clips"),
             "ranges": parts(cache), "source_links": cache.get("source_links") or [],
             **{k: cache.get(k) for k in ("footage", "approved_channels", "must_name", "footage_date", "no_ai_edits",
                                          "closes_at")}}
@@ -86,6 +88,8 @@ def why_not(c: dict, cfg: dict) -> str:
         return "its rules forbid AI edits or AI captions"
     if r.get("needs_logo"):
         return "it wants its logo in the clip"
+    if (c.get("paid") or {}).get("on_hold"):
+        return "it takes no clips at the moment"
     if r.get("closes_at") and r["closes_at"] - time.time() < CLOSING_SOON:
         return "it closes within a day and a half"
     seen = load_json(CAMP_STATE, {}).get("non_gaming", {}).get(c["id"])
@@ -151,14 +155,18 @@ def streams(camp: dict) -> list[dict]:
         m.group(1).lower() for u in camp.get("source_links") or []
         if (m := re.match(r"https?://(?:www\.)?twitch\.tv/(\w+)/?$", u))]
     day = camp.get("footage_date")
+    # Without a date: the last ten days, or since shortly before a young campaign started (a tournament it is about).
+    since = time.time() - 10 * 86400
+    if time.time() - (camp.get("launched") or 0) < 21 * 86400:
+        since = min(since, camp["launched"] - 4 * 86400)
     for u in twitch.users_by_login(names[:60]) if names else []:
-        for v in twitch.past_streams(u["id"], 8):
+        for v in twitch.past_streams(u["id"], 20):
             on = dt.datetime.fromtimestamp(v["created"], dt.timezone.utc).date()
-            near = abs((on - dt.date.fromisoformat(day)).days) <= 1 if day else time.time() - v["created"] < 10 * 86400
+            near = abs((on - dt.date.fromisoformat(day)).days) <= 1 if day else v["created"] >= since
             if near and v["duration"] >= 1200 and v["language"] in ("", "en"):
                 out.append({"url": f"https://www.twitch.tv/videos/{v['id']}", "start": 0.0, "end": None, "v": v})
     about = [s for s in out if _about(camp["title"], s["v"]["title"])]
-    return about or out
+    return sorted(about or out, key=lambda s: -s["v"]["created"])
 
 
 # ---------- what was clipped already ----------

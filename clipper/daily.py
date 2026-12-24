@@ -1,6 +1,7 @@
 """Finished clips from a campaign's Twitch streams, ready to post.
 
-    campaign -> its streams -> the scenes viewers clipped most (crowd)
+    campaign -> its streams -> the moments that already earned money there (proven), the stories that already
+                won for other clippers (stories), the scenes viewers clipped most (crowd)
              -> short, small footage of those scenes: words + pictures
              -> one Claude call picks and cuts the few good moments (judge.edit)
              -> each in full quality with the look winning clips have (render)
@@ -16,13 +17,15 @@ import re
 import shutil
 import time
 import traceback
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Iterator
 
 from finder import telegram
 from finder.__main__ import load_env, load_json, save_json
 
-from . import campaigns, chatrec, crowd, hls, judge, pick, render, source, transcribe, twitch
+from . import campaigns, chatrec, crowd, hls, judge, pick, proven, render, source, stories, transcribe, twitch
 from .campaigns import CLIPPED, ROOT
 from .tools import hms, log, short
 
@@ -30,9 +33,11 @@ WORK = ROOT / "work"
 OUT = ROOT / "out"
 # Settings of this path; a "clipper" section in config.json overrides them.
 CFG = {"campaigns_per_run": 3, "clips_per_campaign": 2, "picks_per_campaign": 4,
-       "scenes_per_round": 9, "scene_rounds": 2,      # scenes shown to Claude at once; more when the first had nothing
-       "min_score": 7, "min_review": 5,               # out of 10: editor's score + CROWD, the last check's score (1 less with CROWD)
-       "min_len": 7, "max_len": 65,                   # seconds; most winning clips run 10-35
+       "scenes_per_round": 9, "scene_rounds": 2,      # scenes shown to Claude at once; more when they gave too few clips
+       "min_score": 7, "min_review": 5,               # out of 10: editor's score + bonus, the last check's score (see finish)
+       "min_len": 7, "max_len": 65,                   # seconds; most winning clips run 10-20
+       "read_model": "sonnet",                        # sorts the campaign's Shorts into stories and finds them in the streams
+       "read_hours": 12,                              # hours of streams read a day for the first campaign, half for others
        "scene_model": "auto", "final_model": "large-v3-turbo",  # Whisper: judging scenes, final subtitles
        "limit_wait_hours": 4,                         # Claude plan used up: how long a run may wait for its reset
        "ad_label": "#ad",                             # paid posts must say so (US rules and the campaigns')
@@ -42,6 +47,11 @@ EDGE_A, EDGE_B = 15, 14   # footage around a finished clip: room for the reviewe
 SCENE_HEIGHT = 480        # quality the scenes are judged in
 CROWD = {1: 2, 2: 1, 3: 1, 4: 1}  # points for being the most clipped scene of a stream, or 2nd to 4th (see crowd.py)
 STAR = 3                  # viewers who must have clipped a scene before their vote counts
+PROVEN = 3                # points for a moment that already earned money as somebody else's clip (see proven.py)
+# 170 Shorts of three campaigns, December 2026: posted 12-16 UTC 58% passed 10,000 views, at any other time 32%.
+BEST_TIME = "Best time to post: 5:30-9:30 in the evening (India). America is waking up then."
+MOST_POINTS = 4           # points a scene can get in all; a story that already won gives 2 or 3 (stories.points)
+PER_STORY = 2             # scenes of one story shown to Claude: it is told once a day, more would only take others' places
 
 # Twitch categories that aren't a game being played.
 NON_GAMES = {"just chatting", "irl", "talk shows & podcasts", "music", "art", "asmr", "pools, hot tubs, and beaches",
@@ -85,23 +95,31 @@ def _done(state: dict, url: str) -> list[tuple[float, float]]:
     return [(c["start"], c["end"]) for c in e.get("clips") or []] + [tuple(x) for x in e.get("judged") or []]
 
 
-def scenes_of(streams: list[dict], state: dict) -> list[dict]:
-    """Scenes viewers clipped in these streams: every stream's most clipped one ("star") first, then the
-    second ones and so on, without those used or turned down before (from any player's side)."""
+def scenes_of(streams: list[dict], state: dict, clips: dict[str, list[dict]], won: dict[str, list[dict]] | None = None,
+              told: dict[str, list[dict]] | None = None) -> list[dict]:
+    """Scenes worth a look in these streams. First those holding a clip that already earned money (`won`, from
+    proven.moments), then those that tell a story that already won (`told`, from stories.moments), then what viewers
+    clipped (`clips`): every stream's most clipped scene, the second ones and so on; last what only reads well. Without
+    those used or turned down before (from any player's side). "star": the editor should find a clip in it. "bonus":
+    points this evidence adds to the editor's score."""
     found, used = [], []
     for s in streams:
-        v = s["v"]
-        used += [(v["created"] + a, v["created"] + b) for a, b in _done(state, s["url"])]
-        clips = twitch.viewer_clips(v)
-        chatting = _not_a_game(s["url"])
-        got = crowd.scenes(clips, s["start"], s["end"])
+        v, url = s["v"], s["url"]
+        used += [(v["created"] + a, v["created"] + b) for a, b in _done(state, url)]
+        chatting = _not_a_game(url)
+        got = crowd.scenes(clips.get(url, []) + [{**c, "proven": True} for c in (won or {}).get(url, [])]
+                           + [{**m, "told": True, "points": stories.points(m["story"])} for m in (told or {}).get(url, [])],
+                           s["start"], s["end"])
         keep = [g for g in got if not any(a <= sum(g["core"]) / 2 < b for a, b in chatting)]
-        for k, g in enumerate(keep, 1):
+        for k, g in enumerate(sorted(keep, key=lambda g: -crowd.crowd(g)), 1):
             counts = g["people"] >= STAR
-            g.update(place=k, of=len(keep), star=k == 1 and counts, bonus=CROWD.get(k, 0) if counts else 0)
-        log(f"  {v['name']}: {len(clips)} viewer clips, {len(got)} scenes in {hms(s['start'])}-"
+            points = [m["points"] for m in g["told"]]
+            story = max(points, default=0) or min(points, default=0)  # below 0: tried by many and hardly watched
+            g.update(place=k, of=len(keep), star=bool(g["proven"]) or story >= 2 or (k == 1 and counts),
+                     bonus=min((max(PROVEN, story) if g["proven"] else story) + (CROWD.get(k, 0) if counts else 0), MOST_POINTS))
+        log(f"  {v['name']}: {len(clips.get(url, []))} viewer clips, {len(got)} scenes in {hms(s['start'])}-"
             f"{hms(s['end'] or v['duration'])}" + (f", {len(got) - len(keep)} not while gaming" if len(got) > len(keep) else ""))
-        found += [{**g, "key": f"{v['id']}_{int(g['a'])}", "vod": v["id"], "url": s["url"], "who": v["name"],
+        found += [{**g, "key": f"{v['id']}_{int(g['a'])}", "vod": v["id"], "url": url, "who": v["name"],
                    "clock": v["created"], "limits": (s["start"], s["end"] or v["duration"]), "v": v} for g in keep]
     crowd.link_views(found)
     fresh = []
@@ -109,7 +127,14 @@ def scenes_of(streams: list[dict], state: dict) -> list[dict]:
         mid = g["clock"] + sum(g["core"]) / 2
         if not any(a <= mid <= b for a, b in used):
             fresh.append(g)
-    return sorted(fresh, key=lambda g: (g["people"] < STAR, g["place"], -crowd.rank(g)))
+    fresh.sort(key=lambda g: (-crowd.worth(g["proven"]), -max((m["points"] for m in g["told"]), default=0),
+                              g["people"] < STAR, g["place"] if g["people"] >= STAR else 0, -crowd.rank(g)))
+    first, rest, told_by = [], [], Counter()
+    for g in fresh:
+        name = _story(g)
+        told_by[name] += 1
+        (rest if name and not g["proven"] and told_by[name] > PER_STORY else first).append(g)
+    return first + rest
 
 
 def prepare(scenes: list[dict], work: Path, cfg: dict, hint: str) -> list[dict]:
@@ -140,9 +165,10 @@ def prepare(scenes: list[dict], work: Path, cfg: dict, hint: str) -> list[dict]:
         finally:
             video.unlink(missing_ok=True)
         if sheet:
-            out.append({**s, "id": sid, "at": at, "length": length, "core": core, "words": words, "sheet": sheet,
-                        "clips": [{**c, "t": max(c["t"] - at, 0), "end": c["end"] - at}
-                                  for c in sorted(s["clips"], key=lambda c: -c["views"])]})
+            own = {k: [{**c, "t": max(c["t"] - at, 0), "end": c["end"] - at}
+                       for c in sorted(s[k], key=lambda c: -c["views"] if "views" in c else -10 * c["points"] - c["score"])]
+                   for k in ("clips", "proven", "told")}
+            out.append({**s, **own, "id": sid, "at": at, "length": length, "core": core, "words": words, "sheet": sheet})
     ids = {s["key"]: s["id"] for s in out}
     for s in out:
         s["same"] = [ids[k] for k in s["same_as"] if k in ids]
@@ -201,10 +227,10 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
     words = pick.fix_spelling(transcribe.words(src, cfg["final_model"], hint=hint), p["spelling"])
     s, e = settle(words, max(a - at, 0), b - at)
     title, plain, ok, done, out = p["title"], False, False, False, None
-    # Where many viewers clipped the same moment, their vote counts more than the last check's taste.
-    floor = cfg["min_review"] - bool(p["bonus"])
-    background = (f"{p['people']} viewers clipped this moment themselves (number {p['place']} of the stream). {p['what']} "
-                  f"What proves the title: {p.get('proof') or 'not said'}")
+    # Where many viewers clipped the same moment, and even more where it already earned money, their vote counts
+    # more than the last check's taste.
+    floor = cfg["min_review"] - (2 if p["proven"] else 1 if p["bonus"] > 0 else 0)
+    background = (f"{judge.evidence(p)} {p['what']} What proves the title: {p.get('proof') or 'not said'}")
     try:
         for attempt in (1, 2, 3, 4):
             if out:
@@ -215,10 +241,12 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
                 break
             r = judge.review(out, title, e - s - cut, words, s, e, work, cfg["refine_model"],
                              tag=f"check_{p['key']}_{attempt}", cut=cut, who=p["who"], background=background)
-            fix, ok = r["fix"], r["ok"] and r["score"] >= floor
+            fix, ok, heard = r["fix"], r["ok"] and r["score"] >= floor, words
+            words = pick.fix_spelling(words, r.get("spelling") or {})
+            respelled = words != heard
             log(f"  check {attempt}: {title!r} {hms(at + s)}-{hms(at + e)} ({e - s - cut:.0f} s, {lay['kind']}"
                 f"{f', {cut:g} s of silence cut' if cut else ''}): {r['score']:g}/10 {'PASS' if ok else 'no'}; "
-                f"{str(r.get('reason') or '')[:220]}" + (f"; wants {fix}" if fix else ""))
+                f"{str(r.get('reason') or '')[:220]}" + (f"; wants {fix}" if fix else "") + (f"; misheard: {r['spelling']}" if respelled else ""))
             s2, e2 = settle(words, fix.get("start", s), fix.get("end", e))
             if not cfg["min_len"] <= e2 - s2 <= cfg["max_len"]:
                 s2, e2 = s, e
@@ -234,6 +262,7 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
                 title, ok, done = fix["title"], True, True
             if ok and 0.2 < moved <= 3:
                 s, e, done = s2, e2, True
+            done = done or (ok and respelled)
             if not ok or not done:
                 break
             log(f"  last touch: {title!r} {hms(at + s)}-{hms(at + e)}")
@@ -246,28 +275,57 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
     if not ok:
         out.unlink(missing_ok=True)
         return None
-    return {**{k: p[k] for k in ("vod", "url", "who", "what", "about", "game", "score", "title_2", "people")},
+    return {**{k: p[k] for k in ("vod", "url", "who", "what", "about", "game", "emoji", "score", "title_2", "people")},
             "title": title, "review": r["score"], "start": round(at + s, 1), "end": round(at + e, 1),
             "length": round(e - s - cut, 1), "said": " ".join(w["word"] for w in inside),
             "layout": lay["kind"], "layout_note": lay.get("why"), "file": str(out.relative_to(ROOT)),
             "size_mb": round(out.stat().st_size / 2**20, 1), "key": p["key"],
-            "place": p["place"], "rank": round(p["score"] + p["bonus"] + 0.2 * r["score"], 2)}  # the check breaks ties
+            "place": p["place"], "won": [c["views"] for c in p["proven"]], "story": _story(p), "because": because(p),
+            "rank": round(p["score"] + p["bonus"] + 0.2 * r["score"], 2)}  # the check breaks ties
 
 
 # ---------- one campaign ----------
 
-def picks_of(camp: dict, streams: list[dict], state: dict, work: Path, cfg: dict) -> tuple[list[dict], list[dict], dict]:
-    """Moments worth finishing: (picks best first, the scenes that were judged, the editor's notes)."""
-    everything = scenes_of(streams, state)
-    log(f"  {len(everything)} new scenes")
-    judged, notes, talk = [], {}, 0
+def _story(p: dict) -> str:
+    """The story that already won and that this scene tells, or ""."""
+    best = max(p["told"], key=lambda m: m["points"], default=None)
+    return best["story"]["story"] if best and best["points"] > 0 else ""
+
+
+def because(p: dict) -> str:
+    """What speaks for this clip, in one line for the channel owner."""
+    if p["proven"]:
+        return f"Somebody else's clip of this moment got {max(c['views'] for c in p['proven']):,} views."
+    name = _story(p)
+    if name:
+        s = next(m["story"] for m in p["told"] if m["story"] and m["story"]["story"] == name)
+        return f"This story already passed 10,000 views {s['won']} times for others (best {s['best']:,})."
+    if p["people"] >= STAR:
+        return f"{p['people']} people watching live clipped this moment."
+    return "Found by reading the stream. Nobody has tried it yet, so this one is a guess."
+
+
+def picks_of(camp: dict, streams: list[dict], state: dict, work: Path, cfg: dict,
+             hours: float) -> Iterator[tuple[list[dict], list[dict], dict]]:
+    """The campaign's scenes, one round after the other as long as more is wanted: yields (moments worth finishing, best
+    first, the scenes that were judged, the editor's notes). Up to `hours` hours of the streams are read for it."""
+    known = stories.known(camp, cfg["read_model"])
+    streams = stories.order(streams, known)
+    with ThreadPoolExecutor(3) as ex:
+        clips = dict(zip([s["url"] for s in streams], ex.map(lambda s: twitch.viewer_clips(s["v"]), streams)))
+    won = proven.moments(camp["id"], streams, work)
+    told = stories.moments(streams, camp, known, clips, work, cfg["read_model"], hours)
+    everything = scenes_of(streams, state, clips, won, told)
+    log(f"  {len(everything)} new scenes: {sum(bool(s['proven']) for s in everything)} already earned money for somebody, "
+        f"{sum(bool(_story(s)) for s in everything)} tell a story that already won")
+    talk, some = 0, False
     for k in range(cfg["scene_rounds"]):
         part = everything[k * cfg["scenes_per_round"]:(k + 1) * cfg["scenes_per_round"]]
         if not part:
             break
         hint = vocab_hint({"title": " ".join(s["v"]["title"] for s in streams[:4]),
                            "uploader": " ".join(s["v"]["name"] for s in streams)}, camp,
-                          [c for s in part for c in s["clips"]])
+                          [c for s in part for c in s["proven"] + s["clips"]])
         ready = prepare(part, work, cfg, hint)
         if not ready:
             continue
@@ -290,12 +348,10 @@ def picks_of(camp: dict, streams: list[dict], state: dict, work: Path, cfg: dict
         talk += sum(p["problem"] == "not gameplay" for p in bad)
         good = sorted(({**p, "hint": hint} for p in good if p["score"] + p["bonus"] >= cfg["min_score"]),
                       key=lambda p: -p["score"] - p["bonus"])
-        judged += ready
-        if good:
-            return _one_view(good), judged, notes
-    if talk >= 3 and camp["id"]:  # what's worth clipping there isn't gaming: leave it for two weeks
+        some = some or bool(good)
+        yield _one_view(good), ready, notes
+    if talk >= 3 and not some and camp["id"]:  # what's worth clipping there isn't gaming: leave it for two weeks
         campaigns.mark_non_gaming(camp["id"], camp["title"], "its best scenes aren't gameplay")
-    return [], judged, notes
 
 
 def _one_view(picks: list[dict]) -> list[dict]:
@@ -318,8 +374,16 @@ def post_text(rec: dict, camp: dict | None, cfg: dict) -> tuple[str, str]:
     names = [rec["who"], *((camp or {}).get("must_name") or [])]
     if not any(n.lower() in f"{about} {rec['title']}".lower() for n in names if n):
         about = f"{rec['who']}: {about}"
-    tags = " ".join(dict.fromkeys((camp or {}).get("hashtags") or cfg["default_hashtags"]))
-    return m(rec["title"])[:100], " ".join(x for x in (cfg["ad_label"], about, tags) if x)
+    tags = list(dict.fromkeys((camp or {}).get("hashtags") or cfg["default_hashtags"]))
+    # Shorts with an emoji in the title passed 10,000 views twice as often as those without, and those with three
+    # hashtags a little oftener (420 Shorts, December 2026).
+    title = f"{m(rec['title'])} {rec.get('emoji') or ''}".strip()
+    names = ["#" + re.sub(r"\W", "", x.lower()) for x in (rec["who"], rec.get("game") or "")]
+    more = [t for t in tags[:2] + [n for n in names if len(n) > 2] if t.lower() not in rec["title"].lower()]
+    for t in list(dict.fromkeys(more))[:3]:
+        if len(title) + 1 + len(t) <= 100:
+            title += " " + t
+    return title[:100], " ".join(x for x in (cfg["ad_label"], about, *tags) if x)
 
 
 def send_clip(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
@@ -328,6 +392,8 @@ def send_clip(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
     url = (camp or {}).get("url")
     lines = [f"🎬 <b>Clip {i} of {n}</b>" + (" (strongest first)" if i == 1 and n > 1 else "")
              + f" · {esc(rec['who'])} · {rec.get('length') or rec['end'] - rec['start']:.0f} s"]
+    if rec.get("because"):
+        lines.append(f"📈 {esc(rec['because'])}")
     if url:
         lines.append(f"Campaign: <a href=\"{url}\">{esc(camp['title'][:70])}</a>")
     lines += ["", "<b>Title</b>", f"<code>{esc(rec['yt_title'])}</code>", "",
@@ -337,6 +403,8 @@ def send_clip(rec: dict, i: int, n: int, camp: dict | None, env: dict) -> None:
     if url:
         lines.append(f"✅ Post with “paid promotion” ticked, then <a href=\"{url}\">submit the link</a> within "
                      f"{esc((camp or {}).get('submit_within') or '30 minutes')}.")
+    if i == 1:
+        lines.append(f"🕠 {BEST_TIME}")
     lines.append(f"<i>From {hms(rec['start'])}-{hms(rec['end'])} of <a href=\"{rec['url']}\">this stream</a></i>")
     telegram.send_video(env["TELEGRAM_BOT_TOKEN"], env["TELEGRAM_CHAT_ID"], ROOT / rec["file"], "\n".join(lines))
 
@@ -350,7 +418,7 @@ def _remember(state: dict, streams: list[dict], sent: list[dict], judged: list[d
     for r in sent:
         e = state.setdefault(source.clean_url(r["url"]), {"title": titles.get(source.clean_url(r["url"]), ""), "clips": []})
         e.setdefault("clips", []).append({"start": r["start"], "end": r["end"], "date": dt.date.today().isoformat(),
-                                          "campaign": cid, "title": r["title"]})
+                                          "campaign": cid, "title": r["title"], "because": r["because"]})
     for s in judged:
         if s["key"] not in keep:
             e = state.setdefault(source.clean_url(s["url"]), {"title": titles.get(source.clean_url(s["url"]), ""), "clips": []})
@@ -400,44 +468,49 @@ def run(cfg: dict, n: int, send: bool, only: str | None = None, vod: dict | None
     day.mkdir(parents=True, exist_ok=True)
     results, tried, misses, looked, trouble = [], 0, [], 0, ""
     pick.wait_until = t0 + cfg["limit_wait_hours"] * 3600 if send else 0.0
-    for camp, found in jobs:
-        if tried >= cfg["campaigns_per_run"]:
+    for k, (camp, found) in enumerate(jobs):
+        ready = sum(len(x["made"]) for x in results)
+        if tried >= cfg["campaigns_per_run"] or ready >= n:
             break
+        # The campaigns come in the order of what a clip can earn there. One that is worth twice the next one may fill
+        # the whole day; otherwise it gets a part of it, so that not everything hangs on one campaign.
+        after = next((c.get("value") or 0 for c, _ in jobs[k + 1:]), 0)
+        want = n - ready if (camp.get("value") or 0) >= 2 * after else min(cfg["clips_per_campaign"], n - ready)
         log(f"campaign: {camp['title'][:70] or 'none'} ({len(found)} stream(s))")
         work = WORK / "daily"
         work.mkdir(parents=True, exist_ok=True)
+        hours = cfg["read_hours"] / (2 if results else 1)
+        made, judged, later, taken, miss = [], [], set(), [], ""
+        results.append({"camp": camp, "streams": found, "judged": judged, "made": made, "later": later})
         try:
-            picks, judged, notes = picks_of(camp, found, state, work, cfg)
-            looked += len(judged)
-            tried += bool(judged)
-            made: list[dict] = []
-            later = {p["key"] for p in picks}  # good picks we don't get to today stay open for tomorrow
-            limit = None
-            for p in picks:
-                if len(made) >= min(cfg["clips_per_campaign"], n):
+            for picks, seen, notes in picks_of(camp, found, state, work, cfg, hours):
+                judged += seen
+                later |= {p["key"] for p in picks}  # good picks we don't get to today stay open for tomorrow
+                miss = notes.get("miss") or miss
+                for p in picks:
+                    if len(made) >= want:
+                        break
+                    if (_story(p) and _story(p) in [r["story"] for r in made]) or len(_one_view([*taken, p])) == len(taken):
+                        continue  # the same story once a day; this moment stays open for another one
+                    try:
+                        rec = finish(p, work, day, cfg, p["hint"])
+                    except pick.NoClaude:
+                        raise
+                    except Exception as e:
+                        log(f"  clip failed: {str(e)[:300]}")
+                        trouble = f"A clip couldn't be made: {_line(e)}"
+                        continue
+                    later.discard(p["key"])
+                    if rec:
+                        rec["yt_title"], rec["caption"] = post_text(rec, camp, cfg)
+                        rec["before_posting"] = notes.get("before_posting")
+                        made.append(rec)
+                        taken.append(p)
+                        pick.wait_until = 0.0  # a finished clip doesn't wait for hours: out of Claude now = send what's there
+                if len(made) >= want:
                     break
-                later.discard(p["key"])
-                try:
-                    rec = finish(p, work, day, cfg, p["hint"])
-                except pick.NoClaude as e:
-                    limit = e
-                    later.add(p["key"])
-                    break
-                except Exception as e:
-                    log(f"  clip failed: {str(e)[:300]}")
-                    trouble = f"A clip couldn't be made: {_line(e)}"
-                    later.add(p["key"])
-                    continue
-                if rec:
-                    rec["yt_title"], rec["caption"] = post_text(rec, camp, cfg)
-                    rec["before_posting"] = notes.get("before_posting")
-                    made.append(rec)
-                    pick.wait_until = 0.0  # a finished clip doesn't wait for hours: out of Claude now = send what's there
-            results.append({"camp": camp, "streams": found, "judged": judged, "made": made, "later": later})
-            if limit:
-                raise limit
-            if notes.get("miss") and not made:
-                misses.append(notes["miss"])
+            if miss and not made:
+                misses.append(miss)
         except pick.NoClaude as e:
             trouble = f"Your Claude plan's limit is used up ({e})." if isinstance(e, pick.ClaudeLimit) else str(e)
             log(trouble)
@@ -446,6 +519,8 @@ def run(cfg: dict, n: int, send: bool, only: str | None = None, vod: dict | None
             trouble = f"{camp['title'][:50]}: {_line(e)}"
             log(traceback.format_exc())
         finally:
+            looked += len(judged)
+            tried += bool(judged)
             if not cfg.get("keep_work"):
                 shutil.rmtree(work, ignore_errors=True)
     ranking = sorted(((r, x["camp"]) for x in results for r in x["made"]), key=lambda t: -t[0]["rank"])
@@ -456,7 +531,7 @@ def run(cfg: dict, n: int, send: bool, only: str | None = None, vod: dict | None
     for i, (r, camp) in enumerate(best, 1):
         r["campaign"] = camp["id"]
         log(f"clip {i}: {r['title']!r} {r['who']} {hms(r['start'])}-{hms(r['end'])} ({r['end'] - r['start']:.0f} s), "
-            f"editor {r['score']:g}, viewers' number {r['place']}, check {r['review']:g}, {r['size_mb']} MB, {r['layout']}: {r['file']}")
+            f"editor {r['score']:g}, check {r['review']:g}, {r['size_mb']} MB, {r['layout']}: {r['file']}. {r['because']}")
         if send and connected:
             try:
                 send_clip(r, i, len(best), camp, env)
@@ -471,8 +546,9 @@ def run(cfg: dict, n: int, send: bool, only: str | None = None, vod: dict | None
             _remember(state, x["streams"], [r for r in sent if r in x["made"]], x["judged"], spare | x["later"],
                       x["camp"]["id"])
         save_json(CLIPPED, state)
+        stories.tidy()
         if connected and not sent:
-            why = trouble or (f"I looked at the {looked} most-clipped scenes of {tried} campaign(s) and none was good enough to post."
+            why = trouble or (f"I looked at the {looked} best scenes of {tried} campaign(s) and none was good enough to post."
                               if looked else "No open campaign has new Twitch footage.")
             telegram.send(env["TELEGRAM_BOT_TOKEN"], env["TELEGRAM_CHAT_ID"], f"🤷 No clips today. {telegram.esc(why)}"
                           + (f"\n<i>Closest: {telegram.esc(misses[0])}</i>" if misses and not trouble else ""))

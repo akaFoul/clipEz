@@ -20,7 +20,7 @@ from pathlib import Path
 
 import requests
 
-from . import contentrewards, musubi, rules, telegram
+from . import contentrewards, musubi, rules, shorts, telegram
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -29,6 +29,7 @@ REPORTS = ROOT / "reports"
 STATE = DATA / "state.json"
 RULES_TTL_DAYS = 1   # campaigns add new streams and change rules while they run
 LOOK_CLOSER = 48     # how many of the best-looking campaigns get their rules page read
+SHORTS_OF = 8        # of how many campaigns the clipper can work with the Shorts on YouTube are counted
 
 
 # ---------- helpers ----------
@@ -105,34 +106,82 @@ def us_candidates(campaigns: list[dict], cfg: dict) -> list[dict]:
 
 
 def clippable(c: dict) -> float:
-    """How well a campaign suits our clipper, from its rules page (1 before that has been read)."""
+    """How well a campaign suits us, from its rules page (1 before that has been read)."""
     r = c.get("rules")
     if not r:
         return 1.0
-    fit = 1.0
-    if any("twitch.tv/videos/" in f["url"] for f in r.get("footage") or []):
-        fit *= 1.5  # says exactly which streams to clip, and Twitch works without the home PC
+    fit = 1.5 if works_for_us(c) else 1.0
     if r.get("no_ai_edits"):
         fit *= 0.1  # our clips are cut and titled with AI
     if r.get("needs_logo"):
         fit *= 0.3
+    if (c.get("paid") or {}).get("on_hold"):
+        fit *= 0.1
     if r.get("closes_at") and r["closes_at"] - time.time() < 36 * 3600:
         fit *= 0.2
     return fit
 
 
+def works_for_us(c: dict) -> bool:
+    """Can the clipper make clips for it: Twitch footage, no ban on AI edits, no logo to add, not a prize pool?"""
+    r = c.get("rules") or {}
+    twitch = any("twitch.tv/" in u for u in [f["url"] for f in r.get("footage") or []]
+                 + (r.get("video_links") or []) + (r.get("source_links") or []))
+    return bool(twitch or r.get("approved_channels")) and c["type"] != "pool" and not r.get("no_ai_edits") \
+        and not r.get("needs_logo") and not (c.get("paid") or {}).get("on_hold")
+
+
+def so_far(c: dict) -> dict:
+    """How the campaign's clips did: from its own page, or roughly from the list before that has been read."""
+    if c.get("paid"):
+        return c["paid"]
+    clips = c.get("submissions") or 0
+    views = 1000 * max(c.get("budget_total", 0) - c.get("budget_left", 0), 0) / (c.get("rate_per_1k") or 1)
+    days = max((time.time() * 1000 - (c.get("launched_ms") or 0)) / 86400_000, 1) if c.get("launched_ms") else 7
+    return {"clips": clips, "views": views, "clips_a_day": clips / days, "views_a_day": views / days}
+
+
+def chance(c: dict) -> float:
+    """How likely a clip of this campaign passes 10,000 views, from how its clips did so far.
+
+    The Shorts under its hashtag tell it directly: of those with 1,000 views or more, 39% passed 10,000 for Tfue's
+    tournament, 25% for TimTheTatman, 12% for the Girlies Cup and 4% for Nalopia (December 2026). Without such a list
+    it is estimated from the clips paid per day, which goes along with it (76 a day: 39%, 33 a day: 25%, 14 a day: 12%,
+    0.8 a day: 5%)."""
+    a_day = so_far(c)["clips_a_day"]
+    if c.get("launched_ms") and time.time() * 1000 - c["launched_ms"] < 2 * 86400_000:  # too new to tell
+        a_day = max(a_day, 2)
+    guess = min(0.05 * max(a_day, 0.1) ** 0.47, 0.4)
+    seen = c.get("shorts") or {}
+    return (seen.get("won", 0) + 20 * guess) / (seen.get("n", 0) + 20)
+
+
+def paid_from(c: dict) -> float:
+    """Views a clip needs before it earns anything here."""
+    rates = [r for r in (c.get("platform_rates") or {}).values() if r.get("rate_per_1k")]
+    least = min((1000 * (r.get("min_payout") or 0) / r["rate_per_1k"] for r in rates), default=0)
+    return max(least, (c.get("rules") or {}).get("min_views") or 0, 1000)
+
+
 def score(c: dict, cfg: dict) -> float:
-    boost = cfg["category_boost"].get(c["category"], 1.0)
-    competition = 1 / (1 + c["creators"] / 300)
-    # A high minimum-view bar (e.g. Lacy's 1M) is unrealistic for a new account.
-    min_views = (c.get("rules") or {}).get("min_views") or 0
-    reach = 1 / (1 + min_views / 100_000) * clippable(c)
-    if c["type"] == "pool":
-        # Pools pay the top clippers; value ~ prize money per competing clipper.
-        return round(boost * reach * min(3.0, c["pool"] / (c["creators"] + 20) / 10), 3)
-    rate = c.get("best_rate") or c["rate_per_1k"]
-    budget = math.sqrt(min(1.0, c["budget_left"] / 3000))
-    return round(rate * boost * budget * competition * reach, 3)
+    """Dollars a clip of ours can expect in this campaign: the chance that it gets paid x what it then earns. Which
+    campaign we clip matters more than which moment: the clips handed in for some earn 100 times those of others."""
+    # Other categories (Entertainment, Podcasts...) are in the list only for a word like "stream".
+    fit = cfg["category_boost"].get(c["category"], 0.5) * clippable(c)
+    paid = so_far(c)
+    if c["type"] == "pool":  # thousands of clips share it, and only the few biggest get something
+        return round(0.1 * fit * c["pool"] / (paid["clips"] + 2000), 3)
+    # The list names the best rate of all platforms; some pay for TikTok only, which we can't use from India.
+    rate = c["rate_per_1k"] if c.get("best_rate") is None else c["best_rate"]
+    # Six in ten Shorts get 1,000 views, and `chance` of them 10,000. A bar in between is in between.
+    bar = paid_from(c)
+    paid_at_all = 0.6 * chance(c) ** math.log10(bar / 1000)
+    # Views of a paid clip: the campaign's average, held towards a usual one while there are few; ours won't be the giants.
+    views = (paid["views"] + 5 * 1.5 * bar) / (paid["clips"] + 5)
+    pays = min(rate * min(max(views, bar), 40_000) / 1000, c.get("max_payout") or 10**9)
+    # The money must still be there when our clip has its views and is approved, about four days from now.
+    days_left = c["budget_left"] / max(paid["views_a_day"] / 1000 * rate, 1)
+    return round(paid_at_all * pays * fit * min(days_left / 4, 1), 3)
 
 
 def enrich(c: dict, session: requests.Session, errors: list[str]) -> dict:
@@ -153,11 +202,28 @@ def enrich(c: dict, session: requests.Session, errors: list[str]) -> dict:
         save_json(cache, info)
         cached = info
         time.sleep(1)
+        paid = info.get("paid")
+    else:  # the rules keep for a day, how its clips do doesn't
+        try:
+            paid = contentrewards.campaign_details(c["id"], session)["paid"]
+        except Exception as e:
+            errors.append(f"numbers {c['title'][:40]}: {e}")
+            paid = cached.get("paid")
     rates = cached.get("platform_rates") or {}
     usable = {p: r for p, r in rates.items() if p in c["usable_platforms"]}
     best = max((r["rate_per_1k"] for r in usable.values()), default=None)
-    return {**c, "platform_rates": usable, "best_rate": best,
-            "rules": {k: v for k, v in cached.items() if k not in ("text", "platform_rates", "fetched_at")}}
+    out = {**c, "platform_rates": usable, "best_rate": best, "paid": paid,
+           "rules": {k: v for k, v in cached.items() if k not in ("text", "platform_rates", "fetched_at", "paid")}}
+    if paid:  # the list page is some hours behind
+        out["budget_left"] = min(out["budget_left"], max(out["budget_total"] - paid["spent"], 0))
+    return out
+
+
+def look_at_shorts(c: dict) -> dict:
+    """How the campaign's Shorts did on YouTube: {"n": with 1,000 views or more, "won": of those past 10,000}."""
+    r = c.get("rules") or {}
+    got = [s for s in shorts.of_campaign(r.get("hashtags"), r.get("must_name"), so_far(c)["clips"]) if s["views"] >= 1000]
+    return {**c, "shorts": {"n": len(got), "won": sum(s["views"] >= shorts.WON for s in got)}} if got else c
 
 
 # ---------- report ----------
@@ -171,6 +237,16 @@ def fmt_money(c: dict) -> str:
 def rule_bits(c: dict) -> list[str]:
     r = c.get("rules") or {}
     bits = []
+    if works_for_us(c):
+        bits.append("🎬 the clipper can work on it")
+    paid = c.get("paid") or {}
+    if paid.get("on_hold"):
+        bits.append("⏸ takes no clips at the moment")
+    if paid:
+        bits.append(f"{paid['clips']:,} clips paid so far" + (f", {paid['views'] / paid['clips'] / 1000:,.0f}k views each"
+                                                            if paid["clips"] else ""))
+    if (c.get("shorts") or {}).get("n"):
+        bits.append(f"{c['shorts']['won']} of {c['shorts']['n']} Shorts passed 10k")
     if c.get("platform_rates"):
         mins = {v["min_payout"] for v in c["platform_rates"].values() if v.get("min_payout")}
         if mins:
@@ -272,6 +348,11 @@ def cmd_run(send: bool) -> int:
     top_n = cfg["report"]["top_n"]
     with ThreadPoolExecutor(3) as pool:
         us = list(pool.map(lambda c: enrich(c, session, errors), us[:max(LOOK_CLOSER, top_n * 2)]))
+        us = [c for c in us if c["type"] == "pool" or c["budget_left"] >= us_cfg["min_budget_left_usd"]]
+        # The clipper chooses by these numbers, so look closer at the campaigns it can work with.
+        near = sorted((c for c in us if works_for_us(c)), key=lambda c: -score(c, us_cfg))[:SHORTS_OF]
+        seen_there = {c["id"]: c for c in pool.map(look_at_shorts, near)}
+        us = [seen_there.get(c["id"], c) for c in us]
     for c in us:
         c["score"] = score(c, us_cfg)
     us.sort(key=lambda c: c["score"], reverse=True)
