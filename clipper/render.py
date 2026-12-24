@@ -1,8 +1,8 @@
 """Turn a 16:9 stream section into a 1080x1920 clip with burned-in subtitles.
 
 The look copies what the best-paid clips of these campaigns have in common (55 of them measured,
-December 2026): the streamer's camera fills the top 40%, the game the rest, a title sits on the seam
-for the whole clip, and the subtitles run just under it.
+December 2026): the streamer's camera fills the top 40%, the game the rest, a title sits on the seam,
+and the subtitles run just under it. The title goes after 7 seconds (the channel owner wants it that way).
 
 Layouts (picked automatically from face detection on sampled frames):
 - split:  a face cam that stays in one place -> the camera on top, gameplay below
@@ -31,6 +31,7 @@ TOP_H = 768        # face cam band in split layout: 40% of the screen, like the 
 SUB_GAP = 105      # from the title's lower edge to the middle of the subtitles (split layout)
 SUB_LOW = 1430     # middle of the subtitles in the other layouts: above the app's own buttons and text
 TITLE_TOP = 230    # top of the title in the other layouts: below the app's search bar
+TITLE_SECONDS = 7  # how long the title shows, fading out at the end (the owner's choice: keep it)
 AD_SECONDS = 4     # how long the "#ad" label shows
 FIT_H, FIT_Y = 800, 440  # "fit" layout: height and top of the picture
 TITLE_FONTS = ["C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/segoeuib.ttf",
@@ -504,12 +505,12 @@ Style: Hook,{font},64,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,1
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
-    if hook:  # title bar for the whole clip, wrapped to fit the frame
+    if hook:  # title bar for the first seconds, wrapped to fit the frame
         pos = f"\\an5\\pos({W // 2},{hook_y})" if hook_y else ""
         lines = next((ls for n in (1, 2, 3, 4) if max(map(len, ls := _balance(_esc(hook).split(), n))) <= 26), ls)
         text, size = r"\N".join(lines), 56
-        end = max(duration, max((w["end"] for w in words), default=0) + 0.5, 3.2)
-        ev.append(f"Dialogue: 1,{_ts(0)},{_ts(end)},Hook,,0,0,0,,{{{pos}\\fs{size}}}{text}")
+        end = min(max(duration, max((w["end"] for w in words), default=0) + 0.5, 3.2), TITLE_SECONDS)
+        ev.append(f"Dialogue: 1,{_ts(0)},{_ts(end)},Hook,,0,0,0,,{{{pos}\\fs{size}\\fad(0,400)}}{text}")
     # Group words into short chunks (style's max words / chars); highlight the word being said.
     chunks, cur = [], []
     for k, w in enumerate(words):
@@ -587,7 +588,7 @@ def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to
            cover_at: float | None = None, label: str = "", plain: bool = False,
            max_mb: float = 46, lay: dict | None = None) -> dict:
     """Render [ss, to] of src. `words` must already be relative to ss. `hook`: the title, on screen for
-    the whole clip. `style`: a SUB_STYLES name; `punch`: words/phrases to highlight in the subtitles;
+    the first TITLE_SECONDS. `style`: a SUB_STYLES name; `punch`: words/phrases to highlight in the subtitles;
     `mask`: hide swear words in the text; `label`: small text in the corner for the first seconds
     ("#ad"); `plain`: the safe "fit" framing; `max_mb`: Telegram takes 50 MB at most, so long clips get
     a lower bitrate; `lay`: the layout() when it is already known. `cover_at` (s from ss): also save a cover image (that frame + the title) as <out>.jpg."""
@@ -609,13 +610,14 @@ def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to
     graph += f";[base]ass={ass.name}[v0]"
     inputs: list[str] = []
     last = 0
-    for path, dims, x, y, when in (
-            (png, size, "(W-w)/2", TOP_H - size[1] // 2 if split and size else TITLE_TOP, ""),
-            (tag, label_png(label, tag) if label else None, "36", 150, f":enable='lt(t,{AD_SECONDS})'")):
-        if dims:  # a still picture: overlay repeats its only frame to the end of the clip
-            inputs += ["-i", path.name]
+    for path, dims, x, y, stay in (
+            (png, size, "(W-w)/2", TOP_H - size[1] // 2 if split and size else TITLE_TOP, TITLE_SECONDS),
+            (tag, label_png(label, tag) if label else None, "36", 150, AD_SECONDS)):
+        if dims:  # a still picture shown for `stay` seconds, fading out at the end
+            inputs += ["-loop", "1", "-framerate", str(FPS), "-t", str(stay), "-i", path.name]
             last += 1
-            graph += f";[v{last - 1}][{last}:v]overlay=x={x}:y={y}{when}[v{last}]"
+            graph += (f";[{last}:v]format=rgba,fade=t=out:st={stay - 0.4:.1f}:d=0.4:alpha=1[p{last}]"
+                      f";[v{last - 1}][p{last}]overlay=x={x}:y={y}:eof_action=pass[v{last}]")
     trim = ["-ss", f"{ss:.2f}"] + (["-to", f"{to:.2f}"] if to else [])
     seconds = max((to or _duration(src)) - ss, 1)
     kbps = int(min(max_mb * 8000 / seconds - 200, 14000))

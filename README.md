@@ -31,7 +31,7 @@ page within 30 minutes.
 4. **Moment, cut and title** (`clipper/judge.py`). Claude sees pictures and every word of the top scenes, finds
    the moment in each, cuts it on exact words and writes a title that says what happens.
 5. **Look** (`clipper/render.py`). Only those seconds are downloaded in 1080p. Webcam on top, game below, the
-   title on the line between them for the whole clip, 1-3 word subtitles under it, "#ad" in the first seconds,
+   title on the line between them for the first 7 seconds, 1-3 word subtitles under it, "#ad" in the first seconds,
    long silences cut when people are only talking, sound levelled to -14 LUFS, swear words masked in the text.
    With several webcams on screen, the streamer's own is the biggest one; when that isn't clear, the clip shows
    the whole picture.

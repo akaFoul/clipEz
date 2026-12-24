@@ -21,7 +21,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from . import pick
+from . import pick, render
 from .tools import ffmpeg, short
 
 SHEET_W = 1568  # widest picture Claude looks at without shrinking it
@@ -97,7 +97,7 @@ The first line has to belong to the moment: no leftover talk about something els
 "cut_silence": true when people are only talking and nothing worth seeing happens while they are quiet; silences
 over a second are then shortened. False when something happens on screen in them (a fight, a chase, a stare).
 
-TITLE (on screen for the whole clip): say in plain words what happens, so that a stranger wants to see it.
+TITLE (on screen for the first {title_s} seconds): say in plain words what happens, so that a stranger wants to see it.
 Real winners, with their views:
 {winners}
 - Under 60 characters, under 45 is better. Sentence case, no emoji, no hashtags.
@@ -257,8 +257,9 @@ def edit(scenes: list[dict], workdir: Path, what: str, rules: str, n: int, model
     """Claude's picks from the scenes. Each scene: id, who, length, words, sheet, clips, n, people, core, same.
     Returns (good picks, rejected picks with "problem", {"miss": its closest miss, "before_posting": what the
     rules ask of the account}). A pick is the scene plus "start"/"end" (s in the scene's footage), title, title_2, what, why, score, about, game, spelling."""
-    prompt = EDITOR.format(k=len(scenes), what=what, n=n, winners=WINNERS, rules=(rules or "(none given)")[:7000],
-                           direction=pick.direction_text(direction), scenes="\n\n".join(map(_scene_text, scenes)))
+    prompt = EDITOR.format(k=len(scenes), what=what, n=n, winners=WINNERS, title_s=render.TITLE_SECONDS,
+                           rules=(rules or "(none given)")[:7000], direction=pick.direction_text(direction),
+                           scenes="\n\n".join(map(_scene_text, scenes)))
     out = ask(prompt, model, workdir)
     by_id = {s["id"]: s for s in scenes}
     good, bad = [], []
@@ -308,7 +309,8 @@ Open these pictures with the Read tool:
 - {frames}: frames of the whole finished clip in time order, each labelled with its second.
 
 STREAMER: {who}
-TITLE ON SCREEN: {title}
+TITLE: {title}
+(on screen for the first {title_s} seconds, then it fades out on purpose: that is not a mistake)
 LENGTH: {length:.0f} s{cut}
 FROM THE EDITOR, who watched the scene around it (a viewer won't know this): {background}
 THE STREAM'S WORDS around it, as number|word with seconds. The clip is words {i} to {j}; the words before and
@@ -353,6 +355,7 @@ def review(clip: Path, title: str, length: float, words: list[dict], start: floa
     inside = [k for k, w in enumerate(words) if start <= (w["start"] + w["end"]) / 2 <= end]
     i, j = (inside[0], inside[-1]) if inside else (0, 0)
     r = ask(REVIEW.format(first=first.name, frames=grid.name, who=who or "unknown", title=title, length=length, i=i, j=j,
+                          title_s=render.TITLE_SECONDS,
                           background=background or "nothing",
                           cut=f" ({cut:.0f} s of silence inside it were cut out)" if cut else "",
                           words=pick._words_text(words, numbered=True)), model, workdir)
