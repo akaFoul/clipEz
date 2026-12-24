@@ -289,12 +289,24 @@
       [
         3015,
         3185
+      ],
+      [
+        4170,
+        4270
       ]
     ]
   },
   "https://www.twitch.tv/videos/2965361933": {
     "title": "chillin then fortnite mini games with john and jodi!!",
-    "clips": [],
+    "clips": [
+      {
+        "start": 3483.9,
+        "end": 3541.0,
+        "date": "2026-12-24",
+        "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
+        "title": "Sydeon and QuarterJade defend the base 2v3"
+      }
+    ],
     "judged": [
       [
         2091,
@@ -303,16 +315,48 @@
       [
         4458,
         4587
+      ],
+      [
+        3411,
+        3545
+      ],
+      [
+        2798,
+        2857
+      ],
+      [
+        3738,
+        3798
       ]
     ]
   },
   "https://www.twitch.tv/videos/2965367354": {
     "title": "best day of the week, the power will not go out swarming vibes",
-    "clips": [],
+    "clips": [
+      {
+        "start": 2183.7,
+        "end": 2218.6,
+        "date": "2026-12-24",
+        "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
+        "title": "QuarterJade robs Masayoshi's very first brainrot"
+      }
+    ],
     "judged": [
       [
         5095,
         5252
+      ],
+      [
+        2151,
+        2248
+      ],
+      [
+        4283,
+        4375
+      ],
+      [
+        6792,
+        6844
       ]
     ]
   },
@@ -343,6 +387,22 @@
       [
         4957,
         4968
+      ],
+      [
+        7562,
+        7692
+      ],
+      [
+        6147,
+        6302
+      ],
+      [
+        1702,
+        1792
+      ],
+      [
+        2859,
+        2885
       ]
     ]
   },
@@ -353,16 +413,44 @@
       [
         17232,
         17262
+      ],
+      [
+        18514,
+        18649
+      ],
+      [
+        17232,
+        17322
+      ],
+      [
+        22541,
+        22558
       ]
     ]
   },
   "https://www.twitch.tv/videos/2966088493": {
     "title": "Last stream before X-Mas, Back on the 27th !Fortnite #EpicPartner #Fortnite @Fortnite | 35% off subs | !Vlog !Socials !YT",
-    "clips": [],
+    "clips": [
+      {
+        "start": 2215.2,
+        "end": 2240.7,
+        "date": "2026-12-24",
+        "campaign": "18894f79-eb6f-4d22-a7a5-79ca709ab206",
+        "title": "AstaBush can't stop laughing while robbing a base"
+      }
+    ],
     "judged": [
       [
         2895,
         2914
+      ],
+      [
+        2215,
+        2376
+      ],
+      [
+        2373,
+        2407
       ]
     ]
   },
@@ -408,6 +496,38 @@
       [
         8670,
         8756
+      ],
+      [
+        11611,
+        11731
+      ],
+      [
+        9984,
+        10126
+      ],
+      [
+        13731,
+        13860
+      ],
+      [
+        9569,
+        9706
+      ],
+      [
+        15631,
+        15782
+      ],
+      [
+        14845,
+        15000
+      ],
+      [
+        10564,
+        10728
+      ],
+      [
+        11031,
+        11151
       ]
     ]
   }
