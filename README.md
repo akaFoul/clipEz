@@ -49,6 +49,8 @@ page within 30 minutes.
    watching a tournament, and the player) are shown side by side. When the picture changes during a clip (a
    broadcast goes to its commentators, a streamer switches scenes), each part gets its own framing. When a
    broadcast shows the screens of two players side by side, they go one above the other, so neither is cut off.
+   Two speech models write the subtitles (`daily.heard`): where they disagree, the better one listens again, and a hole
+   in the text is listened to by itself. They know the names of the campaign's players beforehand.
 6. **Last check.** Claude looks at the finished clip like a viewer: is the title true, does it start and end in
    the right place, is the picture fine? It may ask for a better cut or title. A clip with a real problem isn't
    sent, and neither is one that shows a game being played for less than half of its length (tables of results,

@@ -174,16 +174,24 @@ def said(media: Path, at: float = 0.0, model: str = "auto") -> list[dict]:
         return go()
 
 
-def _word_list(media: Path, model: str, hint: str = "", **settings) -> list[dict]:
-    # hotwords: names from the stream title / viewer clip titles, so Whisper spells them right.
-    segs, _ = _model(resolve(model, "subtitle"), _dev()).transcribe(_samples(media), **{
+def _word_list(media: Path, model: str, hint: str = "", silence: float = 0, part: tuple[float, float] | None = None,
+               **settings) -> list[dict]:
+    """`silence`: seconds of it to put behind the sound."""
+    at = part[0] if part else 0.0
+    sound = _samples(media, at, part[1] - at) if part else _samples(media)
+    if silence:
+        import numpy as np
+        sound = np.concatenate([sound, np.zeros(int(silence * RATE), sound.dtype)])
+    # hotwords: the text it has "written" before, with the names in it, so Whisper spells them right.
+    segs, _ = _model(resolve(model, "subtitle"), _dev()).transcribe(sound, **{
         "language": "en", "vad_filter": True, "word_timestamps": True, "beam_size": 5, "hotwords": hint or None, **settings})
     out = []
     for s in segs:
         for w in s.words or []:
             t = w.word.strip()
             if t:
-                out.append({"start": round(float(w.start), 2), "end": round(float(w.end), 2), "word": t})
+                out.append({"start": round(at + float(w.start), 2), "end": round(at + float(w.end), 2), "word": t,
+                            "p": round(float(w.probability), 2)})  # how sure it is
     return out
 
 
@@ -200,25 +208,32 @@ def _stuck(ws: list[dict]) -> bool:
     return False
 
 
-def words(media: Path, model: str = "auto", hint: str = "") -> list[dict]:
-    """Word-level timings for one short clip (used for subtitles). `hint`: names to expect."""
-    # Other settings get through where faster-whisper trips over a clip with hardly any speech, or is caught in a loop.
+def words(media: Path, model: str = "auto", hint: str = "", fresh: bool = False,
+          part: tuple[float, float] | None = None) -> list[dict]:
+    """Word-level timings for one short clip (used for subtitles). `hint`: names to expect. `fresh`: every half minute is
+    heard by itself, without a look at the text before it. `part`: only from this second to that one."""
+    # faster-whisper trips where almost no sound is left for its last look (about 1 in 200 pieces, also with the other
+    # settings): a second of silence behind it helps. The other settings are for when it is caught in a loop.
     again = {"vad_filter": False, "condition_on_previous_text": False, "no_repeat_ngram_size": 4}
-    settings, got, error = [{}, again, {**again, "beam_size": 1, "hotwords": None}], None, None
-    while settings:
+    begin = {"condition_on_previous_text": False} if fresh else {}
+    only = {"part": part} if part else {}
+    tries, got, error = [begin, again, {**again, "beam_size": 1, "hotwords": None}], None, None
+    while tries:
+        now = tries.pop(0)
         try:
-            got = _word_list(media, model, hint, **settings[0])
+            got = _word_list(media, model, hint, **now, **only)
         except IndexError as e:
             error = e
+            if not now.get("silence"):
+                tries.insert(0, {**now, "silence": 1.0})
         except Exception as e:
             if _dev() != "cuda":
                 raise
             _to_cpu(e)
-            continue
+            tries.insert(0, now)
         else:
             if not _stuck(got):
                 return got
-        settings.pop(0)
     if got is None:
         raise error
     return got

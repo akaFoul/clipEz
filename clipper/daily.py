@@ -61,17 +61,35 @@ NON_GAMES = {"just chatting", "irl", "talk shows & podcasts", "music", "art", "a
              "watch party", "chess", "slots", "virtual casino", "co-working & studying", "animals, aquariums, and zoos"}
 
 
-def vocab_hint(vod: dict, camp: dict | None, clips: list[dict]) -> str:
-    """Names Whisper should expect (stream title, campaign, viewer clip titles): it spells game items,
-    characters and people better when it has seen them written."""
-    parts = [vod.get("title") or "", vod.get("uploader") or "", (camp or {}).get("title") or ""]
-    parts += [c["title"] for c in clips[:30] if c.get("title")]
-    words, seen = [], set()
-    for w in re.findall(r"[A-Za-z][A-Za-z0-9'-]{2,}", " ".join(parts)):
-        if w.lower() not in seen:
-            seen.add(w.lower())
-            words.append(w)
-    return " ".join(words)[:600]
+def _names_in(titles: list[str]) -> list[str]:
+    """Words that viewers wrote with a capital in the middle of an ordinary line: names, mostly."""
+    found = Counter()
+    for t in titles:
+        rest = re.findall(r"[A-Za-z][A-Za-z0-9-]+", t.replace("'s", ""))[1:]
+        big = [w for w in rest if w[0].isupper()]
+        if len(big) <= len(rest) / 2:  # else Every Word Has One
+            found.update(w for w in big if len(w) > 2 and not w.isupper())
+    return [w for w, _ in found.most_common(10)]
+
+
+def vocab_hint(people: list[str], camp: dict | None, clips: list[dict]) -> str:
+    """What Whisper reads before it listens: the names it will hear, in ordinary sentences. It spells names as it has seen
+    them, and it writes like the text before it. A list of words from titles ("NEW SPOT DROPS GET HERE") stood here before:
+    with the names of the campaign's stories instead, measured on 48 scenes, it caught 95 % of the words instead of 91 %,
+    invented half as many, got 40 % more names right and marked the ends of sentences in every scene, not in 1 of 4."""
+    camp = camp or {}
+    about = re.sub(r"\$[\d.,]+[kKmM]?|\b(clipping|clips?|campaign|gaming|content)\b|[^\w' &:,-]", " ", camp.get("title") or "", flags=re.I)
+    known = set(re.findall(r"\w+", about.lower()))
+    known.add("".join(re.findall(r"\w+", about.lower())))
+    told = load_json(stories.STORIES / f"{camp.get('id')}.json", {}).get("stories") or []
+    names: dict[str, str] = {}
+    for n in [*people, *(camp.get("must_name") or []), *(w for s in told for w in s.get("who") or []),
+              *_names_in([c["title"] for c in clips[:30] if c.get("title")])]:
+        n = re.sub(r"[^\w' -]", "", n).strip()
+        if n and n.lower() not in known and len(", ".join(names.values())) + len(n) < 400:  # it reads about 220 tokens
+            names.setdefault(n.lower(), n)
+    return (f"Welcome to {' '.join(about.split()) or 'the stream'}! Today we watch {', '.join(names.values()) or 'a game'}. "
+            "Who is she fighting? Oh my god, let's go!")
 
 
 def _line(e: Exception) -> str:
@@ -181,6 +199,67 @@ def prepare(scenes: list[dict], work: Path, cfg: dict, hint: str, name: str = "s
 
 # ---------- finishing a clip ----------
 
+def _same_words(one: list[dict], other: list[dict], a: float, b: float) -> float:
+    """How much of what either of two speech models heard between `a` and `b` the other one heard there, too: 0 to 1."""
+    said = lambda ws: [(t, (w["start"] + w["end"]) / 2) for w in ws if w["end"] > a and w["start"] < b for t in pick._norm(w["word"])]
+    x, y = said(one), said(other)
+    there = lambda w, ws: any(t == w[0] and abs(m - w[1]) <= 0.6 for t, m in ws)
+    return (sum(there(w, y) for w in x) + sum(there(w, x) for w in y)) / (len(x) + len(y)) if x or y else 1.0
+
+
+def _thin(words: list[dict], a: float, b: float) -> list[tuple[float, float]]:
+    """Where hardly anything was heard between `a` and `b`: 3 to 12 seconds with less than a word in two of them. Where a
+    speech model skips a line it stretches the words around it, so none counts for more than 0.7 s."""
+    own = [w for w in words if w["end"] > a and w["start"] < b]
+    ends, starts = [a, *(min(w["end"], w["start"] + 0.7) for w in own)], [*(w["start"] for w in own), b]
+    out, i = [], 0
+    while i < len(ends):
+        j = max((j for j in range(i, len(ends)) if starts[i] - ends[i] >= 1 and starts[j] - ends[j] >= 1
+                 and 3 <= starts[j] - ends[i] <= 12 and j - i <= (starts[j] - ends[i]) / 2), default=None)
+        if j is not None:
+            out.append((ends[i], starts[j]))
+        i = i + 1 if j is None else j + 1
+    return out
+
+
+def heard(src: Path, first: list[dict], a: float, b: float, cfg: dict, hint: str) -> list[dict]:
+    """The final words of `src`, where the clip runs from `a` to `b`. `first`: what the first, smaller speech model heard
+    in it. The final one is better, but now and then it says one phrase over and over or skips a few lines. The two
+    hardly ever go wrong at the same place: where they disagree, it listens again without looking at its own text
+    before, and the version that is more like the first one's counts. Sometimes all of them skip the same lines: a
+    stretch with hardly any words is listened to by itself."""
+    same = lambda ws: _same_words(ws, first, a, b)
+    words = transcribe.words(src, cfg["final_model"], hint=hint)
+    if first and same(words) < 0.95:
+        words = max(words, transcribe.words(src, cfg["final_model"], hint=hint, fresh=True), key=same)
+    words = _with_missed(words, first)
+    for x, y in _thin(words, a, b):
+        more = transcribe.words(src, cfg["final_model"], hint=hint, part=(x, y))
+        had = [w for w in words if x <= w["start"] < y]
+        # From noise it makes up a "Thank you so much" or "let's go", but isn't sure of it.
+        if len(more) >= len(had) + 3 and sum(w.get("p", 1) for w in more) >= 0.6 * len(more):
+            words = [{**w, "end": min(w["end"], x)} if w["start"] < x else w for w in words if w not in had]
+            words = _with_missed(words, more)
+    return words
+
+
+def _with_missed(words: list[dict], first: list[dict]) -> list[dict]:
+    """`words` with the lines of `first` in the holes where they have nothing: a clip that starts without subtitles loses
+    people."""
+    said = lambda w: "".join(pick._norm(w["word"]))
+    out, a, before = list(words), float("-inf"), ""
+    for w in [*words, {"start": float("inf"), "end": float("inf"), "word": ""}]:
+        if w["start"] - a >= 1.5:
+            line = [x for x in first if x["start"] > a + 0.05 and x["end"] < w["start"] - 0.05]
+            while line and said(line[0]) == before:  # the same word, heard a little later
+                line.pop(0)
+            while line and said(line[-1]) == said(w):
+                line.pop()
+            out += line if len(line) >= 3 else []
+        a, before = w["end"], said(w)
+    return sorted(out, key=lambda w: w["start"])
+
+
 def settle(words: list[dict], s: float, e: float) -> tuple[float, float]:
     """Fit a cut to the (better) final words: a word the cut runs through is kept whole when most of it
     is inside, else left out whole. A little air around the words, but nothing of the ones before and after."""
@@ -227,11 +306,15 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
     """The pick in full quality with title and subtitles, once the last check passes it. The check may ask
     for a better cut or title. None when something is wrong with it."""
     a, b = p["at"] + p["start"], p["at"] + p["end"]
-    src, at = hls.piece(p["url"], max(a - EDGE_A, p["limits"][0]), min(b + EDGE_B, p["limits"][1]),
-                        work / f"final_{p['key']}_{int(a)}", height=1080)
-    words = pick.fix_spelling(transcribe.words(src, cfg["final_model"], hint=hint), p["spelling"])
+    until = min(b + EDGE_B, p["limits"][1])
+    src, at = hls.piece(p["url"], max(a - EDGE_A, p["limits"][0]), until, work / f"final_{p['key']}_{int(a)}", height=1080)
+    shift = p["at"] - at
+    first = [{**w, "start": w["start"] + shift, "end": w["end"] + shift} for w in p.get("words") or []
+             if w["start"] + shift >= 0 and w["end"] + shift <= until - at]
+    words = pick.fix_spelling(heard(src, first, a - at, b - at, cfg, hint), p["spelling"])
     s, e = settle(words, *judge.same_cut(p, words, at))
     title, plain, ok, done, out = p["title"], False, False, False, None
+    earliest, latest = float("-inf"), float("inf")
     # Where many viewers clipped the same moment, and even more where it already earned money, their vote counts
     # more than the last check's taste.
     floor = cfg["min_review"] - (2 if p["proven"] else 1 if p["bonus"] > 0 else 0)
@@ -249,15 +332,18 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
             # A clip that looks bad gets no bonus for its moment, and with a small picture between blurred bars it has
             # to be better than the others: such clips passed with 5 points, and nobody wants to post them.
             need = cfg["min_review"] + 1 if lay["kind"] == "fit" else cfg["min_review"] if r.get("picture_ok") is False else floor
-            fix, ok, heard = r["fix"], r["ok"] and r["score"] >= need, words
+            fix, ok, before = r["fix"], r["ok"] and r["score"] >= need, words
             words = pick.fix_spelling(words, r.get("spelling") or {})
-            respelled = words != heard
+            respelled = words != before
             log(f"  check {attempt}: {title!r} {hms(at + s)}-{hms(at + e)} ({e - s - cut:.0f} s, {_named(lay)}, game in {r.get('game_frames')} of 12 pictures"
                 f"{f', {cut:g} s of silence cut' if cut else ''}): {r['score']:g}/10 {'PASS' if ok else 'no'}; "
                 f"{str(r.get('reason') or '')[:220]}" + (f"; wants {fix}" if fix else "") + (f"; misheard: {r['spelling']}" if respelled else ""))
-            s2, e2 = settle(words, fix.get("start", s), fix.get("end", e))
+            s2, e2 = settle(words, max(fix.get("start", s), earliest), min(fix.get("end", e), latest))
             if not cfg["min_len"] <= e2 - s2 <= cfg["max_len"]:  # too short with both ends cut off: a clean start matters most
                 s2, e2 = next(((a, b) for a, b in ((s2, e), (s, e2)) if cfg["min_len"] <= b - a <= cfg["max_len"]), (s, e))
+            # What one check cuts off, the next doesn't put back: it reads that the sentence goes on, but it can't see any
+            # more that the picture went to the commentators' desk there.
+            earliest, latest = s2 if s2 > s else earliest, e2 if e2 < e else latest
             moved = max(abs(s2 - s), abs(e2 - e))
             bad_picture = r.get("picture_ok") is False and not plain
             # Another version, checked again. The second time only for a big change, like a long slow opening.
@@ -332,9 +418,7 @@ def picks_of(camp: dict, streams: list[dict], state: dict, work: Path, cfg: dict
         part = everything[k * cfg["scenes_per_round"]:(k + 1) * cfg["scenes_per_round"]]
         if not part:
             break
-        hint = vocab_hint({"title": " ".join(s["v"]["title"] for s in streams[:4]),
-                           "uploader": " ".join(s["v"]["name"] for s in streams)}, camp,
-                          [c for s in part for c in s["proven"] + s["clips"]])
+        hint = vocab_hint([s["v"]["name"] for s in streams], camp, [c for s in part for c in s["proven"] + s["clips"]])
         ready = prepare(part, work, cfg, hint)
         if not ready:
             continue

@@ -132,7 +132,7 @@ def process(vod_url: str, camp: dict | None, creator: str, n: int, max_minutes: 
     # The footage runs 20 s past the first-pass end so the second pass can let a moment finish (or
     # see that the last line opens a new point it would have to pay off).
     pad_a, pad_b = 4.0, 20.0
-    hint = vocab_hint(vod, camp, aud.get("clips") or [])
+    hint = vocab_hint([vod.get("uploader") or ""], camp, aud.get("clips") or [])
     cands = []
     for i, c in enumerate(clips, 1):
         a = max(0.0, c["start"] - pad_a)
@@ -622,9 +622,10 @@ def recut(a, cfg: dict) -> int:
     else:
         sa = max(0.0, start - pad)
         sec = source.section(a.url, sa, end + pad, name)
-    hint = (vocab_hint(vod, camp, []) + " " + " ".join(fixes.values())).strip()
-    words = pick.fix_spelling(transcribe.words(sec, cfg["final_model"], hint=hint), fixes)
+    hint = vocab_hint([vod.get("uploader") or "", *fixes.values()], camp, [])
     s, e = start - sa, end - sa
+    first = transcribe.words(sec, cfg["subtitle_model"], hint=hint)
+    words = pick.fix_spelling(daily.heard(sec, first, s, e, cfg, hint), fixes)
     words = [{**w, "start": w["start"] - s, "end": w["end"] - s} for w in words if w["end"] > s and w["start"] < e]
     day = OUT / dt.date.today().isoformat()
     day.mkdir(parents=True, exist_ok=True)

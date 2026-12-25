@@ -474,8 +474,22 @@ def test_subtitles():
     assert list(dict.fromkeys(lines)) == ["BELLA!", "PLEASE BELLA", "TAKE IT HOME", "OH WOW SHE", "DID IT", "WHAT?", "YES"], lines
 
 
+def test_vocab_hint():
+    """Whisper gets names in ordinary sentences: those of the streamers, the campaign's rules, its stories and viewers' titles."""
+    clips = [{"title": t} for t in ("How did Reddysh survive this", "Loeya's GTA Plans", "LETS GOOO", "OMG Lucka just wiped Daya", "Holy Clutch", "",
+                                    "they won the Girlies Cup again", "this GirliesCup is so hard")]
+    with tempfile.TemporaryDirectory() as d, swapped((stories, "STORIES", Path(d))):
+        (Path(d) / "c1.json").write_text(json.dumps({"stories": [{"story": "x", "who": ["Lucka", "Kelly Link"]}, {"story": "y", "who": []}]}))
+        got = daily.vocab_hint(["Clix", "clix", "AussieAntics"], {"id": "c1", "title": "$10,000 Girlies Cup Clipping Campaign", "must_name": ["Qtrix"]}, clips)
+        assert got.startswith("Welcome to Girlies Cup! Today we watch Clix, AussieAntics, Qtrix, Lucka, Kelly Link, Reddysh, Daya. "), got
+        assert daily.vocab_hint(["Jynxzi"], None, []).startswith("Welcome to the stream! Today we watch Jynxzi. ")
+        assert "watch a game." in daily.vocab_hint([""], {"title": "Campaign"}, [])
+        long = daily.vocab_hint([f"Player{k}" for k in range(200)], None, [])  # it reads only so much, and the end has to be in it
+        assert len(long) < 560 and long.endswith("let's go!"), len(long)
+
+
 def test_words_retry():
-    """faster-whisper fails on some clips with hardly any speech: other settings are tried."""
+    """faster-whisper trips over some pieces: once more with silence behind it, then with other settings."""
     seen = []
     def flaky(media, model, hint="", **settings):
         seen.append(settings)
@@ -483,7 +497,31 @@ def test_words_retry():
             raise IndexError("boolean index did not match")
         return ["ok"]
     with swapped((transcribe, "_word_list", flaky), (transcribe, "_stuck", lambda ws: False)):
-        assert transcribe.words(Path("x")) == ["ok"] and seen[0] == {} and len(seen) == 3
+        assert transcribe.words(Path("x")) == ["ok"] and seen[:2] == [{}, {"silence": 1.0}] and len(seen) == 3 and "silence" not in seen[2]
+        assert transcribe.words(Path("x"), fresh=True) == ["ok"] and seen[3] == {"condition_on_previous_text": False}
+        flaky_always = lambda *a, **k: (_ for _ in ()).throw(IndexError("never"))
+        with swapped((transcribe, "_word_list", flaky_always)):
+            try:
+                transcribe.words(Path("x"))
+                assert False, "nothing heard and no error"
+            except IndexError:
+                pass
+    import numpy as np
+    heard = []
+    class Whisper:
+        def transcribe(self, sound, **settings):
+            heard.append((len(sound), settings["hotwords"]))
+            return [], None
+    with swapped((transcribe, "_samples", lambda media: np.ones(100, np.float32)), (transcribe, "_model", lambda name, dev: Whisper())):
+        assert transcribe._word_list(Path("x"), "m", "a hint") == [] == transcribe._word_list(Path("x"), "m", silence=1.0)
+    assert heard == [(100, "a hint"), (100 + transcribe.RATE, None)], heard
+    asked = []
+    class Said:
+        def transcribe(self, sound, **settings):
+            word = types.SimpleNamespace(start=0.5, end=1.0, word=" hi", probability=0.9)
+            return [types.SimpleNamespace(words=[word])], None
+    with swapped((transcribe, "_samples", lambda *a: asked.append(a[1:]) or np.ones(9, np.float32)), (transcribe, "_model", lambda name, dev: Said())):
+        assert transcribe.words(Path("x"), "m", part=(7.0, 12.0)) == [{"start": 7.5, "end": 8.0, "word": "hi", "p": 0.9}] and asked == [(7.0, 5.0)]
     # Whisper caught in a loop: tried again with settings that don't allow it. Excited people do repeat themselves.
     said = lambda text, each: [{"start": k * each, "end": (k + 1) * each, "word": w} for k, w in enumerate(text.split())]
     loop, real = said("oh " + "Chill, " * 60, 0.03), said("no " * 12 + "let's go " * 5, 0.2)
@@ -494,6 +532,78 @@ def test_words_retry():
         return real if settings.get("no_repeat_ngram_size") else loop
     with swapped((transcribe, "_word_list", caught)):
         assert transcribe.words(Path("x")) == real and len(tries) == 2
+
+
+def test_missed_line():
+    """The final speech model skips a line now and then: the first one's words fill the hole, without saying a word twice."""
+    first = words("now there's only two left Victoria oh my god I can't believe it")  # 0.4 s a word
+    late = lambda ws: [{**w, "start": w["start"] + 10, "end": w["end"] + 10} for w in ws]
+    text = lambda ws: " ".join(w["word"] for w in ws)
+    whole = text(first)
+    for keep in (slice(5, None), slice(0, 5), slice(0, 0), slice(None)):  # the start, the end, everything or nothing is missing
+        got = daily._with_missed(late(first)[keep], late(first))
+        assert text(got) == whole and got == sorted(got, key=lambda w: w["start"]), (keep, text(got))
+    gap = late(first[:3] + first[8:])
+    gap[2] = {"word": "Only!", "start": 10.72, "end": 10.74}  # heard a little earlier here, and "god" a little later:
+    gap[3] = {"word": "God,", "start": 13.57, "end": 13.59}   # still not said twice
+    assert text(daily._with_missed(gap, late(first))) == "now there's Only! two left Victoria oh my God, I can't believe it"
+    assert daily._with_missed(late(first[:3] + first[5:]), late(first)) == late(first[:3] + first[5:])  # two words are no line
+
+
+def test_second_try():
+    """Where the two speech models disagree in the clip, the final one listens again, and the likelier version counts."""
+    true, loop = words("Peterbot is up there with ten kills and nobody can stop him now " * 3), words("hit the VOD like " * 10)
+    calls = []
+    def go(first, *versions):
+        calls.clear()
+        def heard(src, model, hint="", fresh=False, part=None):
+            calls.append(part or fresh)
+            return versions[len(calls) - 1]
+        with swapped((transcribe, "words", heard)):
+            return daily.heard(Path("x"), first, 2.0, 14.0, {"final_model": "m"}, "")
+    near = [{**w, "start": w["start"] + 0.2, "end": w["end"] + 0.2} for w in true]
+    assert go(true, near) == near and calls == [False]           # they agree: heard once
+    assert go(true, loop, near) == near and calls == [False, True]
+    assert go(true, near[:20], loop) == near[:20] + [w for w in true if w["start"] > near[19]["end"] + 0.05] and calls == [False, True]
+    assert go(true, near[:3] + loop[:2] + near[6:]) and calls == [False]  # wrong before the clip starts: nobody sees it
+    assert go([], loop) == loop and calls == [False]             # nothing to compare with
+    # Both missed the same lines: that stretch is listened to by itself, but only what is in the clip.
+    hole = true[:8] + true[18:]
+    assert go(hole, hole, true[8:18]) == true and calls == [False, (true[7]["end"], true[18]["start"])], calls
+    assert go(true[:30], true[:30], []) == true[:30] and calls == [False], calls   # it ends 1.7 s before the clip does
+    assert go(true[:26], true[:26], true[26:30]) == true[:30] and calls == [False, (true[25]["end"], 14.0)], calls
+    assert go(true[15:], true[15:], []) == true[15:] and calls == [False, (2.0, true[15]["start"])], calls
+    # The words around skipped lines are stretched: one here for 2 s, and an "oh" stands alone in the middle.
+    long, oh = {**true[7], "end": true[7]["start"] + 2}, {"word": "oh", "start": 5.5, "end": 5.8}
+    skipped = true[:7] + [long, oh] + true[20:]
+    got = go(skipped, skipped, true[9:20])
+    assert [w["word"] for w in got] == [w["word"] for w in true[:8] + true[9:]], got
+    assert calls == [False, (true[7]["start"] + 0.7, true[20]["start"])] and got[7]["end"] == true[7]["start"] + 0.7, calls
+    # Made up from noise (it isn't sure), or no more than before: left as it was.
+    assert go(hole, hole, [{**w, "p": 0.3} for w in true[8:18]]) == hole and go(hole, hole, true[8:10]) == hole
+    assert daily._thin([], 0, 20) == [] and daily._thin([], 0, 9) == [(0, 9)]  # a long one is music or a quiet game
+    assert daily._same_words([], [], 0, 9) == 1 and daily._same_words(true, [], 0, 9) == 0 and daily._same_words(true, true, 0, 9) == 1
+
+
+def test_recut():
+    """A clip cut by hand gets the same careful subtitles: two speech models, and the likelier version counts."""
+    import clipper.__main__ as m
+    true, loop, asked, got = words("Peterbot is up there with ten kills and nobody can stop bob now " * 6), words("hit the VOD like " * 18), [], {}
+    def heard(src, model, hint="", fresh=False, part=None):
+        asked.append((model, fresh))
+        return true if model == "auto" or fresh else loop
+    def rendered(src, ws, title, out, **how):
+        out.write_bytes(b"x")
+        got.update(words=" ".join(w["word"] for w in ws), title=title)
+        return {"kind": "crop"}
+    a = types.SimpleNamespace(campaign="", start="1:40", end="1:52", spelling="bob=Bobb", url=URL, title="A title", style="", punch="", caption="", no_send=True)
+    with tempfile.TemporaryDirectory() as d, swapped(
+            (m, "ROOT", Path(d)), (m, "OUT", Path(d)), (m, "WORK", Path(d)), (transcribe, "words", heard), (render, "render", rendered),
+            (m.source, "info", lambda url: {"id": "111", "title": "A stream", "uploader": "Clix", "duration": 9000}),
+            (hls, "supported", lambda url: True), (hls, "piece", lambda url, a, b, out, height=1080: (Path(d) / "x.ts", a))):
+        assert m.recut(a, {**m.CFG, **daily.CFG}) == 0
+    assert asked == [("auto", False), (daily.CFG["final_model"], False), (daily.CFG["final_model"], True)], asked
+    assert got["title"] == "A title" and "stop Bobb now" in got["words"] and "VOD" not in got["words"], got
 
 
 V = {"id": "111", "user_id": "1", "login": "jynxzi", "name": "Jynxzi", "title": "FORTNITE", "language": "en",
@@ -930,6 +1040,13 @@ def test_finish():
     assert [round(m[0]) for m in made] == [15, 17, 22, 22] and rec["title"] == "Second" and made[3][1] < made[2][1], made
     rec, made = go({**yes, "fix": {"start": 17.25}}, {**yes, "fix": {"start": 22.05}}, {**yes, "fix": {"start": 26.05}})
     assert len(made) == 3 and round(made[2][0]) == 22, made  # no endless cutting
+    # What one check cut off, the next can't put back; it may move the other end.
+    rec, made = go({**yes, "fix": {"end": 31.0}}, {**yes, "fix": {"end": 33.9}})
+    assert [round(m[1]) for m in made] == [35, 31] and rec["end"] < 137, (made, rec["end"])
+    rec, made = go({**yes, "fix": {"start": 18.05}}, {**yes, "fix": {"start": 16.05, "end": 33.9}})
+    assert [round(m[0]) for m in made] == [15, 18, 18] and round(made[2][1]) == 34, made
+    rec, made = go({**yes, "fix": {"end": 37.05}}, {**yes, "fix": {"end": 38.2}})  # but it may let the clip run on further
+    assert [round(m[1]) for m in made] == [35, 37, 38], made
     # Both ends cut off would leave only 5 seconds: the new start is kept, the end stays.
     rec, made = go({**yes, "fix": {"start": 26.05, "end": 31.0}}, yes)
     assert len(made) == 2 and round(made[1][0]) == 26 and made[1][1] == made[0][1], made
@@ -945,6 +1062,14 @@ def test_finish():
     # A misheard name is put right in the subtitles without another check.
     rec, made = go({**yes, "spelling": {"Nicholas": "Nick"}})
     assert len(made) == 2 and made[0] == made[1] and "Nick" in rec["said"] and "Nicholas" not in rec["said"], (made, rec)
+    # The final speech model skipped a line that the first one heard: it is in the subtitles all the same.
+    whole, at = go(yes)[0]["said"], 120 - daily.EDGE_A
+    p["words"] = [{**x, "start": x["start"] + at - p["at"], "end": x["end"] + at - p["at"]} for x in w]
+    w = w[:45] + w[55:]
+    assert go(yes)[0]["said"] == whole != " ".join(x["word"] for x in w), whole
+    p["words"] = []
+    assert go(yes)[0]["said"] != whole
+    w = words(SAID)
     # A real problem, or a clip nobody would watch: no clip.
     assert go({**yes, "ok": False, "publish": False})[0] is None
     assert go({**yes, "score": 3})[0] is None
