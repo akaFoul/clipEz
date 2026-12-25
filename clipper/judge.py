@@ -120,8 +120,10 @@ Real winners, with their views:
   visible.
 
 Also required, or the pick is thrown away:
-- "gameplay": a video game is on screen and being played while it happens (a menu or lobby for a moment is
-  fine; just chatting, watching videos or real-life footage is not). Our channel posts only gaming.
+- "gameplay": a video game is being played on screen for at least half of the clip. Somebody watching a tournament
+  counts while it shows the game. These don't: a table of results or statistics, a web page, commentators at their
+  desk, a player's camera in full screen, a lobby, just chatting, videos, real-life footage. Our channel posts only
+  gaming, and strangers swipe away from a table. Often the same moment can be cut so that the game stays on screen.
 - "allowed": it follows the campaign's rules below and is safe for a brand: no hate, no sexual content, no
   mocking of tragedies, nothing that makes the creators look bad as people. Friendly roasting is fine.
 
@@ -236,8 +238,8 @@ def _scene_text(s: dict) -> str:
     head = (f"### Scene {s['id']}{' ★' if s.get('star') else ''}: {s['who']}'s stream, {s['length']:.0f} s of footage. "
             f"{evidence(s)} Most kept seconds {s['core'][0]:.0f}-{s['core'][1]:.0f}.")
     if s.get("same"):
-        head += (f" The same moment as scene {', '.join(map(str, s['same']))}, seen from another player's side: "
-                 "use only the better one.")
+        head += (f" The same moment as scene {', '.join(map(str, s['same']))}, seen on another stream: use only the better "
+                 "one. Better is where the game is large and clear (not small in a web page or behind chat) and a face reacts.")
     def listed(name, clips):
         rows = [f"  {c['t']:.0f}-{c['end']:.0f} s, {c['views']:,} views: \"{short(c['title'], 90)}\"" for c in clips if c["title"]]
         return [name, *rows] if rows else []
@@ -290,13 +292,14 @@ def _end_on(words: list[dict], j: int, tail: float) -> float:
 
 
 def edit(scenes: list[dict], workdir: Path, what: str, rules: str, n: int, model: str,
-         direction: str = "", min_len: float = 7, max_len: float = 65) -> tuple[list[dict], list[dict], dict]:
-    """Claude's picks from the scenes. Each scene: id, who, length, words, sheet, clips, n, people, core, same.
+         direction: str = "", min_len: float = 7, max_len: float = 65, note: str = "") -> tuple[list[dict], list[dict], dict]:
+    """Claude's picks from the scenes. Each scene: id, who, length, words, sheet, clips, n, people, core, same. `note`: what
+    is special about these scenes.
     Returns (good picks, rejected picks with "problem", {"miss": its closest miss, "before_posting": what the
     rules ask of the account}). A pick is the scene plus "start"/"end" (s in the scene's footage), title, title_2, what, why, score, about, game, spelling."""
     prompt = EDITOR.format(k=len(scenes), what=what, n=n, winners=WINNERS, title_s=render.TITLE_SECONDS,
                            rules=(rules or "(none given)")[:7000], direction=pick.direction_text(direction),
-                           scenes="\n\n".join(map(_scene_text, scenes)))
+                           scenes="\n\n".join([note] * bool(note) + [_scene_text(s) for s in scenes]))
     out = ask(prompt, model, workdir)
     by_id = {s["id"]: s for s in scenes}
     good, bad = [], []
@@ -359,9 +362,11 @@ Answer:
   Stills miss a lot: call it false when the words or pictures contradict it, not when they just don't show it.
 - "start_ok": does it open on the moment itself? The first two seconds decide whether people stay: no unrelated
   talk, no silence. "end_ok": does it stop right after the best part, not before it and not seconds later?
-- "picture_ok": the face in the top part isn't cut off or missing, title and subtitles are readable and don't
-  cover the face. Small overlaps with game menus are fine.
-- "gameplay": is a video game on screen?
+- "picture_ok": {look} Is that so, with no face cut off and nothing important missing? Are title and subtitles readable,
+  without covering a face? Small overlaps with game menus are fine, and so is a blurry webcam: it is small in the stream.
+- "game_frames": count the frames in {frames} (there are {n}) in which a video game is being played. Not a table of
+  results or statistics, a web page, commentators at their desk, a person's camera without a game under it, a lobby, a
+  logo or a transition.
 - "safe": nothing hateful, sexual or embarrassing for a sponsor. Friendly insults between players are fine.
 - "score" 1-10, how likely a stranger watches to the end: 8-10 strong, 5-7 decent, 3-4 weak, 1-2 nothing happens.
 - "fix": when a better cut or title makes it better, give "start_word" and "end_word" (you may use the words
@@ -370,31 +375,33 @@ Answer:
   when nothing needs to change; don't reword a title that is true and clear.
 - "spelling": subtitle words of this clip that were misheard and look silly: names, the game, its items ("rain rot" in
   Steal the Brainrot is "Brainrot"). Only when you are sure what was said; not grammar, not style.
-- "publish": false only for a real problem that a fix can't solve: nobody could follow it, nothing happens, no
-  game on screen, not safe, or the picture is unusable. Otherwise true.
+- "publish": false only for a real problem that a fix can't solve: nobody could follow it, nothing happens, not safe,
+  or the picture is unusable. Otherwise true.
 
 Reply with ONLY a JSON object:
 {{"happens": "", "clear": true, "title_true": true, "start_ok": true, "end_ok": true, "picture_ok": true,
-"gameplay": true, "safe": true, "score": 0, "fix": {{"start_word": null, "end_word": null, "title": null}},
+"game_frames": {n}, "safe": true, "score": 0, "fix": {{"start_word": null, "end_word": null, "title": null}},
 "spelling": {{"heard words": "correct"}},
 "publish": true, "reason": "one sentence"}}
 """
 
 
 def review(clip: Path, title: str, length: float, words: list[dict], start: float, end: float, workdir: Path,
-           model: str, tag: str = "clip", cut: float = 0, who: str = "", background: str = "") -> dict:
+           model: str, tag: str = "clip", cut: float = 0, who: str = "", background: str = "", look: str = "") -> dict:
     """The check of a finished clip. `words`: the footage's words, wider than the clip, with `start`/`end`
     the clip's place in them; `cut`: seconds of silence taken out; `who`: the streamer; `background`: what
-    the editor knew about the moment. "ok": nothing wrong with it. "fix" comes back as {"start", "end", "title"} or {},
+    the editor knew about the moment; `look`: how the picture is meant to be (render.look). "ok": nothing wrong with it.
+    "gameplay": a game is played in at least half of it. "fix" comes back as {"start", "end", "title"} or {},
     "spelling" as {misheard words: correct ones}."""
     first = sheet(clip, [min(0.8, length / 3)], workdir / f"{tag}_first.jpg", tiles_wide=2)
-    grid = sheet(clip, [length * (k + 0.5) / 12 for k in range(12)], workdir / f"{tag}_frames.jpg", tiles_wide=6)
+    n = 12
+    grid = sheet(clip, [length * (k + 0.5) / n for k in range(n)], workdir / f"{tag}_frames.jpg", tiles_wide=6)
     if not first or not grid:
         raise RuntimeError("the finished clip can't be read")
     inside = [k for k, w in enumerate(words) if start <= (w["start"] + w["end"]) / 2 <= end]
     i, j = (inside[0], inside[-1]) if inside else (0, 0)
     r = ask(REVIEW.format(first=first.name, frames=grid.name, who=who or "unknown", title=title, length=length, i=i, j=j,
-                          title_s=render.TITLE_SECONDS,
+                          title_s=render.TITLE_SECONDS, n=n, look=look or "The streamer's face on top, the game below.",
                           background=background or "nothing",
                           cut=f" ({cut:.0f} s of silence inside it were cut out)" if cut else "",
                           words=pick._words_text(words, numbered=True)), model, workdir)
@@ -407,5 +414,6 @@ def review(clip: Path, title: str, length: float, words: list[dict], start: floa
     new = clean_title(raw.get("title"))
     if 3 <= len(new) <= 80 and new != title and _said(new, words):
         fix["title"] = new
+    r["gameplay"] = r.get("gameplay") is not False and _num(r.get("game_frames"), n) >= n / 2
     ok = r.get("publish") is True and all(r.get(k) is not False for k in ("clear", "title_true", "gameplay", "safe"))
     return {**r, "score": _num(r.get("score")), "ok": ok, "fix": fix, "spelling": _spelling(r)}

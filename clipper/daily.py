@@ -25,7 +25,7 @@ from typing import Iterator
 from finder import telegram
 from finder.__main__ import load_env, load_json, save_json
 
-from . import campaigns, chatrec, crowd, hls, judge, pick, proven, render, source, stories, transcribe, twitch
+from . import campaigns, crowd, hls, judge, pick, proven, render, source, stories, transcribe, twitch, views
 from .campaigns import CLIPPED, ROOT
 from .tools import hms, log, short
 
@@ -34,6 +34,7 @@ OUT = ROOT / "out"
 # Settings of this path; a "clipper" section in config.json overrides them.
 CFG = {"campaigns_per_run": 3, "clips_per_campaign": 2, "picks_per_campaign": 4,
        "scenes_per_round": 9, "scene_rounds": 2,      # scenes shown to Claude at once; more when they gave too few clips
+       "other_views": 2,                              # other streams showing a pick's moment that Claude compares (0: none)
        "min_score": 7, "min_review": 5,               # out of 10: editor's score + bonus, the last check's score (see finish)
        "min_len": 7, "max_len": 65,                   # seconds; most winning clips run 10-20
        "read_model": "sonnet",                        # sorts the campaign's Shorts into stories and finds them in the streams
@@ -105,7 +106,7 @@ def scenes_of(streams: list[dict], state: dict, clips: dict[str, list[dict]], wo
     found, used = [], []
     for s in streams:
         v, url = s["v"], s["url"]
-        used += [(v["created"] + a, v["created"] + b) for a, b in _done(state, url)]
+        used += [(v["created"] + a, v["created"] + b, v["id"]) for a, b in _done(state, url)]
         chatting = _not_a_game(url)
         got = crowd.scenes(clips.get(url, []) + [{**c, "proven": True} for c in (won or {}).get(url, [])]
                            + [{**m, "told": True, "points": stories.points(m["story"])} for m in (told or {}).get(url, [])],
@@ -125,7 +126,8 @@ def scenes_of(streams: list[dict], state: dict, clips: dict[str, list[dict]], wo
     fresh = []
     for g in found:
         mid = g["clock"] + sum(g["core"]) / 2
-        if not any(a <= mid <= b for a, b in used):
+        # Somebody who watches along shows the same moment a few seconds later.
+        if not any(a <= mid <= b or (vod != g["vod"] and a - views.LAG <= mid <= b + views.LAG) for a, b, vod in used):
             fresh.append(g)
     fresh.sort(key=lambda g: (-crowd.worth(g["proven"]), -max((m["points"] for m in g["told"]), default=0),
                               g["people"] < STAR, g["place"] if g["people"] >= STAR else 0, -crowd.rank(g)))
@@ -137,8 +139,9 @@ def scenes_of(streams: list[dict], state: dict, clips: dict[str, list[dict]], wo
     return first + rest
 
 
-def prepare(scenes: list[dict], work: Path, cfg: dict, hint: str) -> list[dict]:
-    """Small footage, words and a contact sheet for each scene; its times become seconds in that footage."""
+def prepare(scenes: list[dict], work: Path, cfg: dict, hint: str, name: str = "scene") -> list[dict]:
+    """Small footage, words and a contact sheet for each scene; its times become seconds in that footage. `name`: what
+    the contact sheets are called."""
     def fetch(s):
         a, b = max(s["a"] - BEFORE, s["limits"][0]), min(s["b"] + AFTER, s["limits"][1])
         try:
@@ -158,7 +161,7 @@ def prepare(scenes: list[dict], work: Path, cfg: dict, hint: str) -> list[dict]:
         sid = len(out) + 1
         try:
             words = [w for w in transcribe.words(video, cfg["scene_model"], hint=hint) if w["start"] < length]
-            sheet = judge.sheet(video, judge.scene_times(length, core), work / f"scene_{sid}.jpg")
+            sheet = judge.sheet(video, judge.scene_times(length, core), work / f"{name}_{sid}.jpg")
         except Exception as e:  # one odd scene must not cost the day's clips
             log(f"  scene {s['key']} skipped: {_line(e)}")
             continue
@@ -205,7 +208,7 @@ def _make(src: Path, words: list[dict], s: float, e: float, title: str, out: Pat
               if s <= (w["start"] + w["end"]) / 2 <= e]
     lay = render.layout(src, s, e)  # on the original footage: there is more of it to find the camera in
     used, ss, to, cut = src, s, e, 0.0
-    if silence and not lay.get("track"):
+    if silence and not lay.get("track") and not lay.get("shots"):
         used, inside, cut = render.tighten(src, inside, s, e, out.with_name(out.stem + "_tight.mp4"), max_gap=1.0, keep=0.3)
         if cut:
             ss, to = 0.0, None
@@ -216,6 +219,10 @@ def _make(src: Path, words: list[dict], s: float, e: float, title: str, out: Pat
         if used != src:
             used.unlink(missing_ok=True)
     return lay, inside, cut
+
+
+def _named(lay: dict) -> str:
+    return " + ".join(one["kind"] for _, one in lay["shots"]) if lay.get("shots") else lay["kind"]
 
 
 def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
@@ -239,19 +246,20 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
             lay, inside, cut = _make(src, words, s, e, title, out, p["cut_silence"], plain, cfg)
             if done:
                 break
-            r = judge.review(out, title, e - s - cut, words, s, e, work, cfg["refine_model"],
-                             tag=f"check_{p['key']}_{attempt}", cut=cut, who=p["who"], background=background)
-            # A clip that still looks bad gets no bonus for its moment: a proven moment in a bad picture doesn't pay.
-            need = cfg["min_review"] if r.get("picture_ok") is False else floor
+            r = judge.review(out, title, e - s - cut, words, s, e, work, cfg["refine_model"], tag=f"check_{p['key']}_{attempt}",
+                             cut=cut, who=p["who"], background=background, look=render.look(lay))
+            # A clip that looks bad gets no bonus for its moment, and with a small picture between blurred bars it has
+            # to be better than the others: such clips passed with 5 points, and nobody wants to post them.
+            need = cfg["min_review"] + 1 if lay["kind"] == "fit" else cfg["min_review"] if r.get("picture_ok") is False else floor
             fix, ok, heard = r["fix"], r["ok"] and r["score"] >= need, words
             words = pick.fix_spelling(words, r.get("spelling") or {})
             respelled = words != heard
-            log(f"  check {attempt}: {title!r} {hms(at + s)}-{hms(at + e)} ({e - s - cut:.0f} s, {lay['kind']}"
+            log(f"  check {attempt}: {title!r} {hms(at + s)}-{hms(at + e)} ({e - s - cut:.0f} s, {_named(lay)}, game in {r.get('game_frames')} of 12 pictures"
                 f"{f', {cut:g} s of silence cut' if cut else ''}): {r['score']:g}/10 {'PASS' if ok else 'no'}; "
                 f"{str(r.get('reason') or '')[:220]}" + (f"; wants {fix}" if fix else "") + (f"; misheard: {r['spelling']}" if respelled else ""))
             s2, e2 = settle(words, fix.get("start", s), fix.get("end", e))
-            if not cfg["min_len"] <= e2 - s2 <= cfg["max_len"]:
-                s2, e2 = s, e
+            if not cfg["min_len"] <= e2 - s2 <= cfg["max_len"]:  # too short with both ends cut off: a clean start matters most
+                s2, e2 = next(((a, b) for a, b in ((s2, e), (s, e2)) if cfg["min_len"] <= b - a <= cfg["max_len"]), (s, e))
             moved = max(abs(s2 - s), abs(e2 - e))
             bad_picture = r.get("picture_ok") is False and not plain
             # Another version, checked again. The second time only for a big change, like a long slow opening.
@@ -281,7 +289,7 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
     return {**{k: p[k] for k in ("vod", "url", "who", "what", "about", "game", "emoji", "score", "title_2", "people")},
             "title": title, "review": r["score"], "start": round(at + s, 1), "end": round(at + e, 1),
             "length": round(e - s - cut, 1), "said": " ".join(w["word"] for w in inside),
-            "layout": lay["kind"], "layout_note": lay.get("why"), "file": str(out.relative_to(ROOT)),
+            "layout": _named(lay), "layout_note": lay.get("why"), "file": str(out.relative_to(ROOT)),
             "size_mb": round(out.stat().st_size / 2**20, 1), "key": p["key"],
             "place": p["place"], "won": [c["views"] for c in p["proven"]], "story": _story(p), "because": because(p),
             "rank": round(p["score"] + p["bonus"] + 0.2 * r["score"], 2)}  # the check breaks ties
@@ -352,18 +360,75 @@ def picks_of(camp: dict, streams: list[dict], state: dict, work: Path, cfg: dict
         good = sorted(({**p, "hint": hint} for p in good if p["score"] + p["bonus"] >= cfg["min_score"]),
                       key=lambda p: -p["score"] - p["bonus"])
         some = some or bool(good)
-        yield _one_view(good), ready, notes
+        yield best_views(_one_view(good), streams, clips, camp, work, cfg, hint), ready, notes
     if talk >= 3 and not some and camp["id"]:  # what's worth clipping there isn't gaming: leave it for two weeks
         campaigns.mark_non_gaming(camp["id"], camp["title"], "its best scenes aren't gameplay")
 
 
 def _one_view(picks: list[dict]) -> list[dict]:
-    """The same moment from two players' streams counts once: the better-scored one stays."""
+    """The same moment from two streams counts once: the better-scored one stays. Somebody who watches along shows it a
+    few seconds later."""
     out: list[dict] = []
     for p in picks:
         a, b = p["clock"] + p["at"] + p["start"], p["clock"] + p["at"] + p["end"]
-        if not any(min(b, d) - max(a, c) > 0.4 * min(b - a, d - c) for c, d in (o["_abs"] for o in out)):
-            out.append({**p, "_abs": (a, b)})
+        if not any(min(b, d) - max(a, c) > (0.4 * min(b - a, d - c) if vod == p["vod"] else -views.LAG)
+                   for c, d, vod in (o["_abs"] for o in out)):
+            out.append({**p, "_abs": (a, b, p["vod"])})
+    return out
+
+
+def _compared(picks: list[dict], streams: list[dict], clips: dict[str, list[dict]], camp: dict, work: Path, cfg: dict,
+              hint: str) -> tuple[list[tuple[dict, list[dict]]], list[dict]]:
+    """These picks next to the same moments on other streams: ([(pick, its views, the pick's own first)], what Claude
+    would use, best first)."""
+    with ThreadPoolExecutor(2) as ex:
+        found = list(ex.map(lambda p: views.others(p, streams, clips, work, cfg["other_views"]), picks))
+    ready = prepare([s for f in found for s in f], work, cfg, hint, "view") if any(found) else []
+    groups, scenes = [], []
+    for p, f in zip(picks, found):
+        here = [s for s in ready if s["key"] in {x["key"] for x in f}]
+        if here:
+            group = [views.own(p), *here]
+            for s in group:
+                scenes.append(s)
+                s["id"] = len(scenes)
+            for s in group:
+                s["same"] = [o["id"] for o in group if o is not s]
+            groups.append((p, group))
+    if not groups:
+        return [], []
+    log(f"  {len(groups)} of {len(picks)} moments are on other streams too: comparing {len(scenes)} views")
+    who = ", ".join(dict.fromkeys(s["who"] for s in scenes))
+    return groups, judge.edit(scenes, work, f"{who} (campaign: {camp['title']})", camp["rules_text"], len(groups), cfg["refine_model"],
+                              cfg["direction"], cfg["min_len"], cfg["max_len"], note=views.NOTE.format(n=len(groups)))[0]
+
+
+def best_views(picks: list[dict], streams: list[dict], clips: dict[str, list[dict]], camp: dict, work: Path, cfg: dict,
+               hint: str) -> list[dict]:
+    """A moment of a tournament is on several streams at once, and Claude saw it on one of them. Here it compares the
+    others and takes the one that looks best. The first choice follows right behind it, in case that one fails the last
+    check."""
+    if not cfg["other_views"]:
+        return picks
+    try:
+        groups, good = _compared(picks[:cfg["picks_per_campaign"]], streams, clips, camp, work, cfg, hint)
+    except pick.NoClaude:
+        raise
+    except Exception as e:  # the picks are fine without it
+        log(f"  the views couldn't be compared: {_line(e)}")
+        return picks
+    out = []
+    for p in picks:
+        group = next((g for q, g in groups if q is p), [])
+        best = next((q for q in good if q["id"] in [s["id"] for s in group]), None)
+        if best:
+            rest = ", ".join(s["who"] for s in group if s["id"] != best["id"])
+            log(f"  view: {p['title']!r} looks best on {best['who']}'s stream, not {rest}; {best['score']:g}/10 {best['title']!r}: "
+                f"{best['why'][:160]}")
+            if best["id"] != group[0]["id"] and best["score"] + p["bonus"] >= cfg["min_score"]:
+                out.append({**best, "score": max(best["score"], p["score"]), "bonus": p["bonus"], "hint": hint,
+                            "proven": p["proven"], "people": max(best["people"], p["people"]), "instead_of": p["key"]})
+        out.append(p)
     return out
 
 
@@ -505,6 +570,7 @@ def run(cfg: dict, n: int, send: bool, only: str | None = None, vod: dict | None
                         continue
                     later.discard(p["key"])
                     if rec:
+                        later.discard(p.get("instead_of"))
                         rec["yt_title"], rec["caption"] = post_text(rec, camp, cfg)
                         rec["before_posting"] = notes.get("before_posting")
                         made.append(rec)

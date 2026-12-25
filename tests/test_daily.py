@@ -9,10 +9,11 @@ import os
 import re
 import sys
 import tempfile
+import types
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from clipper import campaigns, crowd, daily, judge, pick, proven, render, stories, tools, transcribe, twitch  # noqa: E402
+from clipper import campaigns, crowd, daily, hls, judge, pick, proven, render, stories, tools, transcribe, twitch, views  # noqa: E402
 from finder import __main__ as finder, contentrewards, shorts  # noqa: E402
 
 
@@ -303,8 +304,71 @@ def test_same_moment_from_two_players():
     found = [a, b, far]
     crowd.link_views(found)
     assert a["same_as"] == ["2_50"] and a["elsewhere"] == 2 and b["same_as"] == ["1_100"] and not far["same_as"]
-    p = [{"clock": g["clock"], "at": 0, "start": g["a"], "end": g["b"], "n": k} for k, g in enumerate(found)]
+    p = [{"clock": g["clock"], "at": 0, "start": g["a"], "end": g["b"], "n": k, "vod": g["vod"]} for k, g in enumerate(found)]
     assert [x["n"] for x in daily._one_view(p)] == [0, 2]
+    # Somebody who watches the other one's stream shows the moment some seconds later; a minute later it is another moment.
+    one = {"clock": 1000, "at": 0, "start": 100, "end": 112, "vod": "1"}
+    assert len(daily._one_view([one, {**one, "start": 120, "end": 131, "vod": "2"}])) == 1
+    assert len(daily._one_view([one, {**one, "start": 172, "end": 184, "vod": "2"}])) == 2
+    assert len(daily._one_view([one, {**one, "start": 113, "end": 125}])) == 2  # one stream: the next moment
+    # A clip was made of the first one's stream: its moment is gone from the other streams too, the ones around it aren't.
+    def left(t, vod, made):
+        v = {"id": vod, "name": "x", "created": 1000, "duration": 9000}
+        state = {"https://www.twitch.tv/videos/1": {"clips": [{"start": made, "end": made + 12}]}}
+        url = f"https://www.twitch.tv/videos/{vod}"
+        with swapped((daily, "_not_a_game", lambda url: [])):
+            return len(daily.scenes_of([{"v": {**v, "id": "1"}, "url": "https://www.twitch.tv/videos/1", "start": 0, "end": None},
+                                        {"v": v, "url": url, "start": 0, "end": None}][vod == "1":], state, {url: [clip(t, t + 10)]}))
+    assert left(118, "2", 100) == 0 and left(140, "2", 100) == 1 and left(102, "1", 100) == 0 and left(118, "1", 100) == 1
+
+
+def test_other_views():
+    """A pick's moment is found on the other streams by its sound, and the stream where it looks best is taken."""
+    import numpy as np
+    show = noise(400, 1)
+    sec = proven.RATE
+    late = 0.6 * np.concatenate([np.zeros(7 * sec, np.float32), show])[:len(show)] + 0.4 * noise(400, 2)  # watches along, 7 s behind
+    sounds = {"1": show, "2": late[40 * sec:], "3": noise(400, 3)}  # the second stream began 40 s after the first
+    created = {"1": 1000, "2": 1040, "3": 1040, "4": 5000}  # the fourth one began much later
+    streams = [{"url": f"https://www.twitch.tv/videos/{k}", "v": {"id": k, "name": f"S{k}", "created": created[k], "duration": 355},
+                "start": 0.0, "end": None} for k in "1234"]
+    asked = []
+    def piece(url, a, b, out, height=0):
+        k = url[-1]
+        asked.append(k)
+        at = a // 10 * 10
+        return types.SimpleNamespace(unlink=lambda missing_ok: None, sound=sounds[k][int(at * sec):int((b // 10 + 1) * 10 * sec)]), at
+    p = {"clock": 1000, "at": 100.0, "start": 20.0, "end": 34.0, "vod": "1", "url": streams[0]["url"], "key": "1_100", "who": "S1", "id": 4,
+         "title": "First", "what": "a fight", "told": [], "proven": [], "bonus": 2, "score": 7, "people": 4, "star": True, "words": [], "same": []}
+    clips = {streams[1]["url"]: [clip(90, 100, by="a"), clip(300, 320, by="b")]}
+    with swapped((hls, "piece", piece), (proven, "sound", lambda f: f.sound)):
+        got = views.others(p, streams, clips, Path("x"), 2)
+        assert [g["vod"] for g in got] == ["2"] and abs(got[0]["a"] - (120 - 40 + 7)) < 0.3 and got[0]["people"] == 1, got
+        assert set(asked) == {"1", "2", "3"}, asked
+        assert views.others({**p, "clock": 90_000}, streams, clips, Path("x"), 2) == [] and len(asked) == 3
+        cfg = {**daily.CFG, "refine_model": "x", "direction": ""}
+        def compare(answer, picks=(p,), **more):
+            def edit(scenes, work, what, rules, n, *a, note=""):
+                assert [s["id"] for s in scenes] == [1, 2] and scenes[0]["same"] == [2] and not scenes[0]["star"], scenes
+                assert n == 1 and "SAME MOMENTS" in note and scenes[1]["told"][0]["what"] == "a fight"
+                if isinstance(answer, Exception):
+                    raise answer
+                return [{**scenes[k], "start": 15.0, "end": 28.0, "score": 6, "title": "Second", "why": ""} for k in answer], [], {}
+            ready = lambda scenes, *a: [{**s, "at": s["a"] - 15, "id": 1, "words": []} for s in scenes]
+            with swapped((judge, "edit", edit), (daily, "prepare", ready)):
+                return daily.best_views(list(picks), streams, clips, {"title": "c", "rules_text": ""}, Path("x"), {**cfg, **more}, "names")
+        better, first = compare([1])
+        assert better["vod"] == "2" and better["bonus"] == 2 and better["instead_of"] == "1_100" and first is p, better
+        assert len(daily._one_view([better, first])) == 1  # once one of them is made, the other isn't
+        assert compare([0]) == [p] and compare([]) == [p] and compare(RuntimeError("x")) == [p] and compare([1], other_views=0) == [p]
+        assert compare([1], min_score=9) == [p]  # a weak one isn't worth the change
+        with swapped((views, "others", lambda *a: 1 / 0)):  # trouble with it never costs the clips
+            assert daily.best_views([p], streams, clips, {"title": "c", "rules_text": ""}, Path("x"), cfg, "") == [p]
+        try:
+            compare(pick.ClaudeLimit("5pm"))
+            assert False, "a used-up plan must stop the run"
+        except pick.NoClaude:
+            pass
 
 
 def test_settle():
@@ -402,7 +466,7 @@ URL = "https://www.twitch.tv/videos/111"
 def test_trouble():
     """A campaign, a clip and a Telegram message that fail don't cost the rest, and nothing good is lost."""
     from clipper.__main__ import CFG
-    scene = lambda k: {"key": f"111_{k}", "url": URL, "a": k, "b": k + 50, "hint": "", "told": [], "clock": 0, "at": k, "start": 5, "end": 25}
+    scene = lambda k: {"key": f"111_{k}", "vod": "111", "url": URL, "a": k, "b": k + 50, "hint": "", "told": [], "clock": 0, "at": k, "start": 5, "end": 25}
     def info(cid, vods=True):
         if cid == "a":
             raise RuntimeError("site down")
@@ -468,7 +532,7 @@ def test_claude_limit():
 def test_limit_in_the_middle():
     """Out of Claude after one clip: that clip is sent, the other good one waits for tomorrow, no next campaign."""
     from clipper.__main__ import CFG
-    scene = lambda k: {"key": f"111_{k}", "url": URL, "a": k, "b": k + 50, "hint": "", "told": [], "clock": 0, "at": k, "start": 5, "end": 25}
+    scene = lambda k: {"key": f"111_{k}", "vod": "111", "url": URL, "a": k, "b": k + 50, "hint": "", "told": [], "clock": 0, "at": k, "start": 5, "end": 25}
     asked, waits, sent = [], [], []
     limit = pick.ClaudeLimit("You've hit your session limit · resets 3:45pm")
     def picks_of(camp, *_):
@@ -508,7 +572,7 @@ def test_more_scenes():
     """The best campaign is looked at further when its first scenes give too few clips; nothing is told twice."""
     from clipper.__main__ import CFG
     panda = [{"points": 3, "story": story("panda skin", 27, 16, 3.2)}]
-    scene = lambda k, told=(), clock=0: {"key": f"111_{k}", "url": URL, "a": k, "b": k + 50, "hint": "", "told": list(told), "clock": clock,
+    scene = lambda k, told=(), clock=0: {"key": f"111_{k}", "vod": "111", "url": URL, "a": k, "b": k + 50, "hint": "", "told": list(told), "clock": clock,
                                          "at": k, "start": 5, "end": 25}
     rounds, asked = [], []
     def picks_of(camp, *_):
@@ -623,6 +687,53 @@ def test_two_webcams():
     assert cam.same_room(grays, (200, 100, 400, 220), [True, True, True, False, False, False]) == [True] * 4 + [False] * 2
 
 
+def test_shots():
+    """A clip whose picture changes gets a framing for each part, switched exactly at the cut."""
+    import numpy as np
+    from clipper.tools import ffmpeg, run
+    # What lasts too short goes to its longer neighbour.
+    assert render._runs(list("aaaaabaaaa"), 3) == [["a", 0, 10]]
+    assert render._runs(list("aaaaabbbbccddddd"), 3) == [["a", 0, 5], ["b", 5, 11], ["d", 11, 16]] or \
+        render._runs(list("aaaaabbbbccddddd"), 3) == [["a", 0, 5], ["b", 5, 9], ["d", 9, 16]]
+    # Two commentators far apart: one of them whole, not two halves; close together: both.
+    left, right = (300, 300, 200, 260), (1400, 300, 210, 270)
+    x = render._window([left, right], 1012, 1920)
+    assert x <= 1400 - 20 and 1400 + 210 <= x + 1012 and not x <= 300, x
+    x = render._window([left, (800, 300, 200, 260)], 1012, 1920)
+    assert x <= 300 and 1000 <= x + 1012, x
+    # A game with a webcam for 4 seconds, then a person in full screen: made of faces the detector is told about.
+    rng = np.random.default_rng(5)
+    n, webcam, person = 20, (60, 700, 80, 100), (850, 300, 260, 330)
+    every = [[webcam] if k < 10 else [person] for k in range(n)]
+    now = rng.integers(0, 255, (n, 540, 960), dtype=np.uint8)
+    now[10:] = rng.integers(0, 255, (540, 960), dtype=np.uint8)  # the camera's picture stays the same
+    cam_ = {"px": (0, 600, 400, 860), "face": webcam, "there": [k < 10 for k in range(n)], "area": 0.05}
+    lay = render._split([(cam_["px"], webcam)], 1920, 1080, "x")
+    with swapped((render, "_tiny", lambda *a: np.concatenate([np.full((140, 36, 64), 10), np.full((160, 36, 64), 200)]).astype(np.int16))):
+        got = render._by_shot(Path("x"), 0.0, 10.0, lay, [cam_], [], every, now, 1920, 1080)
+        assert [(f, one["kind"]) for f, one in got["shots"]] == [(0, "split"), (140, "crop")], got
+        assert got["shots"][1][1]["crop"][2] <= 850 and got["kind"] == "split", got  # the title is on the game for 4.7 of its 7 s
+        # The same picture all the time: nothing to switch.
+        assert render._by_shot(Path("x"), 0.0, 10.0, lay, [{**cam_, "there": [True] * n}], [], [[webcam]] * n, now, 1920, 1080) is None
+    # Fast gameplay jumps as much from frame to frame as a cut does: the change is still found to the frame.
+    game, desk = rng.normal(100, 30, (36, 64)), rng.normal(100, 30, (36, 64))
+    tiny = np.stack([(game if k < 163 else desk) + rng.normal(0, 40, (36, 64)) + rng.normal(0, 25) for k in range(300)]).astype(np.int16)
+    assert render._change(tiny, 0, 170, 300) == 163, render._change(tiny, 0, 170, 300)
+    corner = np.stack([game + rng.normal(0, 40, (36, 64)) for _ in range(300)])
+    corner[:158, 26:, :14] = 240  # only a webcam in the corner goes away
+    assert render._change(corner.astype(np.int16), 0, 170, 300, (0.0, 26 / 64, 14 / 64, 36 / 64)) == 158
+    # The filter for it runs and gives every frame once, in one size.
+    with tempfile.TemporaryDirectory() as d:
+        src = Path(d) / "a.mp4"
+        run([ffmpeg(), "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=1920x1080:r=30:d=2", "-pix_fmt", "yuv420p", str(src)])
+        fill = {"kind": "fill", "fw": 1920, "fh": 1080, "cx": 960}
+        shots = {**lay, "shots": [(0, lay), (17, got["shots"][1][1]), (40, fill), (50, render._plain(lay))]}
+        run([ffmpeg(), "-y", "-v", "error", "-i", str(src), "-filter_complex", render._filter(shots)[0] + ";[base]scale=54:96[o]", "-map", "[o]",
+             "-f", "framemd5", str(Path(d) / "a.md5")])
+        out = (Path(d) / "a.md5").read_text().splitlines()
+        assert len([l for l in out if l and not l.startswith("#")]) == 60, out[-3:]
+
+
 def test_finish():
     """What happens with the last check's answers: another version, a small trim, a corrected title, or no clip."""
     from clipper.__main__ import CFG
@@ -639,7 +750,7 @@ def test_finish():
                 out.write_bytes(b"x")
                 go.plain.append(plain)
                 made.append((round(s, 2), round(e, 2), title))
-                return {"kind": "split"}, ws, 0.0
+                return {"kind": go.kind, "fw": 1920, "fh": 1080}, ws, 0.0
             def piece(url, a, b, out, height=1080):
                 out.write_bytes(b"x")
                 return out, a
@@ -649,6 +760,7 @@ def test_finish():
                 files = list(Path(d).glob("*.mp4"))
         assert not left and len(files) == (1 if rec else 0), (left, files)
         return rec, made
+    go.kind = "split"
     rec, made = go(yes)
     assert len(made) == 1 and rec["title"] == "First title" and rec["rank"] == 10.2, (rec, made)
     # A new title and a later start: another version, checked again; then only a small trim, not checked again.
@@ -662,11 +774,18 @@ def test_finish():
     assert [round(m[0]) for m in made] == [15, 17, 22, 22] and rec["title"] == "Second" and made[3][1] < made[2][1], made
     rec, made = go({**yes, "fix": {"start": 17.25}}, {**yes, "fix": {"start": 22.05}}, {**yes, "fix": {"start": 26.05}})
     assert len(made) == 3 and round(made[2][0]) == 22, made  # no endless cutting
+    # Both ends cut off would leave only 5 seconds: the new start is kept, the end stays.
+    rec, made = go({**yes, "fix": {"start": 26.05, "end": 31.0}}, yes)
+    assert len(made) == 2 and round(made[1][0]) == 26 and made[1][1] == made[0][1], made
     # A bad picture: when the cut changes too, first the new cut in the same framing, and the plain one only if that didn't help.
     bad = {**yes, "ok": False, "picture_ok": False}
     assert go({**bad, "fix": {"start": 17.25}}, yes)[0] and go.plain == [False, False], go.plain
     assert go({**bad, "fix": {"start": 17.25}}, bad, yes)[0] and go.plain == [False, False, True], go.plain
     assert go(bad, yes)[0] and go.plain == [False, True], go.plain
+    # The small picture between blurred bars has to be better than the others: 5 points aren't enough for it.
+    go.kind = "fit"
+    assert go({**yes, "score": 5})[0] is None and go(yes)[0]
+    go.kind = "split"
     # A misheard name is put right in the subtitles without another check.
     rec, made = go({**yes, "spelling": {"Nicholas": "Nick"}})
     assert len(made) == 2 and made[0] == made[1] and "Nick" in rec["said"] and "Nicholas" not in rec["said"], (made, rec)

@@ -39,15 +39,19 @@ page within 30 minutes.
 
    Just Chatting parts are left out.
 4. **Moment, cut and title** (`clipper/judge.py`). Claude sees pictures and every word of the top scenes, finds
-   the moment in each, cuts it on exact words and writes a title that says what happens.
+   the moment in each, cuts it on exact words and writes a title that says what happens. A moment of a tournament is on
+   several streams at once: the others that show it are found by their sound (`clipper/views.py`), and Claude takes the
+   one that looks best.
 5. **Look** (`clipper/render.py`). Only those seconds are downloaded in 1080p. Webcam on top, game below, the
    title on the line between them for the first 7 seconds, 1-3 word subtitles under it, "#ad" in the first seconds,
    long silences cut when people are only talking, sound levelled to -14 LUFS, swear words masked in the text.
-   With several webcams on screen, the streamer's own is the biggest one; when that isn't clear, the clip shows
-   the whole picture.
+   With several webcams on screen, the streamer's own is the biggest one. Two of about the same size (somebody
+   watching a tournament, and the player) are shown side by side. When the picture changes during a clip (a
+   broadcast goes to its commentators, a streamer switches scenes), each part gets its own framing.
 6. **Last check.** Claude looks at the finished clip like a viewer: is the title true, does it start and end in
-   the right place, is the picture fine? It may ask for a better cut or title; a clip with a real problem
-   isn't sent.
+   the right place, is the picture fine? It may ask for a better cut or title. A clip with a real problem isn't
+   sent, and neither is one that shows a game being played for less than half of its length (tables of results,
+   commentators at their desk, just talking).
 7. **Telegram.** Up to 3 clips, strongest first, each with the reason it was chosen. What was sent or turned down is
    remembered in `data/clipped.json`, what was read in `data/stories` and `data/read`.
 
