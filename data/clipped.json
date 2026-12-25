@@ -541,6 +541,22 @@
         "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
         "title": "Clix sees Lucka's duo dropped 94 elims",
         "because": "Somebody else's clip of this moment got 207,427 views."
+      },
+      {
+        "start": 9061.1,
+        "end": 9068.6,
+        "date": "2026-12-25",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "She can't see the loot past her panda skin's head",
+        "because": "This story already passed 10,000 views 17 times for others (best 31,000)."
+      },
+      {
+        "start": 4146.4,
+        "end": 4171.6,
+        "date": "2026-12-25",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "Clix loses it when Fran hits the Drake emote IRL",
+        "because": "15 people watching live clipped this moment."
       }
     ],
     "judged": [
@@ -563,6 +579,14 @@
       [
         1007,
         1136
+      ],
+      [
+        8935,
+        9107
+      ],
+      [
+        4066,
+        4239
       ]
     ]
   },
@@ -601,6 +625,10 @@
       [
         16854,
         17031
+      ],
+      [
+        2670,
+        2836
       ]
     ]
   },
@@ -615,6 +643,43 @@
         "title": "Lucka hunts down the last duo for her 17th kill",
         "because": "Somebody else's clip of this moment got 230,005 views."
       }
+    ]
+  },
+  "https://www.twitch.tv/videos/2960413357": {
+    "title": "WATCHING $100,000 GIRLIES CUP 🏆 DUO RELOAD BUILDS 🥳 EU AND NA 👀",
+    "clips": [
+      {
+        "start": 14542.9,
+        "end": 14558.4,
+        "date": "2026-12-25",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "The nerves hit in the final fight for 4th place",
+        "because": "9 people watching live clipped this moment."
+      }
+    ],
+    "judged": [
+      [
+        9999,
+        10039
+      ],
+      [
+        21271,
+        21395
+      ],
+      [
+        14510,
+        14676
+      ]
+    ]
+  },
+  "https://www.twitch.tv/videos/2960695465": {
+    "title": "THE GIRLIES CUP | NORTH AMERICA",
+    "clips": [],
+    "judged": [
+      [
+        9142,
+        9288
+      ]
     ]
   }
 }

@@ -1,6 +1,6 @@
 {
   "who": "faxuty",
-  "at": 1798116733,
+  "at": 1798159408,
   "parts": [
     {
       "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
@@ -355,6 +355,70 @@
           "story": null,
           "title": "\"I thought you killed them\" 😭",
           "what": "faxuty dies in a fight after wrongly thinking a teammate had already killed the opponent, then apologizes and calls it a huge blunder."
+        }
+      ]
+    },
+    {
+      "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+      "from": 24878,
+      "to": 33170,
+      "won": 89,
+      "moments": [
+        {
+          "t": 25921.0,
+          "end": 25967.0,
+          "score": 30.0,
+          "story": null,
+          "title": "1 HP left and they still kept pushing 😳",
+          "what": "In a tight money game, someone is left on 1 HP, and the duo keeps pushing and lands the cracks that turn the fight."
+        },
+        {
+          "t": 25286.0,
+          "end": 25346.0,
+          "score": 28.0,
+          "story": null,
+          "title": "\"She's literally ONE inch\" 😭 insane endgame",
+          "what": "Faxuty's side fights a nail-biting endgame, calling an opponent one inch from death and then low, before winning and admitting how good the opponents are."
+        },
+        {
+          "t": 25217.0,
+          "end": 25270.0,
+          "score": 27.0,
+          "story": null,
+          "title": "0 builds left, so he counted their ammo 🧠",
+          "what": "With zero builds left, faxuty counts the opponent's shots and reloads until they have no spray left, then takes the win."
+        },
+        {
+          "t": 24972.0,
+          "end": 25012.0,
+          "score": 22.0,
+          "story": null,
+          "title": "She followed him down and fell for the trap 😭",
+          "what": "Faxuty drops down, gets an opponent to follow, chops them out and celebrates with one player left to go."
+        },
+        {
+          "t": 26069.0,
+          "end": 26099.0,
+          "score": 20.0,
+          "story": null,
+          "title": "He lost, then offered anyone a $1K 1v1 💀",
+          "what": "Right after a loss, faxuty offers to play anyone 1v1 for a band just to test their nerve."
+        },
+        {
+          "t": 26285.0,
+          "end": 26303.0,
+          "score": 18.0,
+          "story": null,
+          "title": "Can't even be happy with second place 😭",
+          "what": "Fran is asked how they feel after the Girlies Cup, and the answer turns into banter about not being able to be happy with second."
+        },
+        {
+          "t": 24901.0,
+          "end": 24936.0,
+          "score": 17.0,
+          "story": null,
+          "title": "\"PUMP OUT, I'm going front!\" 🔥",
+          "what": "Faxuty calls a cracked, low opponent and the push on them, leaving the duo two eliminations from the win."
         }
       ]
     }
