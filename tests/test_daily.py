@@ -574,11 +574,13 @@ def test_second_try():
     assert go(true[:26], true[:26], true[26:30]) == true[:30] and calls == [False, (true[25]["end"], 14.0)], calls
     assert go(true[15:], true[15:], []) == true[15:] and calls == [False, (2.0, true[15]["start"])], calls
     # The words around skipped lines are stretched: one here for 2 s, and an "oh" stands alone in the middle.
-    long, oh = {**true[7], "end": true[7]["start"] + 2}, {"word": "oh", "start": 5.5, "end": 5.8}
+    long, oh = {**true[7], "end": true[7]["start"] + 2}, {"word": "Now?", "start": 5.5, "end": 5.8}
     skipped = true[:7] + [long, oh] + true[20:]
     got = go(skipped, skipped, true[9:20])
     assert [w["word"] for w in got] == [w["word"] for w in true[:8] + true[9:]], got
     assert calls == [False, (true[7]["start"] + 0.7, true[20]["start"])] and got[7]["end"] == true[7]["start"] + 0.7, calls
+    crazy = true[:8] + [{"word": "Crazy!", "start": 5.0, "end": 5.3}] + true[20:]
+    assert go(crazy, crazy, true[9:20]) == crazy and len(calls) == 2  # only the commentators: the streamer's own word stays
     # Made up from noise (it isn't sure), or no more than before: left as it was.
     assert go(hole, hole, [{**w, "p": 0.3} for w in true[8:18]]) == hole and go(hole, hole, true[8:10]) == hole
     assert daily._thin([], 0, 20) == [] and daily._thin([], 0, 9) == [(0, 9)]  # a long one is music or a quiet game

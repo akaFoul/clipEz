@@ -75,8 +75,8 @@ def _names_in(titles: list[str]) -> list[str]:
 def vocab_hint(people: list[str], camp: dict | None, clips: list[dict]) -> str:
     """What Whisper reads before it listens: the names it will hear, in ordinary sentences. It spells names as it has seen
     them, and it writes like the text before it. A list of words from titles ("NEW SPOT DROPS GET HERE") stood here before:
-    with the names of the campaign's stories instead, measured on 48 scenes, it caught 95 % of the words instead of 91 %,
-    invented half as many, got 40 % more names right and marked the ends of sentences in every scene, not in 1 of 4."""
+    with the names of the campaign's stories instead, measured on 46 scenes, it caught 95 % of the words instead of 92 %,
+    got 40 % more names right and marked the ends of sentences in every scene, not in 1 of 4."""
     camp = camp or {}
     about = re.sub(r"\$[\d.,]+[kKmM]?|\b(clipping|clips?|campaign|gaming|content)\b|[^\w' &:,-]", " ", camp.get("title") or "", flags=re.I)
     known = set(re.findall(r"\w+", about.lower()))
@@ -236,8 +236,11 @@ def heard(src: Path, first: list[dict], a: float, b: float, cfg: dict, hint: str
     for x, y in _thin(words, a, b):
         more = transcribe.words(src, cfg["final_model"], hint=hint, part=(x, y))
         had = [w for w in words if x <= w["start"] < y]
-        # From noise it makes up a "Thank you so much" or "let's go", but isn't sure of it.
-        if len(more) >= len(had) + 3 and sum(w.get("p", 1) for w in more) >= 0.6 * len(more):
+        found = {t for w in more for t in pick._norm(w["word"])}
+        lost = sum(not found.issuperset(pick._norm(w["word"])) for w in had)
+        # From noise it makes up a "Thank you so much" or "let's go", but isn't sure of it. And it may hear only the
+        # commentators in the background, not the streamer's own few words any more.
+        if len(more) >= len(had) + 3 and sum(w.get("p", 1) for w in more) >= 0.6 * len(more) and lost <= len(had) / 2:
             words = [{**w, "end": min(w["end"], x)} if w["start"] < x else w for w in words if w not in had]
             words = _with_missed(words, more)
     return words
