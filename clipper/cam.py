@@ -151,6 +151,10 @@ def same_room(gray: np.ndarray, box: tuple[int, int, int, int], seen: list[bool]
 
 # ---------- two screens side by side ----------
 
+STRIP = 8  # the strip between them is at least this wide (12 and 17 pixels of 960 on the streams we saw)
+STILL = 6  # and changes by less than this from one frame to the next (1 to 4 on those streams, 11 or more elsewhere)
+
+
 def divider(gray: np.ndarray) -> np.ndarray:
     """For each frame: does a strip run down the middle of the picture, with a straight line on either side?"""
     _, H, W = gray.shape
@@ -160,8 +164,16 @@ def divider(gray: np.ndarray) -> np.ndarray:
     out = []
     for c in cover:
         at = np.flatnonzero(c >= 0.75)
-        out.append(any(4 <= b - a <= W * 0.06 for i, a in enumerate(at) for b in at[i + 1:]))
+        out.append(any(STRIP <= b - a <= W * 0.06 for i, a in enumerate(at) for b in at[i + 1:]))
     return np.array(out, bool)
+
+
+def middle_stays(gray: np.ndarray) -> list[bool]:
+    """For each frame: does the very middle of the picture look as in the frame before? The strip between two screens
+    does, until the scene changes."""
+    _, H, W = gray.shape
+    middle = gray[:, int(H * 0.34):int(H * 0.66), W // 2 - 2:W // 2 + 3].astype(np.int16)
+    return [False] + (np.abs(np.diff(middle, axis=0)).mean((1, 2)) <= STILL).tolist()
 
 
 def twins(gray: np.ndarray) -> tuple[float, tuple[int, int, int, int], tuple[int, int, int, int]] | None:
@@ -182,11 +194,11 @@ def twins(gray: np.ndarray) -> tuple[float, tuple[int, int, int, int], tuple[int
             cols = (sv[b] - sv[t]) / (b - t)
             cols[[0, 1, -2, -1]] = FRAME_SIDE
             inner = [x for x in _best_lines(cols, lo, hi, 8) if cols[x] >= 0.6]
-            for r1, l2 in ((x, y) for x in inner for y in inner if 4 <= y - x <= W * 0.06):
+            for r1, l2 in ((x, y) for x in inner for y in inner if STRIP <= y - x <= W * 0.06):
                 if abs((r1 + l2) / 2 - W / 2) > W * 0.012 or horiz[t + 4:b - 4, r1 + 3:l2 - 2].max(1, initial=0).mean() > 0.3:
                     continue
                 w = np.arange(int((b - t) * 1.6), int((b - t) * 1.95) + 1)  # two 16:9 pictures
-                w = w[(w <= r1) & (w < W - l2) & (w >= W * 0.4)]
+                w = w[(w <= r1) & (w < W - l2) & (w >= W * 0.45)]
                 if not len(w):
                     continue
                 left, right = cols[r1 - w], cols[l2 + w]
@@ -198,6 +210,16 @@ def twins(gray: np.ndarray) -> tuple[float, tuple[int, int, int, int], tuple[int
                 if best is None or score[k] > best[0]:
                     best = float(score[k]), (int(r1 - w[k]), t, int(r1), b), (int(l2), t, int(l2 + w[k]), b)
     return best if best and best[0] >= 0.85 else None
+
+
+def live(gray: np.ndarray, left: tuple, right: tuple) -> bool:
+    """Do both pictures move while the strip between them stands still? gray: frames that follow each other. A player in
+    the middle of one picture, or a menu with two columns, makes the same lines as two screens. But there the strip moves
+    with the rest, or the pictures hardly move (by 8 at most, in real ones by 20 or more)."""
+    moves = np.abs(np.diff(gray.astype(np.int16), axis=0))
+    moves = moves[moves.any((1, 2)), left[1] + 4:left[3] - 4]  # a short clip is sampled so densely that frames come twice
+    part = lambda x0, x1: float(np.median(moves[:, :, x0:x1].mean((1, 2))))
+    return len(moves) > 0 and part(left[2] + 3, right[0] - 2) <= STILL and min(part(left[0], left[2]), part(right[0], right[2])) >= 12
 
 
 def shows_twins(gray: np.ndarray, left: tuple, right: tuple, sure: list[bool]) -> list[bool]:

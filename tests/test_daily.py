@@ -670,6 +670,15 @@ def test_camera_there():
     assert render._camera_there(seen, [frame(i >= 8) for i in range(24)], box) == seen
     assert all(render._camera_there(seen, [frame(True) for _ in range(24)], box))
     assert render._camera_there(seen, [], None) == seen  # no box to look at: only the face counts
+    # Somebody bends down for two seconds, and hair fills the webcam: it is still there. Gone with a cut, it isn't.
+    def hair(g):
+        g[44:216, 704:936] = rng.integers(0, 90, (43, 58), dtype=np.uint8).repeat(4, 0).repeat(4, 1)
+        return g
+    away = [not 10 <= i < 14 for i in range(24)]
+    assert all(render._camera_there(away, [frame(True) if s else hair(frame(True)) for s in away], box))
+    assert render._camera_there(away, [frame(s) for s in away], box) == away
+    late = [i < 20 for i in range(24)]  # at the end of the clip nothing shows that it comes back
+    assert render._camera_there(late, [frame(True) if s else hair(frame(True)) for s in late], box) == late
 
 
 def test_own_camera():
@@ -745,6 +754,7 @@ def test_two_screens():
     """A broadcast shows two players' screens side by side: one above the other for a phone, only while they are there."""
     import cv2
     import numpy as np
+    from clipper import cam
     from clipper.tools import ffmpeg, run
     rng = np.random.default_rng(3)
     game = lambda h, w: cv2.resize(rng.integers(0, 255, (7, 12), dtype=np.uint8), (w, h), interpolation=cv2.INTER_CUBIC)
@@ -759,6 +769,22 @@ def test_two_screens():
     assert there == [k >= 14 for k in range(40)], there
     assert all(abs(x - y) <= 6 for x, y in zip((*left, *right), (14, 282, 942, 804, 976, 282, 1904, 804))), (left, right)
     assert render._two_screens(now[:14], 1920, 1080) == ([False] * 14, [])
+    # A room makes lines too (a door, a window, a shelf), but no strip with a picture on either side that fills its half.
+    for left, right in (((6, 141, 478, 402), (482, 141, 954, 402)), ((85, 150, 472, 370), (488, 150, 875, 370))):
+        room = np.full((540, 960), 100, np.uint8)
+        for x0, y0, x1, y1 in (left, right):
+            room[y0:y1, x0:x1] = game(y1 - y0, x1 - x0)
+        assert cam.twins(np.stack([room] * 24)) is None, (left, right)
+    # A player in the middle of one game: the strip between the two lines moves too. A menu with two columns: nothing does.
+    player, menu = now[14:].copy(), np.stack([now[20]] * 26)
+    tones = np.resize([10, 200, 40, 240], 26)[:, None, None]
+    player[:, 141:402, 471:488] = tones
+    for g in (player, menu):
+        assert cam.twins(g) and render._two_screens(g, 1920, 1080) == ([False] * 26, [])
+    # Such lines right after the two screens don't hide them, and neither do frames that come twice (as in short clips).
+    player[:, :141], player[:, 402:] = tones, tones[::-1]
+    assert render._two_screens(np.concatenate([now[14:22], player[:7]]), 1920, 1080)[0] == [True] * 8 + [False] * 7
+    assert all(render._two_screens(now[14:26].repeat(2, 0), 1920, 1080)[0])
     # With the streamer's webcam on top, without a webcam, and in the words for the last check.
     face, box = (100, 420, 80, 100), (0, 380, 480, 660)
     top = {"px": box, "face": face, "there": [True] * 40, "area": 0.06}

@@ -96,6 +96,7 @@ CLEAR_BOX = 0.78      # a teammate's camera counts when its box is found this cl
 BOX_AROUND = 15.0   # look this many seconds beyond the clip for the camera box: more game movement
 PEOPLE = 0.055      # a face this wide (part of the picture), not in a webcam: the picture shows people, not a game
 SHOT = 1.5          # the picture has to change for this many seconds to get its own framing
+AWAY = 8            # for this many sampled frames (4 s) a webcam may look different without being gone
 
 
 @lru_cache(maxsize=2)
@@ -167,12 +168,20 @@ def _camera_there(seen: list[bool], grays: list[np.ndarray], box: tuple | None) 
     """For each sampled frame: is the camera picture there? Streamers switch scenes, and then the top half of
     the clip would show a piece of the game. `seen`: a face is in it. When the face is hidden or turned away,
     the outline of the camera's `box` tells, and the room in it; a streamer cut out over the game has none, so
-    only the face counts."""
+    only the face counts. Somebody who bends down hides the room too, but not for long, the outline stays, and there
+    is no cut: one of the two is enough in the middle of the clip."""
     if not box or all(seen) or not any(seen):
         return list(seen)
-    line, room = cam.outline(np.stack(grays), box), cam.same_room(np.stack(grays), box, seen)
+    now = np.stack(grays)
+    line, room, same = cam.outline(now, box), cam.same_room(now, box, seen), _same_shot(now)
     usual = float(np.median(line[np.array(seen)]))
-    return [bool(s or (v >= 0.6 * usual and r)) for s, v, r in zip(seen, line, room)]
+    there = [bool(s or (v >= 0.6 * usual and r)) for s, v, r in zip(seen, line, room)]
+    for on, a, b in _runs(there, 1):
+        if not on and b - a <= AWAY:
+            signs = [line[a:b].min() >= 0.8 * usual, all(same[k] for k in (a, b) if 0 < k < len(there))]
+            if all(signs) or (any(signs) and 0 < a and b < len(there)):
+                there[a:b] = [True] * (b - a)
+    return there
 
 
 def _spots(every: list[list[tuple]], fw: int, fh: int) -> list[dict]:
@@ -325,16 +334,20 @@ def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
 def _two_screens(now: np.ndarray, fw: int, fh: int) -> tuple[list[bool], list[tuple]]:
     """A broadcast shows two players' screens side by side when it follows both at once: whether each sampled frame
     does, and where the two are in the real picture."""
-    found = []
-    for maybe, a, b in _runs(cam.divider(now).tolist(), 2):
-        pair = cam.twins(now[a:b:max(1, (b - a) // 12)]) if maybe and b - a >= 3 else None
-        if pair:
-            found.append((*pair, a, b))
+    lines, stays, found, a = cam.divider(now), cam.middle_stays(now), [], 0
+    for b in range(1, len(now) + 1):
+        if b < len(now) and stays[b]:
+            continue
+        part = [k for k in range(a, b) if lines[k]]  # one scene: a game right after it may make such lines for a moment
+        pair = cam.twins(now[part[::max(1, len(part) // 12)]]) if len(part) >= 3 else None
+        if pair and cam.live(now[part], *pair[1:]):
+            found.append((*pair, part))
+        a = b
     if not found:
         return [False] * len(now), []
-    _, left, right, a, b = max(found)
+    _, left, right, part = max(found)
     kx, ky = fw / GRAY[0], fh / GRAY[1]
-    return cam.shows_twins(now, left, right, [a <= k < b for k in range(len(now))]), [
+    return cam.shows_twins(now, left, right, [k in part for k in range(len(now))]), [
         (x0 * kx, y0 * ky, x1 * kx, y1 * ky) for x0, y0, x1, y1 in (left, right)]
 
 
