@@ -10,6 +10,8 @@ Layouts (picked automatically from face detection on sampled frames):
 - crop:   a big, steady face (just-chatting / IRL) -> 9:16 crop centred on it
 - fill:   no reliable face cam (e.g. a VTuber avatar) -> 9:16 crop of the gameplay that fills
           the whole phone screen
+- stack:  a broadcast that shows the screens of two players side by side -> one above the other; with a
+          face cam, it goes on top of them (a "split" with "screens")
 - fit:    only on request (plain=True), when a check found the picture badly cropped -> the whole
           original picture in the middle, over a blurred copy of itself
 When the picture changes during the clip (a broadcast goes from the game to the commentators, a streamer
@@ -203,12 +205,14 @@ def _own_camera(every: list[list[tuple]], edges: tuple, fw: int, fh: int,
         s["mid"] = (x + w / 2, y + h / 2)
         s["wins"] = sum(every[k][0] == f for k, f in s["at"].items())  # how often it is the biggest face
     spots.sort(key=lambda s: -s["wins"])
+    # Two people are seen at the same time. A face that is now here, now there is one person who moves.
+    together = lambda a, b: len(a["at"].keys() & b["at"].keys()) >= 0.2 * min(len(a["at"]), len(b["at"]))
+    holds = lambda box, p: bool(box) and box[0] <= p[0] <= box[2] and box[1] <= p[1] <= box[3]
     cams: list[dict] = []
     for s in spots:
-        if any(c["both"] and c["both"][0] <= s["mid"][0] <= c["both"][2] and c["both"][1] <= s["mid"][1] <= c["both"][3]
-               for c in cams):
+        if any(holds(c["both"], s["mid"]) for c in cams):
             continue  # a second face in a camera we have: a logo on the chair, a poster, a friend on the couch
-        others = [o["mid"] for o in spots if o is not s]
+        others = [o["mid"] for o in spots if o is not s and together(o, s)]
         got, whole = cam.find(edges, s["small"], others), cam.find(edges, s["small"])
         if now is not None and max(got[1] if got else 0, whole[1] if whole else 0) < CLEAR_BOX and 6 <= len(s["at"]) <= n * 0.8:
             # There for a part of the clip: its border lasts in the frames that show it.
@@ -219,6 +223,12 @@ def _own_camera(every: list[list[tuple]], edges: tuple, fw: int, fh: int,
         s["centred"] = 0.3 < s["mid"][0] / GRAY[0] < 0.7 and 0.15 < s["mid"][1] / GRAY[1] < 0.75
         if s["area"] > 0.3 or (s["centred"] and (s["score"] < 0.85 or s["area"] > 0.12)):
             s["box"], s["area"] = None, 0.0  # a full-screen camera, or something in the game
+        moved = next((c for c in cams if not together(c, s) and (holds(c["box"], s["mid"]) or holds(s["box"], c["mid"]))), None)
+        if moved:  # the same person in another place of the webcam: the box that holds both places is all of it
+            if s["score"] >= CLEAR_BOX and not holds(moved["box"], s["mid"]):
+                moved.update({k: s[k] for k in ("box", "score", "area")})
+            moved["at"], moved["wins"], moved["moves"] = {**s["at"], **moved["at"]}, moved["wins"] + s["wins"], True
+            continue
         cams.append(s)
     others = [s for s in cams[1:] if s["box"] and s["score"] >= CLEAR_BOX]
     if not others or (not cams[0]["box"] and cams[0]["centred"]):
@@ -256,10 +266,29 @@ def _apart(a: tuple, b: tuple) -> bool:
     return w <= 0 or h <= 0 or w * h < 0.1 * min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]))
 
 
+def _at_once(a: tuple, b: tuple, every: list[list[tuple]]) -> bool:
+    """Are there faces in both boxes at the same time? When there never are, it is one person who moves about, and
+    the boxes are two halves of one webcam."""
+    seen = [(any(_in(f, a) for f in fs), any(_in(f, b) for f in fs)) for fs in every]
+    return sum(x and y for x, y in seen) >= 0.2 * max(min(sum(x for x, _ in seen), sum(y for _, y in seen)), 1)
+
+
 def _stays(there: list[bool]) -> bool:
     """On screen (almost) all through the clip. The player's webcam in a tournament broadcast comes and goes with the
     picture; the one of the streamer who watches it stays."""
     return there.count(False) < len(there) * 0.12 and any(there[:2])
+
+
+def _aim(faces: list[tuple], box: tuple | None, aspect: float) -> tuple:
+    """The face that a webcam is cropped around: where it usually is. When somebody leans over for a while, the crop goes
+    to the middle of all those places, if it can hold them."""
+    usual = tuple(float(np.median([f[j] for f in faces])) for j in range(4))
+    if not box:
+        return usual
+    high = min(box[3] - box[1], (box[2] - box[0]) / aspect)
+    wide = high * aspect * min(1.0, usual[3] / cam.FACE_SHARE / high)
+    left, right = np.percentile([f[0] for f in faces], 4), np.percentile([f[0] + f[2] for f in faces], 96)
+    return (float(left + right - usual[2]) / 2, *usual[1:]) if right - left <= wide * 0.96 else usual
 
 
 def _split(cams: list[tuple[tuple, tuple]], fw: int, fh: int, why: str) -> dict:
@@ -293,11 +322,39 @@ def layout(video: Path, ss: float = 0, to: float | None = None) -> dict:
     return _by_shot(video, ss, end, lay, shown, webcams, every, now, fw, fh) or lay
 
 
+def _two_screens(now: np.ndarray, fw: int, fh: int) -> tuple[list[bool], list[tuple]]:
+    """A broadcast shows two players' screens side by side when it follows both at once: whether each sampled frame
+    does, and where the two are in the real picture."""
+    found = []
+    for maybe, a, b in _runs(cam.divider(now).tolist(), 2):
+        pair = cam.twins(now[a:b:max(1, (b - a) // 12)]) if maybe and b - a >= 3 else None
+        if pair:
+            found.append((*pair, a, b))
+    if not found:
+        return [False] * len(now), []
+    _, left, right, a, b = max(found)
+    kx, ky = fw / GRAY[0], fh / GRAY[1]
+    return cam.shows_twins(now, left, right, [a <= k < b for k in range(len(now))]), [
+        (x0 * kx, y0 * ky, x1 * kx, y1 * ky) for x0, y0, x1, y1 in (left, right)]
+
+
+def _screen(box: tuple, aspect: float) -> tuple[int, int, int, int]:
+    """The middle of one of the two screens in this shape (width / height), without its border: (w, h, x, y)."""
+    x0, y0, x1, y1 = box
+    dx, dy = (x1 - x0) * 0.006 + 1, (y1 - y0) * 0.006 + 1
+    w, h = x1 - x0 - 2 * dx, y1 - y0 - 2 * dy
+    cw, ch = min(w, h * aspect), min(h, w / aspect)
+    return int(cw) // 2 * 2, int(ch) // 2 * 2, int(x0 + dx + (w - cw) / 2), int(y0 + dy + (h - ch) / 2)
+
+
 def _whole(video: Path, ss: float, to: float | None, every: list[list[tuple]], edges: tuple, now: np.ndarray, whose: str,
            own: dict | None, cams: list[dict], webcams: list[dict], fw: int, fh: int) -> tuple[dict, list[dict]]:
     """One framing for all of the clip, and the webcams it shows on top: [{"px": box or None, "face", "there"}]."""
     n, kx, ky = len(every), fw / GRAY[0], fh / GRAY[1]
-    stay = [s for s in webcams if _stays(s["there"])]
+    stay: list[dict] = []
+    for s in webcams:
+        if _stays(s["there"]) and all(_at_once(s["px"], t["px"], every) for t in stay):
+            stay.append(s)
 
     def staying(most: int, why: str) -> tuple[dict, list[dict]] | None:
         """When the usual choice doesn't work: up to `most` webcams that are there all through the clip."""
@@ -324,7 +381,8 @@ def _whole(video: Path, ss: float, to: float | None, every: list[list[tuple]], e
     # A big face can also be a close-up camera overlay, so look for its box first.
     w_med = np.median(found[:, 2])
     face = tuple(float(np.median(found[:, k])) for k in range(4))
-    got = (own["box"], own["score"]) if own else \
+    known = own or next((s for s in cams[:1] if s.get("moves") and s["box"]), None)
+    got = (known["box"], known["score"]) if known else \
         cam.find(edges, (face[0] / kx, face[1] / ky, face[2] / kx, face[3] / ky))
     share = (got[0][2] - got[0][0]) * (got[0][3] - got[0][1]) / (GRAY[0] * GRAY[1]) if got else 0
     centred = 0.3 < mx / fw < 0.7 and 0.15 < my / fh < 0.75
@@ -358,7 +416,8 @@ def _whole(video: Path, ss: float, to: float | None, every: list[list[tuple]], e
     if got:
         (x0, y0, x1, y1), score = got
         box = (x0 * kx, y0 * ky, x1 * kx, y1 * ky)
-        lay = _split([(box, face)], fw, fh, f"camera box found ({score:.2f})" + (", the biggest of several webcams" if own else ""))
+        aim = _aim([tuple(f) for f in found if _in(f, box)] or [face], box, W / TOP_H)
+        lay = _split([(box, aim)], fw, fh, f"camera box found ({score:.2f})" + (", the biggest of several webcams" if own else ""))
     else:  # cut out over the game with a green screen, or no clear border
         lay = _split([(None, face)], fw, fh, "no camera box: framed around the face")
         w, h, x, y = lay["cam"]
@@ -435,9 +494,11 @@ def _by_shot(video: Path, ss: float, end: float, lay: dict, shown: list[dict], w
                and sum(s["there"][k] and any(shows(t, k) for t in tops) for k in range(n)) < 0.2 * sum(s["there"])]
     # The player's webcam under the one of the streamer who watches: shown next to it while it is there.
     second = next((s for s in rest if len(tops) == 1 and tops[0]["px"] and _stays(tops[0]["there"]) and sum(s["there"]) >= least
-                   and 0.5 <= s["area"] / max(tops[0]["area"], 1e-6) <= 2 and s not in instead), None)
+                   and 0.5 <= s["area"] / max(tops[0]["area"], 1e-6) <= 2 and s not in instead
+                   and _at_once(s["px"], tops[0]["px"], every)), None)
     big = [[f for f in fs if f[2] >= fw * PEOPLE and not any(_in(f, b, 0.15) for b in known)] for fs in every]
     people, same = [bool(b) for b in big], _same_shot(now)
+    screens, boxes = _two_screens(now, fw, fh)
     for order in (range(1, n), range(n - 1, 0, -1)):  # a face turned away or out of the picture: still the same shot
         for k in order:
             a, b = (k - 1, k) if order.step > 0 else (k, k - 1)
@@ -450,14 +511,14 @@ def _by_shot(video: Path, ss: float, end: float, lay: dict, shown: list[dict], w
             on = next(([len(tops) + rest.index(s)] for s in instead if shows(s, k)), [])
         elif second and shows(second, k):
             on = [0, len(tops) + rest.index(second)]
-        states.append((tuple(on), people[k]))
+        states.append((tuple(on), people[k], screens[k] and not people[k]))
     if all(people) and all(st[0] for st in states):
-        states = [(st[0], False) for st in states]  # not a change of scene: a teammate's large camera
+        states = [(st[0], False, False) for st in states]  # not a change of scene: a teammate's large camera
     runs = _runs(states, least)
-    if len(runs) == 1 and lay["kind"] != "fit":
+    if len(runs) == 1 and lay["kind"] != "fit" and not runs[0][0][2]:
         return None
     pool, parts = [*tops, *rest], []
-    for (on, folk), first, last in runs:
+    for (on, folk, twin), first, last in runs:
         seen = [f for k in range(first, last) for f in big[k]]
         spots = [s["face"] for s in _spots([big[k] for k in range(first, last)], fw, fh) if len(s["at"]) >= 0.4 * (last - first)]
         faces = spots or ([tuple(float(np.median([f[j] for f in seen])) for j in range(4))] if seen else [])
@@ -465,15 +526,19 @@ def _by_shot(video: Path, ss: float, end: float, lay: dict, shown: list[dict], w
             cams, box = [], lambda t: t["px"] or t["region"]
             for t in sorted((pool[i] for i in on), key=lambda t: (round(box(t)[0] / fw * 8), box(t)[1])):  # left to right, or from the top
                 here = [f for k in range(first, last) for f in every[k] if _in(f, box(t))]
-                face = tuple(float(np.median([f[j] for f in here])) for j in range(4)) if len(here) >= 3 else t["face"]
-                cams.append((t["px"], face))
+                cams.append((t["px"], _aim(here, t["px"], W / len(on) / TOP_H) if len(here) >= 3 else t["face"]))
             one = _split(cams, fw, fh, "webcam" + ("s" if len(cams) > 1 else ""))
             if folk and faces:
                 gw = one["game"][0]
                 one["game"], one["why"] = (gw, fh, _window(faces, gw, fw), 0), one["why"] + " over the people"
+            elif twin:
+                one["screens"] = [_screen(b, W / ((H - TOP_H) / 2)) for b in boxes]
+                one["why"] += " over the screens of two players"
         elif folk and faces:
             cw = int(fh * W / H) // 2 * 2
             one = {"kind": "crop", "fw": fw, "fh": fh, "crop": (cw, fh, _window(faces, cw, fw), 0), "why": "people"}
+        elif twin:
+            one = {"kind": "stack", "fw": fw, "fh": fh, "screens": [_screen(b, W / (H / 2)) for b in boxes], "why": "the screens of two players"}
         else:
             one = {"kind": "fill", "fw": fw, "fh": fh, "cx": fw / 2, "why": "game"}
         if parts and _alike(parts[-1][1], one, fw):
@@ -482,7 +547,7 @@ def _by_shot(video: Path, ss: float, end: float, lay: dict, shown: list[dict], w
         changed = [pool[i]["px"] for i in set(on) ^ set(parts[-1][2]) if pool[i]["px"]] if parts else []
         parts.append((first, one, on, tuple(v / fw for v in changed[0]) if changed else None))
     if len(parts) == 1:
-        return {**parts[0][1], "why": f"{lay.get('why')}: {parts[0][1]['why']}"} if lay["kind"] == "fit" else None
+        return {**parts[0][1], "why": f"{lay.get('why')}: {parts[0][1]['why']}"} if lay["kind"] == "fit" or parts[0][1].get("screens") else None
     tiny, shots = _tiny(video, ss, end), [(0, parts[0][1])]
     taken = lambda k: int(((int((ss + (k + 0.5) * step) * SMALL_FPS) + 0.5) / SMALL_FPS - ss) * FPS) if k < n else len(tiny)
     for i, (first, one, _, where) in enumerate(parts[1:], 1):
@@ -497,7 +562,7 @@ def _by_shot(video: Path, ss: float, end: float, lay: dict, shown: list[dict], w
 
 def _alike(a: dict, b: dict, fw: int) -> bool:
     """Do two framings look the same, so that a switch between them would only be a jump?"""
-    if a["kind"] != b["kind"] or bool(a.get("cam2")) != bool(b.get("cam2")):
+    if a["kind"] != b["kind"] or any(bool(a.get(k)) != bool(b.get(k)) for k in ("cam2", "screens")):
         return False
     near = lambda p, q: all(abs(x - y) < fw * 0.03 for x, y in zip(p, q))
     if a["kind"] == "split":
@@ -597,6 +662,14 @@ def _x_expr(track: list[tuple[float, int]]) -> str:
     return expr
 
 
+def _stacked(screens: list[tuple], height: int) -> str:
+    """ffmpeg filters that put two screens one above the other, `height` in all, with a thin line between them."""
+    each = height // 2
+    return "split[a0][a1];" + "".join(
+        f"[a{k}]crop={w}:{h}:{x}:{y},scale={W}:{each}:force_original_aspect_ratio=increase,crop={W}:{each}[b{k}];"
+        for k, (w, h, x, y) in enumerate(screens)) + f"[b0][b1]vstack=inputs=2,drawbox=x=0:y={each - 3}:w={W}:h=6:color=white:t=fill"
+
+
 def _filter(lay: dict, at: float | None = None) -> tuple[str, int]:
     """ffmpeg filtergraph producing [base]; returns (graph, subtitle_y). The title goes on the seam
     between the bands in split layout (so it doesn't cover the face), near the top otherwise.
@@ -629,9 +702,11 @@ def _filter(lay: dict, at: float | None = None) -> tuple[str, int]:
         else:
             top = (f"[s0]crop={bw}:{bh}:{bx}:{by},scale={W}:{TOP_H}:force_original_aspect_ratio=increase,"
                    f"crop={W}:{TOP_H}[top];")
-        g = (f"[0:v]fps={FPS},split[s0][s1];{top}[s1]crop={gw}:{gh}:{gx}:{gy},scale={W}:{H - TOP_H}:force_original_aspect_ratio=increase,"
-             f"crop={W}:{H - TOP_H}[bot];[top][bot]vstack=inputs=2[base]")
-        return g, TOP_H + 2 * SUB_GAP
+        bottom = _stacked(lay["screens"], H - TOP_H) if lay.get("screens") else \
+            f"crop={gw}:{gh}:{gx}:{gy},scale={W}:{H - TOP_H}:force_original_aspect_ratio=increase,crop={W}:{H - TOP_H}"
+        return f"[0:v]fps={FPS},split[s0][s1];{top}[s1]{bottom}[bot];[top][bot]vstack=inputs=2[base]", TOP_H + 2 * SUB_GAP
+    if lay["kind"] == "stack":
+        return f"[0:v]fps={FPS},{_stacked(lay['screens'], H)}[base]", SUB_LOW
     if lay["kind"] == "crop":
         cw, ch, cx, cy = lay["crop"]
         if lay.get("track") and at is not None:  # one frame: the crop of the shot showing then
@@ -888,7 +963,7 @@ def render(src: Path, words: list[dict], hook: str, out: Path, ss: float = 0, to
             ["-maxrate", f"{kbps}k", "-bufsize", f"{kbps * 2}k", "-r", str(FPS), "-g", str(2 * FPS), "-af", LOUDNORM, "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
              "-movflags", "+faststart", out.name],
             cwd=str(out.parent))
-    info = {k: v for k, v in lay.items() if k in ("kind", "cam", "cam2", "game", "crop", "track", "why")}
+    info = {k: v for k, v in lay.items() if k in ("kind", "cam", "cam2", "game", "screens", "crop", "track", "why")}
     if cover_at is not None:
         try:
             info["cover"] = str(cover(src, lay, ss + cover_at, cover_at, png if size else None,
@@ -910,8 +985,10 @@ def look(lay: dict) -> str:
     if lay.get("shots"):
         return "The framing changes with the picture. " + " ".join(
             f"From second {first / FPS:.0f}: {look(one)[0].lower()}{look(one)[1:]}" for first, one in lay["shots"])
-    return {"split": "Two webcams side by side on top (the streamer, and the player or friend on screen), the main picture below."
-                     if lay.get("cam2") else "The streamer's webcam on top, the main picture below.",
+    below = "the screens of the two players the broadcast follows, one above the other" if lay.get("screens") else "the main picture"
+    return {"split": f"Two webcams side by side on top (the streamer, and the player or friend on screen), {below} below."
+                     if lay.get("cam2") else f"The streamer's webcam on top, {below} below.",
+            "stack": "The screens of the two players the broadcast follows, one above the other.",
             "crop": "The person on camera fills the screen.",
             "fill": "The game fills the screen, because no webcam is on screen here.",
             "fit": "The whole picture of the stream in the middle, blurred above and below."}[lay["kind"]]

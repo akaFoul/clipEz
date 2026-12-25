@@ -149,6 +149,74 @@ def same_room(gray: np.ndarray, box: tuple[int, int, int, int], seen: list[bool]
     return (near | alike).tolist()
 
 
+# ---------- two screens side by side ----------
+
+def divider(gray: np.ndarray) -> np.ndarray:
+    """For each frame: does a strip run down the middle of the picture, with a straight line on either side?"""
+    _, H, W = gray.shape
+    x0, x1 = int(W * 0.42), int(W * 0.58)
+    g = gray[:, int(H * 0.34):int(H * 0.66), x0 - 1:x1 + 1].astype(np.int16)
+    cover = (np.abs(g[:, :, 2:] - g[:, :, :-2]) >= EDGE).mean(1)  # (frames, columns)
+    out = []
+    for c in cover:
+        at = np.flatnonzero(c >= 0.75)
+        out.append(any(4 <= b - a <= W * 0.06 for i, a in enumerate(at) for b in at[i + 1:]))
+    return np.array(out, bool)
+
+
+def twins(gray: np.ndarray) -> tuple[float, tuple[int, int, int, int], tuple[int, int, int, int]] | None:
+    """The two pictures of the same size that a broadcast shows side by side when it follows two players at once:
+    (how clear they are, left box, right box). gray: frames that show them. A webcam may cover a part of either.
+    Shelves and brick walls make such lines too, when a player stands still. But the two screens fill the width of the
+    picture, with the same margin left and right, and the strip between them is smooth."""
+    vert, horiz = lines(gray)
+    H, W = vert.shape
+    lo, hi = int(W * 0.42), int(W * 0.58)
+    sv = np.vstack([np.zeros((1, W), np.float32), np.cumsum(vert, 0)])
+    sh = np.hstack([np.zeros((H, 1), np.float32), np.cumsum(horiz, 1)])
+    rows = np.maximum(horiz[:, int(W * 0.1):lo].mean(1), horiz[:, hi:int(W * 0.9)].mean(1))
+    rows[[0, -1]] = FRAME_SIDE
+    best = None
+    for t in [y for y in [0, *_best_lines(rows, 1, int(H * 0.45), 8)] if rows[y] >= 0.5]:
+        for b in [y for y in [H - 1, *_best_lines(rows, int(H * 0.55), H - 1, 8)] if rows[y] >= 0.5]:
+            cols = (sv[b] - sv[t]) / (b - t)
+            cols[[0, 1, -2, -1]] = FRAME_SIDE
+            inner = [x for x in _best_lines(cols, lo, hi, 8) if cols[x] >= 0.6]
+            for r1, l2 in ((x, y) for x in inner for y in inner if 4 <= y - x <= W * 0.06):
+                if abs((r1 + l2) / 2 - W / 2) > W * 0.012 or horiz[t + 4:b - 4, r1 + 3:l2 - 2].max(1, initial=0).mean() > 0.3:
+                    continue
+                w = np.arange(int((b - t) * 1.6), int((b - t) * 1.95) + 1)  # two 16:9 pictures
+                w = w[(w <= r1) & (w < W - l2) & (w >= W * 0.4)]
+                if not len(w):
+                    continue
+                left, right = cols[r1 - w], cols[l2 + w]
+                flat = [np.maximum(sh[y, r1] - sh[y, r1 - w], sh[y, l2 + w] - sh[y, l2]) / w if 0 < y < H - 1 else
+                        np.full(len(w), FRAME_SIDE) for y in (t, b)]
+                sides = np.stack([np.full(len(w), cols[r1]), np.full(len(w), cols[l2]), np.maximum(left, right), *flat])
+                score = 0.6 * sides.mean(0) + 0.4 * sides.min(0) + 0.05 * np.minimum(left, right)
+                k = int(score.argmax())
+                if best is None or score[k] > best[0]:
+                    best = float(score[k]), (int(r1 - w[k]), t, int(r1), b), (int(l2), t, int(l2 + w[k]), b)
+    return best if best and best[0] >= 0.85 else None
+
+
+def shows_twins(gray: np.ndarray, left: tuple, right: tuple, sure: list[bool]) -> list[bool]:
+    """For each frame: are the two pictures there? Then the strip between them looks as it does in the frames where they
+    are for `sure`, and there are lines on both sides of it or along the top and bottom."""
+    (x0, y0, x1, y1), (x2, _, x3, _), sides = left, right, []
+    g = gray.astype(np.int16)
+    for x in (x1, x2):
+        strip = g[:, y0:y1, max(x - 3, 0):x + 4]
+        sides.append((np.abs(strip[:, :, 2:] - strip[:, :, :-2]).max(2) >= EDGE).mean(1))
+    for y in (y0, y1):
+        if 3 <= y <= gray.shape[1] - 4:
+            line = np.abs(g[:, y - 1:y + 4] - g[:, y - 3:y + 2]).max(1) >= EDGE
+            sides.append(np.maximum(line[:, x0:x1].mean(1), line[:, x2:x3].mean(1)))
+    between = g[:, y0 + 4:y1 - 4:4, x1 + 3:x2 - 2].astype(np.float32)
+    alike = np.abs(between - np.median(between[np.array(sure)], axis=0)).mean((1, 2)) < 12
+    return (alike & (np.mean(sides, axis=0) >= 0.5)).tolist()
+
+
 FACE_SHARE = 0.27  # the face fills at least this much of the crop's height
 
 

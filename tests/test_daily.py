@@ -601,6 +601,36 @@ def test_more_scenes():
     assert left["judged"] == [[100, 150], [300, 350], [400, 450], [500, 550]], left  # the others stay open
 
 
+def test_better_view_in_the_run():
+    """The better-looking stream's version is tried first. Made: the first choice is used up too. Failed: it gets its turn."""
+    from clipper.__main__ import CFG
+    other = "https://www.twitch.tv/videos/222"
+    first = {"key": "111_100", "vod": "111", "url": URL, "a": 100, "b": 150, "hint": "", "told": [], "clock": 0, "at": 100, "start": 5, "end": 19}
+    better = {**first, "key": "222_90", "vod": "222", "url": other, "a": 90, "b": 140, "at": 109, "instead_of": "111_100"}
+    def go(works):
+        asked = []
+        def finish(p, *_):
+            asked.append(p["key"])
+            return p["key"] in works and {
+                "key": p["key"], "url": p["url"], "who": "x", "title": p["key"], "about": "x", "start": p["at"] + 5.0, "end": p["at"] + 19.0, "score": 8,
+                "review": 7, "rank": 9, "place": 1, "size_mb": 1, "layout": "split", "file": "x.mp4", "story": "", "because": "why"} or None
+        with tempfile.TemporaryDirectory() as d, swapped(
+                (pick, "available", lambda: True), (twitch, "configured", lambda: True),
+                (campaigns, "info", lambda cid, vods=True: {"id": cid, "title": cid, "url": "https://x", "rules_text": "", "value": 1.0}),
+                (campaigns, "ranked", lambda cfg: [{"id": "a", "title": "a"}]),
+                (campaigns, "streams", lambda camp: [{"url": u, "v": V, "start": 0, "end": None} for u in (URL, other)]),
+                (daily, "picks_of", lambda *a: iter([([better, first], [first], {"miss": "", "before_posting": ""})])), (daily, "finish", finish),
+                (daily, "CLIPPED", Path(d) / "clipped.json"), (daily, "OUT", Path(d) / "out"), (daily, "WORK", Path(d) / "work"), (daily, "ROOT", Path(d)),
+                (daily, "load_env", lambda: {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "c"}),
+                (daily.telegram, "send_video", lambda *a: None), (daily.telegram, "send", lambda *a: None)):
+            daily.run({**CFG, **daily.CFG}, 3, True)
+            return asked, json.loads((Path(d) / "clipped.json").read_text(encoding="utf8"))
+    asked, state = go({"222_90", "111_100"})
+    assert asked == ["222_90"] and state[other]["clips"][0]["start"] == 114 and state[URL]["judged"] == [[100, 150]], (asked, state)
+    asked, state = go({"111_100"})
+    assert asked == ["222_90", "111_100"] and state[URL]["clips"][0]["start"] == 105 and other not in state, (asked, state)
+
+
 def test_long_message():
     """A long caption is never cut inside a link: Telegram would refuse the clip."""
     from finder import telegram
@@ -685,6 +715,68 @@ def test_two_webcams():
     grays = np.stack([rng.integers(0, 255, (540, 960), dtype=np.uint8) for _ in range(6)])
     grays[:4, 100:220, 200:400] = room  # the camera is there in the first four frames only
     assert cam.same_room(grays, (200, 100, 400, 220), [True, True, True, False, False, False]) == [True] * 4 + [False] * 2
+
+
+def test_moving_streamer():
+    """Somebody who leans from one side of their webcam to the other is one person: one webcam, whole."""
+    import numpy as np
+    from clipper import cam
+    rng = np.random.default_rng(8)
+    n = 24
+    g = np.stack([np.roll(rng.integers(0, 255, (18, 32), dtype=np.uint8).repeat(30, 0).repeat(30, 1), rng.integers(0, 30, 2), (0, 1))
+                  for _ in range(n)])
+    g[:, 200:340, 0:250] = 128       # the webcam, the same in every frame, on a game that keeps changing
+    g[:, 200:340, 124:127] = 200     # the edge of a shelf in the room behind
+    x = lambda k: 330 if k < 17 else 90  # sits on the right, then leans to the left
+    every = [[(x(k) + k % 3, 480 + k % 2, 70, 90)] for k in range(n)]
+    whose, own, cams = render._own_camera(every, cam.lines(g), 1920, 1080, g)
+    webcams = render._webcams(cams, every, g, 1920, 1080)
+    assert len(webcams) == 1 and webcams[0]["px"][0] < 60 and webcams[0]["px"][2] > 440, webcams
+    lay, shown = render._whole(Path("x"), 0.0, 12.0, every, cam.lines(g), g, whose, own, cams, webcams, 1920, 1080)
+    assert lay["kind"] == "split" and not lay.get("cam2") and len(shown) == 1, lay
+    w, _, left, _ = lay["cam"]  # the crop of the webcam holds both places
+    assert left <= 91 and 330 + 70 <= left + w, lay
+    # Two boxes that never have a face at the same time are one webcam; two friends are there together.
+    a, b = (0, 400, 250, 680), (250, 400, 500, 680)
+    assert not render._at_once(a, b, every) and render._at_once(a, b, [[(330, 480, 70, 90), (90, 480, 70, 90)]] * 5)
+
+
+def test_two_screens():
+    """A broadcast shows two players' screens side by side: one above the other for a phone, only while they are there."""
+    import cv2
+    import numpy as np
+    from clipper.tools import ffmpeg, run
+    rng = np.random.default_rng(3)
+    game = lambda h, w: cv2.resize(rng.integers(0, 255, (7, 12), dtype=np.uint8), (w, h), interpolation=cv2.INTER_CUBIC)
+    now = np.full((40, 540, 960), 100, np.uint8)
+    for k in range(40):
+        if k < 14:
+            now[k] = game(540, 960)
+        else:
+            now[k, 141:402, 7:471], now[k, 141:402, 488:952] = game(261, 464), game(261, 464)
+        now[k, 190:330, :240] = 40  # the webcam of a streamer who watches covers a part of the left one
+    there, (left, right) = render._two_screens(now, 1920, 1080)
+    assert there == [k >= 14 for k in range(40)], there
+    assert all(abs(x - y) <= 6 for x, y in zip((*left, *right), (14, 282, 942, 804, 976, 282, 1904, 804))), (left, right)
+    assert render._two_screens(now[:14], 1920, 1080) == ([False] * 14, [])
+    # With the streamer's webcam on top, without a webcam, and in the words for the last check.
+    face, box = (100, 420, 80, 100), (0, 380, 480, 660)
+    top = {"px": box, "face": face, "there": [True] * 40, "area": 0.06}
+    tiny = lambda *a: np.concatenate([np.full((210, 36, 64), 10), np.full((390, 36, 64), 200)]).astype(np.int16)
+    with swapped((render, "_tiny", tiny)):
+        cam_ = render._by_shot(Path("x"), 0.0, 20.0, render._split([(box, face)], 1920, 1080, "x"), [top], [], [[face]] * 40, now, 1920, 1080)
+        none = render._by_shot(Path("x"), 0.0, 20.0, {"kind": "fill", "fw": 1920, "fh": 1080, "cx": 960}, [], [], [[]] * 40, now, 1920, 1080)
+        all_ = render._by_shot(Path("x"), 0.0, 13.0, {"kind": "fill", "fw": 1920, "fh": 1080, "cx": 960}, [], [], [[]] * 26, now[14:], 1920, 1080)
+    assert [(f, one["kind"], "screens" in one) for f, one in cam_["shots"]] == [(0, "split", False), (210, "split", True)], cam_
+    assert [(f, one["kind"]) for f, one in none["shots"]] == [(0, "fill"), (210, "stack")] and all_["kind"] == "stack" and "shots" not in all_, (none, all_)
+    assert "one above the other" in render.look(cam_) and "one above the other" in render.look(all_)
+    with tempfile.TemporaryDirectory() as d:  # the filters run and every frame comes out once
+        src = Path(d) / "a.mp4"
+        run([ffmpeg(), "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=1920x1080:r=30:d=1", "-pix_fmt", "yuv420p", str(src)])
+        shots = {**all_, "shots": [(0, cam_["shots"][1][1]), (12, all_)]}
+        run([ffmpeg(), "-y", "-v", "error", "-i", str(src), "-filter_complex", render._filter(shots)[0] + ";[base]scale=54:96[o]", "-map", "[o]",
+             "-f", "framemd5", str(Path(d) / "a.md5")])
+        assert len([x for x in (Path(d) / "a.md5").read_text().splitlines() if x and not x.startswith("#")]) == 30
 
 
 def test_shots():
