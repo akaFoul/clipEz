@@ -679,6 +679,14 @@
         "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
         "title": "AussieAntics says he'd win 0 of 50 rounds against Lucka",
         "because": "Checked by hand and sent on 25 Dec."
+      },
+      {
+        "start": 9559.8,
+        "end": 9572.1,
+        "date": "2026-12-25",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "Lucka hits 14 kills and stays totally calm",
+        "because": "Found by reading the stream. Nobody has tried it yet, so this one is a guess."
       }
     ],
     "judged": [
@@ -698,12 +706,42 @@
   },
   "https://www.twitch.tv/videos/2960695465": {
     "title": "THE GIRLIES CUP | NORTH AMERICA",
-    "clips": [],
+    "clips": [
+      {
+        "start": 5941.8,
+        "end": 5962.3,
+        "date": "2026-12-25",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "Daya has 1 HP left in the final fight",
+        "because": "Found by reading the stream. Nobody has tried it yet, so this one is a guess."
+      }
+    ],
     "judged": [
       [
         9142,
         9288
       ]
+    ]
+  },
+  "https://www.twitch.tv/videos/2960215372": {
+    "title": "",
+    "clips": [
+      {
+        "start": 30443.5,
+        "end": 30453.7,
+        "date": "2026-12-25",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "Loeya begs Bella to win the final fight",
+        "because": "Found by reading the stream. Nobody has tried it yet, so this one is a guess."
+      },
+      {
+        "start": 28788.3,
+        "end": 28803.7,
+        "date": "2026-12-25",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "Loeya can't believe how this final 1v1 ends",
+        "because": "Found by reading the stream. Nobody has tried it yet, so this one is a guess."
+      }
     ]
   }
 }
