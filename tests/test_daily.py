@@ -380,10 +380,36 @@ def test_settle():
     for this_end in (1.9, 1.95):
         w = [{"start": 1.0, "end": 1.4, "word": "where"}, {"start": 1.4, "end": this_end, "word": "this"},
              {"start": 1.92, "end": 2.2, "word": "oh"}, {"start": 2.2, "end": 2.6, "word": "my"}, {"start": 2.6, "end": 3.0, "word": "egg"}]
-        s, e = daily.settle(w, judge._start_on(w, 2, 0.15), judge._end_on(w, 3, 0.5))
+        s, e = daily.settle(w, judge._start_on(w, 2), judge._end_on(w, 3, 0.5))
         assert 1.9 < s <= 1.92 and 2.6 <= e <= 2.62, (s, e)
         assert [x["word"] for x in w if s <= (x["start"] + x["end"]) / 2 <= e] == ["oh", "my"]
-    assert judge._start_on(w, 0, 0.15) == 0.85  # a pause before it: a little air
+    assert judge._start_on(w, 0) == 0.85  # a pause before it: a little air
+
+
+def test_same_words():
+    """A clip begins and ends with the words Claude chose. A third of the first clips ended on the "I" or "we" of the next sentence."""
+    w = [{"start": a, "end": b, "word": t} for a, b, t in (
+        (1.0, 1.3, "Okay."), (1.3, 1.6, "Lucka"), (1.6, 2.0, "is"), (2.0, 2.5, "so"), (2.5, 2.9, "calm."), (2.9, 3.0, "I"), (3.0, 3.4, "mean"))]
+    cut = lambda ws, se: " ".join(ws[k]["word"] for k in judge.inside(ws, *daily.settle(ws, *se)))
+    for i_ends in (3.0, 2.9):  # words without a length exist too
+        w[5]["end"] = i_ends
+        assert cut(w, (judge._start_on(w, 1), judge._end_on(w, 4, 0.5))) == "Lucka is so calm."
+    # Another speech model writes the final subtitles: other times, no full stops.
+    p = {"at": 100.0, "start": judge._start_on(w, 1), "end": judge._end_on(w, 4, 0.5), "first": {"said": ["Lucka", "is", "so"], "t": 1.3, "lead": 0},
+         "last": {"said": ["is", "so", "calm."], "t": 2.9, "tail": 0.5}}
+    for late in (-0.4, -0.2, 0.0, 0.2, 0.4):
+        final = [{"start": x["start"] + 5 + late, "end": x["end"] + 5 + late, "word": x["word"].strip(".")} for x in w]
+        assert cut(final, judge.same_cut(p, final, 95.0)) == "Lucka is so calm", late
+    # A word it heard differently doesn't matter; when all are different, the times count. Seconds without words stay.
+    final = [{**x, "start": x["start"] + 5.3, "end": x["end"] + 5.3} for x in w]
+    final[2]["word"] = "was"
+    assert cut(final, judge.same_cut(p, final, 95.0)) == "Lucka was so calm."
+    for q, ws in ((p, [{**x, "word": "hm"} for x in final]), ({**p, "first": None, "last": None}, final)):
+        assert judge.same_cut(q, ws, 95.0) == (p["start"] + 5, p["end"] + 5)
+    # Said twice: the nearest one. A lead before the first word stays.
+    twice = w + [{**x, "start": x["start"] + 1.2, "end": x["end"] + 1.2} for x in w[4:5]]
+    assert judge._find(twice, ["calm"], 2.9, True) == 4 and judge._find(twice, ["calm"], 4.0, True) == 7 and judge._find(twice, ["calm"], 5.0, True) is None
+    assert abs(judge.same_cut({**p, "first": {**p["first"], "lead": 2}}, final, 95.0)[0] - (6.6 - 2.15)) < 1e-6
 
 
 def words(text, start=0.0, step=0.4):
@@ -417,7 +443,10 @@ def test_edit():
     assert len(good) == 3 and len(bad) == 2, (good, bad)
     assert good[0]["title"] == "Jynxzi gets roasted", good[0]["title"]
     # 1 s of lead; the 2 s tail is given up because the next word follows right away.
-    assert abs(good[0]["start"] - (5 * 0.4 - 1.15)) < 1e-6 and abs(good[0]["end"] - (40 * 0.4 + 0.3 + 0.12)) < 1e-6
+    assert abs(good[0]["start"] - (5 * 0.4 - 1.15)) < 1e-6 and abs(good[0]["end"] - (41 * 0.4 - 0.05)) < 1e-6
+    said = SAID.split()
+    assert good[0]["first"] == {"said": said[5:8], "t": 2.0, "lead": 1} and good[0]["last"] == {"said": said[38:41], "t": 16.3, "tail": 2}
+    assert good[2]["first"] is None and good[2]["last"] is None  # chosen in seconds
     gap = words("a b c") + words("d", 9.0)
     assert judge._end_on(gap, 2, 2) == gap[2]["end"] + 2 and judge._end_on(gap, 3, 0.5) == gap[3]["end"] + 0.5
     assert good[1]["title"] == "“dude who even are you”"
@@ -434,6 +463,15 @@ def test_post_text():
     assert len(t) <= 100 and t.endswith("😭 #fortnitecreative #uefn"), t
     t, d = daily.post_text({"title": "“no way”", "about": "Worst round", "who": "Sydeon"}, None, cfg)
     assert d == "#ad Sydeon: Worst round #gaming"
+
+
+def test_subtitles():
+    """Three words at a time, never the end of one sentence with the start of the next, and no commas or full stops."""
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / "a.ass"
+        render.write_ass(words("Bella! Please, Bella, take it home. Oh wow, she did it... What? Yes"), "", 1000, f)
+        lines = [re.sub(r"\{.*?\}", "", x.split(",,")[-1]) for x in f.read_text(encoding="utf-8").splitlines() if x.startswith("Dialogue: 0")]
+    assert list(dict.fromkeys(lines)) == ["BELLA!", "PLEASE BELLA", "TAKE IT HOME", "OH WOW SHE", "DID IT", "WHAT?", "YES"], lines
 
 
 def test_words_retry():

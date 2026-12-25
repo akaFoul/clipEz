@@ -278,17 +278,52 @@ def clean_title(t: str) -> str:
     return re.sub(r"\s+", " ", t).strip(" .")
 
 
-def _start_on(words: list[dict], i: int, lead: float) -> float:
-    """Where a clip whose first word is `i` starts: `lead` s earlier, but after the word before it."""
+def _start_on(words: list[dict], i: int, lead: float = 0) -> float:
+    """Where a clip whose first word is `i` starts: `lead` s earlier; without a lead only a little, and after the word
+    before it."""
+    first = words[i]["start"]
+    if lead:
+        return max(0.0, first - 0.15 - lead)
     before = words[i - 1]["end"] + 0.02 if i else 0.0
-    return max(0.0, min(words[i]["start"], max(words[i]["start"] - lead, before)))
+    return max(0.0, min(first, max(first - 0.15, before)))
 
 
 def _end_on(words: list[dict], j: int, tail: float) -> float:
-    """Where a clip whose last word is `j` stops: `tail` s later, but before anybody says the next word."""
+    """Where a clip whose last word is `j` stops: `tail` s later, but before anybody says the next word. Not even a
+    tenth of a second into that one: an "I" or a "we" is no longer, and then the clip ends in the middle of a sentence."""
     end = words[j]["end"]
     following = words[j + 1]["start"] if j + 1 < len(words) else float("inf")
-    return max(end + 0.12, min(end + tail, following - 0.05))
+    return max(end, min(end + tail, following - 0.05))
+
+
+def inside(words: list[dict], start: float, end: float) -> list[int]:
+    """The numbers of the words that are in a cut: most of each is."""
+    return [k for k, w in enumerate(words) if start <= (w["start"] + w["end"]) / 2 < end]
+
+
+def _find(words: list[dict], said: list[str], t: float, last: bool) -> int | None:
+    """The word that begins `said`, or ends it for the `last` words of a cut, in what another speech model heard: that one
+    gives slightly different times, and now and then other words. None when they aren't there around second t."""
+    heard = ["".join(pick._norm(w["word"])) for w in words]
+    said = ["".join(pick._norm(w)) for w in said]
+    off = lambda k: abs(words[k]["end" if last else "start"] - t)
+    for n in range(len(said), 0, -1):
+        part = said[-n:] if last else said[:n]
+        k = min((k + n - 1 if last else k for k in range(len(words) - n + 1) if heard[k:k + n] == part), key=off, default=None)
+        if k is not None and off(k) <= (1.5 if n > 1 else 0.6):  # one word alone may be said again a second later
+            return k
+    return None
+
+
+def same_cut(p: dict, words: list[dict], at: float) -> tuple[float, float]:
+    """Start and end of a pick on the final words, whose footage starts at second `at` of the stream. It begins and ends
+    with the same words as on those that Claude read."""
+    shift = p["at"] - at
+    start, end = max(p["start"] + shift, 0), p["end"] + shift
+    first, last = p.get("first"), p.get("last")
+    i = _find(words, first["said"], first["t"] + shift, False) if first else None
+    j = _find(words, last["said"], last["t"] + shift, True) if last else None
+    return (start if i is None else _start_on(words, i, first["lead"])), (end if j is None else _end_on(words, j, last["tail"]))
 
 
 def edit(scenes: list[dict], workdir: Path, what: str, rules: str, n: int, model: str,
@@ -311,16 +346,18 @@ def edit(scenes: list[dict], workdir: Path, what: str, rules: str, n: int, model
         start = _num(r.get("start"), float("inf"))
         end = _num(r.get("end"), float("-inf"))
         i, j = _index(r.get("start_word"), len(words)), _index(r.get("end_word"), len(words))
+        first = last = None
         if i is not None:
-            lead = min(max(_num(r.get("lead")), 0), 4)
-            start = words[i]["start"] - 0.15 - lead if lead else _start_on(words, i, 0.15)
+            first = {"said": [w["word"] for w in words[i:i + 3]], "t": words[i]["start"], "lead": min(max(_num(r.get("lead")), 0), 4)}
+            start = _start_on(words, i, first["lead"])
         if j is not None:
-            end = _end_on(words, j, min(max(_num(r.get("tail"), 0.5), 0.3), 2))
+            last = {"said": [w["word"] for w in words[max(j - 2, 0):j + 1]], "t": words[j]["end"], "tail": min(max(_num(r.get("tail"), 0.5), 0.3), 2)}
+            end = _end_on(words, j, last["tail"])
         fixes = _spelling(r)
         spelled = pick.fix_spelling(words, fixes)
         titles = [t for t in (clean_title(r.get("title")), clean_title(r.get("title_2")))
                   if 3 <= len(t) <= 80 and (_said(t, words) or _said(t, spelled))]
-        p = {**s, "start": max(0.0, start), "end": min(s["length"], end), "score": _num(r.get("score")),
+        p = {**s, "start": max(0.0, start), "end": min(s["length"], end), "first": first, "last": last, "score": _num(r.get("score")),
              "title": titles[0] if titles else "", "title_2": titles[1] if len(titles) > 1 else "",
              "spelling": fixes, "cut_silence": r.get("cut_silence") is True, **{k: re.sub(r"\s+", " ", str(r.get(k) or "")).strip()[:300]
                                    for k in ("what", "why", "proof", "about", "game", "emoji")}}
@@ -361,7 +398,8 @@ Answer:
 - "title_true": is the title true for what this clip shows (who did what to whom)? Is a quoted line really said?
   Stills miss a lot: call it false when the words or pictures contradict it, not when they just don't show it.
 - "start_ok": does it open on the moment itself? The first two seconds decide whether people stay: no unrelated
-  talk, no silence. "end_ok": does it stop right after the best part, not before it and not seconds later?
+  talk, no silence. "end_ok": does it stop right after the best part, not before it, not seconds later, and not on the
+  first words of another sentence?
 - "picture_ok": {look} Is that so, with no face cut off and nothing important missing? Are title and subtitles readable,
   without covering a face? Small overlaps with game menus are fine, and so is a blurry webcam: it is small in the stream.
 - "game_frames": count the frames in {frames} (there are {n}) in which a video game is being played. Not a table of
@@ -398,8 +436,8 @@ def review(clip: Path, title: str, length: float, words: list[dict], start: floa
     grid = sheet(clip, [length * (k + 0.5) / n for k in range(n)], workdir / f"{tag}_frames.jpg", tiles_wide=6)
     if not first or not grid:
         raise RuntimeError("the finished clip can't be read")
-    inside = [k for k, w in enumerate(words) if start <= (w["start"] + w["end"]) / 2 <= end]
-    i, j = (inside[0], inside[-1]) if inside else (0, 0)
+    own = inside(words, start, end)
+    i, j = (own[0], own[-1]) if own else (0, 0)
     r = ask(REVIEW.format(first=first.name, frames=grid.name, who=who or "unknown", title=title, length=length, i=i, j=j,
                           title_s=render.TITLE_SECONDS, n=n, look=look or "The streamer's face on top, the game below.",
                           background=background or "nothing",
@@ -408,7 +446,7 @@ def review(clip: Path, title: str, length: float, words: list[dict], start: floa
     raw, fix = r.get("fix") if isinstance(r.get("fix"), dict) else {}, {}
     a, b = _index(raw.get("start_word"), len(words)), _index(raw.get("end_word"), len(words))
     if a is not None and a != i:
-        fix["start"] = _start_on(words, a, 0.15)
+        fix["start"] = _start_on(words, a)
     if b is not None and b != j:
         fix["end"] = _end_on(words, b, 0.5)
     new = clean_title(raw.get("title"))

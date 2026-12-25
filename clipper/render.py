@@ -861,11 +861,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         text, size = r"\N".join(lines), 56
         end = min(max(duration, max((w["end"] for w in words), default=0) + 0.5, 3.2), TITLE_SECONDS)
         ev.append(f"Dialogue: 1,{_ts(0)},{_ts(end)},Hook,,0,0,0,,{{{pos}\\fs{size}\\fad(0,400)}}{text}")
-    # Group words into short chunks (style's max words / chars); highlight the word being said.
+    # Group words into short chunks (style's max words / chars), never across the end of a sentence; highlight the word
+    # being said. Commas and full stops only tell where to split: on screen they would be clutter.
+    ends = [bool(_re.search(r"[.!?…]$", w["word"])) for w in words]
+    words = [{**w, "word": _re.sub(r"[.,;:…]+$", "", w["word"]) or w["word"]} for w in words]
     chunks, cur = [], []
     for k, w in enumerate(words):
         if cur and (len(cur) >= st["per"] or len(" ".join(words[x]["word"] for x in cur + [k])) > st["chars"]
-                    or w["start"] - words[cur[-1]]["end"] > 0.6):
+                    or w["start"] - words[cur[-1]]["end"] > 0.6 or ends[cur[-1]]):
             chunks.append(cur)
             cur = []
         cur.append(k)

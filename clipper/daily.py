@@ -184,9 +184,8 @@ def prepare(scenes: list[dict], work: Path, cfg: dict, hint: str, name: str = "s
 def settle(words: list[dict], s: float, e: float) -> tuple[float, float]:
     """Fit a cut to the (better) final words: a word the cut runs through is kept whole when most of it
     is inside, else left out whole. A little air around the words, but nothing of the ones before and after."""
-    mids = [(w["start"] + w["end"]) / 2 for w in words]
-    i = next((k for k, m in enumerate(mids) if m >= s), len(words))  # the first word in the clip
-    j = next((k for k in range(len(words) - 1, -1, -1) if mids[k] <= e), -1)  # and the last
+    i = min(judge.inside(words, s, float("inf")), default=len(words))  # the first word in the clip
+    j = max(judge.inside(words, float("-inf"), e), default=-1)         # and the last
     first = words[i]["start"] if i < len(words) else float("inf")
     last = words[j]["end"] if j >= 0 else 0.0
     if s > first:
@@ -204,8 +203,7 @@ def _make(src: Path, words: list[dict], s: float, e: float, title: str, out: Pat
           cfg: dict) -> tuple[dict, list[dict], float]:
     """Render footage [s, e] with title and subtitles. silence: shorten the silences. Returns the layout,
     the words in the clip (its own seconds) and how many seconds of silence went."""
-    inside = [{**w, "start": max(w["start"] - s, 0), "end": w["end"] - s} for w in words
-              if s <= (w["start"] + w["end"]) / 2 <= e]
+    inside = [{**words[k], "start": max(words[k]["start"] - s, 0), "end": words[k]["end"] - s} for k in judge.inside(words, s, e)]
     lay = render.layout(src, s, e)  # on the original footage: there is more of it to find the camera in
     used, ss, to, cut = src, s, e, 0.0
     if silence and not lay.get("track") and not lay.get("shots"):
@@ -232,7 +230,7 @@ def finish(p: dict, work: Path, day: Path, cfg: dict, hint: str) -> dict | None:
     src, at = hls.piece(p["url"], max(a - EDGE_A, p["limits"][0]), min(b + EDGE_B, p["limits"][1]),
                         work / f"final_{p['key']}_{int(a)}", height=1080)
     words = pick.fix_spelling(transcribe.words(src, cfg["final_model"], hint=hint), p["spelling"])
-    s, e = settle(words, max(a - at, 0), b - at)
+    s, e = settle(words, *judge.same_cut(p, words, at))
     title, plain, ok, done, out = p["title"], False, False, False, None
     # Where many viewers clipped the same moment, and even more where it already earned money, their vote counts
     # more than the last check's taste.
