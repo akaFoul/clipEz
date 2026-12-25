@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1797852207.7900033,
+  "fetched_at": 1798197353.10118,
   "platform_rates": {
     "youtube": {
       "rate_per_1k": 1.0,
@@ -7,9 +7,20 @@
       "max_payout": 100.0
     }
   },
+  "paid": {
+    "clips": 2095,
+    "people": 983,
+    "views": 1613050,
+    "spent": 1625.32,
+    "clips_a_day": 1.0,
+    "views_a_day": 2829,
+    "on_hold": false
+  },
   "rules_url": null,
   "source_links": [],
   "video_links": [],
   "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
   "text": "Create Roblox Content by Merging 3 Provided Clips and Voila! You're Ready to Go Viral $Super Easy$"
 }

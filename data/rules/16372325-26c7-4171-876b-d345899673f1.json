@@ -1,16 +1,25 @@
 {
-  "fetched_at": 1798110334.5577571,
+  "fetched_at": 1798197353.2482123,
   "platform_rates": {
     "instagram": {
-      "rate_per_1k": 0.75,
+      "rate_per_1k": 1.0,
       "min_payout": 3.0,
       "max_payout": 75.0
     },
     "youtube": {
-      "rate_per_1k": 0.75,
+      "rate_per_1k": 1.0,
       "min_payout": 3.0,
       "max_payout": 75.0
     }
+  },
+  "paid": {
+    "clips": 51,
+    "people": 41,
+    "views": 63420,
+    "spent": 42.98,
+    "clips_a_day": 14.0,
+    "views_a_day": 13246,
+    "on_hold": false
   },
   "rules_url": null,
   "source_links": [],

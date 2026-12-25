@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1798110333.9224079,
+  "fetched_at": 1798197336.4457476,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 0.7,
@@ -21,6 +21,15 @@
       "min_payout": 7.0,
       "max_payout": 500.0
     }
+  },
+  "paid": {
+    "clips": 173,
+    "people": 59,
+    "views": 8747437,
+    "spent": 5883.33,
+    "clips_a_day": 7.86,
+    "views_a_day": 894491,
+    "on_hold": false
   },
   "rules_url": "https://reachclipping.com/TapCaps",
   "source_links": [],

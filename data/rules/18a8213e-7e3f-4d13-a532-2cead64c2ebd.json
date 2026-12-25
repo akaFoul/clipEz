@@ -1,0 +1,36 @@
+{
+  "fetched_at": 1798197354.529934,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 0.5,
+      "min_payout": 0.5,
+      "max_payout": 300.0
+    },
+    "instagram": {
+      "rate_per_1k": 0.5,
+      "min_payout": 0.5,
+      "max_payout": 300.0
+    },
+    "youtube": {
+      "rate_per_1k": 0.5,
+      "min_payout": 0.5,
+      "max_payout": 300.0
+    }
+  },
+  "paid": {
+    "clips": 2,
+    "people": 1,
+    "views": 5359,
+    "spent": 2.87,
+    "clips_a_day": 0.0,
+    "views_a_day": 5090,
+    "on_hold": false
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Clip funny moments, insane plays, streamer reactions and relatable Counter-Strike 2 memes for Skin.Club! Create entertaining content that reaches adult CS2 fans, grows brand awareness and introduces new users to Skin.Club."
+}

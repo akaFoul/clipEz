@@ -1,0 +1,36 @@
+{
+  "fetched_at": 1798197353.117159,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.5,
+      "max_payout": 150.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.5,
+      "max_payout": 150.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.5,
+      "max_payout": 150.0
+    }
+  },
+  "paid": {
+    "clips": 1142,
+    "people": 261,
+    "views": 184779,
+    "spent": 25.4,
+    "clips_a_day": 28.71,
+    "views_a_day": 6355,
+    "on_hold": false
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Get paid $1.00 per 1,000 views to clip MISFITZ, a free mobile extraction shooter. 1) Download footage from the link below. 2) Make your own edit. 3) Post it on TikTok, Reels or Shorts. 4) Submit your post link here. Clips pay from 1,500 views, up to $150 each. New pages welcome."
+}

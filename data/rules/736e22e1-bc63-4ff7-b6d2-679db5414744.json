@@ -1,0 +1,36 @@
+{
+  "fetched_at": 1798197347.069891,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.5,
+      "max_payout": 150.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.5,
+      "max_payout": 150.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.5,
+      "max_payout": 150.0
+    }
+  },
+  "paid": {
+    "clips": 0,
+    "people": 0,
+    "views": 0,
+    "spent": 0.0,
+    "clips_a_day": 0.0,
+    "views_a_day": 0,
+    "on_hold": false
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Create entertaining League of Legends clips featuring Coinbase’s Mundo Dodgeball challenge! Turn hilarious creator reactions, insane dodges, competitive moments and unexpected plays into viral gaming edits."
+}
