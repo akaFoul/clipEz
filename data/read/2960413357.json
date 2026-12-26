@@ -1,6 +1,6 @@
 {
   "who": "AussieAntics",
-  "at": 1798159425,
+  "at": 1798246417,
   "parts": [
     {
       "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
@@ -468,6 +468,141 @@
           "story": null,
           "title": "Streamer declares war on his own fish 🐟",
           "what": "While watching the game, Aussie describes his feud with a fish that keeps eating his new plants and his plan to lull it into false security before catching it."
+        }
+      ]
+    },
+    {
+      "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+      "from": 29400,
+      "to": 36750,
+      "won": 103,
+      "moments": [
+        {
+          "t": 36561.0,
+          "end": 36612.0,
+          "score": 82.0,
+          "story": {
+            "story": "Kelly Link announces at the Girlies Cup that she is retiring from the Fortnite broadcast, leaving Clix and others shocked and emotional.",
+            "who": [
+              "Kelly Link",
+              "Clix",
+              "Faxuty"
+            ],
+            "n": 88,
+            "won": 28,
+            "best": 35000,
+            "times": 2.36,
+            "titles": [
+              "Kelly announced retiring after Girlies Cup and Clix snapped 💀 #GirliesCup #fortnite #clix",
+              "Kelly made clix sad 🥹💔 #GirliesCup #Fortnite #Clix",
+              "Kelly's surprise Girlies Cup announcement left Clix speechless 😭 #GirliesCup #clix #fortnite"
+            ]
+          },
+          "title": "Kelly quits Fortnite casting live on air 😢",
+          "what": "Kelly says on the Girlies Cup broadcast that this is their last Fortnite show, and AussieAntics is caught off guard and says it makes them sad."
+        },
+        {
+          "t": 34926.0,
+          "end": 34980.0,
+          "score": 66.0,
+          "story": {
+            "story": "A player wears the pay-to-lose Kung Fu Panda (Po) skin in a high-stakes cup, and people can't believe anyone would use it.",
+            "who": [
+              "Fraanticc",
+              "Clix",
+              "Regs",
+              "AussieAntics"
+            ],
+            "n": 56,
+            "won": 17,
+            "best": 31000,
+            "times": 2.2,
+            "titles": [
+              "this might be the worst skin in Fortnite 🐼 #girliescup #fortnite",
+              "imagine using this in a tourna 😭🙏 #GirliesCup #Fortnite #Clix",
+              "imagine paying to lose 😭 #girliescup #fortnite"
+            ]
+          },
+          "title": "Fran is winning $250K games as Po?? 🐼",
+          "what": "AussieAntics can't believe Fran is wearing the Kung Fu Panda Po skin in the final, and says it's so bulky that the head pokes through walls."
+        },
+        {
+          "t": 32071.0,
+          "end": 32124.0,
+          "score": 46.0,
+          "story": {
+            "story": "HappyHappyGal says Fraanticc would beat Clix in a 1v1 and calls him washed, leading to $10K challenge trash talk.",
+            "who": [
+              "HappyHappyGal",
+              "Fraanticc",
+              "Clix"
+            ],
+            "n": 23,
+            "won": 4,
+            "best": 32000,
+            "times": 1.26,
+            "titles": [
+              "Clix VS Fraanticc $10K 1V1? #GirliesCup #fortnite #clix #happyhappygal",
+              "HappyHappyGal said Fran beats Clix in a 1v1 😭 #girliescup",
+              "HappyHappyGal Thinks Fraanticc Is Better Than Clix…"
+            ]
+          },
+          "title": "\"Fraanticc would beat you in a 1v1\" 😭",
+          "what": "AussieAntics hears that HappyHappyGal says Fraanticc would beat them or another streamer in a 1v1 and would put money on it, and they joke about backing your own duo."
+        },
+        {
+          "t": 34457.0,
+          "end": 34498.0,
+          "score": 38.0,
+          "story": null,
+          "title": "This duo won so much it broke predictions 💀",
+          "what": "After Nina and Fran's fifth Victory Royale, the channel point predictions have become so one-sided that AussieAntics reruns them just hoping someone else wins."
+        },
+        {
+          "t": 32654.0,
+          "end": 32708.0,
+          "score": 30.0,
+          "story": null,
+          "title": "Regs had to win this to stay in the money 😳",
+          "what": "Regs, already on a huge kill game, gets pulled into a final fight that AussieAntics calls as an exit 2v2 while solo players are still clutching."
+        },
+        {
+          "t": 30724.0,
+          "end": 30753.0,
+          "score": 26.0,
+          "story": {
+            "story": "Clix spots his girlfriend playing in the Girlies Cup and supports her.",
+            "who": [
+              "Clix"
+            ],
+            "n": 4,
+            "won": 1,
+            "best": 17000,
+            "times": 1.32,
+            "titles": [
+              "Clix spotted his gf playing the Girlies Cup…😭 #clix #girliescup #fortnite #fortnitecompetitive",
+              "Clix Watching His Girlfriend Play the Girlies Cup 😂🎮 #GirliesCup #shorts",
+              "Clix spots his GIRLFRIEND in the Fortnite Girlies Cup 😱 #fortnite #clix #girliescup"
+            ]
+          },
+          "title": "His girlfriend is playing the Girlies Cup 👀",
+          "what": "AussieAntics points out that Queasy's girlfriend is playing in the cup and jokes that they want to see Queasy's coaching pay off."
+        },
+        {
+          "t": 32240.0,
+          "end": 32288.0,
+          "score": 24.0,
+          "story": null,
+          "title": "Did Aussie just reveal a baby on stream?",
+          "what": "While watching the game, AussieAntics starts talking about their future kid, which viewers clipped as a kid reveal."
+        },
+        {
+          "t": 35886.0,
+          "end": 35976.0,
+          "score": 20.0,
+          "story": null,
+          "title": "Can they beat the 655 point record? 😳",
+          "what": "AussieAntics counts whether Nina and Fran can pass EU's 655-point record in the last game as they stall out just short of it."
         }
       ]
     }
