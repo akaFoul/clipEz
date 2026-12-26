@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1798197331.4884343,
+  "fetched_at": 1798281888.4064887,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 1.0,
@@ -25,10 +25,10 @@
   "paid": {
     "clips": 130,
     "people": 50,
-    "views": 4392908,
-    "spent": 4616.3,
-    "clips_a_day": 14.29,
-    "views_a_day": 196632,
+    "views": 4438109,
+    "spent": 4649.8,
+    "clips_a_day": 13.71,
+    "views_a_day": 111430,
     "on_hold": false
   },
   "rules_url": "https://reachclipping.com/GirliesCup",

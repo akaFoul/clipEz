@@ -1,19 +1,19 @@
 {
-  "fetched_at": 1798197347.8327005,
+  "fetched_at": 1798281897.6327488,
   "platform_rates": {
     "tiktok": {
-      "rate_per_1k": 1.0,
-      "min_payout": 7.0,
+      "rate_per_1k": 2.0,
+      "min_payout": 4.0,
       "max_payout": 150.0
     },
     "instagram": {
-      "rate_per_1k": 1.0,
-      "min_payout": 7.0,
+      "rate_per_1k": 2.0,
+      "min_payout": 4.0,
       "max_payout": 150.0
     },
     "youtube": {
-      "rate_per_1k": 1.0,
-      "min_payout": 7.0,
+      "rate_per_1k": 2.0,
+      "min_payout": 4.0,
       "max_payout": 150.0
     }
   },

@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1798197331.4867141,
+  "fetched_at": 1798281893.3343387,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 1.25,
@@ -23,12 +23,12 @@
     }
   },
   "paid": {
-    "clips": 122,
-    "people": 58,
-    "views": 3181201,
-    "spent": 4090.9,
-    "clips_a_day": 15.29,
-    "views_a_day": 267813,
+    "clips": 139,
+    "people": 64,
+    "views": 3514399,
+    "spent": 4573.03,
+    "clips_a_day": 17.0,
+    "views_a_day": 203578,
     "on_hold": false
   },
   "rules_url": "https://reachclipping.com/ClixBWW",
