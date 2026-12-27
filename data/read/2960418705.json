@@ -1,6 +1,6 @@
 {
   "who": "toxicblonde",
-  "at": 1798246431,
+  "at": 1798332649,
   "parts": [
     {
       "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
@@ -275,6 +275,295 @@
           "story": null,
           "title": "They finally used Lucka's strat against her 😳",
           "what": "Victoria and Lena use Lucka's own aggressive strategy against her and her partner to take the high ground they had held for three games."
+        }
+      ]
+    },
+    {
+      "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+      "from": 14668,
+      "to": 22002,
+      "won": 113,
+      "moments": [
+        {
+          "t": 21896.0,
+          "end": 21925.0,
+          "score": 38.0,
+          "story": {
+            "story": "Lucka wipes the lobby with huge kill counts, and viewers call her unstoppable, the female GOAT and Thanos.",
+            "who": [
+              "Lucka",
+              "Natalcia",
+              "Clix",
+              "AussieAntics"
+            ],
+            "n": 56,
+            "won": 10,
+            "best": 50000,
+            "times": 1.17,
+            "titles": [
+              "Lucka's Girlies Cup horror game 😭 #GirliesCup #fortnite",
+              "lucka treating the girlies cup like a casual pub 🥶 #girliescup #fortnite",
+              "RXB LUCKA IS THE GOAT 🔥#GirliesCup #fornite #gaming #funny #streamer"
+            ]
+          },
+          "title": "She won the Girlies Cup by almost 150 points?!",
+          "what": "On the official broadcast, a host says Luca and Natalie Sia dominated the EU Girlies Cup by almost 150 points and hopes NA won't be decided that early."
+        },
+        {
+          "t": 15055.0,
+          "end": 15082.0,
+          "score": 22.0,
+          "story": {
+            "story": "Lucka wipes the lobby with huge kill counts, and viewers call her unstoppable, the female GOAT and Thanos.",
+            "who": [
+              "Lucka",
+              "Natalcia",
+              "Clix",
+              "AussieAntics"
+            ],
+            "n": 56,
+            "won": 10,
+            "best": 50000,
+            "times": 1.17,
+            "titles": [
+              "Lucka's Girlies Cup horror game 😭 #GirliesCup #fortnite",
+              "lucka treating the girlies cup like a casual pub 🥶 #girliescup #fortnite",
+              "RXB LUCKA IS THE GOAT 🔥#GirliesCup #fornite #gaming #funny #streamer"
+            ]
+          },
+          "title": "This duo deleted the entire Girlies Cup lobby",
+          "what": "A voice says a duo deleted the whole lobby and won three games at the Girlies Cup."
+        },
+        {
+          "t": 15377.0,
+          "end": 15434.0,
+          "score": 10.0,
+          "story": null,
+          "title": "They did amazing and still wanted more kills",
+          "what": "A player in a post-match interview says that if they could play it again they would be more aggressive and chase more kills in endgame."
+        }
+      ]
+    },
+    {
+      "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+      "from": 22002,
+      "to": 29336,
+      "won": 113,
+      "moments": [
+        {
+          "t": 27189.0,
+          "end": 27279.0,
+          "score": 52.0,
+          "story": null,
+          "title": "They thought they won... then someone dropped in",
+          "what": "Fran and Nina look set for back-to-back wins until Yasmin and Dya drop from above and steal the Victory Royale, leaving the streamer stunned."
+        },
+        {
+          "t": 25493.0,
+          "end": 25534.0,
+          "score": 45.0,
+          "story": null,
+          "title": "\"My whole savings is on Fran and Nina\" 😭",
+          "what": "The streamer says their whole savings account is on Fran and Nina in the $100K cup, then the duo wins the game."
+        },
+        {
+          "t": 25610.0,
+          "end": 25638.0,
+          "score": 37.0,
+          "story": {
+            "story": "Lucka wipes the lobby with huge kill counts, and viewers call her unstoppable, the female GOAT and Thanos.",
+            "who": [
+              "Lucka",
+              "Natalcia",
+              "Clix",
+              "AussieAntics"
+            ],
+            "n": 56,
+            "won": 10,
+            "best": 50000,
+            "times": 1.17,
+            "titles": [
+              "Lucka's Girlies Cup horror game 😭 #GirliesCup #fortnite",
+              "lucka treating the girlies cup like a casual pub 🥶 #girliescup #fortnite",
+              "RXB LUCKA IS THE GOAT 🔥#GirliesCup #fornite #gaming #funny #streamer"
+            ]
+          },
+          "title": "Lucka won games without ever getting knocked 😳",
+          "what": "The streamer says they had never seen anyone frag like Lucka did in the EU cup, running around the map with zero fear, winning games and never getting knocked."
+        },
+        {
+          "t": 27046.0,
+          "end": 27074.0,
+          "score": 22.0,
+          "story": null,
+          "title": "Nobody is allowed to look up at Fran and Nina",
+          "what": "Nina and Fran take high ground at the perfect moment and immediately shut down the one player who tries to look up at them."
+        },
+        {
+          "t": 25884.0,
+          "end": 25932.0,
+          "score": 21.0,
+          "story": null,
+          "title": "Streamer finds out about the clipping campaign",
+          "what": "The streamer warns a clipper that anything with their face on it goes to the moon, then asks in confusion what clipping campaign chat is talking about."
+        },
+        {
+          "t": 25108.0,
+          "end": 25128.0,
+          "score": 18.0,
+          "story": null,
+          "title": "What does it take to eliminate Fran and Nina?",
+          "what": "Fran and Nina get caught in a fight they look sure to lose and come out on top, prompting the casters to ask what it will take to eliminate them."
+        },
+        {
+          "t": 29053.0,
+          "end": 29089.0,
+          "score": 17.0,
+          "story": null,
+          "title": "The only way to stop Fran and Nina",
+          "what": "The streamer says that unless the other teams look up together and knock Nina and Fran off high ground, the duo will just keep winning the $100K cup."
+        },
+        {
+          "t": 25366.0,
+          "end": 25410.0,
+          "score": 16.0,
+          "story": null,
+          "title": "She was gone... then the zone saved her 😳",
+          "what": "Moxie and Regs look finished in the fight for high ground, but the zone pulls their way and Regs gets back up."
+        }
+      ]
+    },
+    {
+      "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+      "from": 29336,
+      "to": 36670,
+      "won": 113,
+      "moments": [
+        {
+          "t": 34210.0,
+          "end": 34250.0,
+          "score": 58.0,
+          "story": {
+            "story": "A player wears the pay-to-lose Kung Fu Panda (Po) skin in a high-stakes cup, and people can't believe anyone would use it.",
+            "who": [
+              "Fraanticc",
+              "Clix",
+              "AussieAntics"
+            ],
+            "n": 64,
+            "won": 19,
+            "best": 31000,
+            "times": 1.88,
+            "titles": [
+              "imagine using this in a tourna 😭🙏 #GirliesCup #Fortnite #Clix",
+              "this might be the worst skin in Fortnite 🐼 #girliescup #fortnite",
+              "imagine paying to lose 😭 #girliescup #fortnite"
+            ]
+          },
+          "title": "She's so far ahead she can wear Kung Fu Panda 🐼",
+          "what": "toxicblonde says Fran and Nina have won so hard that Fran could wear any joke skin, even the Kung Fu Panda, and get goofy on everyone."
+        },
+        {
+          "t": 33933.0,
+          "end": 33986.0,
+          "score": 48.0,
+          "story": null,
+          "title": "5 wins in 8 games for $100,000?? 🤯",
+          "what": "Fran and Nina win their fifth Victory Royale in eight games, and toxicblonde can't believe it and says it has never been done before."
+        },
+        {
+          "t": 34748.0,
+          "end": 34770.0,
+          "score": 42.0,
+          "story": {
+            "story": "A player wears the pay-to-lose Kung Fu Panda (Po) skin in a high-stakes cup, and people can't believe anyone would use it.",
+            "who": [
+              "Fraanticc",
+              "Clix",
+              "AussieAntics"
+            ],
+            "n": 64,
+            "won": 19,
+            "best": 31000,
+            "times": 1.88,
+            "titles": [
+              "imagine using this in a tourna 😭🙏 #GirliesCup #Fortnite #Clix",
+              "this might be the worst skin in Fortnite 🐼 #girliescup #fortnite",
+              "imagine paying to lose 😭 #girliescup #fortnite"
+            ]
+          },
+          "title": "Getting griddied on by a PANDA would end me 😭",
+          "what": "The streamer reacts to Nina in a lizard skin and Fran in the panda skin doing the griddy on eliminated players, saying it would mentally break her."
+        },
+        {
+          "t": 32591.0,
+          "end": 32614.0,
+          "score": 38.0,
+          "story": null,
+          "title": "Just call it the Nina & Fran Cup 😭",
+          "what": "toxicblonde reads out the $12,000 first prize and says the Girlies Cup should just be called the Nina and Fran Cup."
+        },
+        {
+          "t": 31080.0,
+          "end": 31117.0,
+          "score": 32.0,
+          "story": null,
+          "title": "The luckiest med kit in Girlies Cup history 😳",
+          "what": "The casters describe Millie healing with a lucky med kit as the storm pulls back, clutching second place solo, and call it illegal."
+        },
+        {
+          "t": 33358.0,
+          "end": 33417.0,
+          "score": 27.0,
+          "story": null,
+          "title": "Watching Fran made her regret a $1,200 monitor",
+          "what": "Seeing how close Fran sits to the screen, toxicblonde says she wants to ditch her new $1,200 monitor and go back to a 24-inch one."
+        },
+        {
+          "t": 34816.0,
+          "end": 34834.0,
+          "score": 26.0,
+          "story": {
+            "story": "A player wears the pay-to-lose Kung Fu Panda (Po) skin in a high-stakes cup, and people can't believe anyone would use it.",
+            "who": [
+              "Fraanticc",
+              "Clix",
+              "AussieAntics"
+            ],
+            "n": 64,
+            "won": 19,
+            "best": 31000,
+            "times": 1.88,
+            "titles": [
+              "imagine using this in a tourna 😭🙏 #GirliesCup #Fortnite #Clix",
+              "this might be the worst skin in Fortnite 🐼 #girliescup #fortnite",
+              "imagine paying to lose 😭 #girliescup #fortnite"
+            ]
+          },
+          "title": "Panda eliminates Panda 🐼💀",
+          "what": "A player in a panda skin is eliminated by the other panda, and the reaction is how ironic that is."
+        },
+        {
+          "t": 32690.0,
+          "end": 32716.0,
+          "score": 18.0,
+          "story": {
+            "story": "Clix watches XSET take both first and second place at the Girlies Cup.",
+            "who": [
+              "Clix"
+            ],
+            "n": 6,
+            "won": 1,
+            "best": 14000,
+            "times": 1.05,
+            "titles": [
+              "Clix Reacts to XSET Taking 1st AND 2nd at the Girlies Cup 👑",
+              "Clix's team swept $20K #girliescup",
+              "Clix Watched XSET Take 1st and 2nd Place at the Girlies Cup 👑🤯"
+            ]
+          },
+          "title": "XSET is holding 1st AND 2nd at the Girlies Cup 👑",
+          "what": "The broadcast praises Regs for a huge game but says Nina and Fran are too much, with XSET holding both first and second place."
         }
       ]
     }
