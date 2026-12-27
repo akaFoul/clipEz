@@ -1,0 +1,31 @@
+{
+  "fetched_at": 1798368643.7083344,
+  "platform_rates": {
+    "youtube": {
+      "rate_per_1k": 1.75,
+      "min_payout": 5.0,
+      "max_payout": 350.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.75,
+      "min_payout": 5.0,
+      "max_payout": 350.0
+    }
+  },
+  "paid": {
+    "clips": 0,
+    "people": 0,
+    "views": 0,
+    "spent": 0.0,
+    "clips_a_day": 0.0,
+    "views_a_day": 0,
+    "on_hold": false
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Clip & remix our official videos promoting BuyPacks.co.uk - real NM/LP Pokémon cards opened online, £1 first shipping & a FREE first pack! Must show buypacks.co.uk on-screen & in caption. NO gambling words (bet, slots, spins, jackpot). Earn 10-30% extra at buypacks.co.uk/partners"
+}

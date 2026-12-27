@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1798281891.6951098,
+  "fetched_at": 1798368635.3301392,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 1.0,
@@ -23,12 +23,12 @@
     }
   },
   "paid": {
-    "clips": 14,
-    "people": 12,
-    "views": 236856,
-    "spent": 253.78,
-    "clips_a_day": 0.5,
-    "views_a_day": 65104,
+    "clips": 15,
+    "people": 13,
+    "views": 249043,
+    "spent": 266.92,
+    "clips_a_day": 3.0,
+    "views_a_day": 46831,
     "on_hold": false
   },
   "rules_url": "https://reachclipping.whop.site/brief/h1VGiW6kjHcarS5gnkNbXxsJ",

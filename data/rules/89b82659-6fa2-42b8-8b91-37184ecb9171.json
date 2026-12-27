@@ -1,0 +1,46 @@
+{
+  "fetched_at": 1798368656.3484843,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 2.0,
+      "max_payout": 100.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 2.0,
+      "max_payout": 100.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 2.0,
+      "max_payout": 100.0
+    },
+    "x": {
+      "rate_per_1k": 1.0,
+      "min_payout": 2.0,
+      "max_payout": 100.0
+    },
+    "facebook": {
+      "rate_per_1k": 1.0,
+      "min_payout": 2.0,
+      "max_payout": 100.0
+    }
+  },
+  "paid": {
+    "clips": 367,
+    "people": 181,
+    "views": 560943,
+    "spent": 588.08,
+    "clips_a_day": 122.33,
+    "views_a_day": 145335,
+    "on_hold": false
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Repost ready-made ALLIN Show clips and get paid $1.00 per 1,000 views. No filming or editing needed.\nGrab any clip from our folder, post it on your TikTok, Instagram, YouTube or X with the kick.com/allinshow link in caption.\nPays from 2,000 views, up to $100.00 per clip."
+}
