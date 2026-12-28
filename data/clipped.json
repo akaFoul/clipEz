@@ -275,6 +275,14 @@
         "date": "2026-12-23",
         "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
         "title": "QuarterJade hatches one egg and gets rich"
+      },
+      {
+        "start": 6428.2,
+        "end": 6438.8,
+        "date": "2026-12-28",
+        "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
+        "title": "Masayoshi has to explain why he's holding a gun",
+        "because": "Somebody else's clip of this moment got 30,774 views."
       }
     ],
     "judged": [
@@ -293,6 +301,18 @@
       [
         4170,
         4270
+      ],
+      [
+        6669,
+        6840
+      ],
+      [
+        6092,
+        6221
+      ],
+      [
+        8789,
+        8955
       ]
     ]
   },
@@ -327,6 +347,10 @@
       [
         3738,
         3798
+      ],
+      [
+        5359,
+        5500
       ]
     ]
   },
@@ -357,6 +381,18 @@
       [
         6792,
         6844
+      ],
+      [
+        5186,
+        5302
+      ],
+      [
+        4806,
+        4978
+      ],
+      [
+        7000,
+        7169
       ]
     ]
   },
@@ -615,6 +651,14 @@
       [
         4249,
         4425
+      ],
+      [
+        1814,
+        1979
+      ],
+      [
+        9215,
+        9390
       ]
     ]
   },
@@ -767,6 +811,14 @@
         "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
         "title": "Fran brought a giant panda to a Fortnite cup",
         "because": "This story already passed 10,000 views 17 times for others (best 31,000)."
+      },
+      {
+        "start": 28860.5,
+        "end": 28876.4,
+        "date": "2026-12-28",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "Clix defends his girlfriend's Fortnite skills",
+        "because": "This story already passed 10,000 views 3 times for others (best 20,000)."
       }
     ],
     "judged": [
@@ -828,6 +880,10 @@
       [
         10919,
         11011
+      ],
+      [
+        13469,
+        13582
       ]
     ]
   },
@@ -850,6 +906,25 @@
         "title": "Loeya can't believe how this final 1v1 ends",
         "because": "Found by reading the stream. Nobody has tried it yet, so this one is a guess."
       }
+    ]
+  },
+  "https://www.twitch.tv/videos/2960402150": {
+    "title": "🎉DROPS ON!🎉Girlies Cup Watch Party | Girlies Squad🎉 |",
+    "clips": [
+      {
+        "start": 36324.2,
+        "end": 36331.8,
+        "date": "2026-12-28",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "Imagine losing a tournament to Kung Fu Panda",
+        "because": "This story already passed 10,000 views 18 times for others (best 31,000)."
+      }
+    ],
+    "judged": [
+      [
+        36318,
+        36465
+      ]
     ]
   }
 }
