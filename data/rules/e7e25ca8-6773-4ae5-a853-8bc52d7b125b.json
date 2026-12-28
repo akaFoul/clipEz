@@ -1,0 +1,31 @@
+{
+  "fetched_at": 1798461749.928459,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 2.0,
+      "min_payout": 1.0,
+      "max_payout": 300.0
+    },
+    "instagram": {
+      "rate_per_1k": 2.0,
+      "min_payout": 1.0,
+      "max_payout": 300.0
+    }
+  },
+  "paid": {
+    "clips": 1431,
+    "people": 675,
+    "views": 204966,
+    "spent": 41.45,
+    "clips_a_day": 6.43,
+    "views_a_day": 2447,
+    "on_hold": false
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Create TikTok content for AreniFi. You can either record your own gameplay on the arenifi.fun website or clip the content provided in the campaign.\n\n"
+}
