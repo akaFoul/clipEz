@@ -1,84 +1,186 @@
 {
   "who": "Masayoshi",
-  "at": 1798421086,
+  "at": 1798506288,
   "parts": [
     {
       "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
       "from": 1610,
       "to": 9270,
-      "won": 0,
+      "won": 21,
       "moments": [
         {
-          "t": 2641.0,
-          "end": 2674.0,
-          "score": 80.0,
-          "story": null,
-          "title": "Masayoshi ruined a kid's Christmas break",
-          "what": "Masayoshi steals a player's only brainrot, sees them leave the server, and realizes he may have ruined that kid's Christmas break."
-        },
-        {
-          "t": 6868.0,
-          "end": 6895.0,
-          "score": 78.0,
-          "story": null,
-          "title": "Masayoshi vs a 12 year old: \"I hope you get coal\"",
-          "what": "A player keeps stealing from Masayoshi, someone points out the thief is probably 12, and Masayoshi wishes them a terrible winter break and coal and chores for Christmas."
-        },
-        {
-          "t": 5015.0,
-          "end": 5055.0,
-          "score": 70.0,
-          "story": null,
-          "title": "Masayoshi's sister is WAY too good at brainrot",
-          "what": "Masayoshi's sister logs on just to report how much brainrot money she has, and he slowly realizes she may be in the quintillions."
-        },
-        {
-          "t": 7832.0,
-          "end": 7856.0,
-          "score": 62.0,
-          "story": null,
-          "title": "He trash-talked the kid who was helping them",
-          "what": "After trash-talking the \"Dorito kid\", Masayoshi learns the kid had actually been helping, right after someone took the egg the kid seemed to be saving."
-        },
-        {
-          "t": 2615.0,
-          "end": 2641.0,
-          "score": 58.0,
-          "story": null,
-          "title": "Masayoshi has fully caught brainrot",
-          "what": "Deep into Steal the Brainrot, Masayoshi hears how the game sounds and rattles off a string of brainrot slang."
-        },
-        {
-          "t": 5242.0,
-          "end": 5295.0,
-          "score": 52.0,
-          "story": null,
-          "title": "\"John, why do you have a gun?\"",
-          "what": "In a murder mystery mini game, everyone insists they are innocent while John is caught holding a gun and gets accused."
-        },
-        {
-          "t": 4863.0,
+          "t": 4857.0,
           "end": 4900.0,
+          "score": 85.0,
+          "story": {
+            "story": "Masayoshi theorizes about jumping and thinks it has been turned off.",
+            "who": [
+              "Masayoshi"
+            ],
+            "n": 2,
+            "won": 1,
+            "best": 26000,
+            "times": 1.26,
+            "titles": [
+              "Masayoshi Has a Theory About Jumping 😭 #masayoshi #fortnitecreative #uefn",
+              "Masayoshi thought jumping was turned off 😭 #fortnitecreative #uefn"
+            ]
+          },
+          "title": "Masayoshi thought jumping was turned off 😭",
+          "what": "Masayoshi finds out the jump key was unbound, after assuming every mini game had turned jumping off on purpose."
+        },
+        {
+          "t": 5517.0,
+          "end": 5574.0,
+          "score": 64.0,
+          "story": {
+            "story": "A game of musical chairs goes wrong, with grenades and Sonic losing to a chair.",
+            "who": [
+              "Masayoshi",
+              "Sydeon",
+              "QuarterJade"
+            ],
+            "n": 4,
+            "won": 3,
+            "best": 33000,
+            "times": 1.82,
+            "titles": [
+              "Masayoshi just needed ONE chair 😭 #fortnitecreative #uefn",
+              "Masayoshi's Musical Chairs Was A MISTAKE in fortnite #fortnitecreative #uefn",
+              "QuarterJade Watches Sonic Lose to a CHAIR 😭💀 #FortniteCreative #UEFN"
+            ]
+          },
+          "title": "Masayoshi's musical chairs turned into war 😭",
+          "what": "The musical chairs game gets down to the last two chairs, with a grab being cancelled in the fight for a seat."
+        },
+        {
+          "t": 5252.0,
+          "end": 5297.0,
+          "score": 60.0,
+          "story": {
+            "story": "Masayoshi is caught holding a gun in Murder Mystery and insists he is innocent.",
+            "who": [
+              "Masayoshi",
+              "Sydeon",
+              "QuarterJade"
+            ],
+            "n": 9,
+            "won": 2,
+            "best": 30000,
+            "times": 1.01,
+            "titles": [
+              "QuarterJade caught Masayoshi with the gun 💀 Sydeon was NOT having it #fortnitecreative #uefn",
+              "Sydeon caught Masayoshi with the gun 😭💀 #fortnite #fortnitecreative #uefa",
+              "Sydeon Caught Masayoshi With A GUN In Murder Mystery 😭 #fortnitecreative #uefn"
+            ]
+          },
+          "title": "\"Why do you have a gun?\" Masayoshi's lobby panics 😭",
+          "what": "In Murder Mystery a gun is spotted on John, who is asked why they have it, called the murderer and swears they're good until the real murderer dies."
+        },
+        {
+          "t": 5354.0,
+          "end": 5379.0,
+          "score": 55.0,
+          "story": {
+            "story": "Sydeon trusts QuarterJade and asks her not to shoot because they are friends.",
+            "who": [
+              "Sydeon",
+              "QuarterJade"
+            ],
+            "n": 4,
+            "won": 1,
+            "best": 15000,
+            "times": 1.05,
+            "titles": [
+              "Sydeon trusted QuarterJade for 5 seconds 😭 #fortnitecreative #uefn",
+              "Sydeon trusted QuarterJade for one second #fortnitecreative #uefn",
+              "Sydeon Told QuarterJade NOT To Shoot Her 😭 #fortnitecreative #uefn"
+            ]
+          },
+          "title": "\"Don't shoot me, we're friends\" lasted seconds 😭",
+          "what": "A request not to shoot because they're friends is followed by an accusation of shooting out the floor, and a denial."
+        },
+        {
+          "t": 6870.0,
+          "end": 6895.0,
+          "score": 54.0,
+          "story": null,
+          "title": "Masayoshi's lobby vs a 12 year old: \"Enjoy coal\" 😭",
+          "what": "After a player called Savage takes their stuff, the streamers wish the probably 12-year-old a terrible winter break, coal and lots of chores."
+        },
+        {
+          "t": 7905.0,
+          "end": 7929.0,
+          "score": 52.0,
+          "story": {
+            "story": "Masayoshi's exact warning gets ignored in Fortnite, including by the Dorito kid.",
+            "who": [
+              "Masayoshi"
+            ],
+            "n": 3,
+            "won": 1,
+            "best": 30000,
+            "times": 1.15,
+            "titles": [
+              "Masayoshi Warned Dorito Kid Before THIS Happened in Fortnite 😭 #fortnitecreative #uefn",
+              "Watch Him Ignore Masayoshi's Exact Warning in Fortnite 😭 #fortnitecreative #uefn",
+              "Watch Him Ignore Masayoshi's Exact Warning in Fortnite 😭 #fortnitecreative #uefn"
+            ]
+          },
+          "title": "Dorito Kid was warned. He did it anyway 😭",
+          "what": "In the middle of a calm talk about childhood games, a warning to the Dorito kid not to do it turns into screaming as the kid does it anyway."
+        },
+        {
+          "t": 7003.0,
+          "end": 7033.0,
           "score": 50.0,
-          "story": null,
-          "title": "Masayoshi thought jumping was disabled all game",
-          "what": "Masayoshi discovers his jump key was unbound and that he had assumed jumping was disabled in every mini game so far."
+          "story": {
+            "story": "An egg is lost or stolen during an egg heist in Steal an Egg.",
+            "who": [
+              "Masayoshi"
+            ],
+            "n": 2,
+            "won": 1,
+            "best": 14000,
+            "times": 1.26,
+            "titles": [
+              "Bro Fumbled The Egg Heist😭 #fortnitecreative #fortnite #uefn #masayoshi",
+              "A random stole Masayoshi's egg in steal an egg 💀💀 #fortnitecreative #uefn #masayoshi #quarterjade"
+            ]
+          },
+          "title": "\"I just got robbed!\" Masayoshi's egg heist fails",
+          "what": "A fast player chases down an egg and robs it while the streamer begs G Savage not to do it."
         },
         {
-          "t": 7685.0,
-          "end": 7730.0,
+          "t": 4021.0,
+          "end": 4060.0,
+          "score": 48.0,
+          "story": null,
+          "title": "Masayoshi's sister wants V-Bucks... she's 39 😭",
+          "what": "Masayoshi reveals that the sister they give V-Bucks to every Christmas is 39 years old."
+        },
+        {
+          "t": 3141.0,
+          "end": 3164.0,
           "score": 46.0,
-          "story": null,
-          "title": "Masayoshi paid $5 to hatch this giant egg",
-          "what": "Masayoshi spends five dollars to instantly hatch a giant stolen egg and freaks out at the mythic pet and its earnings."
-        },
-        {
-          "t": 1905.0,
-          "end": 1936.0,
-          "score": 44.0,
-          "story": null,
-          "title": "Masayoshi catches QuarterJade robbing his base",
-          "what": "Masayoshi is eyeing a brainrot he can't afford when he catches QuarterJade stealing his Tung Tung Tung and demands an explanation."
+          "story": {
+            "story": "Masayoshi gets robbed in Steal the Brainrot, including by QuarterJade.",
+            "who": [
+              "Masayoshi",
+              "QuarterJade"
+            ],
+            "n": 4,
+            "won": 1,
+            "best": 11000,
+            "times": 1.05,
+            "titles": [
+              "Masayoshi Got ROBBED in Steal the Brainrot 💀#fortnitecreative #uefn",
+              "\"I got a dollar a second!\" 🤑 then QuarterJade robbed him #fortnitecreative #uefn",
+              "Masayoshi just got ROBBED #fortnitecreative, #uefn #masayoshi"
+            ]
+          },
+          "title": "\"I upgraded your guy so he's mine now\" 💀",
+          "what": "One friend announces they upgraded John's brainrot so it's theirs now, and John realizes they've been robbed of their money maker."
         }
       ]
     }

@@ -313,6 +313,14 @@
       [
         8789,
         8955
+      ],
+      [
+        3638,
+        3812
+      ],
+      [
+        5920,
+        6000
       ]
     ]
   },
@@ -351,6 +359,14 @@
       [
         5359,
         5500
+      ],
+      [
+        6146,
+        6326
+      ],
+      [
+        3293,
+        3435
       ]
     ]
   },
@@ -363,6 +379,14 @@
         "date": "2026-12-24",
         "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
         "title": "QuarterJade robs Masayoshi's very first brainrot"
+      },
+      {
+        "start": 2427.1,
+        "end": 2450.5,
+        "date": "2026-12-29",
+        "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
+        "title": "Masayoshi robs an AFK player of everything",
+        "because": "8 people watching live clipped this moment."
       }
     ],
     "judged": [
@@ -393,6 +417,14 @@
       [
         7000,
         7169
+      ],
+      [
+        2423,
+        2587
+      ],
+      [
+        7752,
+        7929
       ]
     ]
   },
@@ -659,6 +691,14 @@
       [
         9215,
         9390
+      ],
+      [
+        5289,
+        5432
+      ],
+      [
+        5545,
+        5690
       ]
     ]
   },
@@ -819,6 +859,22 @@
         "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
         "title": "Clix defends his girlfriend's Fortnite skills",
         "because": "This story already passed 10,000 views 3 times for others (best 20,000)."
+      },
+      {
+        "start": 32247.3,
+        "end": 32270.7,
+        "date": "2026-12-29",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "Clix already feels bad for his kid's rivals",
+        "because": "This story already passed 10,000 views 2 times for others (best 24,000)."
+      },
+      {
+        "start": 28250.0,
+        "end": 28265.2,
+        "date": "2026-12-29",
+        "campaign": "c738ec68-3846-448c-8042-de5cae33cc4a",
+        "title": "Regs wins a 1v2 with zero shield left",
+        "because": "Somebody else's clip of this moment got 264,753 views."
       }
     ],
     "judged": [
@@ -884,6 +940,10 @@
       [
         13469,
         13582
+      ],
+      [
+        1761,
+        1917
       ]
     ]
   },
@@ -924,6 +984,14 @@
       [
         36318,
         36465
+      ],
+      [
+        29345,
+        29371
+      ],
+      [
+        27813,
+        27838
       ]
     ]
   }

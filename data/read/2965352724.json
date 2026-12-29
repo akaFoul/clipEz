@@ -1,68 +1,141 @@
 {
   "who": "QuarterJade",
-  "at": 1798421072,
+  "at": 1798506305,
   "parts": [
     {
       "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
       "from": 2750,
       "to": 9345,
-      "won": 0,
+      "won": 21,
       "moments": [
         {
           "t": 8035.0,
-          "end": 8065.0,
-          "score": 72.0,
-          "story": null,
-          "title": "QuarterJade curses out a kid's whole Christmas",
-          "what": "QuarterJade turns on a player called OG Savaj, is told he is probably 12, and wishes him a terrible winter break, coal for Christmas and lots of chores."
+          "end": 8060.0,
+          "score": 76.0,
+          "story": {
+            "story": "An egg is lost or stolen during an egg heist in Steal an Egg.",
+            "who": [
+              "Masayoshi"
+            ],
+            "n": 2,
+            "won": 1,
+            "best": 14000,
+            "times": 1.26,
+            "titles": [
+              "Bro Fumbled The Egg Heist😭 #fortnitecreative #fortnite #uefn #masayoshi",
+              "A random stole Masayoshi's egg in steal an egg 💀💀 #fortnitecreative #uefn #masayoshi #quarterjade"
+            ]
+          },
+          "title": "QuarterJade cursed a 12-year-old's Christmas 😭",
+          "what": "QuarterJade catches a player called OG Savaj going after their egg, guesses he's about 12, and wishes him a terrible winter break, chores and coal for Christmas."
         },
         {
-          "t": 3811.0,
-          "end": 3845.0,
-          "score": 56.0,
+          "t": 8876.0,
+          "end": 8915.0,
+          "score": 66.0,
           "story": null,
-          "title": "They stole his only brainrot and he left the game",
-          "what": "A player leaves the server after their only brainrot is stolen, leading to the line \"I've ruined his Christmas break.\""
+          "title": "QuarterJade: Dorito Kid is the ONLY good kid 😭",
+          "what": "QuarterJade hatches the giant egg Dorito Kid left behind, is stunned by what it earns, and declares Dorito Kid the only kid who deserves good Christmas presents."
         },
         {
-          "t": 8827.0,
-          "end": 8910.0,
-          "score": 50.0,
-          "story": null,
-          "title": "QuarterJade's enemy left them the best egg",
-          "what": "Dorito Kid, who had been attacking them, leaves a giant egg behind, it hatches into a big earner, and QuarterJade suddenly loves Dorito Kid and gives everyone else coal."
+          "t": 6410.0,
+          "end": 6450.0,
+          "score": 55.0,
+          "story": {
+            "story": "Masayoshi is caught holding a gun in Murder Mystery and insists he is innocent.",
+            "who": [
+              "Masayoshi",
+              "Sydeon",
+              "QuarterJade"
+            ],
+            "n": 9,
+            "won": 2,
+            "best": 30000,
+            "times": 1.01,
+            "titles": [
+              "QuarterJade caught Masayoshi with the gun 💀 Sydeon was NOT having it #fortnitecreative #uefn",
+              "Sydeon caught Masayoshi with the gun 😭💀 #fortnite #fortnitecreative #uefa",
+              "Sydeon Caught Masayoshi With A GUN In Murder Mystery 😭 #fortnitecreative #uefn"
+            ]
+          },
+          "title": "\"John, why do you have a GUN?\" 😭 QuarterJade",
+          "what": "In Murder Mystery, John is caught holding a gun, says it was just picked up off the ground, and nobody can work out who the murderer is."
+        },
+        {
+          "t": 6690.0,
+          "end": 6744.0,
+          "score": 53.0,
+          "story": {
+            "story": "A game of musical chairs goes wrong, with grenades and Sonic losing to a chair.",
+            "who": [
+              "Masayoshi",
+              "Sydeon",
+              "QuarterJade"
+            ],
+            "n": 4,
+            "won": 3,
+            "best": 33000,
+            "times": 1.82,
+            "titles": [
+              "Masayoshi just needed ONE chair 😭 #fortnitecreative #uefn",
+              "Masayoshi's Musical Chairs Was A MISTAKE in fortnite #fortnitecreative #uefn",
+              "QuarterJade Watches Sonic Lose to a CHAIR 😭💀 #FortniteCreative #UEFN"
+            ]
+          },
+          "title": "QuarterJade's musical chairs had GUNS 😭",
+          "what": "Musical chairs comes down to two chairs and guns, QuarterJade tries to team up with John, and it falls apart with someone getting badly played."
+        },
+        {
+          "t": 8799.0,
+          "end": 8845.0,
+          "score": 52.0,
+          "story": {
+            "story": "An egg is lost or stolen during an egg heist in Steal an Egg.",
+            "who": [
+              "Masayoshi"
+            ],
+            "n": 2,
+            "won": 1,
+            "best": 14000,
+            "times": 1.26,
+            "titles": [
+              "Bro Fumbled The Egg Heist😭 #fortnitecreative #fortnite #uefn #masayoshi",
+              "A random stole Masayoshi's egg in steal an egg 💀💀 #fortnitecreative #uefn #masayoshi #quarterjade"
+            ]
+          },
+          "title": "Dorito Kid beat up QuarterJade, then left THIS 😭",
+          "what": "QuarterJade fights Dorito Kid for a giant egg, then finds that Dorito Kid ran off and left the egg at the front."
+        },
+        {
+          "t": 4311.0,
+          "end": 4326.0,
+          "score": 47.0,
+          "story": {
+            "story": "Masayoshi gets robbed in Steal the Brainrot, including by QuarterJade.",
+            "who": [
+              "Masayoshi",
+              "QuarterJade"
+            ],
+            "n": 4,
+            "won": 1,
+            "best": 11000,
+            "times": 1.05,
+            "titles": [
+              "Masayoshi Got ROBBED in Steal the Brainrot 💀#fortnitecreative #uefn",
+              "\"I got a dollar a second!\" 🤑 then QuarterJade robbed him #fortnitecreative #uefn",
+              "Masayoshi just got ROBBED #fortnitecreative, #uefn #masayoshi"
+            ]
+          },
+          "title": "QuarterJade robbed John and blamed him 💀",
+          "what": "QuarterJade upgrades John's brainrot and claims it, and when accused of robbery insists John gave it away."
         },
         {
           "t": 5190.0,
-          "end": 5218.0,
-          "score": 42.0,
+          "end": 5216.0,
+          "score": 45.0,
           "story": null,
-          "title": "QuarterJade's brainrot plug is their 39-year-old sister",
-          "what": "QuarterJade says their sister offered to give them brainrots if they got into the game, then clarifies that this sister is 39 years old."
-        },
-        {
-          "t": 8996.0,
-          "end": 9024.0,
-          "score": 35.0,
-          "story": null,
-          "title": "QuarterJade insulted the kid who was helping",
-          "what": "QuarterJade realises they said really mean things about Dorito Kid, who turns out to have been helping."
-        },
-        {
-          "t": 8186.0,
-          "end": 8230.0,
-          "score": 27.0,
-          "story": null,
-          "title": "Robbed in the middle of a sponsored stream",
-          "what": "Right after getting robbed by another player, someone sarcastically thanks Epic Games for sponsoring the stream and insists they are not someone who ends others."
-        },
-        {
-          "t": 6176.0,
-          "end": 6221.0,
-          "score": 26.0,
-          "story": null,
-          "title": "QuarterJade's sister logged in just to flex",
-          "what": "QuarterJade's sister logs in just to report how much brainrot money they have, a number QuarterJade can't even read until realising it may be quintillions."
+          "title": "QuarterJade's brainrot expert sister is 39 😭",
+          "what": "QuarterJade reveals that the sister offering to share brainrots is not a little kid but 39 years old."
         }
       ]
     }

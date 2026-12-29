@@ -1,84 +1,159 @@
 {
   "who": "Sydeon",
-  "at": 1798421072,
+  "at": 1798506288,
   "parts": [
     {
       "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
       "from": 2040,
       "to": 9753,
-      "won": 0,
+      "won": 21,
       "moments": [
         {
-          "t": 7307.0,
-          "end": 7335.0,
-          "score": 74.0,
-          "story": null,
-          "title": "Sydeon declares war on a (probably) 12-year-old",
-          "what": "After a random player, who they guess is probably 12, keeps attacking them, Sydeon and friends wish him a terrible winter break, coal for Christmas and lots of chores."
+          "t": 5788.0,
+          "end": 5816.0,
+          "score": 72.0,
+          "story": {
+            "story": "Sydeon trusts QuarterJade and asks her not to shoot because they are friends.",
+            "who": [
+              "Sydeon",
+              "QuarterJade"
+            ],
+            "n": 4,
+            "won": 1,
+            "best": 15000,
+            "times": 1.05,
+            "titles": [
+              "Sydeon trusted QuarterJade for 5 seconds 😭 #fortnitecreative #uefn",
+              "Sydeon trusted QuarterJade for one second #fortnitecreative #uefn",
+              "Sydeon Told QuarterJade NOT To Shoot Her 😭 #fortnitecreative #uefn"
+            ]
+          },
+          "title": "Sydeon: \"Don't shoot, we're friends\" 😭",
+          "what": "Sydeon asks a friend not to shoot because they're friends, gets their floor shot out right away, and hears the denial \"I did not shoot you\"."
         },
         {
           "t": 8101.0,
-          "end": 8168.0,
-          "score": 61.0,
-          "story": null,
-          "title": "A random kid gave Sydeon the biggest egg",
-          "what": "A random player called Dorito Kid leaves a giant egg at the front for them, and Sydeon hatches it into a pet earning 320K."
+          "end": 8169.0,
+          "score": 66.0,
+          "story": {
+            "story": "An egg is lost or stolen during an egg heist in Steal an Egg.",
+            "who": [
+              "Masayoshi"
+            ],
+            "n": 2,
+            "won": 1,
+            "best": 14000,
+            "times": 1.26,
+            "titles": [
+              "Bro Fumbled The Egg Heist😭 #fortnitecreative #fortnite #uefn #masayoshi",
+              "A random stole Masayoshi's egg in steal an egg 💀💀 #fortnitecreative #uefn #masayoshi #quarterjade"
+            ]
+          },
+          "title": "Sydeon hated Dorito Kid until this egg hatched 😭",
+          "what": "After Sydeon cursed out a kid, Dorito Kid's giant egg is left at the front, Sydeon takes it, hatches a huge earner and shouts out Dorito Kid."
         },
         {
-          "t": 4462.0,
-          "end": 4498.0,
-          "score": 57.0,
-          "story": null,
-          "title": "Sydeon's brain rot plug is their 39-year-old sister",
-          "what": "Sydeon says their sister offered to share brain rot, then reveals the sister is 39 and gets V-Bucks from Sydeon for every occasion."
+          "t": 5688.0,
+          "end": 5734.0,
+          "score": 60.0,
+          "story": {
+            "story": "Masayoshi is caught holding a gun in Murder Mystery and insists he is innocent.",
+            "who": [
+              "Masayoshi",
+              "Sydeon",
+              "QuarterJade"
+            ],
+            "n": 9,
+            "won": 2,
+            "best": 30000,
+            "times": 1.01,
+            "titles": [
+              "QuarterJade caught Masayoshi with the gun 💀 Sydeon was NOT having it #fortnitecreative #uefn",
+              "Sydeon caught Masayoshi with the gun 😭💀 #fortnite #fortnitecreative #uefa",
+              "Sydeon Caught Masayoshi With A GUN In Murder Mystery 😭 #fortnitecreative #uefn"
+            ]
+          },
+          "title": "Sydeon caught John holding the gun 💀",
+          "what": "Sydeon catches John holding a gun in the murder mystery and questions him while he swears he's good, until the real murderer turns up and they win."
         },
         {
-          "t": 5452.0,
-          "end": 5500.0,
+          "t": 5947.0,
+          "end": 6006.0,
+          "score": 58.0,
+          "story": {
+            "story": "A game of musical chairs goes wrong, with grenades and Sonic losing to a chair.",
+            "who": [
+              "Masayoshi",
+              "Sydeon",
+              "QuarterJade"
+            ],
+            "n": 4,
+            "won": 3,
+            "best": 33000,
+            "times": 1.82,
+            "titles": [
+              "Masayoshi just needed ONE chair 😭 #fortnitecreative #uefn",
+              "Masayoshi's Musical Chairs Was A MISTAKE in fortnite #fortnitecreative #uefn",
+              "QuarterJade Watches Sonic Lose to a CHAIR 😭💀 #FortniteCreative #UEFN"
+            ]
+          },
+          "title": "Sydeon's musical chairs had GRENADES 💀",
+          "what": "Musical chairs turns into a grenade fight with only two chairs left, and the group tries to team up as they get blasted away."
+        },
+        {
+          "t": 7304.0,
+          "end": 7332.0,
+          "score": 55.0,
+          "story": null,
+          "title": "Sydeon cursed a 12-year-old's Christmas 😭",
+          "what": "Sydeon and friends curse a player who is probably 12 with a terrible winter break, coal and chores for Christmas."
+        },
+        {
+          "t": 5450.0,
+          "end": 5490.0,
           "score": 46.0,
           "story": null,
-          "title": "Sydeon's sister logged in just to flex",
-          "what": "Sydeon's sister logs in just to report how much brain rot money she has, and they work out that it may be in the quintillions."
+          "title": "Sydeon's 39-year-old sister flexed Fortnite money 😭",
+          "what": "Sydeon's sister logs in just to say how much brain rot money they have, and Sydeon realizes it's quintillions."
         },
         {
-          "t": 7391.0,
-          "end": 7430.0,
-          "score": 44.0,
-          "story": null,
-          "title": "Sydeon asks for help, gets told to press F4",
-          "what": "Sydeon asks how to pick up pets and gets told to press F4, then catches on to the trick."
+          "t": 3577.0,
+          "end": 3597.0,
+          "score": 40.0,
+          "story": {
+            "story": "Masayoshi gets robbed in Steal the Brainrot, including by QuarterJade.",
+            "who": [
+              "Masayoshi",
+              "QuarterJade"
+            ],
+            "n": 4,
+            "won": 1,
+            "best": 11000,
+            "times": 1.05,
+            "titles": [
+              "Masayoshi Got ROBBED in Steal the Brainrot 💀#fortnitecreative #uefn",
+              "\"I got a dollar a second!\" 🤑 then QuarterJade robbed him #fortnitecreative #uefn",
+              "Masayoshi just got ROBBED #fortnitecreative, #uefn #masayoshi"
+            ]
+          },
+          "title": "Sydeon robbed John and blamed him 😭",
+          "what": "Sydeon upgrades John's brain rot and declares it theirs now, then argues that being robbed means it was given away."
         },
         {
-          "t": 3047.0,
-          "end": 3072.0,
-          "score": 41.0,
+          "t": 3056.0,
+          "end": 3109.0,
+          "score": 36.0,
           "story": null,
-          "title": "Sydeon robbed a player and kept slamming the door",
-          "what": "Sydeon admits to stealing a player's big brain rot, then slamming the door in their face and punching them every time they came to get it back, and starts feeling bad."
+          "title": "Sydeon stole his only brain rot and he LEFT 😭",
+          "what": "Sydeon feels bad for slamming the door on a player whose brain rot they took, then finds it was their only one and the player left the server."
         },
         {
           "t": 4099.0,
-          "end": 4155.0,
-          "score": 37.0,
+          "end": 4158.0,
+          "score": 30.0,
           "story": null,
-          "title": "Sydeon's rival was watching the stream",
-          "what": "Sydeon's group raids their rival's house and suspects the rival has the stream open and is stream sniping them."
-        },
-        {
-          "t": 3391.0,
-          "end": 3450.0,
-          "score": 33.0,
-          "story": null,
-          "title": "Sydeon calls for backup to save the brain rot",
-          "what": "Players swarm Sydeon's base, Sydeon screams for backup, and the friends team up to drive them off before Sydeon walls the place with traps."
-        },
-        {
-          "t": 5682.0,
-          "end": 5735.0,
-          "score": 31.0,
-          "story": null,
-          "title": "Sydeon: \"John, why do you have a gun?\"",
-          "what": "In a murder mystery mini game, everyone insists they are innocent while Sydeon grows suspicious of John holding a gun, until the real killer turns up."
+          "title": "Sydeon has a vendetta against this player 💀",
+          "what": "Sydeon declares a petty vendetta against the umbrella player across the street and hides to ambush him when his gate opens."
         }
       ]
     }
