@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1798545093.7419863,
+  "fetched_at": 1798630039.549532,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 0.8,
@@ -18,12 +18,12 @@
     }
   },
   "paid": {
-    "clips": 1316,
+    "clips": 1344,
     "people": 147,
-    "views": 18300541,
-    "spent": 19216.79,
-    "clips_a_day": 13.43,
-    "views_a_day": 200336,
+    "views": 18886534,
+    "spent": 19568.78,
+    "clips_a_day": 5.57,
+    "views_a_day": 349132,
     "on_hold": false
   },
   "rules_url": null,

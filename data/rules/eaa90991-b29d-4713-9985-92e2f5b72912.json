@@ -1,0 +1,36 @@
+{
+  "fetched_at": 1798630045.0789287,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.5,
+      "min_payout": 1.0,
+      "max_payout": 100.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.5,
+      "min_payout": 1.0,
+      "max_payout": 100.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.5,
+      "min_payout": 1.0,
+      "max_payout": 100.0
+    }
+  },
+  "paid": {
+    "clips": 0,
+    "people": 0,
+    "views": 0,
+    "spent": 0.0,
+    "clips_a_day": 0.0,
+    "views_a_day": 0,
+    "on_hold": false
+  },
+  "rules_url": "https://pips.orbs.world/?utm_source=whop&utm_medium=ugc&utm_campaign=whop01&audience=brief",
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Make short videos of yourself playing Pips, a free browser arcade. Dozens of original games, no download, instant play. Show real gameplay and say Pips. Face or faceless with voiceover. Play: https://pips.orbs.world/?utm_source=whop&utm_medium=ugc&utm_campaign=whop01&audience=brief\n\nPips — ORBS"
+}

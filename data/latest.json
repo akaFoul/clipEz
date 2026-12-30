@@ -1,161 +1,6 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "us": [
-    {
-      "source": "contentrewards",
-      "id": "c738ec68-3846-448c-8042-de5cae33cc4a",
-      "url": "https://contentrewards.com/c/campaigns/c738ec68-3846-448c-8042-de5cae33cc4a",
-      "title": "$10,000 Girlies Cup Clipping Campaign",
-      "brand": "Reach",
-      "category": "Streamer",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "⁦$0.75–$1⁩",
-      "pool": 0,
-      "budget_total": 10000,
-      "budget_left": 2550.9300000000003,
-      "creators": 97,
-      "submissions": 245,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797429479000,
-      "description": "Footage must come from the approved Girlies Cup streamers or the official Fortnite broadcast only.\n\nRules & Requirements: https://reachclipping.com/GirliesCup\n",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 300.0
-        },
-        "x": {
-          "rate_per_1k": 0.75,
-          "min_payout": 7.5,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.0,
-      "paid": {
-        "clips": 245,
-        "people": 97,
-        "views": 7342380,
-        "spent": 7449.07,
-        "clips_a_day": 15.57,
-        "views_a_day": 703260,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": "https://reachclipping.com/GirliesCup",
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": [
-          "clix",
-          "aussieantics",
-          "faxuty",
-          "gorilon",
-          "amar",
-          "happyhappygal",
-          "ulusoka",
-          "toxicblonde",
-          "loeya",
-          "fortnite"
-        ],
-        "min_views": 10000,
-        "audience_rule": "50% native English",
-        "submit_within": "30 minutes",
-        "hashtags": [
-          "#GirliesCup"
-        ]
-      },
-      "shorts": {
-        "n": 720,
-        "won": 133
-      },
-      "score": 7.154
-    },
-    {
-      "source": "contentrewards",
-      "id": "8c8542f8-5c6c-4d80-bb9b-91519d597b3c",
-      "url": "https://contentrewards.com/c/campaigns/8c8542f8-5c6c-4d80-bb9b-91519d597b3c",
-      "title": "Eneba - Never Pay Full Price for Games",
-      "brand": "Eneba",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2.5,
-      "rate_label": "$2.50",
-      "pool": 0,
-      "budget_total": 10100.77,
-      "budget_left": 4224.400000000001,
-      "creators": 60,
-      "submissions": 260,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1793219199000,
-      "description": "Make original short-form videos that send gamers to ne.ba/clip. Use code CLIP for 5% off games, gift cars and PSN/Xbox top-ups on Eneba. Post on TikTok, Reels or Shorts. Include #Ad. Read the full brief and rues before posting.",
-      "max_payout": 500.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 2.5,
-          "min_payout": 5.0,
-          "max_payout": 500.0
-        },
-        "youtube": {
-          "rate_per_1k": 2.5,
-          "min_payout": 5.0,
-          "max_payout": 500.0
-        }
-      },
-      "best_rate": 2.5,
-      "paid": {
-        "clips": 260,
-        "people": 60,
-        "views": 2487798,
-        "spent": 5876.37,
-        "clips_a_day": 0.0,
-        "views_a_day": 10380,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": [],
-        "hashtags": [
-          "#Ad"
-        ]
-      },
-      "score": 5.396
-    },
     {
       "source": "contentrewards",
       "id": "736e22e1-bc63-4ff7-b6d2-679db5414744",
@@ -174,14 +19,14 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 10000,
-      "budget_left": 9480.05,
-      "creators": 57,
-      "submissions": 92,
+      "budget_left": 7983.4400000000005,
+      "creators": 62,
+      "submissions": 103,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1798121872000,
       "description": "Create entertaining League of Legends clips featuring Coinbase’s Mundo Dodgeball challenge! Turn hilarious creator reactions, insane dodges, competitive moments and unexpected plays into viral gaming edits.",
-      "max_payout": 150.0,
+      "max_payout": 200.0,
       "usable_platforms": [
         "instagram",
         "youtube"
@@ -190,22 +35,22 @@
         "instagram": {
           "rate_per_1k": 1.0,
           "min_payout": 1.5,
-          "max_payout": 150.0
+          "max_payout": 200.0
         },
         "youtube": {
           "rate_per_1k": 1.0,
           "min_payout": 1.5,
-          "max_payout": 150.0
+          "max_payout": 200.0
         }
       },
       "best_rate": 1.0,
       "paid": {
-        "clips": 92,
-        "people": 57,
-        "views": 732734,
-        "spent": 519.95,
-        "clips_a_day": 18.4,
-        "views_a_day": 215691,
+        "clips": 103,
+        "people": 62,
+        "views": 1815021,
+        "spent": 2016.56,
+        "clips_a_day": 17.17,
+        "views_a_day": 549350,
         "on_hold": false
       },
       "rules": {
@@ -216,110 +61,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 4.492
-    },
-    {
-      "source": "contentrewards",
-      "id": "97924902-e644-4a71-9215-2b6ac8505e3d",
-      "url": "https://contentrewards.com/c/campaigns/97924902-e644-4a71-9215-2b6ac8505e3d",
-      "title": "$4,000 Nalopia & Jacque Gaming Campaign",
-      "brand": "Reach",
-      "category": "Streamer",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 4000,
-      "budget_left": 3585.5,
-      "creators": 13,
-      "submissions": 18,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797693117000,
-      "description": "Get paid to clip Nalopia and Jacque playing Fortnite. Content can be taken from either of their VODs.\n\nRead the Rules & Requirements here: https://reachclipping.whop.site/brief/TtvisubrVoaKaSCijuioBka2",
-      "max_payout": 750.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        },
-        "x": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        }
-      },
-      "best_rate": 1.0,
-      "paid": {
-        "clips": 18,
-        "people": 13,
-        "views": 383941,
-        "spent": 414.5,
-        "clips_a_day": 2.57,
-        "views_a_day": 42396,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": "https://reachclipping.whop.site/brief/TtvisubrVoaKaSCijuioBka2",
-        "source_links": [],
-        "video_links": [
-          "https://www.twitch.tv/videos/2960924612?t=2h23m24s",
-          "https://www.twitch.tv/videos/2960995237?t=0h15m25s"
-        ],
-        "drive_links": [],
-        "footage": [
-          {
-            "url": "https://www.twitch.tv/videos/2960924612?t=2h23m24s",
-            "label": "Nalopia",
-            "start": 8604.0,
-            "end": 17147.0
-          },
-          {
-            "url": "https://www.twitch.tv/videos/2960995237?t=0h15m25s",
-            "label": "Jacque",
-            "start": 925.0,
-            "end": 15505.0
-          }
-        ],
-        "approved_channels": [],
-        "min_views": 10000,
-        "audience_rule": "50% native English",
-        "no_ai_generated": true,
-        "must_name": [
-          "Nalopia",
-          "Jacque"
-        ],
-        "footage_date": "2026-12-17",
-        "submit_within": "30 minutes",
-        "hashtags": [
-          "#fortnitecreative",
-          "#uefn"
-        ],
-        "english_only": true
-      },
-      "shorts": {
-        "n": 54,
-        "won": 8
-      },
-      "score": 3.711
+      "score": 9.848
     },
     {
       "source": "contentrewards",
@@ -340,9 +82,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 4000,
-      "budget_left": 2910.04,
-      "creators": 35,
-      "submissions": 54,
+      "budget_left": 2302.5699999999997,
+      "creators": 48,
+      "submissions": 83,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797896727000,
@@ -372,12 +114,12 @@
       },
       "best_rate": 1.0,
       "paid": {
-        "clips": 54,
-        "people": 35,
-        "views": 1011345,
-        "spent": 1089.96,
-        "clips_a_day": 4.29,
-        "views_a_day": 194672,
+        "clips": 83,
+        "people": 48,
+        "views": 1573874,
+        "spent": 1697.43,
+        "clips_a_day": 10.43,
+        "views_a_day": 321342,
         "on_hold": false
       },
       "rules": {
@@ -427,61 +169,144 @@
         "english_only": true
       },
       "shorts": {
-        "n": 89,
-        "won": 13
+        "n": 109,
+        "won": 32
       },
-      "score": 3.645
+      "score": 7.323
     },
     {
       "source": "contentrewards",
-      "id": "206c3009-e2eb-4e9f-bfc8-9270efdd382c",
-      "url": "https://contentrewards.com/c/campaigns/206c3009-e2eb-4e9f-bfc8-9270efdd382c",
-      "title": "Tyr Gameplay Clipping",
-      "brand": "ClipLaunch",
-      "category": "Gaming",
+      "id": "c738ec68-3846-448c-8042-de5cae33cc4a",
+      "url": "https://contentrewards.com/c/campaigns/c738ec68-3846-448c-8042-de5cae33cc4a",
+      "title": "$10,000 Girlies Cup Clipping Campaign",
+      "brand": "Reach",
+      "category": "Streamer",
       "type": "cpm",
       "platforms": [
         "instagram",
         "tiktok",
+        "x",
         "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "⁦$0.75–$1⁩",
+      "pool": 0,
+      "budget_total": 10000,
+      "budget_left": 1612.0499999999993,
+      "creators": 103,
+      "submissions": 267,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1797429479000,
+      "description": "Footage must come from the approved Girlies Cup streamers or the official Fortnite broadcast only.\n\nRules & Requirements: https://reachclipping.com/GirliesCup\n",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 300.0
+        },
+        "x": {
+          "rate_per_1k": 0.75,
+          "min_payout": 7.5,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.0,
+      "paid": {
+        "clips": 267,
+        "people": 103,
+        "views": 8365301,
+        "spent": 8387.95,
+        "clips_a_day": 23.86,
+        "views_a_day": 882909,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": "https://reachclipping.com/GirliesCup",
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": [
+          "clix",
+          "aussieantics",
+          "faxuty",
+          "gorilon",
+          "amar",
+          "happyhappygal",
+          "ulusoka",
+          "toxicblonde",
+          "loeya",
+          "fortnite"
+        ],
+        "min_views": 10000,
+        "audience_rule": "50% native English",
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#GirliesCup"
+        ]
+      },
+      "shorts": {
+        "n": 396,
+        "won": 124
+      },
+      "score": 6.297
+    },
+    {
+      "source": "contentrewards",
+      "id": "16e8fdb7-d383-4f28-af8d-5ac9f3aa75bb",
+      "url": "https://contentrewards.com/c/campaigns/16e8fdb7-d383-4f28-af8d-5ac9f3aa75bb",
+      "title": "$5,000 Ultimate Fighting Bots Campaign",
+      "brand": "ClippedIn",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok"
       ],
       "currency": "USD",
       "rate_per_1k": 2,
       "rate_label": "$2",
       "pool": 0,
-      "budget_total": 2100,
-      "budget_left": 1811.97,
-      "creators": 42,
-      "submissions": 127,
+      "budget_total": 5000,
+      "budget_left": 712.7299999999996,
+      "creators": 72,
+      "submissions": 150,
       "requires_application": false,
       "verified": true,
-      "launched_ms": 1796068855000,
-      "description": "Clip Tyr, the multiplayer tank shooter from Stoke Games where positioning, teamwork, and tank abilities can turn a fight around. Turn the best gameplay moments into short videos that introduce people to Tyr and get them interested in checking it out on Steam.",
-      "max_payout": 250.0,
+      "launched_ms": 1794611095000,
+      "description": "Ultimate Bots live at TwitchCon, Nov 13 to 15.\nClip the robot boxing, kickboxing and dancing from twitch.tv/ufb0ts.\n\"Follow @ufbots on Instagram #UltimateBots\" in every caption.\nCall it boxing, kickboxing or dancing only.\n$2 CPM, up to $150 per clip.\nFull rules in the guidelines.",
+      "max_payout": 150.0,
       "usable_platforms": [
-        "instagram",
-        "youtube"
+        "instagram"
       ],
       "platform_rates": {
         "instagram": {
           "rate_per_1k": 2.0,
           "min_payout": 2.0,
-          "max_payout": 250.0
-        },
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 4.0,
-          "max_payout": 250.0
+          "max_payout": 150.0
         }
       },
       "best_rate": 2.0,
       "paid": {
-        "clips": 127,
-        "people": 42,
-        "views": 198190,
-        "spent": 288.03,
-        "clips_a_day": 0.57,
-        "views_a_day": 765,
+        "clips": 150,
+        "people": 72,
+        "views": 1680896,
+        "spent": 4287.27,
+        "clips_a_day": 7.43,
+        "views_a_day": 102227,
         "on_hold": false
       },
       "rules": {
@@ -490,9 +315,181 @@
         "video_links": [],
         "drive_links": [],
         "footage": [],
-        "approved_channels": []
+        "approved_channels": [],
+        "footage_date": "2026-11-13",
+        "hashtags": [
+          "#UltimateBots"
+        ]
       },
-      "score": 2.431
+      "score": 5.696
+    },
+    {
+      "source": "contentrewards",
+      "id": "8c8542f8-5c6c-4d80-bb9b-91519d597b3c",
+      "url": "https://contentrewards.com/c/campaigns/8c8542f8-5c6c-4d80-bb9b-91519d597b3c",
+      "title": "Eneba - Never Pay Full Price for Games",
+      "brand": "Eneba",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2.5,
+      "rate_label": "$2.50",
+      "pool": 0,
+      "budget_total": 10100.77,
+      "budget_left": 4223.84,
+      "creators": 60,
+      "submissions": 260,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1793219199000,
+      "description": "Make original short-form videos that send gamers to ne.ba/clip. Use code CLIP for 5% off games, gift cars and PSN/Xbox top-ups on Eneba. Post on TikTok, Reels or Shorts. Include #Ad. Read the full brief and rues before posting.",
+      "max_payout": 500.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.5,
+          "min_payout": 5.0,
+          "max_payout": 500.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.5,
+          "min_payout": 5.0,
+          "max_payout": 500.0
+        }
+      },
+      "best_rate": 2.5,
+      "paid": {
+        "clips": 260,
+        "people": 60,
+        "views": 2490207,
+        "spent": 5876.93,
+        "clips_a_day": 0.0,
+        "views_a_day": 7726,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": [],
+        "hashtags": [
+          "#Ad"
+        ]
+      },
+      "score": 5.401
+    },
+    {
+      "source": "contentrewards",
+      "id": "97924902-e644-4a71-9215-2b6ac8505e3d",
+      "url": "https://contentrewards.com/c/campaigns/97924902-e644-4a71-9215-2b6ac8505e3d",
+      "title": "$4,000 Nalopia & Jacque Gaming Campaign",
+      "brand": "Reach",
+      "category": "Streamer",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 4000,
+      "budget_left": 3493.93,
+      "creators": 16,
+      "submissions": 24,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1797693117000,
+      "description": "Get paid to clip Nalopia and Jacque playing Fortnite. Content can be taken from either of their VODs.\n\nRead the Rules & Requirements here: https://reachclipping.whop.site/brief/TtvisubrVoaKaSCijuioBka2",
+      "max_payout": 750.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 750.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 750.0
+        },
+        "x": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 750.0
+        }
+      },
+      "best_rate": 1.0,
+      "paid": {
+        "clips": 24,
+        "people": 16,
+        "views": 468801,
+        "spent": 506.07,
+        "clips_a_day": 3.14,
+        "views_a_day": 44016,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": "https://reachclipping.whop.site/brief/TtvisubrVoaKaSCijuioBka2",
+        "source_links": [],
+        "video_links": [
+          "https://www.twitch.tv/videos/2960924612?t=2h23m24s",
+          "https://www.twitch.tv/videos/2960995237?t=0h15m25s"
+        ],
+        "drive_links": [],
+        "footage": [
+          {
+            "url": "https://www.twitch.tv/videos/2960924612?t=2h23m24s",
+            "label": "Nalopia",
+            "start": 8604.0,
+            "end": 17147.0
+          },
+          {
+            "url": "https://www.twitch.tv/videos/2960995237?t=0h15m25s",
+            "label": "Jacque",
+            "start": 925.0,
+            "end": 15505.0
+          }
+        ],
+        "approved_channels": [],
+        "min_views": 10000,
+        "audience_rule": "50% native English",
+        "no_ai_generated": true,
+        "must_name": [
+          "Nalopia",
+          "Jacque"
+        ],
+        "footage_date": "2026-12-17",
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#fortnitecreative",
+          "#uefn"
+        ],
+        "english_only": true
+      },
+      "shorts": {
+        "n": 78,
+        "won": 9
+      },
+      "score": 2.952
     },
     {
       "source": "contentrewards",
@@ -512,7 +509,7 @@
       "rate_label": "⁦$0.50–$1⁩",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 1080.79,
+      "budget_left": 1052.25,
       "creators": 72,
       "submissions": 238,
       "requires_application": false,
@@ -540,10 +537,10 @@
       "paid": {
         "clips": 238,
         "people": 72,
-        "views": 864836,
-        "spent": 919.21,
-        "clips_a_day": 7.43,
-        "views_a_day": 140957,
+        "views": 991967,
+        "spent": 947.75,
+        "clips_a_day": 5.86,
+        "views_a_day": 145173,
         "on_hold": false
       },
       "rules": {
@@ -554,125 +551,58 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 2.369
+      "score": 2.715
     },
     {
       "source": "contentrewards",
-      "id": "f1c7be6e-8846-4b4c-9e9c-5c5d6ca00c3c",
-      "url": "https://contentrewards.com/c/campaigns/f1c7be6e-8846-4b4c-9e9c-5c5d6ca00c3c",
-      "title": "LACY $35,000 CLIPPING CAMPAIGN",
-      "brand": "Reach",
-      "category": "Streamer",
-      "type": "pool",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 0,
-      "rate_label": "",
-      "pool": 35000.0,
-      "budget_total": 35000,
-      "budget_left": 35000,
-      "creators": 1984,
-      "submissions": 10827,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797962449000,
-      "description": "Clip Lacy and get paid from the pool! This month's Lacy campaign runs across X.\n\nRead the Rules & Requirements: https://reachclipping.whop.site/brief/Vv9Z2oFFG0FCtPJY8ovUhXtY",
-      "max_payout": 0.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "x": {
-          "rate_per_1k": 0.0,
-          "min_payout": 0.0,
-          "max_payout": 0.0
-        }
-      },
-      "best_rate": 0.0,
-      "paid": {
-        "clips": 622,
-        "people": 53,
-        "views": 20631254,
-        "spent": 0.0,
-        "clips_a_day": 28.71,
-        "views_a_day": 5452405,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": "https://reachclipping.whop.site/brief/Vv9Z2oFFG0FCtPJY8ovUhXtY",
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": [],
-        "min_views": 1500000,
-        "audience_rule": "50% native English",
-        "closes_at": 1800518400.0,
-        "submit_within": "30 minutes",
-        "hashtags": [
-          "#Lacy"
-        ],
-        "english_only": true
-      },
-      "score": 2.136
-    },
-    {
-      "source": "contentrewards",
-      "id": "0afd04db-e183-4411-9957-0b890ef272b5",
-      "url": "https://contentrewards.com/c/campaigns/0afd04db-e183-4411-9957-0b890ef272b5",
-      "title": "Call of Duty MW4 عربي V2",
-      "brand": "Arabic Clipping",
-      "category": "Entertainment",
+      "id": "f015d1c1-5375-46f1-83df-70a982e0dc38",
+      "url": "https://contentrewards.com/c/campaigns/f015d1c1-5375-46f1-83df-70a982e0dc38",
+      "title": "Dragon Egg Escape [ROBLOX]",
+      "brand": "BloxClips",
+      "category": "Roblox",
       "type": "cpm",
       "platforms": [
         "instagram",
         "tiktok",
-        "x"
+        "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 0.8,
-      "rate_label": "$0.80",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
       "pool": 0,
-      "budget_total": 26300,
-      "budget_left": 7083.209999999999,
-      "creators": 147,
-      "submissions": 1316,
+      "budget_total": 1000,
+      "budget_left": 584.6800000000001,
+      "creators": 61,
+      "submissions": 93,
       "requires_application": false,
       "verified": true,
-      "launched_ms": 1790060852000,
-      "description": "🔥 Call of Duty MW4 انضم إلى حملة كليبينغ   \nانشر مقاطع قصيرة عن اللعبة على حساباتك، واحصل على أرباح حسب عدد المشاهدات \nالمحتوى  جاهز عليك ان تقص و تنزل فقط ",
-      "max_payout": 100.0,
+      "launched_ms": 1798345965000,
+      "description": "Make short videos about Dragon Egg Escape, a Roblox game where you fly your dragon, steal eggs from sleeping guardians and hatch dragons as rare as 1 in 7.5 billion. Get viewers to go play Dragon Egg Escape on Roblox.",
+      "max_payout": 200.0,
       "usable_platforms": [
         "instagram",
-        "x"
+        "youtube"
       ],
       "platform_rates": {
         "instagram": {
-          "rate_per_1k": 0.8,
-          "min_payout": 1.6,
-          "max_payout": 100.0
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 200.0
         },
-        "x": {
-          "rate_per_1k": 0.8,
-          "min_payout": 1.6,
-          "max_payout": 100.0
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 2.5,
+          "max_payout": 200.0
         }
       },
-      "best_rate": 0.8,
+      "best_rate": 1.0,
       "paid": {
-        "clips": 1316,
-        "people": 147,
-        "views": 18300541,
-        "spent": 19216.79,
-        "clips_a_day": 13.43,
-        "views_a_day": 200336,
+        "clips": 93,
+        "people": 61,
+        "views": 385334,
+        "spent": 415.32,
+        "clips_a_day": 29.67,
+        "views_a_day": 112289,
         "on_hold": false
       },
       "rules": {
@@ -683,7 +613,180 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 1.95
+      "score": 2.646
+    },
+    {
+      "source": "contentrewards",
+      "id": "18894f79-eb6f-4d22-a7a5-79ca709ab206",
+      "url": "https://contentrewards.com/c/campaigns/18894f79-eb6f-4d22-a7a5-79ca709ab206",
+      "title": "xChocoBars, JoshSeki & Astabush Gaming Campaign",
+      "brand": "Reach",
+      "category": "Streamer",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 4000,
+      "budget_left": 3296.96,
+      "creators": 5,
+      "submissions": 8,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1797969291000,
+      "description": "Get paid to clip xChocoBars, JoshSeki and Astabush playing Fortnite. Content can be taken from their stream on December 22nd at 12 PM PST, and the VOD, linked under resources.\n\nRead the Rules and Requirements here: https://reachclipping.whop.site/brief/oqkg8cLT94qhzdJMWDdt8CHg",
+      "max_payout": 750.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 750.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 750.0
+        },
+        "x": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 750.0
+        }
+      },
+      "best_rate": 1.0,
+      "paid": {
+        "clips": 8,
+        "people": 5,
+        "views": 651026,
+        "spent": 703.04,
+        "clips_a_day": 1.0,
+        "views_a_day": 125387,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": "https://reachclipping.whop.site/brief/oqkg8cLT94qhzdJMWDdt8CHg",
+        "source_links": [],
+        "video_links": [
+          "https://www.twitch.tv/videos/2966101790",
+          "https://www.twitch.tv/videos/2965886603",
+          "https://www.twitch.tv/videos/2966088493"
+        ],
+        "drive_links": [],
+        "footage": [
+          {
+            "url": "https://www.twitch.tv/videos/2966101790",
+            "label": "xChocoBars",
+            "start": 360.0,
+            "end": 8160.0
+          },
+          {
+            "url": "https://www.twitch.tv/videos/2965886603",
+            "label": "JoshSeki",
+            "start": 16920.0,
+            "end": null
+          },
+          {
+            "url": "https://www.twitch.tv/videos/2966088493",
+            "label": "Astabush",
+            "start": 1372.0,
+            "end": 8660.0
+          }
+        ],
+        "approved_channels": [],
+        "min_views": 10000,
+        "audience_rule": "50% native English",
+        "no_ai_generated": true,
+        "must_name": [
+          "xChocoBars",
+          "JoshSeki",
+          "Astabush"
+        ],
+        "footage_date": "2026-12-22",
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#fortnitecreative",
+          "#uefn"
+        ],
+        "english_only": true
+      },
+      "shorts": {
+        "n": 25,
+        "won": 1
+      },
+      "score": 2.56
+    },
+    {
+      "source": "contentrewards",
+      "id": "206c3009-e2eb-4e9f-bfc8-9270efdd382c",
+      "url": "https://contentrewards.com/c/campaigns/206c3009-e2eb-4e9f-bfc8-9270efdd382c",
+      "title": "Tyr Gameplay Clipping",
+      "brand": "ClipLaunch",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 2,
+      "rate_label": "$2",
+      "pool": 0,
+      "budget_total": 2100,
+      "budget_left": 1811.83,
+      "creators": 42,
+      "submissions": 127,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796068855000,
+      "description": "Clip Tyr, the multiplayer tank shooter from Stoke Games where positioning, teamwork, and tank abilities can turn a fight around. Turn the best gameplay moments into short videos that introduce people to Tyr and get them interested in checking it out on Steam.",
+      "max_payout": 250.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 2.0,
+          "min_payout": 2.0,
+          "max_payout": 250.0
+        },
+        "youtube": {
+          "rate_per_1k": 2.0,
+          "min_payout": 4.0,
+          "max_payout": 250.0
+        }
+      },
+      "best_rate": 2.0,
+      "paid": {
+        "clips": 127,
+        "people": 42,
+        "views": 198323,
+        "spent": 288.17,
+        "clips_a_day": 0.43,
+        "views_a_day": 610,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 2.432
     },
     {
       "source": "contentrewards",
@@ -703,7 +806,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 2130,
-      "budget_left": 1340.03,
+      "budget_left": 1330.6599999999999,
       "creators": 87,
       "submissions": 170,
       "requires_application": false,
@@ -731,10 +834,10 @@
       "paid": {
         "clips": 170,
         "people": 87,
-        "views": 682604,
-        "spent": 789.97,
-        "clips_a_day": 10.29,
-        "views_a_day": 16571,
+        "views": 692295,
+        "spent": 799.34,
+        "clips_a_day": 9.0,
+        "views_a_day": 14117,
         "on_hold": false
       },
       "rules": {
@@ -745,7 +848,69 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 1.873
+      "score": 1.878
+    },
+    {
+      "source": "contentrewards",
+      "id": "eaa90991-b29d-4713-9985-92e2f5b72912",
+      "url": "https://contentrewards.com/c/campaigns/eaa90991-b29d-4713-9985-92e2f5b72912",
+      "title": "pips.orbs.world | Free Games, Play Now",
+      "brand": "NXID",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 2000,
+      "budget_left": 2000,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1798613003000,
+      "description": "Make short videos of yourself playing Pips, a free browser arcade. Dozens of original games, no download, instant play. Show real gameplay and say Pips. Face or faceless with voiceover. Play: https://pips.orbs.world/?utm_source=whop&utm_medium=ugc&utm_campaign=whop01&audience=brief",
+      "max_payout": 100.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.0,
+          "max_payout": 100.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.0,
+          "max_payout": 100.0
+        }
+      },
+      "best_rate": 1.5,
+      "paid": {
+        "clips": 0,
+        "people": 0,
+        "views": 0,
+        "spent": 0.0,
+        "clips_a_day": 0.0,
+        "views_a_day": 0,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": "https://pips.orbs.world/?utm_source=whop&utm_medium=ugc&utm_campaign=whop01&audience=brief",
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 1.755
     },
     {
       "source": "contentrewards",
@@ -811,6 +976,68 @@
     },
     {
       "source": "contentrewards",
+      "id": "0afd04db-e183-4411-9957-0b890ef272b5",
+      "url": "https://contentrewards.com/c/campaigns/0afd04db-e183-4411-9957-0b890ef272b5",
+      "title": "Call of Duty MW4 عربي V2",
+      "brand": "Arabic Clipping",
+      "category": "Entertainment",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 0.8,
+      "rate_label": "$0.80",
+      "pool": 0,
+      "budget_total": 26300,
+      "budget_left": 6731.220000000001,
+      "creators": 147,
+      "submissions": 1344,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1790060852000,
+      "description": "🔥 Call of Duty MW4 انضم إلى حملة كليبينغ   \nانشر مقاطع قصيرة عن اللعبة على حساباتك، واحصل على أرباح حسب عدد المشاهدات \nالمحتوى  جاهز عليك ان تقص و تنزل فقط ",
+      "max_payout": 100.0,
+      "usable_platforms": [
+        "instagram",
+        "x"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.8,
+          "min_payout": 1.6,
+          "max_payout": 100.0
+        },
+        "x": {
+          "rate_per_1k": 0.8,
+          "min_payout": 1.6,
+          "max_payout": 100.0
+        }
+      },
+      "best_rate": 0.8,
+      "paid": {
+        "clips": 1344,
+        "people": 147,
+        "views": 18886534,
+        "spent": 19568.78,
+        "clips_a_day": 5.57,
+        "views_a_day": 349132,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 1.74
+    },
+    {
+      "source": "contentrewards",
       "id": "401d05a9-5b6a-4d21-b95e-e593cced9f31",
       "url": "https://contentrewards.com/c/campaigns/401d05a9-5b6a-4d21-b95e-e593cced9f31",
       "title": "BuyPacks - Pokémon Pack OPENINGS (NO BOTS, 1K+)",
@@ -872,54 +1099,47 @@
     },
     {
       "source": "contentrewards",
-      "id": "f015d1c1-5375-46f1-83df-70a982e0dc38",
-      "url": "https://contentrewards.com/c/campaigns/f015d1c1-5375-46f1-83df-70a982e0dc38",
-      "title": "Dragon Egg Escape [ROBLOX]",
-      "brand": "BloxClips",
-      "category": "Roblox",
+      "id": "9e1b1db7-348a-4818-897e-3baf9590a71e",
+      "url": "https://contentrewards.com/c/campaigns/9e1b1db7-348a-4818-897e-3baf9590a71e",
+      "title": "GTA 6 x Foltyn",
+      "brand": "Clipping Hall of Fame",
+      "category": "Gaming",
       "type": "cpm",
       "platforms": [
-        "instagram",
         "tiktok",
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
       "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 919.2,
-      "creators": 21,
-      "submissions": 27,
+      "budget_total": 4500,
+      "budget_left": 2726.19,
+      "creators": 24,
+      "submissions": 31,
       "requires_application": false,
-      "verified": true,
-      "launched_ms": 1798345965000,
-      "description": "Make short videos about Dragon Egg Escape, a Roblox game where you fly your dragon, steal eggs from sleeping guardians and hatch dragons as rare as 1 in 7.5 billion. Get viewers to go play Dragon Egg Escape on Roblox.",
-      "max_payout": 200.0,
+      "verified": false,
+      "launched_ms": 1797979138000,
+      "description": "Clip any Foltyn GTA 6 video and get paid!",
+      "max_payout": 300.0,
       "usable_platforms": [
-        "instagram",
         "youtube"
       ],
       "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 200.0
-        },
         "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 2.5,
-          "max_payout": 200.0
+          "rate_per_1k": 1.5,
+          "min_payout": 37.5,
+          "max_payout": 300.0
         }
       },
-      "best_rate": 1.0,
+      "best_rate": 1.5,
       "paid": {
-        "clips": 27,
-        "people": 21,
-        "views": 75056,
-        "spent": 80.8,
-        "clips_a_day": 13.0,
-        "views_a_day": 35827,
+        "clips": 31,
+        "people": 24,
+        "views": 1094039,
+        "spent": 1773.81,
+        "clips_a_day": 4.43,
+        "views_a_day": 99554,
         "on_hold": false
       },
       "rules": {
@@ -930,51 +1150,132 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 1.703
+      "score": 1.681
     },
     {
       "source": "contentrewards",
-      "id": "16e8fdb7-d383-4f28-af8d-5ac9f3aa75bb",
-      "url": "https://contentrewards.com/c/campaigns/16e8fdb7-d383-4f28-af8d-5ac9f3aa75bb",
-      "title": "$5,000 Ultimate Fighting Bots Campaign",
-      "brand": "ClippedIn",
-      "category": "Entertainment",
+      "id": "4f0a64cd-3751-45cd-bb68-5e6fa74b07d6",
+      "url": "https://contentrewards.com/c/campaigns/4f0a64cd-3751-45cd-bb68-5e6fa74b07d6",
+      "title": "$8,500 Hamzah Clipping Campaign",
+      "brand": "Reach",
+      "category": "Streamer",
       "type": "cpm",
       "platforms": [
         "instagram",
-        "tiktok"
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 8500,
+      "budget_left": 7723.07,
+      "creators": 8,
+      "submissions": 11,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1797085036000,
+      "description": "Content must be sourced from Hamzah's livestreams, including his IRL event streams on December 26th, 27th and 28th.\n\nhttps://www.youtube.com/@hamzahsaadah\nhttps://www.tiktok.com/@hamzah\n\nRules & Requirements:\nhttps://reachclipping.whop.site/brief/2XVRsFZz0FlxEwxo5KcQ8N0F",
+      "max_payout": 500.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 500.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 10.0,
+          "max_payout": 500.0
+        }
+      },
+      "best_rate": 1.0,
+      "paid": {
+        "clips": 11,
+        "people": 8,
+        "views": 837862,
+        "spent": 776.93,
+        "clips_a_day": 0.75,
+        "views_a_day": 257559,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": "https://reachclipping.whop.site/brief/2XVRsFZz0FlxEwxo5KcQ8N0F",
+        "source_links": [
+          "https://www.youtube.com/@hamzahsaadah",
+          "https://www.tiktok.com/@hamzah"
+        ],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": [],
+        "min_views": 10000,
+        "audience_rule": "50% native English",
+        "footage_date": "2026-12-26",
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#Hamzah"
+        ],
+        "no_logos": true,
+        "english_only": true
+      },
+      "score": 1.677
+    },
+    {
+      "source": "contentrewards",
+      "id": "ed5c5035-1ef5-4999-9ef9-b232db6751ab",
+      "url": "https://contentrewards.com/c/campaigns/ed5c5035-1ef5-4999-9ef9-b232db6751ab",
+      "title": "BLOXG x Roblox Campaign",
+      "brand": "Clipping News",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "tiktok",
+        "x",
+        "youtube"
       ],
       "currency": "USD",
       "rate_per_1k": 2,
       "rate_label": "$2",
       "pool": 0,
-      "budget_total": 5000,
-      "budget_left": 382.4899999999998,
-      "creators": 73,
-      "submissions": 349,
+      "budget_total": 1000,
+      "budget_left": 668.5899999999999,
+      "creators": 20,
+      "submissions": 31,
       "requires_application": false,
-      "verified": true,
-      "launched_ms": 1794611095000,
-      "description": "Ultimate Bots live at TwitchCon, Nov 13 to 15.\nClip the robot boxing, kickboxing and dancing from twitch.tv/ufb0ts.\n\"Follow @ufbots on Instagram #UltimateBots\" in every caption.\nCall it boxing, kickboxing or dancing only.\n$2 CPM, up to $150 per clip.\nFull rules in the guidelines.",
-      "max_payout": 150.0,
+      "verified": false,
+      "launched_ms": 1797783624000,
+      "description": "Make short clips about BLOXG, where Roblox developers get their games played: playtesting with real players, packages with visits, likes and favs, or hiring Roblox creators. $2 per 1,000 views, paid per video.",
+      "max_payout": 200.0,
       "usable_platforms": [
-        "instagram"
+        "x",
+        "youtube"
       ],
       "platform_rates": {
-        "instagram": {
+        "youtube": {
           "rate_per_1k": 2.0,
-          "min_payout": 2.0,
-          "max_payout": 150.0
+          "min_payout": 6.0,
+          "max_payout": 200.0
+        },
+        "x": {
+          "rate_per_1k": 2.0,
+          "min_payout": 20.0,
+          "max_payout": 200.0
         }
       },
       "best_rate": 2.0,
       "paid": {
-        "clips": 349,
-        "people": 73,
-        "views": 2058614,
-        "spent": 4617.51,
-        "clips_a_day": 18.0,
-        "views_a_day": 106810,
+        "clips": 31,
+        "people": 20,
+        "views": 160722,
+        "spent": 331.41,
+        "clips_a_day": 1.14,
+        "views_a_day": 7858,
         "on_hold": false
       },
       "rules": {
@@ -983,13 +1284,9 @@
         "video_links": [],
         "drive_links": [],
         "footage": [],
-        "approved_channels": [],
-        "footage_date": "2026-11-13",
-        "hashtags": [
-          "#UltimateBots"
-        ]
+        "approved_channels": []
       },
-      "score": 1.568
+      "score": 1.657
     },
     {
       "source": "contentrewards",
@@ -1008,9 +1305,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 961.25,
-      "creators": 676,
-      "submissions": 1435,
+      "budget_left": 954.72,
+      "creators": 687,
+      "submissions": 1473,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1789754772000,
@@ -1028,12 +1325,12 @@
       },
       "best_rate": 2.0,
       "paid": {
-        "clips": 1435,
-        "people": 676,
-        "views": 203368,
-        "spent": 38.75,
-        "clips_a_day": 4.71,
-        "views_a_day": 1882,
+        "clips": 1473,
+        "people": 687,
+        "views": 210353,
+        "spent": 45.28,
+        "clips_a_day": 5.29,
+        "views_a_day": 3101,
         "on_hold": false
       },
       "rules": {
@@ -1064,9 +1361,9 @@
       "rate_label": "$2",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 1989.05,
-      "creators": 5,
-      "submissions": 14,
+      "budget_left": 1978.63,
+      "creators": 9,
+      "submissions": 47,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1797718850000,
@@ -1090,12 +1387,12 @@
       },
       "best_rate": 2.0,
       "paid": {
-        "clips": 14,
-        "people": 5,
-        "views": 6832,
-        "spent": 10.95,
-        "clips_a_day": 7.0,
-        "views_a_day": 3281,
+        "clips": 47,
+        "people": 9,
+        "views": 18472,
+        "spent": 21.37,
+        "clips_a_day": 15.67,
+        "views_a_day": 5711,
         "on_hold": false
       },
       "rules": {
@@ -1107,61 +1404,6 @@
         "approved_channels": []
       },
       "score": 1.56
-    },
-    {
-      "source": "contentrewards",
-      "id": "9e1b1db7-348a-4818-897e-3baf9590a71e",
-      "url": "https://contentrewards.com/c/campaigns/9e1b1db7-348a-4818-897e-3baf9590a71e",
-      "title": "GTA 6 x Foltyn",
-      "brand": "Clipping Hall of Fame",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 4500,
-      "budget_left": 3146.42,
-      "creators": 21,
-      "submissions": 28,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1797979138000,
-      "description": "Clip any Foltyn GTA 6 video and get paid!",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 37.5,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.5,
-      "paid": {
-        "clips": 28,
-        "people": 21,
-        "views": 839281,
-        "spent": 1353.58,
-        "clips_a_day": 4.67,
-        "views_a_day": 107905,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 1.521
     },
     {
       "source": "contentrewards",
@@ -1181,9 +1423,9 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 1500,
-      "budget_left": 929.33,
-      "creators": 99,
-      "submissions": 250,
+      "budget_left": 862.44,
+      "creators": 112,
+      "submissions": 280,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797094933000,
@@ -1207,12 +1449,12 @@
       },
       "best_rate": 1.0,
       "paid": {
-        "clips": 250,
-        "people": 99,
-        "views": 569536,
-        "spent": 570.67,
-        "clips_a_day": 17.86,
-        "views_a_day": 31066,
+        "clips": 280,
+        "people": 112,
+        "views": 628383,
+        "spent": 637.56,
+        "clips_a_day": 20.71,
+        "views_a_day": 37093,
         "on_hold": false
       },
       "rules": {
@@ -1223,7 +1465,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 1.494
+      "score": 1.473
     },
     {
       "source": "contentrewards",
@@ -1351,179 +1593,6 @@
     },
     {
       "source": "contentrewards",
-      "id": "18894f79-eb6f-4d22-a7a5-79ca709ab206",
-      "url": "https://contentrewards.com/c/campaigns/18894f79-eb6f-4d22-a7a5-79ca709ab206",
-      "title": "xChocoBars, JoshSeki & Astabush Gaming Campaign",
-      "brand": "Reach",
-      "category": "Streamer",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 4000,
-      "budget_left": 3388.68,
-      "creators": 3,
-      "submissions": 6,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797969291000,
-      "description": "Get paid to clip xChocoBars, JoshSeki and Astabush playing Fortnite. Content can be taken from their stream on December 22nd at 12 PM PST, and the VOD, linked under resources.\n\nRead the Rules and Requirements here: https://reachclipping.whop.site/brief/oqkg8cLT94qhzdJMWDdt8CHg",
-      "max_payout": 750.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        },
-        "x": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 750.0
-        }
-      },
-      "best_rate": 1.0,
-      "paid": {
-        "clips": 6,
-        "people": 3,
-        "views": 566093,
-        "spent": 611.32,
-        "clips_a_day": 1.0,
-        "views_a_day": 144954,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": "https://reachclipping.whop.site/brief/oqkg8cLT94qhzdJMWDdt8CHg",
-        "source_links": [],
-        "video_links": [
-          "https://www.twitch.tv/videos/2966101790",
-          "https://www.twitch.tv/videos/2965886603",
-          "https://www.twitch.tv/videos/2966088493"
-        ],
-        "drive_links": [],
-        "footage": [
-          {
-            "url": "https://www.twitch.tv/videos/2966101790",
-            "label": "xChocoBars",
-            "start": 360.0,
-            "end": 8160.0
-          },
-          {
-            "url": "https://www.twitch.tv/videos/2965886603",
-            "label": "JoshSeki",
-            "start": 16920.0,
-            "end": null
-          },
-          {
-            "url": "https://www.twitch.tv/videos/2966088493",
-            "label": "Astabush",
-            "start": 1372.0,
-            "end": 8660.0
-          }
-        ],
-        "approved_channels": [],
-        "min_views": 10000,
-        "audience_rule": "50% native English",
-        "no_ai_generated": true,
-        "must_name": [
-          "xChocoBars",
-          "JoshSeki",
-          "Astabush"
-        ],
-        "footage_date": "2026-12-22",
-        "submit_within": "30 minutes",
-        "hashtags": [
-          "#fortnitecreative",
-          "#uefn"
-        ],
-        "english_only": true
-      },
-      "shorts": {
-        "n": 25,
-        "won": 0
-      },
-      "score": 1.28
-    },
-    {
-      "source": "contentrewards",
-      "id": "60e6cbf1-73fb-4c96-b7f8-3b94d5806a31",
-      "url": "https://contentrewards.com/c/campaigns/60e6cbf1-73fb-4c96-b7f8-3b94d5806a31",
-      "title": "Makeup Store Simulator by e.l.f",
-      "brand": "BloxClips",
-      "category": "Roblox",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 17500,
-      "budget_left": 12819.6,
-      "creators": 109,
-      "submissions": 2398,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796143063000,
-      "description": "Make Roblox videos for girls about Makeup Store Simulator e.l.f. UP! on a new girl-branded account, and get viewers to play it",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 5.0,
-          "max_payout": 300.0
-        },
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.0,
-      "paid": {
-        "clips": 2398,
-        "people": 109,
-        "views": 4346273,
-        "spent": 4680.4,
-        "clips_a_day": 125.0,
-        "views_a_day": 204527,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 1.196
-    },
-    {
-      "source": "contentrewards",
       "id": "16372325-26c7-4171-876b-d345899673f1",
       "url": "https://contentrewards.com/c/campaigns/16372325-26c7-4171-876b-d345899673f1",
       "title": "16MB Games - Terra Campaign",
@@ -1539,9 +1608,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 668.77,
-      "creators": 104,
-      "submissions": 187,
+      "budget_left": 638.0699999999999,
+      "creators": 99,
+      "submissions": 181,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1798108220000,
@@ -1565,12 +1634,12 @@
       },
       "best_rate": 1.0,
       "paid": {
-        "clips": 187,
-        "people": 104,
-        "views": 336468,
-        "spent": 331.23,
-        "clips_a_day": 23.2,
-        "views_a_day": 89785,
+        "clips": 181,
+        "people": 99,
+        "views": 357747,
+        "spent": 361.93,
+        "clips_a_day": 30.17,
+        "views_a_day": 58121,
         "on_hold": false
       },
       "rules": {
@@ -1581,7 +1650,379 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 1.134
+      "score": 1.203
+    },
+    {
+      "source": "contentrewards",
+      "id": "60e6cbf1-73fb-4c96-b7f8-3b94d5806a31",
+      "url": "https://contentrewards.com/c/campaigns/60e6cbf1-73fb-4c96-b7f8-3b94d5806a31",
+      "title": "Makeup Store Simulator by e.l.f",
+      "brand": "BloxClips",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 17500,
+      "budget_left": 12649.95,
+      "creators": 113,
+      "submissions": 2482,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1796143063000,
+      "description": "Make Roblox videos for girls about Makeup Store Simulator e.l.f. UP! on a new girl-branded account, and get viewers to play it",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 5.0,
+          "max_payout": 300.0
+        },
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.0,
+      "paid": {
+        "clips": 2482,
+        "people": 113,
+        "views": 4490614,
+        "spent": 4850.05,
+        "clips_a_day": 128.71,
+        "views_a_day": 172552,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 1.194
+    },
+    {
+      "source": "contentrewards",
+      "id": "bca8247f-c57c-419f-bca6-e5e5f370653c",
+      "url": "https://contentrewards.com/c/campaigns/bca8247f-c57c-419f-bca6-e5e5f370653c",
+      "title": "Rescue Drone Simulator: Second Chance Clipping",
+      "brand": "ClipLaunch",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 950.84,
+      "creators": 16,
+      "submissions": 35,
+      "requires_application": false,
+      "verified": true,
+      "launched_ms": 1797343469000,
+      "description": "Clip Rescue Drone Simulator: Second Chance, a game where you pilot drones through dangerous rescue missions, find survivors, and fight fires. Turn the supplied gameplay into entertaining short videos that reach gaming, simulation, and drone fans and get viewers interested in the game on Steam.",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.0,
+      "paid": {
+        "clips": 35,
+        "people": 16,
+        "views": 45830,
+        "spent": 49.16,
+        "clips_a_day": 4.29,
+        "views_a_day": 4537,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 1.04
+    },
+    {
+      "source": "contentrewards",
+      "id": "efcdffcc-d036-4553-97eb-b85f5adb5b84",
+      "url": "https://contentrewards.com/c/campaigns/efcdffcc-d036-4553-97eb-b85f5adb5b84",
+      "title": "MISFITZ Clipping | $1,000 Budget",
+      "brand": "Clipping Collective",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 958.4,
+      "creators": 608,
+      "submissions": 3779,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1792483420000,
+      "description": "Get paid $1.00 per 1,000 views to clip MISFITZ, a free mobile extraction shooter. 1) Download footage from the link below. 2) Make your own edit. 3) Post it on TikTok, Reels or Shorts. 4) Submit your post link here. Clips pay from 1,500 views, up to $150 each. New pages welcome.",
+      "max_payout": 150.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.5,
+          "max_payout": 150.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.5,
+          "max_payout": 150.0
+        }
+      },
+      "best_rate": 1.0,
+      "paid": {
+        "clips": 3779,
+        "people": 608,
+        "views": 466502,
+        "spent": 41.6,
+        "clips_a_day": 317.14,
+        "views_a_day": 63578,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.996
+    },
+    {
+      "source": "contentrewards",
+      "id": "927a5164-d7cd-48c9-9e0f-4c01d336877a",
+      "url": "https://contentrewards.com/c/campaigns/927a5164-d7cd-48c9-9e0f-4c01d336877a",
+      "title": "ExoticLoot (Roblox)",
+      "brand": "ClipMatrix",
+      "category": "Roblox",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 916.64,
+      "creators": 61,
+      "submissions": 157,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1797356276000,
+      "description": "Earn $1.50 per 1,000 views promoting ExoticLoot, a Roblox marketplace for MM2, Adopt Me! and Blox Fruits items. Create entertaining promotional videos showcasing rare items, affordable prices and exclusive discounts. ",
+      "max_payout": 100.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 100.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 1.5,
+          "max_payout": 100.0
+        }
+      },
+      "best_rate": 1.5,
+      "paid": {
+        "clips": 157,
+        "people": 61,
+        "views": 66782,
+        "spent": 83.36,
+        "clips_a_day": 8.14,
+        "views_a_day": 6212,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.99
+    },
+    {
+      "source": "contentrewards",
+      "id": "a849c31f-e39d-449b-898a-4b9aa0f5fed4",
+      "url": "https://contentrewards.com/c/campaigns/a849c31f-e39d-449b-898a-4b9aa0f5fed4",
+      "title": "Elliot $1,000 Clipping Campaign",
+      "brand": "Bloxi Studios",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "x",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "⁦$0.50–$1⁩",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 786.85,
+      "creators": 23,
+      "submissions": 53,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1797377783000,
+      "description": "Clip Elliot's \"1 Pro vs 9 Hunters\" video!",
+      "max_payout": 50.0,
+      "usable_platforms": [
+        "instagram",
+        "x",
+        "youtube"
+      ],
+      "platform_rates": {
+        "youtube": {
+          "rate_per_1k": 0.75,
+          "min_payout": 5.0,
+          "max_payout": 50.0
+        },
+        "instagram": {
+          "rate_per_1k": 1.0,
+          "min_payout": 5.0,
+          "max_payout": 50.0
+        },
+        "x": {
+          "rate_per_1k": 0.5,
+          "min_payout": 2.5,
+          "max_payout": 25.0
+        }
+      },
+      "best_rate": 1.0,
+      "paid": {
+        "clips": 53,
+        "people": 23,
+        "views": 425876,
+        "spent": 213.15,
+        "clips_a_day": 2.14,
+        "views_a_day": 2923,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.986
+    },
+    {
+      "source": "contentrewards",
+      "id": "c6d78679-30b0-4c8b-ae19-84b4a78f8ca6",
+      "url": "https://contentrewards.com/c/campaigns/c6d78679-30b0-4c8b-ae19-84b4a78f8ca6",
+      "title": "Tesana Gaming Clips",
+      "brand": "Tesana",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 0.75,
+      "rate_label": "$0.75",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 1000,
+      "creators": 0,
+      "submissions": 0,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1798410739000,
+      "description": "Create engaging short clips featuring any game on Tesana. Visit tesana.com to play for free and get your own footage. In your clip, let viewers know they can play the game on Tesana or that it's a free web game.",
+      "max_payout": 100.0,
+      "usable_platforms": [
+        "instagram"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 0.75,
+          "min_payout": 0.75,
+          "max_payout": 100.0
+        }
+      },
+      "best_rate": 0.75,
+      "paid": {
+        "clips": 0,
+        "people": 0,
+        "views": 0,
+        "spent": 0.0,
+        "clips_a_day": 0.0,
+        "views_a_day": 0,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.877
     },
     {
       "source": "contentrewards",
@@ -1643,442 +2084,7 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 1.097
-    },
-    {
-      "source": "contentrewards",
-      "id": "bca8247f-c57c-419f-bca6-e5e5f370653c",
-      "url": "https://contentrewards.com/c/campaigns/bca8247f-c57c-419f-bca6-e5e5f370653c",
-      "title": "Rescue Drone Simulator: Second Chance Clipping",
-      "brand": "ClipLaunch",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 966.01,
-      "creators": 11,
-      "submissions": 25,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797343469000,
-      "description": "Clip Rescue Drone Simulator: Second Chance, a game where you pilot drones through dangerous rescue missions, find survivors, and fight fires. Turn the supplied gameplay into entertaining short videos that reach gaming, simulation, and drone fans and get viewers interested in the game on Steam.",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.0,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.0,
-      "paid": {
-        "clips": 25,
-        "people": 11,
-        "views": 31674,
-        "spent": 33.99,
-        "clips_a_day": 3.29,
-        "views_a_day": 1444,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 1.019
-    },
-    {
-      "source": "contentrewards",
-      "id": "efcdffcc-d036-4553-97eb-b85f5adb5b84",
-      "url": "https://contentrewards.com/c/campaigns/efcdffcc-d036-4553-97eb-b85f5adb5b84",
-      "title": "MISFITZ Clipping | $1,000 Budget",
-      "brand": "Clipping Collective",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 941.56,
-      "creators": 511,
-      "submissions": 2823,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1792483420000,
-      "description": "Get paid $1.00 per 1,000 views to clip MISFITZ, a free mobile extraction shooter. 1) Download footage from the link below. 2) Make your own edit. 3) Post it on TikTok, Reels or Shorts. 4) Submit your post link here. Clips pay from 1,500 views, up to $150 each. New pages welcome.",
-      "max_payout": 150.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.5,
-          "max_payout": 150.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.5,
-          "max_payout": 150.0
-        }
-      },
-      "best_rate": 1.0,
-      "paid": {
-        "clips": 2823,
-        "people": 511,
-        "views": 394440,
-        "spent": 58.44,
-        "clips_a_day": 219.43,
-        "views_a_day": 54516,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.996
-    },
-    {
-      "source": "contentrewards",
-      "id": "927a5164-d7cd-48c9-9e0f-4c01d336877a",
-      "url": "https://contentrewards.com/c/campaigns/927a5164-d7cd-48c9-9e0f-4c01d336877a",
-      "title": "ExoticLoot (Roblox)",
-      "brand": "ClipMatrix",
-      "category": "Roblox",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 923.03,
-      "creators": 60,
-      "submissions": 155,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1797356276000,
-      "description": "Earn $1.50 per 1,000 views promoting ExoticLoot, a Roblox marketplace for MM2, Adopt Me! and Blox Fruits items. Create entertaining promotional videos showcasing rare items, affordable prices and exclusive discounts. ",
-      "max_payout": 100.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.5,
-          "min_payout": 1.5,
-          "max_payout": 100.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 1.5,
-          "max_payout": 100.0
-        }
-      },
-      "best_rate": 1.5,
-      "paid": {
-        "clips": 155,
-        "people": 60,
-        "views": 62767,
-        "spent": 76.97,
-        "clips_a_day": 9.29,
-        "views_a_day": 7853,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.99
-    },
-    {
-      "source": "contentrewards",
-      "id": "a849c31f-e39d-449b-898a-4b9aa0f5fed4",
-      "url": "https://contentrewards.com/c/campaigns/a849c31f-e39d-449b-898a-4b9aa0f5fed4",
-      "title": "Elliot $1,000 Clipping Campaign",
-      "brand": "Bloxi Studios",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "⁦$0.50–$1⁩",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 787.0699999999999,
-      "creators": 23,
-      "submissions": 53,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1797377783000,
-      "description": "Clip Elliot's \"1 Pro vs 9 Hunters\" video!",
-      "max_payout": 50.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 0.75,
-          "min_payout": 5.0,
-          "max_payout": 50.0
-        },
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 5.0,
-          "max_payout": 50.0
-        },
-        "x": {
-          "rate_per_1k": 0.5,
-          "min_payout": 2.5,
-          "max_payout": 25.0
-        }
-      },
-      "best_rate": 1.0,
-      "paid": {
-        "clips": 53,
-        "people": 23,
-        "views": 425231,
-        "spent": 212.93,
-        "clips_a_day": 2.14,
-        "views_a_day": 3629,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.984
-    },
-    {
-      "source": "contentrewards",
-      "id": "ed5c5035-1ef5-4999-9ef9-b232db6751ab",
-      "url": "https://contentrewards.com/c/campaigns/ed5c5035-1ef5-4999-9ef9-b232db6751ab",
-      "title": "BLOXG x Roblox Campaign",
-      "brand": "Clipping News",
-      "category": "Roblox",
-      "type": "cpm",
-      "platforms": [
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 2,
-      "rate_label": "$2",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 708.15,
-      "creators": 20,
-      "submissions": 31,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1797783624000,
-      "description": "Make short clips about BLOXG, where Roblox developers get their games played: playtesting with real players, packages with visits, likes and favs, or hiring Roblox creators. $2 per 1,000 views, paid per video.",
-      "max_payout": 200.0,
-      "usable_platforms": [
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 2.0,
-          "min_payout": 6.0,
-          "max_payout": 200.0
-        },
-        "x": {
-          "rate_per_1k": 2.0,
-          "min_payout": 20.0,
-          "max_payout": 200.0
-        }
-      },
-      "best_rate": 2.0,
-      "paid": {
-        "clips": 31,
-        "people": 20,
-        "views": 139547,
-        "spent": 291.85,
-        "clips_a_day": 0.14,
-        "views_a_day": 5928,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.916
-    },
-    {
-      "source": "contentrewards",
-      "id": "c6d78679-30b0-4c8b-ae19-84b4a78f8ca6",
-      "url": "https://contentrewards.com/c/campaigns/c6d78679-30b0-4c8b-ae19-84b4a78f8ca6",
-      "title": "Tesana Gaming Clips",
-      "brand": "Tesana",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 0.75,
-      "rate_label": "$0.75",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 1000,
-      "creators": 0,
-      "submissions": 0,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1798410739000,
-      "description": "Create engaging short clips featuring any game on Tesana. Visit tesana.com to play for free and get your own footage. In your clip, let viewers know they can play the game on Tesana or that it's a free web game.",
-      "max_payout": 100.0,
-      "usable_platforms": [
-        "instagram"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 0.75,
-          "min_payout": 0.75,
-          "max_payout": 100.0
-        }
-      },
-      "best_rate": 0.75,
-      "paid": {
-        "clips": 0,
-        "people": 0,
-        "views": 0,
-        "spent": 0.0,
-        "clips_a_day": 0.0,
-        "views_a_day": 0,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.877
-    },
-    {
-      "source": "contentrewards",
-      "id": "5dd14cc9-fb9f-4e96-8927-110e90f9e6ad",
-      "url": "https://contentrewards.com/c/campaigns/5dd14cc9-fb9f-4e96-8927-110e90f9e6ad",
-      "title": "Prospering Fortnite",
-      "brand": "VantaClip",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 2000,
-      "budget_left": 550.3599999999999,
-      "creators": 47,
-      "submissions": 74,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1795430567000,
-      "description": "Clip for Prospering, a well-known Fortnite streamer with 629K TikTok followers, 146K Instagram followers and 195K YouTube subscribers. Earn $1 per 1,000 qualified views across TikTok, Instagram Reels and YouTube Shorts. Minimum 40% Tier 1 audience. Maximum payout: $250 per video.",
-      "max_payout": 250.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.5,
-          "max_payout": 250.0
-        },
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 1.5,
-          "max_payout": 250.0
-        }
-      },
-      "best_rate": 1.0,
-      "paid": {
-        "clips": 74,
-        "people": 47,
-        "views": 137838,
-        "spent": 1449.64,
-        "clips_a_day": 0.57,
-        "views_a_day": 1381,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": [],
-        "audience_rule": "40% Tier 1"
-      },
-      "score": 0.829
+      "score": 0.856
     },
     {
       "source": "contentrewards",
@@ -2096,9 +2102,9 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 2000,
-      "budget_left": 370.25,
-      "creators": 984,
-      "submissions": 2097,
+      "budget_left": 361.4200000000001,
+      "creators": 987,
+      "submissions": 2101,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1780533718000,
@@ -2116,12 +2122,12 @@
       },
       "best_rate": 1.0,
       "paid": {
-        "clips": 2097,
-        "people": 984,
-        "views": 1617314,
-        "spent": 1629.75,
-        "clips_a_day": 1.0,
-        "views_a_day": 370,
+        "clips": 2101,
+        "people": 987,
+        "views": 1625460,
+        "spent": 1638.58,
+        "clips_a_day": 1.14,
+        "views_a_day": 563,
         "on_hold": false
       },
       "rules": {
@@ -2152,9 +2158,9 @@
       "rate_label": "$0.50",
       "pool": 0,
       "budget_total": 3500,
-      "budget_left": 3344.55,
-      "creators": 33,
-      "submissions": 126,
+      "budget_left": 3324.05,
+      "creators": 34,
+      "submissions": 135,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1798120795000,
@@ -2178,12 +2184,12 @@
       },
       "best_rate": 0.5,
       "paid": {
-        "clips": 126,
-        "people": 33,
-        "views": 290119,
-        "spent": 155.45,
-        "clips_a_day": 15.6,
-        "views_a_day": 77876,
+        "clips": 135,
+        "people": 34,
+        "views": 328425,
+        "spent": 175.95,
+        "clips_a_day": 22.5,
+        "views_a_day": 73782,
         "on_hold": false
       },
       "rules": {
@@ -2194,7 +2200,70 @@
         "footage": [],
         "approved_channels": []
       },
-      "score": 0.665
+      "score": 0.722
+    },
+    {
+      "source": "contentrewards",
+      "id": "7ea48b1f-51f6-485c-86ce-665fe92a4125",
+      "url": "https://contentrewards.com/c/campaigns/7ea48b1f-51f6-485c-86ce-665fe92a4125",
+      "title": "Scott Leonard YouTube",
+      "brand": "Scott Leonard",
+      "category": "Personal Brand",
+      "type": "cpm",
+      "platforms": [
+        "facebook",
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 556.35,
+      "creators": 50,
+      "submissions": 90,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1798394253000,
+      "description": "Create short-form clips from Scott Leonard's YouTube LIVE streams tab. Find moments on motivation, mindset, personal growth, business, and commentary. Make engaging standalone clips for TikTok, IG, YouTube, and Facebook. Where possible, promote donelosing.com or show it as small on-screen text. ",
+      "max_payout": 100.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 5.0,
+          "max_payout": 100.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 5.0,
+          "max_payout": 100.0
+        }
+      },
+      "best_rate": 1.5,
+      "paid": {
+        "clips": 90,
+        "people": 50,
+        "views": 505383,
+        "spent": 443.65,
+        "clips_a_day": 30.0,
+        "views_a_day": 159045,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.705
     },
     {
       "source": "contentrewards",
@@ -2214,9 +2283,9 @@
       "rate_label": "$2.50",
       "pool": 0,
       "budget_total": 3218.77,
-      "budget_left": 789.5,
-      "creators": 29,
-      "submissions": 63,
+      "budget_left": 745.3600000000001,
+      "creators": 30,
+      "submissions": 65,
       "requires_application": false,
       "verified": false,
       "launched_ms": 1782769529000,
@@ -2240,12 +2309,12 @@
       },
       "best_rate": 2.5,
       "paid": {
-        "clips": 63,
-        "people": 29,
-        "views": 652920,
-        "spent": 2429.27,
-        "clips_a_day": 1.29,
-        "views_a_day": 4732,
+        "clips": 65,
+        "people": 30,
+        "views": 668965,
+        "spent": 2473.41,
+        "clips_a_day": 1.71,
+        "views_a_day": 9436,
         "on_hold": false
       },
       "rules": {
@@ -2257,7 +2326,7 @@
         "approved_channels": [],
         "needs_logo": true
       },
-      "score": 0.567
+      "score": 0.6
     },
     {
       "source": "contentrewards",
@@ -2312,10 +2381,10 @@
       "paid": {
         "clips": 195,
         "people": 20,
-        "views": 156201,
+        "views": 156325,
         "spent": 25.24,
         "clips_a_day": 1.43,
-        "views_a_day": 1707,
+        "views_a_day": 954,
         "on_hold": false
       },
       "rules": {
@@ -2414,8 +2483,8 @@
       "pool": 35000.0,
       "budget_total": 35000,
       "budget_left": 35000,
-      "creators": 1984,
-      "submissions": 10827,
+      "creators": 2278,
+      "submissions": 13149,
       "requires_application": false,
       "verified": true,
       "launched_ms": 1797962447000,
@@ -2440,12 +2509,12 @@
       },
       "best_rate": 0.0,
       "paid": {
-        "clips": 10205,
-        "people": 1931,
-        "views": 112873936,
+        "clips": 12407,
+        "people": 2217,
+        "views": 144094499,
         "spent": 0.0,
-        "clips_a_day": 1298.14,
-        "views_a_day": 20930863,
+        "clips_a_day": 1635.43,
+        "views_a_day": 24677604,
         "on_hold": false
       },
       "rules": {
@@ -2464,85 +2533,7 @@
         ],
         "english_only": true
       },
-      "score": 0.459
-    },
-    {
-      "source": "contentrewards",
-      "id": "938147e3-328b-4700-b53c-a2b327556c0b",
-      "url": "https://contentrewards.com/c/campaigns/938147e3-328b-4700-b53c-a2b327556c0b",
-      "title": "$10,000 TapCaps Clipping Campaign",
-      "brand": "Reach",
-      "category": "Personal Brand",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 0.7,
-      "rate_label": "$0.70",
-      "pool": 0,
-      "budget_total": 10000,
-      "budget_left": 1316.1000000000004,
-      "creators": 106,
-      "submissions": 329,
-      "requires_application": false,
-      "verified": true,
-      "launched_ms": 1796155146000,
-      "description": "Content may be sourced from any video, stream or clip related to the new TapCaps drop. All TapCaps drop content is accepted, including streams, unboxings, reveals and social media content.\n\nRules & Requirements: https://reachclipping.com/TapCaps",
-      "max_payout": 500.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 0.7,
-          "min_payout": 7.0,
-          "max_payout": 500.0
-        },
-        "youtube": {
-          "rate_per_1k": 0.7,
-          "min_payout": 7.0,
-          "max_payout": 500.0
-        },
-        "x": {
-          "rate_per_1k": 0.7,
-          "min_payout": 7.0,
-          "max_payout": 500.0
-        }
-      },
-      "best_rate": 0.7,
-      "paid": {
-        "clips": 329,
-        "people": 106,
-        "views": 12551160,
-        "spent": 8683.9,
-        "clips_a_day": 24.57,
-        "views_a_day": 637539,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": "https://reachclipping.com/TapCaps",
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [
-          "https://drive.google.com/file/d/1XRwTqJR56CmHCY8Bq8htgJhw2E1QhWqB/view?usp=sharing"
-        ],
-        "footage": [],
-        "approved_channels": [],
-        "min_views": 10000,
-        "audience_rule": "50% native English",
-        "submit_within": "30 minutes",
-        "hashtags": [
-          "#TapCaps"
-        ],
-        "needs_logo": true
-      },
-      "score": 0.395
+      "score": 0.389
     },
     {
       "source": "contentrewards",
@@ -2590,10 +2581,10 @@
       "paid": {
         "clips": 190,
         "people": 75,
-        "views": 2594703,
+        "views": 2594715,
         "spent": 1124.85,
         "clips_a_day": 1.14,
-        "views_a_day": 50,
+        "views_a_day": 30,
         "on_hold": false
       },
       "rules": {
@@ -2659,10 +2650,10 @@
       "paid": {
         "clips": 4,
         "people": 3,
-        "views": 4116,
+        "views": 4120,
         "spent": 0.0,
         "clips_a_day": 0.0,
-        "views_a_day": 2,
+        "views_a_day": 3,
         "on_hold": false
       },
       "rules": {
@@ -2674,76 +2665,6 @@
         "approved_channels": []
       },
       "score": 0.339
-    },
-    {
-      "source": "contentrewards",
-      "id": "1b142212-546b-4007-84d3-492b9bde8895",
-      "url": "https://contentrewards.com/c/campaigns/1b142212-546b-4007-84d3-492b9bde8895",
-      "title": "MujAlj - Official Clipping Campaign",
-      "brand": "MujAlj",
-      "category": "Entertainment",
-      "type": "cpm",
-      "platforms": [
-        "facebook",
-        "instagram",
-        "tiktok",
-        "x",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
-      "pool": 0,
-      "budget_total": 1000,
-      "budget_left": 862.17,
-      "creators": 45,
-      "submissions": 67,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1796866105000,
-      "description": "Get paid to turn MujAlj's funniest reactions, gaming moments, wild takes, and entertaining conversations into viral short-form content. Be creative, make engaging edits, and earn money based on your views. Help build the next big streaming community. ",
-      "max_payout": 250.0,
-      "usable_platforms": [
-        "instagram",
-        "x",
-        "youtube"
-      ],
-      "platform_rates": {
-        "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 2.0,
-          "max_payout": 250.0
-        },
-        "x": {
-          "rate_per_1k": 1.0,
-          "min_payout": 2.0,
-          "max_payout": 250.0
-        },
-        "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 2.0,
-          "max_payout": 250.0
-        }
-      },
-      "best_rate": 1.0,
-      "paid": {
-        "clips": 67,
-        "people": 45,
-        "views": 128424,
-        "spent": 137.83,
-        "clips_a_day": 7.57,
-        "views_a_day": 14440,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.324
     },
     {
       "source": "contentrewards",
@@ -2762,7 +2683,7 @@
       "rate_label": "$1.50",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 669.8199999999999,
+      "budget_left": 669.81,
       "creators": 149,
       "submissions": 993,
       "requires_application": false,
@@ -2784,8 +2705,8 @@
       "paid": {
         "clips": 993,
         "people": 149,
-        "views": 490213,
-        "spent": 330.18,
+        "views": 490216,
+        "spent": 330.19,
         "clips_a_day": 0.0,
         "views_a_day": 2,
         "on_hold": false
@@ -2802,77 +2723,126 @@
     },
     {
       "source": "contentrewards",
-      "id": "4f0a64cd-3751-45cd-bb68-5e6fa74b07d6",
-      "url": "https://contentrewards.com/c/campaigns/4f0a64cd-3751-45cd-bb68-5e6fa74b07d6",
-      "title": "$8,500 Hamzah Clipping Campaign",
-      "brand": "Reach",
-      "category": "Streamer",
+      "id": "d8f10d9f-5207-4268-8069-b6da45a23b67",
+      "url": "https://contentrewards.com/c/campaigns/d8f10d9f-5207-4268-8069-b6da45a23b67",
+      "title": "Irubyana Twitch Clips",
+      "brand": "Irubyanaclips",
+      "category": "Entertainment",
       "type": "cpm",
       "platforms": [
         "instagram",
         "tiktok",
+        "x",
         "youtube"
       ],
       "currency": "USD",
       "rate_per_1k": 1,
       "rate_label": "$1",
       "pool": 0,
-      "budget_total": 8500,
-      "budget_left": 8500,
-      "creators": 0,
-      "submissions": 0,
+      "budget_total": 2000,
+      "budget_left": 1914.58,
+      "creators": 17,
+      "submissions": 71,
       "requires_application": false,
-      "verified": true,
-      "launched_ms": 1797085036000,
-      "description": "Content must be sourced from Hamzah's livestreams, including his IRL event streams on December 26th, 27th and 28th.\n\nhttps://www.youtube.com/@hamzahsaadah\nhttps://www.tiktok.com/@hamzah\n\nRules & Requirements:\nhttps://reachclipping.whop.site/brief/2XVRsFZz0FlxEwxo5KcQ8N0F",
-      "max_payout": 500.0,
+      "verified": false,
+      "launched_ms": 1788310205000,
+      "description": "Clip my twitch streams and post on tiktok and instagram reels make short and high energy clips 15-60 second clips make sure to tag @Irubyana and have hastags like irubyana,  twitch, Twitch livestream,  all the vods are availble on twitch @Irubyana",
+      "max_payout": 60.0,
       "usable_platforms": [
         "instagram",
+        "x",
         "youtube"
       ],
       "platform_rates": {
         "instagram": {
           "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 500.0
+          "min_payout": 1.0,
+          "max_payout": 60.0
         },
         "youtube": {
           "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 500.0
+          "min_payout": 1.0,
+          "max_payout": 60.0
+        },
+        "x": {
+          "rate_per_1k": 1.0,
+          "min_payout": 1.0,
+          "max_payout": 60.0
         }
       },
       "best_rate": 1.0,
       "paid": {
-        "clips": 0,
-        "people": 0,
-        "views": 0,
-        "spent": 0.0,
+        "clips": 71,
+        "people": 17,
+        "views": 45547,
+        "spent": 85.42,
         "clips_a_day": 0.0,
         "views_a_day": 0,
         "on_hold": false
       },
       "rules": {
-        "rules_url": "https://reachclipping.whop.site/brief/2XVRsFZz0FlxEwxo5KcQ8N0F",
-        "source_links": [
-          "https://www.youtube.com/@hamzahsaadah",
-          "https://www.tiktok.com/@hamzah"
-        ],
+        "rules_url": null,
+        "source_links": [],
         "video_links": [],
         "drive_links": [],
         "footage": [],
-        "approved_channels": [],
-        "min_views": 10000,
-        "audience_rule": "50% native English",
-        "footage_date": "2026-12-26",
-        "submit_within": "30 minutes",
-        "hashtags": [
-          "#Hamzah"
-        ],
-        "no_logos": true,
-        "english_only": true
+        "approved_channels": []
       },
-      "score": 0.244
+      "score": 0.3
+    },
+    {
+      "source": "contentrewards",
+      "id": "71d4b8b5-3e18-46e4-9b38-4b8b7186f16f",
+      "url": "https://contentrewards.com/c/campaigns/71d4b8b5-3e18-46e4-9b38-4b8b7186f16f",
+      "title": "Ryleeex Twitter Campaign",
+      "brand": "Balance Reddit Marketing",
+      "category": "Personal Brand",
+      "type": "cpm",
+      "platforms": [
+        "x"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1,
+      "rate_label": "$1",
+      "pool": 0,
+      "budget_total": 1000,
+      "budget_left": 971.54,
+      "creators": 8,
+      "submissions": 16,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1795911210000,
+      "description": "Posting clips for the streamer ryleeex",
+      "max_payout": 200.0,
+      "usable_platforms": [
+        "x"
+      ],
+      "platform_rates": {
+        "x": {
+          "rate_per_1k": 1.0,
+          "min_payout": 3.5,
+          "max_payout": 200.0
+        }
+      },
+      "best_rate": 1.0,
+      "paid": {
+        "clips": 16,
+        "people": 8,
+        "views": 21200,
+        "spent": 28.46,
+        "clips_a_day": 1.86,
+        "views_a_day": 2506,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.241
     },
     {
       "source": "contentrewards",
@@ -2892,7 +2862,7 @@
       "rate_label": "$1",
       "pool": 0,
       "budget_total": 1000,
-      "budget_left": 856.37,
+      "budget_left": 809.06,
       "creators": 3,
       "submissions": 3,
       "requires_application": false,
@@ -2920,10 +2890,10 @@
       "paid": {
         "clips": 3,
         "people": 3,
-        "views": 75208,
-        "spent": 143.63,
-        "clips_a_day": 1.0,
-        "views_a_day": 32890,
+        "views": 121930,
+        "spent": 190.94,
+        "clips_a_day": 0.67,
+        "views_a_day": 18649,
         "on_hold": false
       },
       "rules": {
@@ -2938,11 +2908,11 @@
     },
     {
       "source": "contentrewards",
-      "id": "7120a2f6-c50b-49f5-8b31-748782428546",
-      "url": "https://contentrewards.com/c/campaigns/7120a2f6-c50b-49f5-8b31-748782428546",
-      "title": "\"T Bird\" feature film campaign",
-      "brand": "Filmchilla",
-      "category": "Entertainment",
+      "id": "938147e3-328b-4700-b53c-a2b327556c0b",
+      "url": "https://contentrewards.com/c/campaigns/938147e3-328b-4700-b53c-a2b327556c0b",
+      "title": "$10,000 TapCaps Clipping Campaign",
+      "brand": "Reach",
+      "category": "Personal Brand",
       "type": "cpm",
       "platforms": [
         "instagram",
@@ -2951,18 +2921,18 @@
         "youtube"
       ],
       "currency": "USD",
-      "rate_per_1k": 1,
-      "rate_label": "$1",
+      "rate_per_1k": 0.7,
+      "rate_label": "$0.70",
       "pool": 0,
-      "budget_total": 2259.06,
-      "budget_left": 525.6399999999999,
-      "creators": 11,
-      "submissions": 16,
+      "budget_total": 10000,
+      "budget_left": 669.6700000000001,
+      "creators": 110,
+      "submissions": 349,
       "requires_application": false,
-      "verified": false,
-      "launched_ms": 1792162914000,
-      "description": "Clipping the feature film \"T Bird\" all over social media. Description must say \" T BIRD movie streaming now \" audience engagement matters\nInstagram tag: @chilla",
-      "max_payout": 100.0,
+      "verified": true,
+      "launched_ms": 1796155146000,
+      "description": "Content may be sourced from any video, stream or clip related to the new TapCaps drop. All TapCaps drop content is accepted, including streams, unboxings, reveals and social media content.\n\nRules & Requirements: https://reachclipping.com/TapCaps",
+      "max_payout": 500.0,
       "usable_platforms": [
         "instagram",
         "x",
@@ -2970,102 +2940,49 @@
       ],
       "platform_rates": {
         "instagram": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 100.0
+          "rate_per_1k": 0.7,
+          "min_payout": 7.0,
+          "max_payout": 500.0
         },
         "youtube": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 100.0
+          "rate_per_1k": 0.7,
+          "min_payout": 7.0,
+          "max_payout": 500.0
         },
         "x": {
-          "rate_per_1k": 1.0,
-          "min_payout": 10.0,
-          "max_payout": 100.0
+          "rate_per_1k": 0.7,
+          "min_payout": 7.0,
+          "max_payout": 500.0
         }
       },
-      "best_rate": 1.0,
+      "best_rate": 0.7,
       "paid": {
-        "clips": 16,
-        "people": 11,
-        "views": 11257187,
-        "spent": 1733.42,
-        "clips_a_day": 0.0,
-        "views_a_day": 17022,
+        "clips": 349,
+        "people": 110,
+        "views": 13399878,
+        "spent": 9330.33,
+        "clips_a_day": 27.71,
+        "views_a_day": 743369,
         "on_hold": false
       },
       "rules": {
-        "rules_url": null,
+        "rules_url": "https://reachclipping.com/TapCaps",
         "source_links": [],
         "video_links": [],
-        "drive_links": [],
+        "drive_links": [
+          "https://drive.google.com/file/d/1XRwTqJR56CmHCY8Bq8htgJhw2E1QhWqB/view?usp=sharing"
+        ],
         "footage": [],
-        "approved_channels": []
+        "approved_channels": [],
+        "min_views": 10000,
+        "audience_rule": "50% native English",
+        "submit_within": "30 minutes",
+        "hashtags": [
+          "#TapCaps"
+        ],
+        "needs_logo": true
       },
-      "score": 0.203
-    },
-    {
-      "source": "contentrewards",
-      "id": "f7ccafae-9229-4271-a843-e1356139c066",
-      "url": "https://contentrewards.com/c/campaigns/f7ccafae-9229-4271-a843-e1356139c066",
-      "title": "CAYLUS GTA 6",
-      "brand": "Clipping Hall of Fame",
-      "category": "Gaming",
-      "type": "cpm",
-      "platforms": [
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "currency": "USD",
-      "rate_per_1k": 1.5,
-      "rate_label": "$1.50",
-      "pool": 0,
-      "budget_total": 2437.1,
-      "budget_left": 682.75,
-      "creators": 11,
-      "submissions": 12,
-      "requires_application": false,
-      "verified": false,
-      "launched_ms": 1797991961000,
-      "description": "Clip any Caylus GTA 6 video and get paid!",
-      "max_payout": 300.0,
-      "usable_platforms": [
-        "instagram",
-        "youtube"
-      ],
-      "platform_rates": {
-        "instagram": {
-          "rate_per_1k": 1.5,
-          "min_payout": 30.0,
-          "max_payout": 300.0
-        },
-        "youtube": {
-          "rate_per_1k": 1.5,
-          "min_payout": 37.5,
-          "max_payout": 300.0
-        }
-      },
-      "best_rate": 1.5,
-      "paid": {
-        "clips": 12,
-        "people": 11,
-        "views": 3780997,
-        "spent": 1754.35,
-        "clips_a_day": 1.33,
-        "views_a_day": 775159,
-        "on_hold": false
-      },
-      "rules": {
-        "rules_url": null,
-        "source_links": [],
-        "video_links": [],
-        "drive_links": [],
-        "footage": [],
-        "approved_channels": []
-      },
-      "score": 0.166
+      "score": 0.184
     },
     {
       "source": "contentrewards",
@@ -3113,7 +3030,7 @@
       "paid": {
         "clips": 12,
         "people": 10,
-        "views": 86796,
+        "views": 86797,
         "spent": 89.69,
         "clips_a_day": 0.0,
         "views_a_day": 2,
@@ -3128,6 +3045,68 @@
         "approved_channels": []
       },
       "score": 0.127
+    },
+    {
+      "source": "contentrewards",
+      "id": "f7ccafae-9229-4271-a843-e1356139c066",
+      "url": "https://contentrewards.com/c/campaigns/f7ccafae-9229-4271-a843-e1356139c066",
+      "title": "CAYLUS GTA 6",
+      "brand": "Clipping Hall of Fame",
+      "category": "Gaming",
+      "type": "cpm",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "currency": "USD",
+      "rate_per_1k": 1.5,
+      "rate_label": "$1.50",
+      "pool": 0,
+      "budget_total": 2437.1,
+      "budget_left": 575.0699999999999,
+      "creators": 11,
+      "submissions": 12,
+      "requires_application": false,
+      "verified": false,
+      "launched_ms": 1797991961000,
+      "description": "Clip any Caylus GTA 6 video and get paid!",
+      "max_payout": 300.0,
+      "usable_platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "platform_rates": {
+        "instagram": {
+          "rate_per_1k": 1.5,
+          "min_payout": 30.0,
+          "max_payout": 300.0
+        },
+        "youtube": {
+          "rate_per_1k": 1.5,
+          "min_payout": 37.5,
+          "max_payout": 300.0
+        }
+      },
+      "best_rate": 1.5,
+      "paid": {
+        "clips": 12,
+        "people": 11,
+        "views": 4472737,
+        "spent": 1862.03,
+        "clips_a_day": 1.71,
+        "views_a_day": 1189029,
+        "on_hold": false
+      },
+      "rules": {
+        "rules_url": null,
+        "source_links": [],
+        "video_links": [],
+        "drive_links": [],
+        "footage": [],
+        "approved_channels": []
+      },
+      "score": 0.106
     },
     {
       "source": "contentrewards",
