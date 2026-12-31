@@ -291,6 +291,14 @@
         "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
         "title": "QuarterJade's friendly truce lasts about 3 seconds",
         "because": "6 people watching live clipped this moment."
+      },
+      {
+        "start": 4311.5,
+        "end": 4328.9,
+        "date": "2026-12-31",
+        "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
+        "title": "QuarterJade robs Masayoshi, then says he gave it to her",
+        "because": "Found by reading the stream. Nobody has tried it yet, so this one is a guess."
       }
     ],
     "judged": [
@@ -345,6 +353,22 @@
       [
         3138,
         3295
+      ],
+      [
+        2752,
+        2892
+      ],
+      [
+        7510,
+        7590
+      ],
+      [
+        8650,
+        8777
+      ],
+      [
+        4989,
+        5149
       ]
     ]
   },
@@ -357,6 +381,14 @@
         "date": "2026-12-24",
         "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
         "title": "Sydeon and QuarterJade defend the base 2v3"
+      },
+      {
+        "start": 9551.9,
+        "end": 9567.2,
+        "date": "2026-12-31",
+        "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
+        "title": "Sydeon gets blown up mid-heist out of nowhere",
+        "because": "5 people watching live clipped this moment."
       }
     ],
     "judged": [
@@ -399,6 +431,14 @@
       [
         8430,
         8560
+      ],
+      [
+        9550,
+        9616
+      ],
+      [
+        6808,
+        6938
       ]
     ]
   },
@@ -419,6 +459,14 @@
         "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
         "title": "Masayoshi robs an AFK player of everything",
         "because": "8 people watching live clipped this moment."
+      },
+      {
+        "start": 6369.2,
+        "end": 6386.4,
+        "date": "2026-12-31",
+        "campaign": "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe",
+        "title": "Masayoshi gets bullied while his friends relax",
+        "because": "4 people watching live clipped this moment."
       }
     ],
     "judged": [
@@ -461,6 +509,18 @@
       [
         8944,
         9003
+      ],
+      [
+        6340,
+        6454
+      ],
+      [
+        2265,
+        2370
+      ],
+      [
+        3080,
+        3164
       ]
     ]
   },
