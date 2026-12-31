@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1798630051.85343,
+  "fetched_at": 1798717581.2340543,
   "platform_rates": {
     "youtube": {
       "rate_per_1k": 1.0,
@@ -10,10 +10,10 @@
   "paid": {
     "clips": 2101,
     "people": 987,
-    "views": 1625460,
-    "spent": 1638.58,
+    "views": 1625698,
+    "spent": 1638.89,
     "clips_a_day": 1.14,
-    "views_a_day": 563,
+    "views_a_day": 333,
     "on_hold": false
   },
   "rules_url": null,

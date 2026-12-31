@@ -1,0 +1,36 @@
+{
+  "fetched_at": 1798717579.203472,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 200.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 200.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 2.5,
+      "max_payout": 200.0
+    }
+  },
+  "paid": {
+    "clips": 0,
+    "people": 0,
+    "views": 0,
+    "spent": 0.0,
+    "clips_a_day": 0.0,
+    "views_a_day": 0,
+    "on_hold": false
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Make short videos with your own gameplay of Anime Duels, an upcoming Roblox anime fighting game with 1v1, 2v2 and free-for-all fights and flashy awakenings. Get viewers to join the Discord at discord.gg/infinityanime"
+}

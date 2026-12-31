@@ -1,29 +1,29 @@
 {
-  "fetched_at": 1798630036.6186128,
+  "fetched_at": 1798717563.1058657,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 1.0,
       "min_payout": 1.5,
-      "max_payout": 200.0
+      "max_payout": 150.0
     },
     "instagram": {
       "rate_per_1k": 1.0,
       "min_payout": 1.5,
-      "max_payout": 200.0
+      "max_payout": 150.0
     },
     "youtube": {
       "rate_per_1k": 1.0,
       "min_payout": 1.5,
-      "max_payout": 200.0
+      "max_payout": 150.0
     }
   },
   "paid": {
-    "clips": 103,
-    "people": 62,
-    "views": 1815021,
-    "spent": 2016.56,
-    "clips_a_day": 17.17,
-    "views_a_day": 549350,
+    "clips": 121,
+    "people": 68,
+    "views": 3725999,
+    "spent": 4176.65,
+    "clips_a_day": 15.57,
+    "views_a_day": 633798,
     "on_hold": false
   },
   "rules_url": null,

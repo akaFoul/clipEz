@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1798630048.565773,
+  "fetched_at": 1798717576.7977884,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 1.5,
@@ -23,12 +23,12 @@
     }
   },
   "paid": {
-    "clips": 90,
-    "people": 50,
-    "views": 505383,
-    "spent": 443.65,
-    "clips_a_day": 30.0,
-    "views_a_day": 159045,
+    "clips": 76,
+    "people": 42,
+    "views": 356745,
+    "spent": 335.93,
+    "clips_a_day": 18.0,
+    "views_a_day": 108079,
     "on_hold": false
   },
   "rules_url": null,
@@ -37,5 +37,5 @@
   "drive_links": [],
   "footage": [],
   "approved_channels": [],
-  "text": "Create short-form clips from Scott Leonard's YouTube LIVE streams tab. Find moments on motivation, mindset, personal growth, business, and commentary. Make engaging standalone clips for TikTok, IG, YouTube, and Facebook. Where possible, promote donelosing.com or show it as small on-screen text. "
+  "text": "Create short-form clips from Scott Leonard's YouTube LIVE streams tab. Find moments on motivation, mindset, personal growth, business, and commentary. Make engaging standalone clips for TikTok, IG, YouTube, and Facebook. "
 }
