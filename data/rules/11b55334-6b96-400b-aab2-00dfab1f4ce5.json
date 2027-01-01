@@ -1,0 +1,31 @@
+{
+  "fetched_at": 1798804779.541197,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 2.0,
+      "min_payout": 4.0,
+      "max_payout": 100.0
+    },
+    "instagram": {
+      "rate_per_1k": 2.0,
+      "min_payout": 4.0,
+      "max_payout": 100.0
+    }
+  },
+  "paid": {
+    "clips": 0,
+    "people": 0,
+    "views": 0,
+    "spent": 0.0,
+    "clips_a_day": 0.0,
+    "views_a_day": 0,
+    "on_hold": false
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "Build it. Race it. Trade it. Revlords is the new car culture card game, and we want your take. Pick your favorite car, make a short vertical video, and show people why it wins. We'll provide the trailer and car art. You bring the hook and the humor. Pays $2 per 1,000 views, up to $100 per video."
+}

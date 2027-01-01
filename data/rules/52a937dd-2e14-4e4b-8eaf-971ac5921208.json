@@ -1,0 +1,31 @@
+{
+  "fetched_at": 1798804785.2308667,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 1000.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 1000.0
+    }
+  },
+  "paid": {
+    "clips": 2726,
+    "people": 433,
+    "views": 33303086,
+    "spent": 30387.1,
+    "clips_a_day": 35.43,
+    "views_a_day": 213001,
+    "on_hold": false
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "ForgeGUI is an AI-powered Roblox development tool that lets you build games, scripts, and systems using simple prompts. Create engaging Roblox short-form content showcasing what’s possible with ForgeGUI!"
+}

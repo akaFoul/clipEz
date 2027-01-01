@@ -1,0 +1,41 @@
+{
+  "fetched_at": 1798804790.8267915,
+  "platform_rates": {
+    "tiktok": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 50.0
+    },
+    "instagram": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 50.0
+    },
+    "youtube": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 50.0
+    },
+    "x": {
+      "rate_per_1k": 1.0,
+      "min_payout": 1.0,
+      "max_payout": 50.0
+    }
+  },
+  "paid": {
+    "clips": 0,
+    "people": 0,
+    "views": 0,
+    "spent": 0.0,
+    "clips_a_day": 0.0,
+    "views_a_day": 0,
+    "on_hold": false
+  },
+  "rules_url": null,
+  "source_links": [],
+  "video_links": [],
+  "drive_links": [],
+  "footage": [],
+  "approved_channels": [],
+  "text": "**(No AI Slop)** Turn NAS2GO’s daily Kick IRL streams into entertaining short-form clips. Find funny, engaging or informative moments, edit for retention, and earn based on verified organic views. Quality and context matter."
+}
