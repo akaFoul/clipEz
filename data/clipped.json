@@ -369,6 +369,14 @@
       [
         4989,
         5149
+      ],
+      [
+        8585,
+        8640
+      ],
+      [
+        3975,
+        4005
       ]
     ]
   },
@@ -439,6 +447,30 @@
       [
         6808,
         6938
+      ],
+      [
+        7770,
+        7920
+      ],
+      [
+        4099,
+        4226
+      ],
+      [
+        3193,
+        3253
+      ],
+      [
+        9178,
+        9257
+      ],
+      [
+        6468,
+        6528
+      ],
+      [
+        8674,
+        8704
       ]
     ]
   },
@@ -521,12 +553,41 @@
       [
         3080,
         3164
+      ],
+      [
+        7140,
+        7240
+      ],
+      [
+        7402,
+        7432
+      ],
+      [
+        4558,
+        4701
+      ],
+      [
+        8589,
+        8683
+      ],
+      [
+        2756,
+        2816
       ]
     ]
   },
   "https://www.twitch.tv/videos/2966101790": {
     "title": "@Fortnite Party Games w/ @AstaBush @joshseki 🎉 !Fortnite !GameCodes 🎉 #Fortnite #EpicPartner",
-    "clips": [],
+    "clips": [
+      {
+        "start": 7786.5,
+        "end": 7797.6,
+        "date": "2027-01-01",
+        "campaign": "18894f79-eb6f-4d22-a7a5-79ca709ab206",
+        "title": "xChocoBars steals a shark egg and panics",
+        "because": "5 people watching live clipped this moment."
+      }
+    ],
     "judged": [
       [
         7232,
@@ -567,12 +628,37 @@
       [
         2859,
         2885
+      ],
+      [
+        1752,
+        1910
+      ],
+      [
+        2822,
+        2964
+      ],
+      [
+        7772,
+        7891
+      ],
+      [
+        360,
+        500
       ]
     ]
   },
   "https://www.twitch.tv/videos/2965886603": {
     "title": "immortal will be easy for us to achieve honestly i just don't try but i could totally hit it if i wanted to haha gonna try extra hard today",
-    "clips": [],
+    "clips": [
+      {
+        "start": 17778.5,
+        "end": 17796.1,
+        "date": "2027-01-01",
+        "campaign": "18894f79-eb6f-4d22-a7a5-79ca709ab206",
+        "title": "xChocoBars says hi to JoshSeki and gets slapped",
+        "because": "Somebody else's clip of this moment got 34,185 views."
+      }
+    ],
     "judged": [
       [
         17232,
@@ -589,6 +675,10 @@
       [
         22541,
         22558
+      ],
+      [
+        17686,
+        17802
       ]
     ]
   },
@@ -615,6 +705,14 @@
       [
         2373,
         2407
+      ],
+      [
+        2373,
+        2506
+      ],
+      [
+        3401,
+        3576
       ]
     ]
   },
@@ -634,6 +732,14 @@
         "date": "2026-12-23",
         "campaign": "97924902-e644-4a71-9215-2b6ac8505e3d",
         "title": "Nalopia and Jacque rob each other at the same time"
+      },
+      {
+        "start": 9026.3,
+        "end": 9051.6,
+        "date": "2027-01-01",
+        "campaign": "97924902-e644-4a71-9215-2b6ac8505e3d",
+        "title": "Nalopia robbed Jacque, then forgot where home is",
+        "because": "6 people watching live clipped this moment."
       }
     ],
     "judged": [
@@ -1116,6 +1222,64 @@
       [
         10052,
         10119
+      ]
+    ]
+  },
+  "https://www.twitch.tv/videos/2960995237": {
+    "title": "🔴EXPLORING FORTNITE UEFN MAPS w/ @nalopia 🔴 #epicpartner !spon #ad",
+    "clips": [],
+    "judged": [
+      [
+        1573,
+        1581
+      ],
+      [
+        5195,
+        5375
+      ],
+      [
+        2342,
+        2382
+      ],
+      [
+        7959,
+        8004
+      ],
+      [
+        7190,
+        7250
+      ],
+      [
+        7634,
+        7690
+      ],
+      [
+        3545,
+        3600
+      ],
+      [
+        11925,
+        11980
+      ],
+      [
+        10845,
+        10900
+      ],
+      [
+        9905,
+        9960
+      ],
+      [
+        8525,
+        8580
+      ],
+      [
+        12535,
+        12590
+      ],
+      [
+        13165,
+        13220
       ]
     ]
   }
