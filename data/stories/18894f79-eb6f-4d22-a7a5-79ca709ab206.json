@@ -1,7 +1,7 @@
 {
-  "at": 1798764050,
+  "at": 1798850481,
   "campaign": "xChocoBars, JoshSeki & Astabush Gaming Campaign",
-  "n": 41,
+  "n": 43,
   "won": 1,
   "stories": [
     {
@@ -10,10 +10,10 @@
         "xChocoBars",
         "JoshSeki"
       ],
-      "n": 3,
+      "n": 4,
       "won": 1,
       "best": 10000,
-      "times": 4.45,
+      "times": 4.25,
       "titles": [
         "Joshseki made xchocobars cry after stealing her egg 😭😂 #fortnitecreative #uefn #xchocobars",
         "xchocobars trying to get the shark egg went wrong 💀😭 #fortnitecreative #uefn #xchocobars",
@@ -57,7 +57,7 @@
       ],
       "n": 3,
       "won": 0,
-      "best": 4300,
+      "best": 4600,
       "times": 0.73,
       "titles": [
         "XChocobars almost made JOSHSEKI LEAVE 😭✌️#fortnitecreative #uefn #joshseki #xchocobars",
@@ -81,19 +81,34 @@
       ]
     },
     {
+      "story": "AstaBush steals something in Fortnite and then panics with no idea what to do next.",
+      "who": [
+        "AstaBush"
+      ],
+      "n": 3,
+      "won": 0,
+      "best": 1400,
+      "times": 0.73,
+      "titles": [
+        "AstaBush Stole It in Fortnite and Had NO Idea What to Do Next #fortnitecreative",
+        "Astabush Stole It And Had No Idea What To Do 😂 #Astabush #fortnitecreative #uefn",
+        "Astabush stole it and instantly panicked 😂 #fortnitecreative #uefn #fortnite"
+      ]
+    },
+    {
       "story": "AstaBush steals from her friend xChocoBars in the game, insisting in one telling that she only took one.",
       "who": [
         "AstaBush",
         "xChocoBars"
       ],
-      "n": 5,
+      "n": 4,
       "won": 0,
       "best": 1100,
-      "times": 0.62,
+      "times": 0.67,
       "titles": [
-        "AstaBush Robbed xChocoBars in Fortnite 😭 #fortnitecreative #uefn",
         "AstaBush Steals From Her Own Friend 😂 #fortnitecreative #uefn",
-        "xChocoBars got robbed by her own friend who swears it was only one 😭 #fortnitecreative #uefn #shorts"
+        "AstaBush Robbed xChocoBars in Fortnite 😭 #fortnitecreative #uefn",
+        "Astabush Stole xChocoBars' FIRST Brainrot 😭 #fortnitecreative"
       ]
     }
   ]

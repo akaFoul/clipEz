@@ -1,6 +1,6 @@
 {
   "who": "Jacque",
-  "at": 1798763673,
+  "at": 1798849723,
   "parts": [
     {
       "campaign": "97924902-e644-4a71-9215-2b6ac8505e3d",
@@ -125,6 +125,145 @@
           },
           "title": "Nalopia & Jacque vs the angry chicken 🐔",
           "what": "While trying to steal from other bases, they get caught by the giant chicken and flee, not fast enough."
+        }
+      ]
+    },
+    {
+      "campaign": "97924902-e644-4a71-9215-2b6ac8505e3d",
+      "from": 8215,
+      "to": 15505,
+      "won": 11,
+      "moments": [
+        {
+          "t": 9189.0,
+          "end": 9271.0,
+          "score": 58.0,
+          "story": null,
+          "title": "Nalopia begged for help, but Jacque wanted revenge 😭",
+          "what": "Nalopia screams for Jacque's help, Jacque says they feel bad, then reveals they took Nalopia's egg as payback for being robbed in the brain rot game."
+        },
+        {
+          "t": 11909.0,
+          "end": 11990.0,
+          "score": 54.0,
+          "story": {
+            "story": "Nalopia tries to get an egg back home, even after being wiped out.",
+            "who": [
+              "Nalopia"
+            ],
+            "n": 2,
+            "won": 1,
+            "best": 14000,
+            "times": 1.63,
+            "titles": [
+              "Nalopia wiped out... and still got the egg home #nalopia #fortnitecreative #uefn",
+              "Can Nalopia get this egg home in Fortnite? 😳 #fortnitecreative #uefn #nalopia"
+            ]
+          },
+          "title": "Jacque almost got the egg home, then THIS player showed up",
+          "what": "Jacque is too slow to escape with an egg, finally gets out, and then another player takes it and brings it straight back to the animal."
+        },
+        {
+          "t": 12301.0,
+          "end": 12355.0,
+          "score": 45.0,
+          "story": {
+            "story": "Nalopia tries to get an egg back home, even after being wiped out.",
+            "who": [
+              "Nalopia"
+            ],
+            "n": 2,
+            "won": 1,
+            "best": 14000,
+            "times": 1.63,
+            "titles": [
+              "Nalopia wiped out... and still got the egg home #nalopia #fortnitecreative #uefn",
+              "Can Nalopia get this egg home in Fortnite? 😳 #fortnitecreative #uefn #nalopia"
+            ]
+          },
+          "title": "This random player really had it out for Jacque 💀",
+          "what": "Jacque rages as another player gets in the way, blocking and hitting them while they try to get away from a polar bear."
+        },
+        {
+          "t": 8804.0,
+          "end": 8850.0,
+          "score": 42.0,
+          "story": {
+            "story": "Nalopia is confused and has no idea how to play.",
+            "who": [
+              "Nalopia"
+            ],
+            "n": 3,
+            "won": 1,
+            "best": 18000,
+            "times": 1.48,
+            "titles": [
+              "Nalopia had absolutely no idea what she was doing in Fortnite 😭 #fortnite #fortnitecreative #uefn",
+              "Nalopia had NO idea she could do this 😭 #fortnitecreative #uefn",
+              "Nalopia had NO idea she could dothis 😭 #fortnitecreative #uefn"
+            ]
+          },
+          "title": "Nalopia had NO idea she taught Jacque this 😭",
+          "what": "Nalopia asks how Jacque is suddenly so fast and learns about a treadmill upgrade that Jacque says Nalopia told them about, though Nalopia had no idea."
+        },
+        {
+          "t": 14005.0,
+          "end": 14040.0,
+          "score": 40.0,
+          "story": null,
+          "title": "\"GET OUT OF MY BASE, YOU STINKY!\" 😭 Jacque lost it",
+          "what": "Jacque gets caught and yells at another player that they are a loser and to get their stinky self out of Jacque's base."
+        },
+        {
+          "t": 9154.0,
+          "end": 9189.0,
+          "score": 36.0,
+          "story": null,
+          "title": "Jacque told chat to hide this from Nalopia 🤫",
+          "what": "Jacque secretly tells chat that the spider Nalopia finds gross is actually mythic and asks them not to tell Nalopia."
+        },
+        {
+          "t": 10271.0,
+          "end": 10318.0,
+          "score": 34.0,
+          "story": {
+            "story": "Nalopia tries to get an egg back home, even after being wiped out.",
+            "who": [
+              "Nalopia"
+            ],
+            "n": 2,
+            "won": 1,
+            "best": 14000,
+            "times": 1.63,
+            "titles": [
+              "Nalopia wiped out... and still got the egg home #nalopia #fortnitecreative #uefn",
+              "Can Nalopia get this egg home in Fortnite? 😳 #fortnitecreative #uefn #nalopia"
+            ]
+          },
+          "title": "This is why Jacque entered their villain era",
+          "what": "A fast player takes Jacque's egg back to the animal, and Jacque declares they are entering a villain era."
+        },
+        {
+          "t": 8944.0,
+          "end": 8980.0,
+          "score": 28.0,
+          "story": {
+            "story": "Nalopia is confused and has no idea how to play.",
+            "who": [
+              "Nalopia"
+            ],
+            "n": 3,
+            "won": 1,
+            "best": 18000,
+            "times": 1.48,
+            "titles": [
+              "Nalopia had absolutely no idea what she was doing in Fortnite 😭 #fortnite #fortnitecreative #uefn",
+              "Nalopia had NO idea she could do this 😭 #fortnitecreative #uefn",
+              "Nalopia had NO idea she could dothis 😭 #fortnitecreative #uefn"
+            ]
+          },
+          "title": "Nalopia and Jacque have no idea how to play 😭",
+          "what": "Nalopia points out rewards Jacque already claimed, and Jacque admits not knowing each animal had one while Nalopia says they will just do everything alone."
         }
       ]
     }

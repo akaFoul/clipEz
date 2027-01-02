@@ -377,6 +377,10 @@
       [
         3975,
         4005
+      ],
+      [
+        7310,
+        7340
       ]
     ]
   },
@@ -471,6 +475,14 @@
       [
         8674,
         8704
+      ],
+      [
+        7370,
+        7500
+      ],
+      [
+        4597,
+        4668
       ]
     ]
   },
@@ -644,6 +656,26 @@
       [
         360,
         500
+      ],
+      [
+        3460,
+        3613
+      ],
+      [
+        4053,
+        4223
+      ],
+      [
+        7108,
+        7218
+      ],
+      [
+        3769,
+        3912
+      ],
+      [
+        1080,
+        1221
       ]
     ]
   },
@@ -679,6 +711,10 @@
       [
         17686,
         17802
+      ],
+      [
+        21462,
+        21582
       ]
     ]
   },
@@ -691,6 +727,14 @@
         "date": "2026-12-24",
         "campaign": "18894f79-eb6f-4d22-a7a5-79ca709ab206",
         "title": "AstaBush can't stop laughing while robbing a base"
+      },
+      {
+        "start": 4826.0,
+        "end": 4858.6,
+        "date": "2027-01-02",
+        "campaign": "18894f79-eb6f-4d22-a7a5-79ca709ab206",
+        "title": "JoshSeki calmly threatens xChocoBars mid-game",
+        "because": "3 people watching live clipped this moment."
       }
     ],
     "judged": [
@@ -713,6 +757,10 @@
       [
         3401,
         3576
+      ],
+      [
+        4449,
+        4576
       ]
     ]
   },
@@ -740,6 +788,22 @@
         "campaign": "97924902-e644-4a71-9215-2b6ac8505e3d",
         "title": "Nalopia robbed Jacque, then forgot where home is",
         "because": "6 people watching live clipped this moment."
+      },
+      {
+        "start": 13136.8,
+        "end": 13161.6,
+        "date": "2027-01-02",
+        "campaign": "97924902-e644-4a71-9215-2b6ac8505e3d",
+        "title": "Nalopia's friend just found out who she lives with",
+        "because": "3 people watching live clipped this moment."
+      },
+      {
+        "start": 15858.6,
+        "end": 15871.3,
+        "date": "2027-01-02",
+        "campaign": "97924902-e644-4a71-9215-2b6ac8505e3d",
+        "title": "Nalopia screams for Jacque as her egg gets stolen",
+        "because": "4 people watching live clipped this moment."
       }
     ],
     "judged": [
@@ -798,6 +862,38 @@
       [
         11031,
         11151
+      ],
+      [
+        16882,
+        17062
+      ],
+      [
+        9464,
+        9594
+      ],
+      [
+        8804,
+        8973
+      ],
+      [
+        15732,
+        15902
+      ],
+      [
+        12713,
+        12893
+      ],
+      [
+        13124,
+        13257
+      ],
+      [
+        12301,
+        12462
+      ],
+      [
+        9810,
+        9922
       ]
     ]
   },
@@ -1280,6 +1376,10 @@
       [
         13165,
         13220
+      ],
+      [
+        2014,
+        2158
       ]
     ]
   }
