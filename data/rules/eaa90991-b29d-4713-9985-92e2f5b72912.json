@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1798804776.0116901,
+  "fetched_at": 1798887577.5327983,
   "platform_rates": {
     "tiktok": {
       "rate_per_1k": 1.5,
@@ -18,12 +18,12 @@
     }
   },
   "paid": {
-    "clips": 7,
-    "people": 7,
-    "views": 22337,
-    "spent": 36.52,
-    "clips_a_day": 2.5,
-    "views_a_day": 7401,
+    "clips": 13,
+    "people": 13,
+    "views": 283889,
+    "spent": 236.97,
+    "clips_a_day": 3.67,
+    "views_a_day": 61800,
     "on_hold": false
   },
   "rules_url": "https://pips.orbs.world/?utm_source=whop&utm_medium=ugc&utm_campaign=whop01&audience=brief",

@@ -1,5 +1,5 @@
 {
-  "fetched_at": 1798804788.9139566,
+  "fetched_at": 1798887592.2178726,
   "platform_rates": {
     "instagram": {
       "rate_per_1k": 1.0,
@@ -13,12 +13,12 @@
     }
   },
   "paid": {
-    "clips": 390,
-    "people": 193,
-    "views": 368771,
-    "spent": 316.53,
-    "clips_a_day": 54.29,
-    "views_a_day": 29334,
+    "clips": 566,
+    "people": 251,
+    "views": 459333,
+    "spent": 381.7,
+    "clips_a_day": 50.0,
+    "views_a_day": 37856,
     "on_hold": false
   },
   "rules_url": null,
